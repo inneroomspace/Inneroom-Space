@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الثانوية | مخطط لم المتراكم</title>
+  
+    <!-- تحسينات محركات البحث -->
+    <meta name="description" content="مخطط لم المتراكم من منصة الثانوية - أداة مجانية لتنظيم وقتك، جدولة جلسات المذاكرة، وإنقاذ ما تراكم عليك من مواد الثانوية العامة.">
+    <meta name="keywords" content="جدول مذاكرة, لم المتراكم, ثانوية عامة, تنظيم الوقت, جدول دراسي, منصة تعليمية, inneroom space">
+    <meta name="author" content="inneroom Space">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+  
+      <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3035314735536376" crossorigin="anonymous"></script>
+
+  
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <!-- مكتبة Flatpickr لتجميل التاريخ والوقت -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    <style>
+        :root {
+            --bg-body: #F3F5F4;          
+            --text-main: #111816;        
+            --green-brand: #1A3C34;      
+            --green-bg-rich: #142E28;    
+            --green-light: #2C5F52;
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 60, 52, 0.1);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            border-radius: 1rem;
+            border: 2px solid #e5e7eb;
+            background-color: #f8fafc;
+            transition: var(--transition);
+            outline: none;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+        .input-field:focus {
+            border-color: var(--green-brand);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(26, 60, 52, 0.08);
+        }
+
+        /* ---------------------------------------------------
+           تخصيص مكتبة Flatpickr (شكل الساعة والتقويم)
+        --------------------------------------------------- */
+        .flatpickr-calendar {
+            font-family: 'Cairo', sans-serif !important;
+            border-radius: 24px !important;
+            box-shadow: 0 20px 50px -5px rgba(0,0,0,0.2) !important;
+            border: 1px solid rgba(26, 60, 52, 0.08) !important;
+            direction: ltr !important; /* جعل الاتجاه من اليسار لليمين لمنع تداخل الأيام */
+            width: 340px !important;
+            padding: 0 !important;
+            overflow: hidden;
+        }
+        
+        /* تصميم رأس التقويم (الشهور والسنوات) */
+        .flatpickr-months {
+            background: var(--green-brand) !important;
+            padding: 15px 10px !important;
+            border-radius: 24px 24px 0 0 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+        
+        .flatpickr-months .flatpickr-prev-month, 
+        .flatpickr-months .flatpickr-next-month {
+            color: white !important;
+            fill: white !important;
+            top: 15px !important;
+        }
+        .flatpickr-months .flatpickr-prev-month:hover svg, 
+        .flatpickr-months .flatpickr-next-month:hover svg {
+            fill: #4ADE80 !important;
+        }
+
+        .flatpickr-current-month {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 100% !important;
+            padding: 0 !important;
+            gap: 8px !important;
+        }
+        
+        /* تحسين شكل قائمة الشهور (Dropdown) لتكون واسعة ومريحة */
+        .flatpickr-current-month .flatpickr-monthDropdown-months {
+            background: rgba(255, 255, 255, 0.15) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            border-radius: 12px !important;
+            padding: 6px 12px !important;
+            color: white !important;
+            font-weight: 900 !important;
+            font-size: 1.1rem !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            cursor: pointer;
+            outline: none !important;
+            transition: all 0.3s ease;
+        }
+        .flatpickr-current-month .flatpickr-monthDropdown-months:hover {
+            background: rgba(255, 255, 255, 0.25) !important;
+        }
+        
+        /* شكل الخيارات (الشهور) لما القائمة تتفتح */
+        .flatpickr-current-month .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month {
+            background-color: #fff !important;
+            color: var(--green-brand) !important;
+            font-weight: 800 !important;
+            font-size: 1.1rem !important;
+            padding: 10px !important;
+        }
+
+        /* تحسين إدخال السنة */
+        .flatpickr-current-month .numInputWrapper {
+            width: 75px !important;
+        }
+        .flatpickr-current-month input.cur-year {
+            color: white !important;
+            font-weight: 800 !important;
+            font-size: 1.1rem !important;
+            padding: 6px !important;
+            background: rgba(255, 255, 255, 0.15) !important;
+            border-radius: 12px !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* أيام الأسبوع (Sun, Mon...) */
+        .flatpickr-weekdays {
+            background: var(--green-brand) !important;
+            padding-bottom: 10px !important;
+        }
+        span.flatpickr-weekday {
+            color: #4ADE80 !important;
+            font-weight: 900 !important;
+            font-size: 0.95rem !important;
+        }
+        
+        /* شبكة الأيام */
+        .flatpickr-days {
+            padding: 15px 10px !important;
+        }
+        .flatpickr-day {
+            border-radius: 12px !important;
+            color: var(--text-main) !important;
+            font-weight: 800 !important;
+            margin: 2px !important;
+            font-size: 1rem !important;
+        }
+        .flatpickr-day:hover {
+            background: #E6EFEC !important;
+        }
+        .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
+            background: var(--green-brand) !important;
+            border-color: var(--green-brand) !important;
+            color: #fff !important;
+            transform: scale(1.05);
+        }
+
+        /* ---------------------------------------------------
+           تخصيص شكل الساعة (الوقت)
+        --------------------------------------------------- */
+        .flatpickr-time {
+            border-radius: 0 0 24px 24px !important;
+            direction: ltr !important; 
+            padding: 20px 10px 25px 10px !important;
+            max-height: 90px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background-color: #F8FAFB !important;
+            border-top: 1px solid #eee !important;
+        }
+        
+        .flatpickr-time .numInputWrapper {
+            width: 35% !important;
+            position: relative !important;
+        }
+        
+        /* توضيح الساعات والدقائق تحت الأرقام */
+        .flatpickr-time .numInputWrapper:first-of-type::after {
+            content: 'ساعات';
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 800;
+            pointer-events: none;
+        }
+        .flatpickr-time .numInputWrapper:nth-of-type(2)::after {
+            content: 'دقائق';
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 800;
+            pointer-events: none;
+        }
+
+        .flatpickr-time input {
+            font-family: 'Cairo', sans-serif !important;
+            font-weight: 900 !important;
+            color: var(--green-brand) !important;
+            font-size: 1.7rem !important;
+            background: transparent !important;
+            text-align: center !important;
+        }
+        .flatpickr-time input:hover, .flatpickr-time input:focus {
+            background: #E6EFEC !important;
+            border-radius: 12px !important;
+        }
+        .flatpickr-time .flatpickr-time-separator {
+            color: var(--green-brand) !important;
+            font-weight: 900 !important;
+            font-size: 1.7rem !important;
+            margin: 0 5px !important;
+            align-self: flex-start !important;
+            margin-top: 5px !important;
+        }
+        /* تصميم زر الـ (ص / م) */
+        .flatpickr-time .flatpickr-am-pm {
+            font-family: 'Cairo', sans-serif !important;
+            font-weight: 900 !important;
+            color: #fff !important;
+            background: var(--green-brand) !important;
+            border-radius: 12px !important;
+            margin-left: 15px !important;
+            padding: 0 15px !important;
+            height: 45px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            transition: var(--transition) !important;
+            box-shadow: 0 4px 10px rgba(26, 60, 52, 0.2) !important;
+        }
+        .flatpickr-time .flatpickr-am-pm:hover {
+            background: #4ADE80 !important;
+            color: var(--green-brand) !important;
+            transform: translateY(-2px);
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--green-brand); }
+
+        /* ستايل الطباعة */
+        @media print {
+            body { background-color: #fff; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            #printable-area { 
+                position: absolute; 
+                top: 0; left: 0; 
+                width: 100%; 
+                margin: 0; 
+                padding: 20px;
+                background: white;
+            }
+            .day-card {
+                break-inside: avoid;
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+                margin-bottom: 20px;
+            }
+            .print-checkbox {
+                width: 20px;
+                height: 20px;
+                border: 2px solid #1A3C34;
+                border-radius: 4px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body class="text-right">
+
+    <!-- نافذة التأكيد الزجاجية (Glassmorphism Modal) -->
+    <div id="glassConfirmModal" class="fixed inset-0 z-[200] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 no-print px-4">
+        <div class="absolute inset-0 bg-black/20 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
+        <div class="bg-white/80 backdrop-blur-2xl border border-white/50 p-8 md:p-10 rounded-[2.5rem] shadow-2xl max-w-sm w-full relative z-10 transform scale-95 transition-transform duration-300 flex flex-col items-center text-center" id="glassConfirmContent">
+            <div id="confirmIconContainer" class="w-20 h-20 bg-red-50 text-red-500 rounded-[1.5rem] flex items-center justify-center mb-6 shadow-inner rotate-3 transition-transform">
+                <i id="confirmIcon" class="fas fa-trash-alt text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-black text-[#1A3C34] mb-3" id="confirmTitle">تأكيد الحذف</h3>
+            <p class="text-gray-500 font-bold mb-8 text-sm leading-relaxed" id="confirmMessage">هل أنت متأكد أنك تريد مسح هذه الجلسة ؟</p>
+            <div class="flex gap-3 w-full">
+                <button onclick="closeConfirmModal()" class="flex-1 bg-white text-gray-600 py-3.5 rounded-2xl font-bold hover:bg-gray-50 transition border border-gray-200 shadow-sm">تراجع</button>
+                <button id="confirmActionBtn" class="flex-1 bg-red-500 text-white py-3.5 rounded-2xl font-black hover:bg-red-600 transition shadow-lg shadow-red-500/30">نعم، احذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="glass-nav fixed w-full z-50 top-0 no-print">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index'">
+                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-[#111816] leading-tight">منصة الثانوية</h1>
+                    <p class="text-[10px] md:text-xs text-[#1A3C34] font-bold opacity-80">inneroom Space</p>
+                </div>
+            </div>
+            <a href="index" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                <span class="hidden sm:inline">الرئيسية</span>
+                <i class="fas fa-home text-lg"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-28 pb-12">
+        <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+            
+            <!-- Header Section -->
+            <div class="mb-10 text-center no-print">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-[#4ADE80]/20 text-[#1A3C34] rounded-[1.2rem] mb-5 transform -rotate-6">
+                    <i class="fas fa-calendar-alt text-3xl"></i>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-black text-[#1A3C34] mb-4 tracking-tight">مخطط إنقاذ المتراكم</h2>
+                <p class="text-gray-500 font-bold text-base md:text-lg max-w-2xl mx-auto">نظم وقتك بكل أريحية.. أن تأتي متأخرًا وتخطط، خير من ألا تأتي أبدًا.</p>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+                
+                <!-- لوحة الإدخال والتحكم (الجانب الأيمن) -->
+                <div class="xl:col-span-4 space-y-6 no-print">
+                    
+                    <!-- إدخال المهام -->
+                    <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-gray-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-green-50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+                        
+                        <h3 class="font-black text-xl text-[#1A3C34] mb-6 flex items-center gap-3 relative z-10">
+                            <i class="fas fa-edit text-[#4ADE80] text-2xl"></i>
+                            أضف جلسة مذاكرة
+                        </h3>
+                        
+                        <div class="space-y-5 relative z-10">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2 ml-1">اسم المادة</label>
+                                <div class="relative group">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-400 group-focus-within:text-[#4ADE80] transition-colors duration-300">
+                                        <i class="fas fa-book-open text-lg"></i>
+                                    </div>
+                                    <input type="text" id="taskSubject" class="input-field text-gray-800 w-full" style="padding-right: 3rem;" placeholder="مثال: فيزياء، كيمياء...">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2 ml-1">ماذا ستذاكر تحديداً ؟</label>
+                                <div class="relative group">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-400 group-focus-within:text-[#4ADE80] transition-colors duration-300">
+                                        <i class="fas fa-list-ul text-lg"></i>
+                                    </div>
+                                    <input type="text" id="taskDetails" class="input-field text-gray-800 w-full" style="padding-right: 3rem;" placeholder="مثال: الباب الأول - الدرس الثاني">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 pt-2">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2 ml-1">تاريخ الجلسة</label>
+                                    <div class="relative group">
+                                        <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-400 group-focus-within:text-[#4ADE80] transition-colors duration-300">
+                                            <i class="far fa-calendar-alt text-lg"></i>
+                                        </div>
+                                        <input type="text" id="taskDate" class="input-field text-[#1A3C34] w-full cursor-pointer bg-white text-right" style="padding-right: 3rem;" placeholder="اختر التاريخ" readonly>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="flex-1">
+                                        <label class="block text-sm font-bold text-gray-700 mb-2 ml-1">وقت البدء</label>
+                                        <div class="relative group">
+                                            <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-400 group-focus-within:text-[#4ADE80] transition-colors duration-300">
+                                                <i class="far fa-clock text-lg"></i>
+                                            </div>
+                                            <input type="text" id="taskTime" class="input-field text-[#1A3C34] w-full text-center cursor-pointer bg-white" style="padding-right: 3rem;" placeholder="12:00" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <label class="block text-sm font-bold text-gray-700 mb-2 ml-1">المدة - الساعات</label>
+                                        <div class="relative group">
+                                            <input type="number" id="taskDuration" min="0.5" step="0.5" class="input-field text-[#1A3C34] w-full text-center" placeholder="1.5">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="addTask()" class="w-full mt-2 bg-[#1A3C34] text-white py-4 rounded-2xl font-black text-lg flex items-center justify-center gap-3 hover:bg-[#112923] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#1A3C34]/20 group">
+                                <span>إضافة للجدول</span>
+                                <i class="fas fa-plus group-hover:rotate-90 transition-transform duration-300"></i> 
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مساحة عرض الجدول (الجانب الأيسر - Printable Area) -->
+                <div class="xl:col-span-8 flex flex-col h-full" id="printable-area">
+                    
+                    <!-- ترويسة الطباعة -->
+                    <div class="hidden print-only mb-8 text-center border-b-2 border-[#1A3C34] pb-6">
+                        <h1 class="text-3xl font-black text-[#1A3C34] mb-2">مخطط إنقاذ المتراكم</h1>
+                        <p class="text-gray-600 font-bold">منصة الثانوية | Inneroom Space</p>
+                    </div>
+
+                    <!-- شريط تحكم الجدول -->
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 no-print hidden bg-white p-4 rounded-2xl border border-gray-100 shadow-sm" id="scheduleActions">
+                        <h3 class="font-black text-xl text-[#1A3C34] flex items-center gap-2"><i class="fas fa-calendar-check text-[#4ADE80]"></i> جدولك المنظم</h3>
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <button onclick="window.print()" class="flex-1 sm:flex-none bg-gray-50 border border-gray-200 text-[#1A3C34] px-5 py-2.5 rounded-xl font-bold hover:bg-[#1A3C34] hover:text-white hover:border-[#1A3C34] transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-print"></i> طباعة
+                            </button>
+                            <button onclick="confirmClearSchedule()" class="flex-1 sm:flex-none bg-red-50 text-red-600 px-5 py-2.5 rounded-xl font-bold hover:bg-red-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-trash-alt"></i> مسح الكل
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- حاوية إخراج الجدول -->
+                    <div id="scheduleOutput" class="flex-grow">
+                        <!-- رسالة مبدئية فارغة -->
+                        <div class="h-full min-h-[500px] flex flex-col items-center justify-center text-center bg-white rounded-[2.5rem] border-2 border-dashed border-gray-200 no-print p-8">
+                            <div class="w-32 h-32 bg-gray-50 rounded-full flex items-center justify-center mb-6">
+                                <i class="far fa-calendar-alt text-6xl text-gray-300"></i>
+                            </div>
+                            <h3 class="font-black text-[#1A3C34] text-2xl mb-3">مساحة الجدول</h3>
+                            <p class="text-sm text-gray-500 font-bold max-w-md leading-relaxed">أضف جلسات المذاكرة من اللوحة الجانبية، وسنقوم بترتيبها وتنسيقها هنا تلقائياً لتصبح جاهزة للتنفيذ أو الطباعة.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (No Print) -->
+    <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto no-print">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4 cursor-pointer" onclick="window.location.href='index'">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">منصة الثانوية</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الثانوية العامة ٢٠٢٦.</p>
+            
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
+
+    <!-- ملفات مكتبة Flatpickr -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- سكربت المنطق البرمجي -->
+    <script>
+        let tasksList = [];
+        let actionToConfirm = null; 
+
+        // تهيئة الصفحة ومكتبة Flatpickr
+        document.addEventListener('DOMContentLoaded', () => {
+            // تفعيل منتقي التاريخ (أيام بالإنجليزي وبدون تداخل)
+            flatpickr("#taskDate", {
+                dateFormat: "Y-m-d",
+                defaultDate: "today", 
+                disableMobile: "true" 
+            });
+
+            // تفعيل منتقي الوقت (ساعات ودقائق واضحة)
+            flatpickr("#taskTime", {
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i", 
+                time_24hr: false,  
+                defaultDate: "12:00",
+                disableMobile: "true"
+            });
+
+            loadSavedTasks();
+        });
+
+        // ----------------------------------------------------
+        // نظام النافذة الزجاجية للتأكيد (Glass Modal)
+        // ----------------------------------------------------
+        function showConfirmModal(title, message, isDanger, actionCallback) {
+            document.getElementById('confirmTitle').innerText = title;
+            document.getElementById('confirmMessage').innerText = message;
+            
+            const iconContainer = document.getElementById('confirmIconContainer');
+            const icon = document.getElementById('confirmIcon');
+            const confirmBtn = document.getElementById('confirmActionBtn');
+
+            if (isDanger) {
+                iconContainer.className = "w-20 h-20 bg-red-50 text-red-500 rounded-[1.5rem] flex items-center justify-center mb-6 shadow-inner rotate-3 transition-transform";
+                confirmBtn.className = "flex-1 bg-red-500 text-white py-3.5 rounded-2xl font-black hover:bg-red-600 transition shadow-lg shadow-red-500/30";
+            } else {
+                iconContainer.className = "w-20 h-20 bg-green-50 text-[#1A3C34] rounded-[1.5rem] flex items-center justify-center mb-6 shadow-inner -rotate-3 transition-transform";
+                confirmBtn.className = "flex-1 bg-[#1A3C34] text-white py-3.5 rounded-2xl font-black hover:bg-[#142E28] transition shadow-lg shadow-[#1A3C34]/30";
+            }
+
+            actionToConfirm = actionCallback;
+            
+            const modal = document.getElementById('glassConfirmModal');
+            const content = document.getElementById('glassConfirmContent');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                iconContainer.classList.remove('rotate-3', '-rotate-3');
+            }, 10);
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('glassConfirmModal');
+            const content = document.getElementById('glassConfirmContent');
+            
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                actionToConfirm = null;
+            }, 300);
+        }
+
+        document.getElementById('confirmActionBtn').addEventListener('click', () => {
+            if (typeof actionToConfirm === 'function') {
+                actionToConfirm();
+            }
+            closeConfirmModal();
+        });
+
+        function confirmRemoveTask(id) {
+            showConfirmModal(
+                'حذف الجلسة', 
+                'هل أنت متأكد من مسح هذه الجلسة من جدولك ؟',
+                true,
+                () => {
+                    tasksList = tasksList.filter(task => task.id !== id);
+                    saveTasksToStorage();
+                    if(tasksList.length === 0) clearScheduleUI();
+                    else generateSchedule();
+                }
+            );
+        }
+
+        function confirmClearSchedule() {
+            if (tasksList.length === 0) return;
+            showConfirmModal(
+                'مسح الجدول بالكامل', 
+                'هل تريد مسح جميع الجلسات والبدء من جديد ؟ لن يمكنك استرجاعها.',
+                true,
+                () => {
+                    tasksList = [];
+                    saveTasksToStorage();
+                    clearScheduleUI();
+                }
+            );
+        }
+
+        // ----------------------------------------------------
+        // منطق المهام والجدول
+        // ----------------------------------------------------
+        function saveTasksToStorage() {
+            localStorage.setItem('studentStudySchedule', JSON.stringify(tasksList));
+        }
+
+        function loadSavedTasks() {
+            const savedData = localStorage.getItem('studentStudySchedule');
+            if (savedData) {
+                tasksList = JSON.parse(savedData);
+                if (tasksList.length > 0) {
+                    generateSchedule();
+                } else {
+                    clearScheduleUI();
+                }
+            }
+        }
+
+        function calculateEndTime(startTime, durationHours) {
+            const [hours, minutes] = startTime.split(':').map(Number);
+            const durationMins = durationHours * 60;
+            const totalMins = (hours * 60) + minutes + durationMins;
+            const endHours = Math.floor(totalMins / 60) % 24;
+            const endMins = totalMins % 60;
+            return `${endHours.toString().padStart(2, '0')}:${endMins.toString().padStart(2, '0')}`;
+        }
+
+        function formatTimeAr(timeStr) {
+            let [hours, minutes] = timeStr.split(':').map(Number);
+            const ampm = hours >= 12 ? 'م' : 'ص';
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            return `${hours}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+        }
+
+        function formatDateAr(dateStr) {
+            const options = { weekday: 'long', month: 'long', day: 'numeric' };
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('ar-EG', options);
+        }
+
+        function addTask() {
+            const subject = document.getElementById('taskSubject').value.trim();
+            const details = document.getElementById('taskDetails').value.trim();
+            const date = document.getElementById('taskDate').value;
+            const startTime = document.getElementById('taskTime').value;
+            const duration = parseFloat(document.getElementById('taskDuration').value);
+
+            if (!subject || !details || !date || !startTime || isNaN(duration) || duration <= 0) {
+                alert('يرجى تعبئة جميع البيانات لإضافة الجلسة.');
+                return;
+            }
+
+            const endTime = calculateEndTime(startTime, duration);
+            const datetimeSort = new Date(`${date}T${startTime}`).getTime();
+
+            tasksList.push({
+                id: Date.now(),
+                subject: subject,
+                details: details,
+                date: date,
+                startTime: startTime,
+                endTime: endTime,
+                duration: duration,
+                datetimeSort: datetimeSort
+            });
+            
+            saveTasksToStorage();
+            
+            document.getElementById('taskSubject').value = '';
+            document.getElementById('taskDetails').value = '';
+            document.getElementById('taskSubject').focus();
+
+            generateSchedule();
+        }
+
+        function generateSchedule() {
+            if (tasksList.length === 0) {
+                clearScheduleUI();
+                return;
+            }
+
+            const sortedTasks = [...tasksList].sort((a, b) => a.datetimeSort - b.datetimeSort);
+            const groupedByDate = {};
+            
+            sortedTasks.forEach(task => {
+                if (!groupedByDate[task.date]) {
+                    groupedByDate[task.date] = { tasks: [], totalHours: 0 };
+                }
+                groupedByDate[task.date].tasks.push(task);
+                groupedByDate[task.date].totalHours += task.duration;
+            });
+
+            const container = document.getElementById('scheduleOutput');
+            container.innerHTML = '';
+
+            for (const [date, data] of Object.entries(groupedByDate)) {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'day-card bg-white p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-gray-100 mb-8 relative overflow-hidden';
+                
+                let tasksHTML = data.tasks.map(task => `
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-gray-50 border border-gray-100 mb-3 group hover:bg-white hover:shadow-md hover:border-[#1A3C34]/20 transition-all duration-300 relative overflow-hidden">
+                        <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-[#4ADE80] group-hover:bg-[#1A3C34] transition-colors"></div>
+                        <div class="mt-1 flex-shrink-0">
+                            <input type="checkbox" class="w-5 h-5 accent-[#1A3C34] rounded cursor-pointer no-print shadow-inner">
+                            <div class="print-checkbox hidden print-only"></div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-2">
+                                <h4 class="font-black text-[#1A3C34] text-lg">${task.subject}</h4>
+                                <div class="flex items-center gap-2">
+                                    <div class="bg-white border border-gray-200 text-[#1A3C34] px-4 py-1.5 rounded-xl font-bold text-xs inline-flex items-center gap-2">
+                                        <i class="far fa-clock text-[#4ADE80]"></i> 
+                                        <span dir="ltr">${formatTimeAr(task.startTime)} - ${formatTimeAr(task.endTime)}</span>
+                                    </div>
+                                    <button onclick="confirmRemoveTask(${task.id})" title="حذف هذه الجلسة" class="no-print w-8 h-8 flex items-center justify-center rounded-xl bg-white border border-red-100 text-red-400 hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors shadow-sm">
+                                        <i class="fas fa-trash-alt text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-500 font-bold mt-2"><i class="fas fa-bullseye text-gray-300 ml-1 text-xs"></i> ${task.details}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                dayCard.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 border-b border-gray-100 pb-6 relative z-10">
+                        <h3 class="font-black text-2xl text-[#1A3C34] flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center text-[#1A3C34]"><i class="far fa-calendar-check text-xl"></i></div>
+                            ${formatDateAr(date)}
+                        </h3>
+                        <span class="text-sm font-black text-[#1A3C34] bg-white border border-[#4ADE80] px-4 py-2 rounded-xl shadow-sm">مجموع الساعات: ${data.totalHours}</span>
+                    </div>
+                    <div class="relative z-10">
+                        ${tasksHTML}
+                    </div>
+                `;
+
+                container.appendChild(dayCard);
+            }
+            document.getElementById('scheduleActions').classList.remove('hidden');
+        }
+
+        function clearScheduleUI() {
+            document.getElementById('scheduleActions').classList.add('hidden');
+            document.getElementById('scheduleOutput').innerHTML = `
+                <div class="h-full min-h-[500px] flex flex-col items-center justify-center text-center bg-white rounded-[2.5rem] border-2 border-dashed border-gray-200 no-print p-8">
+                    <div class="w-32 h-32 bg-gray-50 rounded-full flex items-center justify-center mb-6">
+                        <i class="far fa-calendar-alt text-6xl text-gray-300"></i>
+                    </div>
+                    <h3 class="font-black text-[#1A3C34] text-2xl mb-3">مساحة الجدول</h3>
+                    <p class="text-sm text-gray-500 font-bold max-w-md leading-relaxed">أضف جلسات المذاكرة ، وسنقوم بترتيبها وتنسيقها هنا تلقائيًا لتصبح جاهزة للتنفيذ أو الطباعة.</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+
+
