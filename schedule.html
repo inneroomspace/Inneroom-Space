@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الثانوية | جدول امتحانات الثانوية العامة</title>
+  
+    <meta name="description" content="جدول امتحانات الثانوية العامة 2026 الدور الأول - جمهورية مصر العربية. تصفح واطبع جدول الامتحانات وتعرف على مواعيد المواد بسهولة من منصة الثانوية.">
+    <meta name="keywords" content="جدول امتحانات, جدول الثانوية العامة, جدول الدور الأول, ثانوية عامة 2026, منصة تعليمية, inneroom space">
+    <meta name="author" content="inneroom Space">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="جدول امتحانات الثانوية العامة | منصة الثانوية">
+    <meta property="og:description" content="تصفح واطبع جدول امتحانات الثانوية العامة 2026 الدور الأول بسهولة.">
+    <meta property="og:image" content="3th.png"> 
+    <meta property="og:url" content="https://inneroom.firebaseapp.com/schedule"> 
+    <meta property="og:site_name" content="منصة الثانوية | inneroom Space">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Inneroom_Space">
+    <meta name="twitter:title" content="جدول امتحانات الثانوية العامة | منصة الثانوية">
+    <meta name="twitter:description" content="تصفح واطبع جدول امتحانات الثانوية العامة 2026 الدور الأول بسهولة.">
+    <meta name="twitter:image" content="3th.png">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3035314735536376" crossorigin="anonymous"></script>
+
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+  
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-body: #F3F5F4;          
+            --text-main: #111816;        
+            --green-brand: #1A3C34;      
+            --green-bg-rich: #142E28;    
+            --green-light: #2C5F52;
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 60, 52, 0.1);
+        }
+
+        /* تخصيص شريط التمرير للجدول */
+        .table-scroll::-webkit-scrollbar { height: 6px; }
+        .table-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .table-scroll::-webkit-scrollbar-thumb:hover { background: var(--green-brand); }
+
+        /* ستايل الجدول */
+        .schedule-table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        .schedule-table th, .schedule-table td {
+            border: 1px solid #e2e8f0;
+            vertical-align: middle;
+            text-align: center;
+        }
+        .schedule-table thead th {
+            background-color: var(--green-brand);
+            color: white;
+            padding: 1rem 0.5rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .schedule-table tbody td {
+            padding: 0.75rem 0.5rem;
+            color: #334155;
+            font-weight: 600;
+        }
+        .schedule-table tbody tr:hover { background-color: #f8fafc; }
+        
+        /* خلايا مميزة */
+        .cell-day { color: var(--green-brand); font-weight: 800; white-space: nowrap; }
+        .cell-date { display: block; color: #64748b; font-size: 0.875rem; font-weight: 600; margin-top: 0.25rem; }
+        .cell-branch { background-color: #f8fafc; font-size: 0.875rem; color: #475569; }
+
+        /* Print Media Queries */
+        @media print {
+            body { background-color: white; }
+            .glass-nav, footer, .print-hide { display: none !important; }
+            main { padding-top: 0 !important; }
+            .schedule-container { box-shadow: none !important; border: none !important; }
+            .schedule-table th, .schedule-table td { border: 1px solid #000 !important; }
+            .schedule-table { min-width: 100% !important; }
+        }
+    </style>
+</head>
+<body class="text-right">
+
+    <nav class="glass-nav fixed w-full z-50 top-0">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index'">
+                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-[#111816] leading-tight">منصة الثانوية</h1>
+                    <p class="text-[10px] md:text-xs text-[#1A3C34] font-bold opacity-80">inneroom Space</p>
+                </div>
+            </div>
+            
+            <a href="index" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                <span class="hidden sm:inline">الرئيسية</span>
+                <i class="fas fa-home text-lg"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-28 pb-10">
+        <div class="container mx-auto px-4 md:px-6 animate-fade-in max-w-5xl">
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-12 bg-[#4ADE80] rounded-full"></div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-[#1A3C34]">جدول امتحان الثانوية العامة</h2>
+                        <p class="text-sm md:text-base text-gray-500 font-semibold mt-1">الدور الأول 2026 نظام جديد - بجمهورية مصر العربية</p>
+                    </div>
+                </div>
+
+                <button onclick="window.print()" class="print-hide inline-flex items-center justify-center gap-2 bg-[#1A3C34] text-white px-6 py-3 rounded-full font-bold text-sm shadow-md hover:bg-[#142E28] transition-all duration-300 w-full md:w-auto">
+                    <i class="fas fa-print"></i>
+                    <span>طباعة الجدول</span>
+                </button>
+            </div>
+
+            <div class="md:hidden flex items-center justify-center gap-2 text-[#1A3C34] bg-white border border-[#1A3C34]/10 rounded-xl py-3 px-4 mb-4 text-sm font-bold shadow-sm print-hide">
+                <i class="fas fa-arrows-alt-h animate-pulse"></i>
+                <span>اسحب الجدول يميناً ويساراً لرؤية كافة التفاصيل</span>
+            </div>
+
+            <div class="schedule-container bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200 mb-12">
+                <div class="overflow-x-auto table-scroll">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th class="w-12 text-sm md:text-base">م</th>
+                                <th class="w-40 text-sm md:text-base">اليوم والتاريخ</th>
+                                <th class="w-48 text-sm md:text-base">المادة</th>
+                                <th class="w-32 text-sm md:text-base">الشعبة</th>
+                                <th class="w-32 text-sm md:text-base">الزمن</th>
+                                <th colspan="2" class="w-40 text-sm md:text-base">من <span class="mx-4 text-white/50">|</span> إلى</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="2" class="text-gray-400 font-bold">1</td>
+                                <td rowspan="2" class="cell-day">الأحد <span class="cell-date">21/6/2026</span></td>
+                                <td class="whitespace-nowrap font-bold text-gray-800">التربية الدينية</td>
+                                <td class="cell-branch">العامة</td>
+                                <td class="whitespace-nowrap text-sm">ساعة ونصف</td>
+                                <td class="w-20 font-bold text-[#1A3C34]">9.00</td>
+                                <td class="w-20 font-bold text-[#1A3C34]">10.30</td>
+                            </tr>
+                            <tr>
+                                <td class="whitespace-nowrap font-bold text-gray-800 border-t">التربية الوطنية</td>
+                                <td class="cell-branch border-t">العامة</td>
+                                <td class="whitespace-nowrap text-sm border-t">ساعة ونصف</td>
+                                <td class="font-bold text-[#1A3C34] border-t">11.00</td>
+                                <td class="font-bold text-[#1A3C34] border-t">12.30</td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-gray-400 font-bold">2</td>
+                                <td class="cell-day">الثلاثاء <span class="cell-date">23/6/2026</span></td>
+                                <td class="whitespace-nowrap font-bold text-gray-800">اللغة الأجنبية الثانية</td>
+                                <td class="cell-branch">العامة</td>
+                                <td class="whitespace-nowrap text-sm">ساعتان</td>
+                                <td class="font-bold text-[#1A3C34]">9.00</td>
+                                <td class="font-bold text-[#1A3C34]">11.00</td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-gray-400 font-bold">3</td>
+                                <td class="cell-day">الأحد <span class="cell-date">28/6/2026</span></td>
+                                <td class="whitespace-nowrap font-bold text-gray-800">اللغة العربية</td>
+                                <td class="cell-branch">العامة</td>
+                                <td class="whitespace-nowrap text-sm">ثلاث ساعات</td>
+                                <td class="font-bold text-[#1A3C34]">9.00</td>
+                                <td class="font-bold text-[#1A3C34]">12.00</td>
+                            </tr>
+
+                            <tr>
+                                <td rowspan="2" class="text-gray-400 font-bold">4</td>
+                                <td rowspan="2" class="cell-day">الخميس <span class="cell-date">2/7/2026</span></td>
+                                <td class="whitespace-nowrap font-bold text-gray-800">الكيمياء</td>
+                                <td class="cell-branch">العلوم والرياضيات</td>
+                                <td class="whitespace-nowrap text-sm">ثلاث ساعات</td>
+                                <td class="font-bold text-[#1A3C34]">9.00</td>
+                                <td class="font-bold text-[#1A3C34]">12.00</td>
+                            </tr>
+                            <tr>
+                                <td class="whitespace-nowrap font-bold text-gray-800 border-t">الجغرافيا</td>
+                                <td class="cell-branch border-t">الأدبية</td>
+                                <td class="whitespace-nowrap text-sm border-t">ثلاث ساعات</td>
+                                <td class="font-bold text-[#1A3C34] border-t">9.00</td>
+                                <td class="font-bold text-[#1A3C34] border-t">12.00</td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-gray-400 font-bold">5</td>
+                                <td class="cell-day">الأحد <span class="cell-date">5/7/2026</span></td>
+                                <td class="whitespace-nowrap font-bold text-gray-800">اللغة الأجنبية الأولى</td>
+                                <td class="cell-branch">العامة</td>
+                                <td class="whitespace-nowrap text-sm">ثلاث ساعات</td>
+                                <td class="font-bold text-[#1A3C34]">9.00</td>
+                                <td class="font-bold text-[#1A3C34]">12.00</td>
+                            </tr>
+
+                            <tr>
+                                <td rowspan="2" class="text-gray-400 font-bold">6</td>
+                                <td rowspan="2" class="cell-day">الخميس <span class="cell-date">9/7/2026</span></td>
+                                <td class="whitespace-nowrap font-bold text-gray-800">الفيزياء</td>
+                                <td class="cell-branch">العلوم والرياضيات</td>
+                                <td class="whitespace-nowrap text-sm">ثلاث ساعات</td>
+                                <td class="font-bold text-[#1A3C34]">9.00</td>
+                                <td class="font-bold text-[#1A3C34]">12.00</td>
+                            </tr>
+                            <tr>
+                                <td class="whitespace-nowrap font-bold text-gray-800 border-t">التاريخ</td>
+                                <td class="cell-branch border-t">الأدبية</td>
+                                <td class="whitespace-nowrap text-sm border-t">ثلاث ساعات</td>
+                                <td class="font-bold text-[#1A3C34] border-t">9.00</td>
+                                <td class="font-bold text-[#1A3C34] border-t">12.00</td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-gray-400 font-bold">7</td>
+                                <td class="cell-day">الأحد <span class="cell-date">12/7/2026</span></td>
+                                <td class="whitespace-nowrap font-bold text-gray-800">الرياضيات (البحتة)</td>
+                                <td class="cell-branch">الرياضيات</td>
+                                <td class="whitespace-nowrap text-sm">ساعتان</td>
+                                <td class="font-bold text-[#1A3C34]">9.00</td>
+                                <td class="font-bold text-[#1A3C34]">11.00</td>
+                            </tr>
+
+                            <tr>
+                                <td rowspan="3" class="text-gray-400 font-bold">8</td>
+                                <td rowspan="3" class="cell-day">الخميس <span class="cell-date">16/7/2026</span></td>
+                                <td class="whitespace-nowrap font-bold text-gray-800">الأحياء</td>
+                                <td class="cell-branch">العلوم</td>
+                                <td class="whitespace-nowrap text-sm">ثلاث ساعات</td>
+                                <td class="font-bold text-[#1A3C34]">9.00</td>
+                                <td class="font-bold text-[#1A3C34]">12.00</td>
+                            </tr>
+                            <tr>
+                                <td class="whitespace-nowrap font-bold text-gray-800 border-t">الرياضيات (التطبيقية)</td>
+                                <td class="cell-branch border-t">الرياضيات</td>
+                                <td class="whitespace-nowrap text-sm border-t">ساعتان</td>
+                                <td class="font-bold text-[#1A3C34] border-t">9.00</td>
+                                <td class="font-bold text-[#1A3C34] border-t">11.00</td>
+                            </tr>
+                            <tr>
+                                <td class="whitespace-nowrap font-bold text-gray-800 border-t">الإحصاء</td>
+                                <td class="cell-branch border-t">الأدبية</td>
+                                <td class="whitespace-nowrap text-sm border-t">ثلاث ساعات</td>
+                                <td class="font-bold text-[#1A3C34] border-t">9.00</td>
+                                <td class="font-bold text-[#1A3C34] border-t">12.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4 cursor-pointer" onclick="window.location.href='index.html'">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">منصة الثانوية</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الثانوية العامة ٢٠٢٦.</p>
+            
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
+
+</body>
+</html>

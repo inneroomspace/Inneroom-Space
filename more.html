@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الثانوية | جميع المنصات التعليمية</title>
+  
+    <!-- تحسينات محركات البحث (SEO Meta Tags) مخصصة لصفحة المنصات -->
+    <meta name="description" content="تصفح أفضل المنصات التعليمية لطلاب الثانوية العامة. دليلك الشامل لأفضل المدرسين في جميع المواد الدراسية.">
+    <meta name="keywords" content="منصات تعليمية, مدرسين ثانوية عامة, أفضل مدرسين, فيزياء, كيمياء, لغة عربية, ثانوية عامة, inneroom space">
+    <meta name="author" content="inneroom Space">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (لتحسين شكل الرابط عند المشاركة على فيسبوك وواتساب) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="جميع المنصات التعليمية | منصة الثانوية">
+    <meta property="og:description" content="دليلك الشامل لأفضل المنصات والمدرسين لطلاب الثانوية العامة في جميع المواد.">
+    <meta property="og:image" content="3th.png"> 
+    <meta property="og:url" content="https://inneroom.firebaseapp.com/more"> 
+    <meta property="og:site_name" content="منصة الثانوية | inneroom Space">
+
+    <!-- Twitter Cards (لتحسين شكل الرابط عند المشاركة على تويتر) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Inneroom_Space">
+    <meta name="twitter:title" content="جميع المنصات التعليمية | منصة الثانوية">
+    <meta name="twitter:description" content="دليلك الشامل لأفضل المنصات والمدرسين لطلاب الثانوية العامة في جميع المواد.">
+    <meta name="twitter:image" content="3th.png">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3035314735536376" crossorigin="anonymous"></script>
+
+    <!-- Favicon Light & Dark -->
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+  
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-body: #F3F5F4;          
+            --text-main: #111816;        
+            --green-brand: #1A3C34;      
+            --green-bg-rich: #142E28;    
+            --green-light: #2C5F52;
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        
+        .card-hover { transition: var(--transition); border: 1px solid transparent; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: var(--shadow-card); border-color: var(--green-brand); }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 60, 52, 0.1);
+        }
+
+        /* إخفاء شريط التمرير للفلاتر مع الحفاظ على القدرة على التمرير */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--green-brand); border-radius: 10px; }
+
+        .platform-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; 
+            background-color: #fff;
+            overflow: hidden;
+        }
+        .platform-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            padding: 1.5rem; 
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .platform-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.2s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        /* ستايل الأزرار النشطة للفلتر */
+        .filter-btn { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="text-right">
+
+    <!-- Modal for Coming Soon -->
+    <div id="comingSoonModal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="w-16 h-16 bg-yellow-50 text-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-hourglass-start text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#1A3C34] mb-2">قريبًا جدا</h3>
+            <p class="text-gray-600 mb-6 font-semibold">هذا القسم قيد التجهيز حاليًا لتقديم أفضل محتوى ممكن ترقبونا.</p>
+            <button onclick="closeModal()" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold">حسناً</button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="glass-nav fixed w-full z-50 top-0">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- اللوجو -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index'">
+                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-[#111816] leading-tight">منصة الثانوية</h1>
+                    <p class="text-[10px] md:text-xs text-[#1A3C34] font-bold opacity-80">inneroom Space</p>
+                </div>
+            </div>
+            
+            <!-- زر الرئيسية بشكل البيت -->
+            <a href="index" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                <span class="hidden sm:inline">الرئيسية</span>
+                <i class="fas fa-home text-lg"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-28 pb-10">
+        <div class="container mx-auto px-6 animate-fade-in max-w-7xl">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-10 bg-[#4ADE80] rounded-full"></div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-[#1A3C34]">جميع المنصات التعليمية</h2>
+                        <p class="text-sm text-gray-500 font-semibold mt-1">دليلك الشامل لأفضل المدرسين والمنصات في كل المواد</p>
+                    </div>
+                </div>
+
+                <!-- زر تفعيل وإظهار الفلاتر -->
+                <button onclick="toggleFilters()" class="inline-flex items-center justify-center gap-3 bg-white text-[#1A3C34] px-6 py-3 rounded-full font-bold text-sm border-2 border-[#eee] shadow-sm hover:border-[#1A3C34] transition-all duration-300 w-full md:w-auto">
+                    <i class="fas fa-sliders-h text-[#4ADE80]"></i>
+                    <span>اختيار المنصات حسب المادة</span>
+                    <i id="filterIcon" class="fas fa-chevron-down text-xs text-gray-400 transition-transform duration-300"></i>
+                </button>
+            </div>
+
+            <!-- فلاتر المواد (مخفية افتراضياً) -->
+            <div id="filterContainer" class="hidden sticky top-[72px] z-40 bg-[#F3F5F4]/95 backdrop-blur-md py-4 mb-8 shadow-sm border-y border-[#1A3C34]/10 transition-all mx--6 px-6 md:mx-0 md:px-0">
+                <div class="flex overflow-x-auto gap-3 pb-2 scrollbar-hide md:flex-wrap md:justify-center">
+                    <button onclick="filterPlatforms('all', this)" class="filter-btn active bg-[#1A3C34] text-white shadow-md px-6 py-2.5 rounded-full font-bold text-sm border border-[#1A3C34] whitespace-nowrap">الكل</button>
+                    <button onclick="filterPlatforms('general', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">منصات شاملة - جميع المواد</button>
+                    <button onclick="filterPlatforms('arabic', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">اللغة العربية</button>
+                    <button onclick="filterPlatforms('english', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">اللغة الانجليزية</button>
+                    <button onclick="filterPlatforms('second_language', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">اللغة الاجنبية الثانية</button>
+                    <button onclick="filterPlatforms('physics', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الفيزياء</button>
+                    <button onclick="filterPlatforms('chemistry', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الكيمياء</button>
+                    <button onclick="filterPlatforms('biology', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الأحياء</button>
+                    <button onclick="filterPlatforms('math', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الرياضيات</button>
+                    <button onclick="filterPlatforms('history', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">التاريخ</button>
+                    <button onclick="filterPlatforms('geography', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الجغرافيا</button>
+                    <button onclick="filterPlatforms('statistics', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الاحصاء</button>
+                    <button onclick="filterPlatforms('religion', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">التربية الدينية</button>
+                    <button onclick="filterPlatforms('national', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">التربية الوطنية</button>
+                </div>
+            </div>
+
+            <!-- شبكة المنصات -->
+            <div id="platformsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                
+                <!-- بسطهالك -->
+                <div data-subject="general" class="platform-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-slate-50">
+                        <img src="mo.jpg" onerror="this.src='https://placehold.co/1080x1080/f8fafc/1A3C34?text=Bassthalk'" alt="بسطتهالك">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full"><i class="fas fa-layer-group ml-1"></i> جميع المواد</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">منصة بسطتهالك</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">بقيادة مستر محمد صلاح ونخبة من المدرسين المتميزين لشرح المنهج بأسلوب مبسط وشيق.</p>
+                        <a href="https://bassthalk.com/" target="_blank" class="mt-auto w-full bg-[#1A3C34] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#142E28] transition shadow-lg shadow-green-900/10">
+                            زيارة المنصة <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- أ. احمد طارق (انجليزي) -->
+                <div data-subject="english" class="platform-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="genius.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Ahmed+Tarek'" alt="أ. احمد طارق">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">منصة أ. احمد طارق - عبقري لغة</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح مبسط وممتع للغة الإنجليزية يشمل القواعد، الكلمات، ومهارات الحل والترجمة، ليجعلك عبقرياً في المادة.</p>
+                        <a href="https://www.ahmed-tarek.net/" target="_blank" class="mt-auto w-full bg-[#1A3C34] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#142E28] transition shadow-lg shadow-green-900/10">
+                            زيارة المنصة <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- د. حسام عيسي (احياء) -->
+                <div data-subject="biology" class="platform-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="drhossam.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Dr+Hossam'" alt="د. حسام عيسي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">منصة د. حسام عيسي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">منصة متميزة لشرح مادة الأحياء بأسلوب علمي دقيق، بالإضافة إلى تقديم دعم نفسي وتحفيز مستمر للطلاب.</p>
+                        <a href="https://www.drhossamissa.com/" target="_blank" class="mt-auto w-full bg-[#1A3C34] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#142E28] transition shadow-lg shadow-green-900/10">
+                            زيارة المنصة <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- خالد صقر -->
+                <div data-subject="chemistry" class="platform-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-red-50/30">
+                        <img src="kh.jpg" onerror="this.src='https://placehold.co/1080x1080/fef2f2/1A3C34?text=Khaled+Sakr'" alt="خالد صقر">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-[10px] font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full"><i class="fas fa-flask ml-1"></i> كيمياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">منصة الأسطورة</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">اسطورة الكيمياء مستر خالد صقر، شرح مبسط، تجارب عملية وتدريبات مكثفة لنظام التابلت.</p>
+                        <a href="https://www.khaled-sakr.com/" target="_blank" class="mt-auto w-full bg-[#1A3C34] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#142E28] transition shadow-lg shadow-green-900/10">
+                            زيارة المنصة <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- أ. محمد عبد الجواد (كيمياء) -->
+                <div data-subject="chemistry" class="platform-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-red-50/30">
+                        <img src="mag.jpg" onerror="this.src='https://placehold.co/1080x1080/fef2f2/1A3C34?text=Mohamed+Abdelgawad'" alt="أ. محمد عبد الجواد">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-[10px] font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full"><i class="fas fa-flask ml-1"></i> كيمياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">منصة أ. محمد عبد الجواد</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">من أشهر الأساتذة في شرح مادة الكيمياء، يتميز بتبسيط المعادلات وحل كم كبير من الأسئلة والتدريبات.</p>
+                        <a href="https://magacademy.co/" target="_blank" class="mt-auto w-full bg-[#1A3C34] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#142E28] transition shadow-lg shadow-green-900/10">
+                            زيارة المنصة <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- محمود مجدي -->
+                <div data-subject="physics" class="platform-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-yellow-50/30">
+                        <img src="ma.jpg" onerror="this.src='https://placehold.co/1080x1080/fefce8/1A3C34?text=Mahmoud+Magdy'" alt="محمود مجدي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-[10px] font-bold text-yellow-600 bg-yellow-50 px-3 py-1 rounded-full"><i class="fas fa-atom ml-1"></i> فيزياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">منصة آينشتاين</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">فيزياء الثانوية العامة مع مستر محمود مجدي، نركز على الفهم العميق للفيزياء وحل الأفكار العليا.</p>
+                        <a href="https://mahmoud-magdy.com/" target="_blank" class="mt-auto w-full bg-[#1A3C34] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#142E28] transition shadow-lg shadow-green-900/10">
+                            زيارة المنصة <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- م. محمد فتحي (فيزياء) -->
+                <div data-subject="physics" class="platform-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-yellow-50/30">
+                        <img src="mohamedfathy.jpg" onerror="this.src='https://placehold.co/1080x1080/fefce8/1A3C34?text=Mohamed+Fathy'" alt="م. محمد فتحي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-[10px] font-bold text-yellow-600 bg-yellow-50 px-3 py-1 rounded-full"><i class="fas fa-atom ml-1"></i> فيزياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">منصة م. محمد فتحي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح وافي لمنهج الفيزياء وتطبيقاته المختلفة، مع مراجعات قوية ومكثفة لضمان التفوق.</p>
+                        <a href="https://www.mohamadfathy.com/" target="_blank" class="mt-auto w-full bg-[#1A3C34] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#142E28] transition shadow-lg shadow-green-900/10">
+                            زيارة المنصة <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مكان فارغ لإضافة منصة جديدة مستقبلاً (يظهر دائماً في حالة "الكل" فقط) -->
+                <div data-subject="placeholder" class="platform-card bg-white rounded-[32px] p-8 border-2 border-dashed border-[#1A3C34]/20 flex flex-col items-center justify-center text-center min-h-[350px] transition-all hover:bg-[#1A3C34]/5">
+                    <div class="w-16 h-16 bg-[#1A3C34]/10 text-[#1A3C34] rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-plus text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-[#1A3C34] mb-2 text-lg">منصات جديدة قادمة</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed max-w-[200px]">سيتم إضافة المزيد من المنصات والمدرسين المتميزين.</p>
+                </div>
+
+            </div>
+
+            <!-- رسالة حالة عدم وجود منصات للمادة المحددة -->
+            <div id="emptyState" class="hidden text-center py-20 bg-white rounded-[32px] border-2 border-dashed border-gray-200 mb-12">
+                <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300">
+                    <i class="fas fa-laptop-code text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-[#1A3C34] text-xl mb-2">لا توجد منصات مضافة حاليًا</h3>
+                <p class="text-sm text-gray-500 font-semibold">سيتم إضافة أفضل المدرسين والمنصات لهذه المادة قريبًا جداً ، تابعونا</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4 cursor-pointer" onclick="window.location.href='index.html'">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">منصة الثانوية</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الثانوية العامة ٢٠٢٦.</p>
+            
+            <!-- روابط التواصل الاجتماعي -->
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <!-- Twitter (Classic) -->
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
+
+    <script>
+        // دالة إظهار وإخفاء شريط الفلاتر
+        function toggleFilters() {
+            const filterContainer = document.getElementById('filterContainer');
+            const filterIcon = document.getElementById('filterIcon');
+            
+            if (filterContainer.classList.contains('hidden')) {
+                // إظهار الشريط
+                filterContainer.classList.remove('hidden');
+                filterIcon.classList.add('rotate-180');
+            } else {
+                // إخفاء الشريط
+                filterContainer.classList.add('hidden');
+                filterIcon.classList.remove('rotate-180');
+            }
+        }
+
+        // دالة فلترة المنصات
+        function filterPlatforms(subject, btnElement) {
+            // 1. إعادة ضبط لون كل الأزرار للحالة العادية مع الحفاظ على الهوفر
+            const allBtns = document.querySelectorAll('.filter-btn');
+            allBtns.forEach(btn => {
+                btn.classList.remove('active', 'bg-[#1A3C34]', 'text-white', 'shadow-md', 'border-[#1A3C34]');
+                btn.classList.add('bg-white', 'text-gray-500', 'border-gray-200', 'hover:bg-gray-50');
+            });
+
+            // 2. إعطاء الزر المضغوط اللون النشط (الأخضر الغامق) وإزالة الهوفر الأبيض
+            btnElement.classList.remove('bg-white', 'text-gray-500', 'border-gray-200', 'hover:bg-gray-50');
+            btnElement.classList.add('active', 'bg-[#1A3C34]', 'text-white', 'shadow-md', 'border-[#1A3C34]');
+
+            // 3. فلترة الكروت بناءً على المادة
+            const cards = document.querySelectorAll('.platform-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardSubject = card.getAttribute('data-subject');
+                
+                if (subject === 'all') {
+                    card.style.display = 'flex';
+                    if(cardSubject !== 'placeholder') visibleCount++; // لا نحسب البلايس هولدر كعنصر حقيقي
+                } else if (cardSubject === subject) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // 4. إظهار أو إخفاء رسالة "لا توجد منصات"
+            const emptyState = document.getElementById('emptyState');
+            if (visibleCount === 0 && subject !== 'all') {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // دوال النافذة المنبثقة (Modal)
+        function openModal() {
+            document.getElementById('comingSoonModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('comingSoonModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
+
