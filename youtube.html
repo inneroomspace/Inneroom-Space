@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الثانوية | ترشيحات اليوتيوب</title>
+  
+    <!-- تحسينات محركات البحث (SEO Meta Tags) مخصصة لصفحة اليوتيوب -->
+    <meta name="description" content="أفضل ترشيحات قنوات اليوتيوب التعليمية لطلاب الثانوية العامة. نخبة من مدرسي مصر في جميع المواد لمساعدتك في الفهم والتدريب مجاناً.">
+    <meta name="keywords" content="يوتيوب, قنوات تعليمية, مدرسين يوتيوب, ثانوية عامة, شرح يوتيوب, فيزياء, كيمياء, لغة عربية, inneroom space">
+    <meta name="author" content="inneroom Space">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (لتحسين شكل الرابط عند المشاركة على فيسبوك وواتساب) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ترشيحات اليوتيوب | منصة الثانوية">
+    <meta property="og:description" content="أفضل قنوات اليوتيوب التعليمية لنخبة من مدرسي مصر في جميع المواد.">
+    <meta property="og:image" content="3th.png"> 
+    <meta property="og:url" content="https://inneroom.firebaseapp.com/youtube"> 
+    <meta property="og:site_name" content="منصة الثانوية | inneroom Space">
+
+    <!-- Twitter Cards (لتحسين شكل الرابط عند المشاركة على تويتر) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Inneroom_Space">
+    <meta name="twitter:title" content="ترشيحات اليوتيوب | منصة الثانوية">
+    <meta name="twitter:description" content="أفضل قنوات اليوتيوب التعليمية لنخبة من مدرسي مصر في جميع المواد.">
+    <meta name="twitter:image" content="3th.png">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3035314735536376" crossorigin="anonymous"></script>
+
+    <!-- Favicon Light & Dark -->
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+  
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-body: #F3F5F4;          
+            --text-main: #111816;        
+            --green-brand: #1A3C34;      
+            --green-bg-rich: #142E28;    
+            --green-light: #2C5F52;
+            --yellow-accent: #FFB800;
+            --radius-xl: 32px;
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        
+        .card-hover { transition: var(--transition); border: 1px solid transparent; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: var(--shadow-card); border-color: var(--green-brand); }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 60, 52, 0.1);
+        }
+
+        .gradient-hero {
+            background: linear-gradient(135deg, var(--green-brand) 0%, var(--green-light) 100%);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        /* إخفاء شريط التمرير للفلاتر مع الحفاظ على القدرة على التمرير */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--green-brand); border-radius: 10px; }
+
+        .platform-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; 
+            background-color: #fff;
+            overflow: hidden;
+        }
+        .platform-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            padding: 1.5rem; 
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .platform-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.2s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        /* ستايل الأزرار النشطة للفلتر */
+        .filter-btn { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="text-right">
+
+    <!-- Modal for Coming Soon -->
+    <div id="comingSoonModal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="w-16 h-16 bg-yellow-50 text-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-hourglass-start text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#1A3C34] mb-2">قريبًا جدا</h3>
+            <p class="text-gray-600 mb-6 font-semibold">هذا القسم قيد التجهيز حاليًا لتقديم أفضل محتوى ممكن ترقبونا.</p>
+            <button onclick="closeModal()" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold">حسناً</button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="glass-nav fixed w-full z-50 top-0">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- اللوجو -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index'">
+                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-[#111816] leading-tight">منصة الثانوية</h1>
+                    <p class="text-[10px] md:text-xs text-[#1A3C34] font-bold opacity-80">inneroom Space</p>
+                </div>
+            </div>
+            
+            <!-- زر الرئيسية بشكل البيت -->
+            <a href="index" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                <span class="hidden sm:inline">الرئيسية</span>
+                <i class="fas fa-home text-lg"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-28 pb-10">
+        
+        <!-- Hero Section -->
+        <div class="gradient-hero mx-4 mb-8 p-10 md:p-14 text-white relative shadow-2xl text-center animate-fade-in max-w-7xl md:mx-auto">
+            <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm border border-white/30">
+                <i class="fab fa-youtube text-4xl text-[#FF0000]"></i>
+            </div>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 uppercase tracking-tight">ترشيحات <span class="text-[#4ADE80]">اليوتيوب</span></h2>
+            <p class="text-sm md:text-base opacity-90 max-w-2xl mx-auto leading-relaxed">
+                وفرنا لك قائمة بأفضل قنوات اليوتيوب التعليمية المجانية لنخبة من مدرسي مصر، لتساعدك في الفهم والتدريب على النظام الحديث بأسلوب مبسط.
+            </p>
+        </div>
+
+        <!-- زر تفعيل وإظهار الفلاتر -->
+        <div class="container mx-auto px-6 mb-6 text-center animate-fade-in">
+            <button onclick="toggleFilters()" class="inline-flex items-center gap-3 bg-white text-[#1A3C34] px-8 py-3.5 rounded-full font-bold text-sm border-2 border-[#eee] shadow-sm hover:border-[#1A3C34] transition-all duration-300">
+                <i class="fas fa-sliders-h text-[#4ADE80]"></i>
+                <span>اختيار القنوات حسب المادة</span>
+                <i id="filterIcon" class="fas fa-chevron-down text-xs text-gray-400 transition-transform duration-300"></i>
+            </button>
+        </div>
+
+        <!-- فلاتر المواد (مخفية افتراضياً) -->
+        <div id="filterContainer" class="hidden sticky top-[72px] z-40 bg-[#F3F5F4]/95 backdrop-blur-md py-4 mb-8 shadow-sm border-y border-[#1A3C34]/10 transition-all">
+            <div class="container mx-auto px-6 animate-fade-in">
+                <div class="flex overflow-x-auto gap-3 pb-2 scrollbar-hide md:flex-wrap md:justify-center">
+                    <button onclick="filterChannels('all', this)" class="filter-btn active bg-[#1A3C34] text-white shadow-md px-6 py-2.5 rounded-full font-bold text-sm border border-[#1A3C34] whitespace-nowrap">الكل</button>
+                    <button onclick="filterChannels('general', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">قنوات عامة</button>
+                    <button onclick="filterChannels('arabic', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">اللغة العربية</button>
+                    <button onclick="filterChannels('english', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">اللغة الإنجليزية</button>
+                    <button onclick="filterChannels('second_language', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">اللغة الاجنبية الثانية</button>
+                    <button onclick="filterChannels('physics', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الفيزياء</button>
+                    <button onclick="filterChannels('chemistry', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الكيمياء</button>
+                    <button onclick="filterChannels('biology', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الأحياء</button>
+                    <button onclick="filterChannels('math', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الرياضيات</button>
+                    <button onclick="filterChannels('history', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">التاريخ</button>
+                    <button onclick="filterChannels('statistics', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">الاحصاء</button>
+                    <button onclick="filterChannels('religion', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">التربية الدينية</button>
+                    <button onclick="filterChannels('national', this)" class="filter-btn bg-white text-gray-500 hover:bg-gray-50 px-6 py-2.5 rounded-full font-bold text-sm border border-gray-200 whitespace-nowrap">التربية الوطنية</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- YouTube Channels Grid -->
+        <section class="container mx-auto px-6 mb-16 animate-fade-in">
+            <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- === القنوات الأصلية === -->
+                <!-- مستر محمد صلاح (بسطتهالك) -->
+                <div data-subject="arabic" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-slate-50">
+                        <img src="mo1.jpg" onerror="this.src='https://placehold.co/1080x1080/f8fafc/1A3C34?text=Mohamed+Salah'" alt="أستاذ محمد صلاح">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full"><i class="fas fa-book-quran ml-1"></i> اللغة العربية</span>
+                            <span class="text-[10px] font-bold text-gray-500"><i class="fas fa-star text-yellow-400"></i> موصى به</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. محمد صلاح - بسطتهالك</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">من أفضل القنوات لشرح مادة اللغة العربية وفروعها المتعددة بأسلوب سلس وممتع، مع التركيز على نواتج التعلم والتدريب المستمر.</p>
+                        <a href="https://youtube.com/@mohamedsalah.bassthalk?si=Z-sf3S5PbetjEt3F" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- أ. احمد طارق عبقري لغة (إنجليزي) -->
+                <div data-subject="english" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="genius.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Ahmed+Tarek'" alt="أ. احمد طارق">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                            <span class="text-[10px] font-bold text-gray-500"><i class="fas fa-star text-yellow-400"></i> موصى به</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. احمد طارق - عبقري لغة</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح مبسط وممتع للغة الإنجليزية يشمل القواعد، الكلمات، ومهارات الحل والترجمة، ليجعلك عبقرياً في المادة.</p>
+                        <a href="https://youtube.com/@mr-genius.?si=H05Xk9K4ynkzXBhU" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مستر خالد صقر (كيمياء) -->
+                <div data-subject="chemistry" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-red-50/30">
+                        <img src="kh.jpg" onerror="this.src='https://placehold.co/1080x1080/fef2f2/1A3C34?text=Khaled+Sakr'" alt="أستاذ خالد صقر">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full"><i class="fas fa-flask ml-1"></i> الكيمياء</span>
+                            <span class="text-[10px] font-bold text-gray-500"><i class="fas fa-star text-yellow-400"></i> موصى به</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. خالد صقر</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">الأسطورة في شرح الكيمياء، يقدم محتوى يربط المادة بالتجارب العملية مع حل شامل لكل الأفكار المتوقعة في الامتحانات.</p>
+                        <a href="https://youtube.com/@khaledsakr8181?si=vfYcYSf1TfElGGPm" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- أ. محمد عبد الجواد (كيمياء) -->
+                <div data-subject="chemistry" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-red-50/30">
+                        <img src="mag.jpg" onerror="this.src='https://placehold.co/1080x1080/fef2f2/1A3C34?text=Mohamed+Abdelgawad'" alt="أستاذ محمد عبد الجواد">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full"><i class="fas fa-flask ml-1"></i> الكيمياء</span>
+                            <span class="text-[10px] font-bold text-gray-500"><i class="fas fa-star text-yellow-400"></i> موصى به</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. محمد عبد الجواد</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">من أشهر الأساتذة في شرح مادة الكيمياء، يتميز بتبسيط المعادلات المعقدة وحل كم كبير من الأسئلة والتدريبات لضمان التفوق.</p>
+                        <a href="https://youtube.com/@magfullmark?si=uXZl-jvbvmNXMShW" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مستر محمود مجدي (فيزياء) -->
+                <div data-subject="physics" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-yellow-50/30">
+                        <img src="ma.jpg" onerror="this.src='https://placehold.co/1080x1080/fefce8/1A3C34?text=Mahmoud+Magdy'" alt="أستاذ محمود مجدي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-yellow-600 bg-yellow-50 px-3 py-1 rounded-full"><i class="fas fa-atom ml-1"></i> الفيزياء</span>
+                            <span class="text-[10px] font-bold text-gray-500"><i class="fas fa-star text-yellow-400"></i> موصى به</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. محمود مجدي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح وافي لمادة الفيزياء يعتمد على الفهم العميق للقوانين واستنتاجها، مع حل الأفكار العليا وتبسيط المسائل المعقدة.</p>
+                        <a href="https://youtube.com/@physicsmahmoudmagdy?si=30uPrX2N89GCXRMe" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- م. محمد فتحي (فيزياء) -->
+                <div data-subject="physics" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-yellow-50/30">
+                        <img src="mohamedfathy.jpg" onerror="this.src='https://placehold.co/1080x1080/fefce8/1A3C34?text=Mohamed+Fathy'" alt="م. محمد فتحي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-yellow-600 bg-yellow-50 px-3 py-1 rounded-full"><i class="fas fa-atom ml-1"></i> الفيزياء</span>
+                            <span class="text-[10px] font-bold text-gray-500"><i class="fas fa-star text-yellow-400"></i> موصى به</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">م. محمد فتحي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح تفصيلي لمنهج الفيزياء وتطبيقاته المختلفة، مع مراجعات قوية ومكثفة تساعد الطالب على الإلمام بكافة أفكار المنهج.</p>
+                        <a href="https://youtube.com/@mr.mohamedfathy0?si=2cLQwDosqxsV--Uq" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- === القنوات المضافة حديثاً - الأحياء === -->
+                <!-- دكتور حسام عيسي (موجودة مسبقاً لكن سيتم ترتيبها هنا) -->
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="drhossam.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Dr+Hossam'" alt="دكتور حسام عيسي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">د. حسام عيسي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">قناة متميزة لشرح مادة الأحياء بأسلوب علمي دقيق، بالإضافة إلى تقديم دعم نفسي وتحفيز مستمر للطلاب خلال فترة الدراسة.</p>
+                        <a href="https://youtube.com/@drhossameissa?si=Ue9hjf8E2OUvm9fm" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="gohary.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Dr+Ahmed+Elgohary'" alt="د.أحمد الجوهري">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">د. أحمد الجوهري</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح متميز واحترافي لمادة الأحياء، يركز على الفهم العميق للجزئيات الدقيقة وحل بنوك أسئلة متنوعة لمواكبة النظام الحديث.</p>
+                        <a href="https://youtube.com/@gohary?si=Lp_uMMqWHmlGAS9X" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="foouda.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Dr+Magdy+Fouda'" alt="د.مجدي فودة">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">د. مجدي فودة</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">من أفضل قنوات شرح مادة الأحياء للثانوية العامة بأسلوب علمي دقيق ومبسط يساعد الطالب على استيعاب المادة بسهولة.</p>
+                        <a href="https://youtube.com/@drmagdyfouda?si=0_nMTwoE6pU99Gyc" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="mokamal.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Mr+Mohamed+Kamal'" alt="أ.محمد كمال">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. محمد كمال</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">يقدم محتوى تعليمي قوي لمادة الأحياء، مع التركيز على نواتج التعلم وتدريب الطلاب على أسئلة المستويات العليا.</p>
+                        <a href="https://youtube.com/@khedivemohamedkamal?si=DYlEc6PlJdUgI3JA" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="mona.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Miss+Mona+Elgnedy'" alt="أ.منى الجنيدي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. منى الجنيدي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح تفصيلي وممتع لمادة الأحياء، يجمع بين سلاسة توصيل المعلومة وكثافة التدريب والتطبيق العملي.</p>
+                        <a href="https://youtube.com/@biogeomonaelgnedy1?si=80M9I_xy7RH_qjly" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="hader.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Miss+Hadeer+Ashraf'" alt="أ.هدير اشرف">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. هدير أشرف</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">أسلوب مبسط ورائع في شرح مادة الأحياء للثانوية العامة، يسهل على الطلاب استيعاب المفاهيم البيولوجية المعقدة.</p>
+                        <a href="https://youtube.com/@miss.hadeerashraf?si=6GqGG1AdMNIHbsWk" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="mayar.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Dr+Mayar+Hesham'" alt="د.ميار هشام">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">د. ميار هشام</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح متميز ومبتكر لمادة الأحياء، مع التركيز على الرسومات التوضيحية لضمان فهم وحفظ أجزاء المنهج بسهولة.</p>
+                        <a href="https://youtube.com/@dr.mayarhesham?si=mujO7EnK1lc0Blv5" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="geo.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Mr+Maged+Emam'" alt="أ.ماجد أمام">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. ماجد أمام</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">قناة رائعة ومتميزة في شرح الأحياء (والجيولوجيا)، بأسلوب ممتع لا يجعلك تشعر بالملل ويزيد من تركيزك في المادة.</p>
+                        <a href="https://youtube.com/@geomagedemam?si=fwvODip-XADubUQS" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="tohamy.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Mr+Eltohamy'" alt="أ. التهامي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. التهامي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح قوي لمادة الأحياء، يعتمد على تبسيط المعلومات الدسمة وتدريب الطلاب على أنماط الأسئلة المختلفة.</p>
+                        <a href="https://youtube.com/@-eltohamy4167?si=Gfdu4S916gvNVmMM" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="elmwso3a.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Mr+Mohamed+Saleh'" alt="أ. محمد صالحة">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. محمد صالح (الموسوعة)</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">قناة الموسوعة تقدم محتوى شامل ووافي في مادة الأحياء، مع ربط المنهج بالواقع لسهولة التذكر والفهم.</p>
+                        <a href="https://youtube.com/@elmwso3a_mohamed_saleh?si=40wUQ-p8mPnqIzo0" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="biology" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-green-50/30">
+                        <img src="ayman.jpg" onerror="this.src='https://placehold.co/1080x1080/dcfce7/1A3C34?text=Dr+Mohamed+Ayman'" alt="د.محمد أيمن">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full"><i class="fas fa-dna ml-1"></i> الأحياء</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">د. محمد أيمن</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">من القنوات الهامة التي تركز على الجانب التحليلي لمادة الأحياء، وتساعد الطالب في فهم التفاصيل العلمية الدقيقة.</p>
+                        <a href="https://youtube.com/@drmohamedayman?si=URMCDIaMDH5r5p6y" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- === القنوات المضافة حديثاً - اللغة العربية === -->
+                <div data-subject="arabic" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-blue-50/30">
+                        <img src="qaeser.jpg" onerror="this.src='https://placehold.co/1080x1080/eff6ff/1A3C34?text=Mr+Mohamed+Tarek'" alt="أ.محمد طارق">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full"><i class="fas fa-book-quran ml-1"></i> اللغة العربية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. محمد طارق - القيصر</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">قناة القيصر تقدم شرحاً متكاملاً للغة العربية بفروعها، مع التدريب المكثف على قطع القراءة المتحررة والنصوص.</p>
+                        <a href="https://youtube.com/@mr.mohamed_tarek?si=DU0ngPEqv75HFbzf" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="arabic" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-blue-50/30">
+                        <img src="ashour.jpg" onerror="this.src='https://placehold.co/1080x1080/eff6ff/1A3C34?text=Mr+Tamer+Ashour'" alt="أ.تامر عاشور">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full"><i class="fas fa-book-quran ml-1"></i> اللغة العربية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. تامر عاشور</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح وافي وسلس لمادة اللغة العربية، يركز على تأسيس الطالب بشكل سليم وتدريبه على التعامل مع امتحانات النظام الجديد.</p>
+                        <a href="https://youtube.com/@mrtamerashour?si=XR5gSR9A2HGZXINX" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="arabic" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-blue-50/30">
+                        <img src="abdulla.jpg" onerror="this.src='https://placehold.co/1080x1080/eff6ff/1A3C34?text=Mr+Abdullah+Alshahawy'" alt="أ.عبدالله الشهاوي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full"><i class="fas fa-book-quran ml-1"></i> اللغة العربية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. عبدالله الشهاوي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">قناة رائعة لتبسيط اللغة العربية، متميزة جداً في شرح القواعد النحوية والبلاغية بأسلوب يناسب جميع مستويات الطلاب.</p>
+                        <a href="https://youtube.com/@abdullahalshahawy?si=Ez98fpipLUNu60RO" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="arabic" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-blue-50/30">
+                        <img src="elwalid.jpg" onerror="this.src='https://placehold.co/1080x1080/eff6ff/1A3C34?text=Mr+Walid+Elahmady'" alt="أ.وليد الأحمدي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full"><i class="fas fa-book-quran ml-1"></i> اللغة العربية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. وليد الأحمدي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح احترافي للغة العربية يهتم بأدق التفاصيل، مع مراجعات نهائية قوية تضمن لك الدرجة النهائية في المادة.</p>
+                        <a href="https://youtube.com/@elwalidarabic?si=AGTmQU0CPprwYtqB" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="arabic" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-blue-50/30">
+                        <img src="reda.jpg" onerror="this.src='https://placehold.co/1080x1080/eff6ff/1A3C34?text=Mr+Reda+Elfarouk'" alt="أ.رضا الفاروق">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full"><i class="fas fa-book-quran ml-1"></i> اللغة العربية</span>
+                            <span class="text-[10px] font-bold text-gray-500"><i class="fas fa-star text-yellow-400"></i> موصى به</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. رضا الفاروق</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">من أعمدة شرح اللغة العربية في مصر، يقدم محتوى ضخم وشامل لكل صغيرة وكبيرة في المنهج لتأسيس طالب قوي علمياً.</p>
+                        <a href="https://youtube.com/@redaelfaroukofficial?si=yiSwA3yWrfuzhYAX" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- === القنوات المضافة حديثاً - اللغة الإنجليزية === -->
+                <div data-subject="english" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="englishawy.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Englishawy'" alt="أ.محمد راضوان">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. محمد راضوان (إنجلشاوي)</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">قناة إنجلشاوي تقدم شرحاً ممتعاً لمادة اللغة الإنجليزية، بأسلوب يعتمد على التأسيس القوي وحل العقد اللغوية لدى الطلاب.</p>
+                        <a href="https://youtube.com/@mahmoudradwan.englishawy?si=fTZ0fHefMMAzHOWu" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="english" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="elsekhawi.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Mr+Omar+Elsakhawi'" alt="أ.عمر السخاوي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. عمر السخاوي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح مبسط ومميز لقواعد اللغة الإنجليزية وكلماتها، مع التركيز على مهارات الترجمة والقطعة لتأهيل الطالب للامتحان.</p>
+                        <a href="https://youtube.com/@omar_elsakhawi?si=DRXGdZnwwodNsH16" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="english" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="elmassry.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Mr+Sherif+Elmassry'" alt="أ.شريف المصري">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. شريف المصري</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">قناة رائعة للمرحلة الثانوية تقدم شروحات وافية وحلول كثيرة لأسئلة اللغة الإنجليزية بأسلوب هادئ ومنظم.</p>
+                        <a href="https://youtube.com/@mr.sherifelmassry?si=F2h68yQpEjo62prq" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="english" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="maimagdy.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Miss+Mai+Magdy'" alt="م.مى ماجدي">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">م. مى ماجدي</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح تفاعلي وجميل لمادة اللغة الإنجليزية، يبسط الجرامر بشكل كبير ويساعد الطلاب في التغلب على صعوبات المادة.</p>
+                        <a href="https://youtube.com/@moreenglish88?si=E4pbMYMEco428HdL" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="english" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="fullmark.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Mr+Abdelhamid+Hamed'" alt="أ.عبد الحميد حامد">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. عبد الحميد حامد</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">قناة متميزة تهدف للوصول بك للدرجة النهائية (Full Mark) من خلال شروحات مركزة وتدريبات مستمرة.</p>
+                        <a href="https://youtube.com/@fullmarkinenglish?si=WKaZSHFE-L4R7WAo" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="english" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="geno.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Dr+Mohamed+Aimno'" alt="د.محمد ايمنو">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">د. محمد ايمن</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">شرح مبتكر وسريع يجعلك تتقن اللغة الإنجليزية وتتفادى الأخطاء الشائعة، مع مراجعات هامة جداً لليالي الامتحانات.</p>
+                        <a href="https://youtube.com/@genotv22?si=FttBXnMoT0Uhpzg6" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div data-subject="english" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-indigo-50/30">
+                        <img src="ibrahimfarid.jpg" onerror="this.src='https://placehold.co/1080x1080/e0e7ff/1A3C34?text=Mr+Ibrahim+Farid'" alt="أ.ابراهيم فريد">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"><i class="fas fa-language ml-1"></i> اللغة الإنجليزية</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">أ. ابراهيم فريد</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">من القنوات الموثوقة لشرح الإنجليزية، تتميز بالتنظيم والتدرج في المستوى لضمان استيعاب الطالب بالكامل.</p>
+                        <a href="https://youtube.com/@ibrahimfarid?si=V3qf9DiYQIHayIKY" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- === القنوات المضافة حديثاً - قنوات عامة === -->
+                <div data-subject="general" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+                    <div class="platform-image-wrapper bg-purple-50/30">
+                        <img src="elketa.jpg" onerror="this.src='https://placehold.co/1080x1080/f3e8ff/1A3C34?text=Elkheta'" alt="الخطة التعليمية">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col text-right">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full"><i class="fas fa-layer-group ml-1"></i> قنوات عامة</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-[#1A3C34] mb-3">الخطة التعليمية</h3>
+                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">منصة شاملة تقدم شروحات وتدريبات في جميع مواد الثانوية العامة، لنخبة من المعلمين المتميزين.</p>
+                        <a href="https://youtube.com/@elkheta-senior3?si=njEMPq8-RSDd3eFD" target="_blank" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">
+                            الذهاب للقناة <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- رسالة حالة عدم وجود قنوات للمادة المحددة -->
+            <div id="emptyState" class="hidden col-span-1 md:col-span-3 text-center py-20 bg-white rounded-[32px] border-2 border-dashed border-gray-200 mt-4">
+                <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300">
+                    <i class="fas fa-video-slash text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-[#1A3C34] text-xl mb-2">لا توجد قنوات مضافة حاليًا</h3>
+                <p class="text-sm text-gray-500 font-semibold">سيتم إضافة أفضل المدرسين والقنوات لهذه المادة قريبًا جداً ، تابعونا</p>
+            </div>
+            
+            <!-- زر إضافة المزيد العشوائي (يظهر فقط في حالة الكل) -->
+            <div id="addMoreBtn" class="text-center animate-fade-in mt-12">
+                <div class="inline-flex items-center gap-2 bg-white text-[#1A3C34] px-6 py-4 rounded-full text-sm font-bold border border-[#eee] shadow-sm cursor-pointer hover:bg-gray-50 transition" onclick="openModal()">
+                    <i class="fas fa-plus-circle text-[#FF0000]"></i>
+                    <span>سيتم إضافة المزيد من ترشيحات القنوات قريبًا</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4 cursor-pointer" onclick="window.location.href='index.html'">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">منصة الثانوية</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الثانوية العامة ٢٠٢٦.</p>
+            
+            <!-- روابط التواصل الاجتماعي -->
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <!-- Twitter (Classic) -->
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
+
+    <script>
+        // دالة إظهار وإخفاء شريط الفلاتر
+        function toggleFilters() {
+            const filterContainer = document.getElementById('filterContainer');
+            const filterIcon = document.getElementById('filterIcon');
+            
+            if (filterContainer.classList.contains('hidden')) {
+                // إظهار الشريط
+                filterContainer.classList.remove('hidden');
+                filterIcon.classList.add('rotate-180');
+            } else {
+                // إخفاء الشريط
+                filterContainer.classList.add('hidden');
+                filterIcon.classList.remove('rotate-180');
+            }
+        }
+
+        // دالة فلترة القنوات
+        function filterChannels(subject, btnElement) {
+            // 1. إعادة ضبط لون كل الأزرار للحالة العادية
+            const allBtns = document.querySelectorAll('.filter-btn');
+            allBtns.forEach(btn => {
+                btn.classList.remove('active', 'bg-[#1A3C34]', 'text-white', 'shadow-md', 'border-[#1A3C34]');
+                btn.classList.add('bg-white', 'text-gray-500', 'border-gray-200', 'hover:bg-gray-50');
+            });
+
+            // 2. إعطاء الزر المضغوط اللون النشط (الأخضر الغامق)
+            btnElement.classList.remove('bg-white', 'text-gray-500', 'border-gray-200', 'hover:bg-gray-50');
+            btnElement.classList.add('active', 'bg-[#1A3C34]', 'text-white', 'shadow-md', 'border-[#1A3C34]');
+
+            // 3. فلترة الكروت بناءً على المادة
+            const cards = document.querySelectorAll('.channel-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                if (subject === 'all' || card.getAttribute('data-subject') === subject) {
+                    card.style.display = 'flex'; // إظهار الكارت
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none'; // إخفاء الكارت
+                }
+            });
+
+            // 4. إظهار أو إخفاء رسالة "لا توجد قنوات" وزر الإضافة
+            const emptyState = document.getElementById('emptyState');
+            const addMoreBtn = document.getElementById('addMoreBtn');
+
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden'); // إظهار الرسالة
+                addMoreBtn.classList.add('hidden'); // إخفاء زر المزيد أسفل الصفحة
+            } else {
+                emptyState.classList.add('hidden'); // إخفاء الرسالة
+                addMoreBtn.classList.remove('hidden'); // إظهار زر المزيد
+            }
+        }
+
+        // دوال النافذة المنبثقة (Modal)
+        function openModal() {
+            document.getElementById('comingSoonModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('comingSoonModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
+
