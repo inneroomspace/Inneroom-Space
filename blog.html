@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المدونة والمقالات | منصة الثانوية - inneroom Space</title>
+  
+    <meta name="description" content="مدونة منصة الثانوية العامة، مقالات ونصائح للتفوق، تنظيم الوقت، ومراجعات شاملة لطلاب الثانوية.">
+    <meta name="keywords" content="مقالات، ثانوية عامة، نصائح دراسية، تنظيم الوقت، منصة تعليمية، inneroom space">
+    <meta name="author" content="inneroom Space">
+    <meta name="robots" content="index, follow">
+
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+  
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-body: #F3F5F4;          
+            --text-main: #111816;        
+            --green-brand: #1A3C34;      
+            --green-bg-rich: #142E28;    
+            --green-light: #2C5F52;
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 60, 52, 0.1);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--green-brand); border-radius: 10px; }
+
+        .article-content h2 { color: var(--green-brand); font-size: 1.6rem; font-weight: 900; margin-top: 2.5rem; margin-bottom: 1.2rem; border-right: 5px solid #4ADE80; padding-right: 12px; }
+        .article-content h3 { color: var(--green-light); font-size: 1.3rem; font-weight: 800; margin-top: 1.8rem; margin-bottom: 1rem; }
+        .article-content p { color: #374151; line-height: 2.2; margin-bottom: 1.5rem; font-size: 1.1rem; font-weight: 600; }
+        .article-content ul, .article-content ol { list-style-type: none; padding: 0; margin-bottom: 2rem; }
+        .article-content ul li { position: relative; padding-right: 1.8rem; margin-bottom: 1rem; color: #374151; font-weight: 600; line-height: 2; font-size: 1.05rem; }
+        .article-content ul li::before { content: "\f058"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: 0; top: 2px; color: #4ADE80; font-size: 1.1rem; }
+        .article-content strong { color: var(--green-brand); font-weight: 900; background-color: rgba(74, 222, 128, 0.1); padding: 0 4px; border-radius: 4px; }
+        
+        .card-hover { transition: var(--transition); }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="text-right">
+
+    <nav class="glass-nav fixed w-full z-50 top-0">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index'">
+                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold text-[#111816] leading-tight">منصة الثانوية</h1>
+                    <p class="text-[10px] md:text-xs text-[#1A3C34] font-bold opacity-80">inneroom Space</p>
+                </div>
+            </div>
+            
+            <div class="flex gap-2">
+                <a href="index" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                    <span class="hidden sm:inline">الرئيسية</span>
+                    <i class="fas fa-home text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-32 pb-16 min-h-[80vh]">
+        <div class="container mx-auto px-4 md:px-6 max-w-6xl" id="dynamic-content">
+            <div class="text-center py-20">
+                <i class="fas fa-spinner fa-spin text-4xl text-[#1A3C34]"></i>
+                <p class="mt-4 font-bold text-gray-500">جاري تحميل المقالات...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4 cursor-pointer" onclick="window.location.href='index'">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">منصة الثانوية</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الثانوية العامة ٢٠٢٦.</p>
+            
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
+            authDomain: "inneroom.firebaseapp.com",
+            projectId: "inneroom",
+            storageBucket: "inneroom.firebasestorage.app",
+            messagingSenderId: "326108755915",
+            appId: "1:326108755915:web:5d42c213643b36fc18284e"
+        };
+        
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const contentContainer = document.getElementById('dynamic-content');
+            const urlParams = new URLSearchParams(window.location.search);
+            const articleId = urlParams.get('id');
+
+            // التعديل هنا للقراءة من الشجرة الرئيسية
+            const articlesRef = collection(db, 'articles');
+
+            try {
+                if (articleId) {
+                    const q = query(articlesRef, where("id", "==", articleId));
+                    const querySnapshot = await getDocs(q);
+                    
+                    if (!querySnapshot.empty) {
+                        const articleData = querySnapshot.docs[0].data();
+                        renderSingleArticle(articleData, contentContainer);
+                    } else {
+                        contentContainer.innerHTML = '<div class="text-center py-20 text-xl font-bold text-red-500">عذراً، هذا المقال غير موجود.</div>';
+                    }
+                } else {
+                    const querySnapshot = await getDocs(articlesRef);
+                    let articlesData = [];
+                    
+                    querySnapshot.forEach((doc) => {
+                        articlesData.push(doc.data());
+                    });
+
+                    if (articlesData.length === 0) {
+                        contentContainer.innerHTML = `
+                            <div class="text-center py-20 animate-fade-in">
+                                <h1 class="text-4xl font-black text-[#1A3C34] mb-4">مدونة التفوق والنجاح</h1>
+                                <p class="text-gray-500 font-bold text-lg">لا توجد مقالات منشورة حاليًا. يرجى مراجعة الإدارة.</p>
+                            </div>
+                        `;
+                    } else {
+                        renderBlogIndex(articlesData, contentContainer);
+                    }
+                }
+            } catch (error) {
+                console.error("خطأ في جلب المقالات:", error);
+                contentContainer.innerHTML = '<div class="text-center py-20 text-xl font-bold text-red-500">حدث خطأ أثناء الاتصال بقاعدة البيانات. تأكد من إعدادات الحماية.</div>';
+            }
+        });
+
+        function renderBlogIndex(articlesArray, container) {
+            document.title = "المدونة والمقالات | منصة الثانوية";
+            
+            let html = `
+                <div class="text-center mb-16 animate-fade-in">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-[#4ADE80]/20 text-[#1A3C34] rounded-full mb-6">
+                        <i class="fas fa-newspaper text-3xl"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-black text-[#1A3C34] mb-6 tracking-tight">مدونة التفوق والنجاح</h1>
+                    <p class="text-gray-500 font-bold text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">مقالات حصرية، استراتيجيات للمذاكرة، وإرشادات نفسية وعلمية صُممت خصيصاً لمساعدتك في اجتياز مرحلة الثانوية العامة بتميز وهدوء.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in" style="animation-delay: 0.1s;">
+            `;
+
+            articlesArray.forEach(article => {
+                html += `
+                    <div class="bg-white rounded-[32px] p-8 shadow-sm border border-gray-100 flex flex-col card-hover relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#1A3C34] to-[#4ADE80] opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        
+                        <div class="flex items-center gap-3 mb-5 mt-2">
+                            <span class="text-xs font-extrabold text-[#1A3C34] bg-[#4ADE80]/20 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                                <i class="far fa-calendar-alt"></i> ${article.date || 'تاريخ غير محدد'}
+                            </span>
+                        </div>
+                        
+                        <h3 class="font-black text-xl md:text-2xl text-[#1A3C34] mb-4 leading-snug line-clamp-2">
+                            <a href="?id=${article.id}" class="hover:text-[#4ADE80] transition-colors">${article.title}</a>
+                        </h3>
+                        
+                        <p class="text-gray-500 text-sm font-semibold mb-8 line-clamp-3 leading-relaxed flex-grow">
+                            ${article.excerpt}
+                        </p>
+                        
+                        <div class="mt-auto">
+                            <a href="?id=${article.id}" class="inline-flex items-center gap-2 text-[#1A3C34] font-bold text-sm bg-gray-50 group-hover:bg-[#1A3C34] group-hover:text-white border border-gray-100 px-5 py-3 rounded-xl transition-all w-full justify-center">
+                                <span>قراءة المقال كاملاً</span>
+                                <i class="fas fa-arrow-left text-xs group-hover:-translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function renderSingleArticle(article, container) {
+            document.title = `${article.title} | منصة الثانوية`;
+
+            container.innerHTML = `
+                <div class="animate-fade-in bg-white rounded-[40px] shadow-sm border border-gray-100 overflow-hidden relative mb-12">
+                    <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-[#1A3C34] to-[#4ADE80]"></div>
+                    
+                    <div class="p-8 md:p-14 mt-4">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-6 mb-10 border-b border-gray-100 pb-8">
+                            <div class="flex flex-wrap items-center gap-3 text-sm font-bold text-gray-500">
+                                <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
+                                    <i class="fas fa-user-edit text-[#1A3C34]"></i> ${article.author || 'إدارة المنصة'}
+                                </div>
+                                <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
+                                    <i class="far fa-calendar-alt text-[#1A3C34]"></i> ${article.date || 'تاريخ غير محدد'}
+                                </div>
+                            </div>
+                            <a href="blog.html" class="bg-gray-50 hover:bg-gray-100 text-[#1A3C34] px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 border border-gray-200 w-full md:w-auto">
+                                <i class="fas fa-arrow-right"></i> <span>العودة للمدونة</span>
+                            </a>
+                        </div>
+
+                        <h1 class="text-3xl md:text-5xl font-black text-[#1A3C34] mb-12 leading-tight max-w-4xl mx-auto text-right md:text-center">${article.title}</h1>
+
+                        <div class="article-content max-w-4xl mx-auto text-right">
+                            ${article.content}
+                        </div>
+
+                        <div class="mt-16 pt-8 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6 bg-gray-50 p-6 md:p-8 rounded-[24px] max-w-4xl mx-auto border border-gray-200">
+                            <h4 class="font-extrabold text-[#1A3C34] text-lg flex items-center gap-3">
+                                <i class="fas fa-share-alt text-[#4ADE80] text-2xl"></i> شارك المقال مع أصدقائك لتعم الفائدة
+                            </h4>
+                            <button onclick="window.copyArticleLink()" class="w-full md:w-auto bg-[#1A3C34] text-white px-8 py-3.5 rounded-xl font-bold hover:bg-[#142E28] transition shadow-md flex items-center justify-center gap-3">
+                                <i class="fas fa-link"></i>
+                                <span id="copyBtnText">نسخ رابط المقال</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            window.scrollTo(0, 0);
+        }
+
+        window.copyArticleLink = function() {
+            const url = window.location.href;
+            const tempInput = document.createElement("input");
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const btnText = document.getElementById('copyBtnText');
+            btnText.innerText = "تم النسخ بنجاح.";
+            setTimeout(() => {
+                btnText.innerText = "نسخ رابط المقال.";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
