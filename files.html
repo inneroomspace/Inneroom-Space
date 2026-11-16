@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفع الملفات | inneroom Space</title>
+    
+    <!-- تحسينات محركات البحث (SEO Meta Tags) مخصصة لصفحة الرفع -->
+    <meta name="description" content="ساهم معنا في منصة الثانوية العامة من inneroom Space. ارفع مذكراتك، ملخصاتك، وامتحاناتك لمساعدة زملائك من طلاب الثانوية العامة 2026.">
+    <meta name="keywords" content="رفع ملفات, مساهمة, ثانوية عامة, مذكرات ثانوية عامة, امتحانات ثانوية عامة, ملخصات, منصة تعليمية, inneroom space">
+    <meta name="author" content="inneroom Space">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (لتحسين شكل الرابط عند المشاركة على فيسبوك وواتساب) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="رفع الملفات والمساهمة | منصة الثانوية">
+    <meta property="og:description" content="ساهم معنا في منصة الثانوية العامة وارفع مذكراتك وملفاتك لمساعدة زملائك الطلاب.">
+    <meta property="og:image" content="3th.png"> 
+    <meta property="og:url" content="https://inneroom.firebaseapp.com/files"> 
+    <meta property="og:site_name" content="منصة الثانوية | inneroom Space">
+
+    <!-- Twitter Cards (لتحسين شكل الرابط عند المشاركة على تويتر) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@Inneroom_Space">
+    <meta name="twitter:title" content="رفع الملفات | منصة الثانوية">
+    <meta name="twitter:description" content="ساهم معنا في منصة الثانوية العامة وارفع مذكراتك وملفاتك لمساعدة زملائك الطلاب.">
+    <meta name="twitter:image" content="3th.png">
+
+    <!-- Favicon Light & Dark -->
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: light)">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3035314735536376" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-body: #F8FAFB;          
+            --text-main: #0F172A;        
+            --green-brand: #1A3C34;      
+            --green-bg-rich: #142E28;    
+            --green-accent: #22C55E;
+            --footer-bg: #0D211C; 
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .gradient-brand {
+            background: linear-gradient(135deg, var(--green-brand), var(--green-bg-rich));
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 2px solid #F1F5F9;
+            background: #F8FAFC;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+        }
+
+        .form-input:focus {
+            background: #FFFFFF;
+            border-color: var(--green-brand);
+            box-shadow: 0 0 0 4px rgba(26, 60, 52, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* تنسيق بطاقات التصنيف - معدل ليكون بجانب بعض في الفون */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px; /* تقليل المسافة للفون */
+        }
+
+        .category-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .category-option input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .category-card {
+            background: #F8FAFC;
+            border: 2px solid #F1F5F9;
+            padding: 12px 6px; /* تقليل الحشو الداخلي */
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            text-align: center;
+            height: 100%;
+        }
+
+        .category-card i {
+            font-size: 1.25rem; /* تصغير الأيقونة قليلاً */
+            color: #94A3B8;
+            transition: all 0.3s ease;
+        }
+
+        .category-card span {
+            font-size: 0.75rem; /* تصغير الخط للفون */
+            font-weight: 700;
+            color: #64748B;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 640px) {
+            .category-grid { gap: 12px; }
+            .category-card { padding: 16px 10px; }
+            .category-card i { font-size: 1.5rem; }
+            .category-card span { font-size: 0.85rem; }
+        }
+
+        .category-option input:checked + .category-card {
+            background: #ECFDF5;
+            border-color: var(--green-brand);
+            box-shadow: 0 8px 12px -3px rgba(26, 60, 52, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .category-option input:checked + .category-card i {
+            color: var(--green-brand);
+        }
+
+        .category-option input:checked + .category-card span {
+            color: var(--green-brand);
+        }
+
+        .category-card:hover {
+            border-color: #CBD5E1;
+            background: #F1F5F9;
+        }
+
+        .btn-premium {
+            background: var(--green-brand);
+            color: white;
+            padding: 16px;
+            border-radius: 16px;
+            font-weight: 800;
+            width: 100%;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(26, 60, 52, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(26, 60, 52, 0.3);
+            background: var(--green-bg-rich);
+        }
+
+        .btn-google {
+            background: #ffffff;
+            color: #374151;
+            padding: 14px;
+            border-radius: 16px;
+            font-weight: 700;
+            width: 100%;
+            border: 2px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-google:hover {
+            background: #f9fafb;
+            border-color: #D1D5DB;
+        }
+
+        .whatsapp-contact {
+            background: #f0fdf4;
+            border: 1px dashed #22c55e;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-contact:hover {
+            transform: scale(1.02);
+        }
+
+        #status-message {
+            display: none;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4 cursor-pointer" onclick="window.location.href='index'">
+                <div class="w-12 h-12 gradient-brand rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg transform rotate-3 hover:rotate-0 transition-transform">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-xl leading-none text-[var(--green-brand)]">منصة الثانوية</h1>
+                    <span class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">inneroom Space</span>
+                </div>
+            </div>
+            
+            <a href="index" class="bg-[var(--green-brand)]/10 text-[var(--green-brand)] hover:bg-[var(--green-brand)] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                <span class="hidden sm:inline">الرئيسية</span>
+                <i class="fas fa-home text-lg"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center py-16 px-4">
+        <div class="max-w-2xl w-full">
+            <div class="glass-card rounded-[40px] p-8 md:p-14 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-[var(--green-brand)] opacity-5 rounded-full"></div>
+                
+                <div class="relative z-10">
+                    <div class="text-center mb-10">
+                        <span class="bg-emerald-50 text-[var(--green-brand)] px-4 py-1.5 rounded-full text-xs font-black mb-4 inline-block">تواصل معنا وارفع ملفك</span>
+                        <h2 class="text-3xl md:text-4xl font-black text-[var(--green-brand)] mb-4">أرسل بياناتك وملفك</h2>
+                        <p class="text-gray-500 leading-relaxed font-medium">املأ البيانات بالأسفل أولاً، ثم ارفع ملف الـ PDF.</p>
+                    </div>
+
+                    <div id="status-message"></div>
+
+                    <form id="my-form" action="https://formspree.io/f/mwvndvqd" method="POST" class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-2 font-extrabold text-sm text-gray-700 mr-1">
+                                    <i class="fas fa-user-edit text-[var(--green-brand)] text-xs"></i>
+                                    اسم المرسل
+                                </label>
+                                <input type="text" name="SenderName" placeholder="احمد خالد عربي" required class="form-input">
+                            </div>
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-2 font-extrabold text-sm text-gray-700 mr-1">
+                                    <i class="fas fa-tag text-[var(--green-brand)] text-xs"></i>
+                                    طالب / المدرس
+                                </label>
+                                <input type="text" name="TeacherOrDept" placeholder="مثلاً : طالب" required class="form-input">
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-2 font-extrabold text-sm text-gray-700 mr-1">
+                                <i class="fas fa-graduation-cap text-[var(--green-brand)] text-xs"></i>
+                                المادة الدراسية
+                            </label>
+                            <input type="text" name="Subject" placeholder="اكتب اسم المادة" required class="form-input">
+                        </div>
+
+                        <!-- قسم تصنيف الملف المطور (بجانب بعض دائماً) -->
+                        <div class="space-y-4">
+                            <label class="flex items-center gap-2 font-extrabold text-sm text-gray-700 mr-1">
+                                <i class="fas fa-folder-open text-[var(--green-brand)] text-xs"></i>
+                                تصنيف الملف - اختر نوع الملف
+                            </label>
+                            
+                            <div class="category-grid">
+                                <label class="category-option">
+                                    <input type="radio" name="FileType" value="كتاب خارجي" required>
+                                    <div class="category-card">
+                                        <i class="fas fa-book"></i>
+                                        <span>كتاب خارجي</span>
+                                    </div>
+                                </label>
+
+                                <label class="category-option">
+                                    <input type="radio" name="FileType" value="نموذج امتحان">
+                                    <div class="category-card">
+                                        <i class="fas fa-file-signature"></i>
+                                        <span>نموذج امتحان</span>
+                                    </div>
+                                </label>
+
+                                <label class="category-option">
+                                    <input type="radio" name="FileType" value="مذكرة شرح">
+                                    <div class="category-card">
+                                        <i class="fas fa-file-alt"></i>
+                                        <span>مذكرة شرح</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-gray-100">
+                            <p class="text-xs text-center text-gray-400 mb-4 font-bold uppercase tracking-wider">الخطوة الأولى : تسجيل البيانات</p>
+                            <button id="my-form-button" type="submit" class="btn-premium">
+                                <i class="fas fa-check-circle"></i>
+                                <span>تأكيد البيانات وإرسال الإخطار</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-6">
+                        <p class="text-xs text-center text-gray-400 mb-4 font-bold uppercase tracking-wider">الخطوة الثانية : رفع الملف الفعلي</p>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc-z6Y-TswKll0tpdIhNW8zXVV009iA055eKsB4uOzBxw9NWQ/viewform?usp=header" 
+                           target="_blank" 
+                           class="btn-google shadow-sm">
+                            <img src="https://www.gstatic.com/images/branding/product/2x/forms_2020q4_48dp.png" class="w-5 h-5" alt="Google Forms">
+                            <span>اضغط هنا لرفع ملف الـ PDF</span>
+                            <i class="fas fa-external-link-alt text-xs opacity-50"></i>
+                        </a>
+                    </div>
+
+                    <div class="whatsapp-contact">
+                        <div class="flex items-center justify-center gap-3 mb-2">
+                            <i class="fab fa-whatsapp text-2xl text-green-500"></i>
+                            <h3 class="font-black text-gray-800">هل تواجه مشكلة ؟</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">تواصل مع <span class="font-bold text-[var(--green-brand)]">الدعم</span> عبر الواتساب لإرسال الملفات.</p>
+                        <a href="https://wa.me/201283462502" target="_blank" class="inline-flex items-center gap-2 bg-green-500 text-white px-6 py-2.5 rounded-full font-bold hover:bg-green-600 transition-all shadow-md text-decoration-none">
+                            <span>تواصل الآن</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">منصة الثانوية</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الثانوية العامة ٢٠٢٦.</p>
+            
+            <!-- روابط التواصل الاجتماعي -->
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <!-- Twitter (Classic) -->
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
+
+    <script>
+        var form = document.getElementById("my-form");
+        
+        async function handleSubmit(event) {
+          event.preventDefault();
+          var status = document.getElementById("status-message");
+          var button = document.getElementById("my-form-button");
+          var data = new FormData(event.target);
+          
+          button.disabled = true;
+          button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+
+          fetch(event.target.action, {
+            method: form.method,
+            body: data,
+            headers: {
+                'Accept': 'application/json'
+            }
+          }).then(response => {
+            if (response.ok) {
+              status.innerHTML = " تم تسجيل بياناتك بنجاح يمكنك الآن رفع الملف.";
+              status.style.display = "block";
+              status.style.backgroundColor = "#dcfce7";
+              status.style.color = "#166534";
+              status.style.border = "1px solid #bbf7d0";
+              form.reset();
+              button.innerHTML = '<i class="fas fa-check-circle"></i> تم الإرسال بنجاح';
+              button.style.backgroundColor = "#22C55E";
+            } else {
+              response.json().then(data => {
+                if (Object.hasOwn(data, 'errors')) {
+                  status.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+                } else {
+                  status.innerHTML = " عذراً! حدثت مشكلة أثناء الإرسال.";
+                }
+                status.style.display = "block";
+                status.style.backgroundColor = "#fee2e2";
+                status.style.color = "#991b1b";
+                button.disabled = false;
+                button.innerHTML = '<i class="fas fa-redo"></i> حاول مرة أخرى';
+              })
+            }
+          }).catch(error => {
+            status.innerHTML = " عذراً! حدثت مشكلة في الاتصال.";
+            status.style.display = "block";
+            status.style.backgroundColor = "#fee2e2";
+            status.style.color = "#991b1b";
+            button.disabled = false;
+            button.innerHTML = '<i class="fas fa-redo"></i> حاول مرة أخرى';
+          });
+        }
+        form.addEventListener("submit", handleSubmit)
+    </script>
+
+</body>
+</html>
+
+
