@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد | inneroom Space</title>
+    
+    <!-- Favicon Light & Dark -->
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+  
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <style>
+        :root {
+            --green-brand: #1A3C34;
+            --green-accent: #4ADE80;
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: #F8FAFB;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        /* حركات الظهور والتمرير */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        .animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
+
+        /* تصميم حقول الإدخال الجديد */
+        .input-field {
+            background-color: #F1F5F9;
+            border: 2px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+        }
+        .input-group:focus-within .input-field {
+            background-color: #FFFFFF;
+            border-color: var(--green-brand);
+            box-shadow: 0 0 0 4px rgba(26, 60, 52, 0.08);
+            transform: translateY(-2px);
+        }
+        .input-group:focus-within i.icon-inner {
+            color: var(--green-brand);
+            transform: scale(1.1);
+        }
+        .icon-inner {
+            transition: all 0.3s ease;
+        }
+
+        /* شبكة خلفية الجزء الأخضر */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+
+        /* إخفاء شريط التمرير */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-6 relative">
+
+    <!-- تأثيرات ضوئية في الخلفية العامة -->
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#4ADE80]/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#1A3C34]/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+
+    <div class="w-full max-w-[1000px] bg-white rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] overflow-hidden flex flex-col-reverse md:flex-row md:min-h-[650px] animate-fade-up border border-white/50 relative z-10">
+        
+        <!-- القسم الأيمن: النماذج (تسجيل الدخول / إنشاء الحساب) -->
+        <div class="w-full md:w-[55%] p-8 md:p-14 flex flex-col justify-center relative overflow-y-auto bg-white">
+            
+            <!-- زر العودة للرئيسية (بتصميم كبسولة) -->
+            <a href="index" class="absolute top-6 right-6 md:right-8 inline-flex items-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-[#1A3C34] px-4 py-2.5 rounded-full text-xs font-bold transition-all duration-300 border border-slate-100 shadow-sm group">
+                <i class="fas fa-home text-sm group-hover:-translate-y-0.5 transition-transform"></i> 
+                <span>الرئيسية</span>
+            </a>
+
+            <div class="mt-12 md:mt-4 mb-10 text-center md:text-right">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1A3C34] to-[#2C5F52] text-white rounded-[20px] mb-6 shadow-xl shadow-[#1A3C34]/20 transform rotate-3 hover:rotate-0 transition-transform">
+                    <i class="fas fa-user-graduate text-3xl"></i>
+                </div>
+                <h2 id="authTitle" class="text-3xl md:text-4xl font-black text-[#1A3C34] mb-3 tracking-tight">إنشاء حساب جديد</h2>
+                <p id="authSubtitle" class="text-slate-500 font-semibold text-sm leading-relaxed">أدخل بياناتك للبدء في رحلتك الممتعة معنا.</p>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <form id="loginForm" class="space-y-5 hidden">
+                <div class="input-group">
+                    <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">البريد الإلكتروني</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="email" id="loginEmail" required class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none text-left" placeholder="student@inneroom.space" dir="ltr">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">كلمة المرور</label>
+                    <div class="relative">
+                        <i class="fas fa-lock icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="password" id="loginPassword" required class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none text-left" placeholder="••••••••" dir="ltr">
+                    </div>
+                </div>
+
+                <button type="submit" id="loginBtn" class="w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-black text-base hover:bg-[#112923] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#1A3C34]/25 mt-6 flex items-center justify-center gap-3 group">
+                    <span>تسجيل الدخول</span> 
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                </button>
+                
+                <div class="text-center mt-6">
+                    <p class="text-sm font-bold text-slate-500">
+                        ليس لديك حساب؟ 
+                        <a href="register" class="text-[#1A3C34] hover:text-[#4ADE80] underline decoration-2 underline-offset-4 transition-colors">إنشاء حساب جديد</a>
+                    </p>
+                </div>
+            </form>
+
+            <!-- نموذج إنشاء حساب (مخفي افتراضياً) -->
+            <form id="registerForm" class="space-y-5">
+                <div class="input-group">
+                    <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">الاسم</label>
+                    <div class="relative">
+                        <i class="fas fa-user icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="regName" required class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none" placeholder="مثال: أحمد خالد عربي">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">البريد الإلكتروني</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="email" id="regEmail" required class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none text-left" placeholder="student@inneroom.space" dir="ltr">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="input-group">
+                        <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">كلمة المرور</label>
+                        <div class="relative">
+                            <i class="fas fa-lock icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="password" id="regPassword" required minlength="6" class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none text-left" placeholder="••••••••" dir="ltr">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">تأكيد كلمة المرور</label>
+                        <div class="relative">
+                            <i class="fas fa-lock icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="password" id="regConfirmPassword" required minlength="6" class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none text-left" placeholder="••••••••" dir="ltr">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-sm font-bold text-slate-700 mb-3 ml-1">الشعبة الدراسية</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <!-- علمي علوم -->
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regTrack" value="علمي علوم" required class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100">
+                                <i class="fas fa-dna mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs">علمي علوم</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]">
+                                    <i class="fas fa-check-circle text-xs"></i>
+                                </div>
+                            </div>
+                        </label>
+                        <!-- علمي رياضة -->
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regTrack" value="علمي رياضة" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100">
+                                <i class="fas fa-square-root-variable mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs">علمي رياضة</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]">
+                                    <i class="fas fa-check-circle text-xs"></i>
+                                </div>
+                            </div>
+                        </label>
+                        <!-- أدبي -->
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regTrack" value="أدبي" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100">
+                                <i class="fas fa-book-open-reader mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs">أدبي</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]">
+                                    <i class="fas fa-check-circle text-xs"></i>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerBtn" class="w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-black text-base hover:bg-[#112923] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#1A3C34]/25 mt-6 flex items-center justify-center gap-3 group">
+                    <span>إنشاء الحساب</span> 
+                    <i class="fas fa-user-plus group-hover:scale-110 transition-transform"></i>
+                </button>
+                
+                <div class="text-center mt-6">
+                    <p class="text-sm font-bold text-slate-500">
+                        لديك حساب بالفعل؟ 
+                        <a href="login" class="text-[#1A3C34] hover:text-[#4ADE80] underline decoration-2 underline-offset-4 transition-colors">تسجيل الدخول</a>
+                    </p>
+                </div>
+            </form>
+
+            <div id="authError" class="mt-6 text-red-600 text-sm font-bold hidden text-center bg-red-50 border border-red-100 py-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="authErrorText"></span>
+            </div>
+        </div>
+
+        <!-- القسم الأيسر: الهوية البصرية (Glassmorphism + Premium look) -->
+        <div class="hidden md:flex w-full md:w-[45%] relative overflow-hidden bg-[#0F241F]">
+            <!-- طبقة الجراديانت الأساسية -->
+            <div class="absolute inset-0 bg-gradient-to-br from-[#1A3C34] via-[#1A3C34] to-[#0A1814]"></div>
+            
+            <!-- شبكة الخلفية -->
+            <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
+            
+            <!-- أضواء (Orbs) -->
+            <div class="absolute top-[-10%] left-[-20%] w-[350px] h-[350px] bg-[#4ADE80] rounded-full blur-[120px] mix-blend-screen opacity-40 animate-pulse-slow"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[300px] h-[300px] bg-[#2C5F52] rounded-full blur-[100px] mix-blend-screen opacity-60"></div>
+            
+            <!-- المحتوى -->
+            <div class="relative z-10 flex flex-col items-center justify-center w-full h-full p-12 text-center text-white">
+                
+                <!-- أيقونة عائمة -->
+                <div class="w-24 h-24 bg-white/10 backdrop-blur-xl rounded-full border border-white/20 flex items-center justify-center mb-8 shadow-2xl animate-float">
+                    <i class="fas fa-rocket text-4xl text-[#4ADE80] transform -rotate-12"></i>
+                </div>
+                
+                <h2 class="text-4xl font-black mb-6 leading-tight tracking-tight">
+                    طريقك للنجاح <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#4ADE80] to-emerald-200">يبدأ من هنا</span>
+                </h2>
+                
+                <p class="text-white/70 text-base font-semibold leading-loose max-w-sm mx-auto backdrop-blur-sm bg-white/5 p-6 rounded-3xl border border-white/10">
+                    انضم للمنصة، احفظ مذكراتك، نظم وقتك، وتابع أفضل المدرسين خطوة بخطوة للوصول للقمة بذكاء.
+                </p>
+
+                <!-- نقاط مزايا -->
+                <div class="flex gap-4 mt-10 opacity-60">
+                    <div class="flex flex-col items-center gap-2"><i class="fas fa-book text-xl"></i><span class="text-[10px] font-bold">مذكرات</span></div>
+                    <div class="w-1 h-1 bg-white rounded-full self-center"></div>
+                    <div class="flex flex-col items-center gap-2"><i class="fas fa-tasks text-xl"></i><span class="text-[10px] font-bold">مهام</span></div>
+                    <div class="w-1 h-1 bg-white rounded-full self-center"></div>
+                    <div class="flex flex-col items-center gap-2"><i class="fab fa-youtube text-xl"></i><span class="text-[10px] font-bold">منصات</span></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
+            authDomain: "inneroom.firebaseapp.com",
+            projectId: "inneroom",
+            storageBucket: "inneroom.firebasestorage.app",
+            messagingSenderId: "326108755915",
+            appId: "1:326108755915:web:5d42c213643b36fc18284e"
+        };
+        const appIdString = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const showError = (msg) => {
+            const errDiv = document.getElementById('authError');
+            document.getElementById('authErrorText').innerText = msg;
+            errDiv.classList.remove('hidden');
+        };
+
+        // التبديل بين الدخول والتسجيل
+        window.toggleMode = (mode) => {
+            const loginForm = document.getElementById('loginForm');
+            const regForm = document.getElementById('registerForm');
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            document.getElementById('authError').classList.add('hidden');
+            
+            if(mode === 'register') {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                title.innerText = "إنشاء حساب جديد";
+                subtitle.innerText = "أدخل بياناتك للبدء في رحلتك الممتعة معنا.";
+            } else {
+                regForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                title.innerText = "مرحباً بك في منصتك";
+                subtitle.innerText = "أدخل بياناتك للمتابعة واستكمال مسيرتك التعليمية.";
+            }
+        };
+
+        // دالة المراقبة: ستقوم بتوجيه الطالب تلقائياً إذا كان مسجلاً بالفعل
+        onAuthStateChanged(auth, (user) => {
+            if (user && !user.isAnonymous) {
+                window.location.href = 'dashboard';
+            }
+        });
+
+        // -----------------------------------------------------
+        // تسجيل الدخول
+        // -----------------------------------------------------
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            try {
+                btn.disabled = true; 
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>جاري التحقق...</span>';
+                document.getElementById('authError').classList.add('hidden');
+                
+                const userCredential = await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value, document.getElementById('loginPassword').value);
+                
+                // تأثير بصري للنجاح
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> <span>تم التسجيل بنجاح</span>';
+                btn.classList.replace('bg-[#1A3C34]', 'bg-[#4ADE80]');
+                btn.classList.replace('text-white', 'text-[#1A3C34]');
+
+                if (userCredential.user.displayName) {
+                    localStorage.setItem('student_name', userCredential.user.displayName);
+                }
+
+                // الانتقال التلقائي الصريح والمباشر!
+                window.location.href = 'dashboard';
+                
+            } catch (error) {
+                showError("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+                btn.disabled = false; 
+                btn.innerHTML = '<span>تسجيل الدخول</span> <i class="fas fa-arrow-left"></i>';
+                btn.classList.replace('bg-[#4ADE80]', 'bg-[#1A3C34]');
+                btn.classList.replace('text-[#1A3C34]', 'text-white');
+            }
+        });
+
+        // -----------------------------------------------------
+        // إنشاء حساب جديد 
+        // -----------------------------------------------------
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('registerBtn');
+            const name = document.getElementById('regName').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const track = document.querySelector('input[name="regTrack"]:checked')?.value || "علمي علوم";
+            
+            if (password !== confirmPassword) {
+                showError("كلمتا المرور غير متطابقتين، يرجى التأكد منهما.");
+                return;
+            }
+
+            try {
+                btn.disabled = true; 
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>جاري إنشاء الحساب...</span>';
+                document.getElementById('authError').classList.add('hidden');
+                
+                // تخزين البيانات فوراً في المتصفح 
+                localStorage.setItem('student_name', name);
+                localStorage.setItem('student_track', track);
+
+                // إنشاء الحساب (الخطوة الوحيدة التي ننتظرها)
+                const userCredential = await createUserWithEmailAndPassword(auth, document.getElementById('regEmail').value, document.getElementById('regPassword').value);
+                const user = userCredential.user;
+
+                // إعطاء الطالب إحساس بأن العملية انتهت بنجاح
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> <span>جاري توجيهك للمنصة</span>';
+                btn.classList.replace('bg-[#1A3C34]', 'bg-[#4ADE80]');
+                btn.classList.replace('text-white', 'text-[#1A3C34]');
+
+                // تحديث البيانات في الخلفية (بدون await) لكي لا ننتظرها ولا تعطل الانتقال أبداً!
+                updateProfile(user, { displayName: name }).catch(e => console.log(e));
+                setDoc(doc(db, 'artifacts', appIdString, 'users', user.uid, 'profile', 'info'), {
+                    fullName: name,
+                    track: track,
+                    isPremium: false,
+                    joinedAt: new Date()
+                }).catch(e => console.log(e));
+
+                // انتقال إجباري مباشر وفوري دون أي انتظار!
+                window.location.href = 'dashboard';
+
+            } catch (error) {
+                if(error.code === 'auth/email-already-in-use') showError("هذا البريد مسجل مسبقاً، يرجى تسجيل الدخول.");
+                else if(error.code === 'auth/weak-password') showError("كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل.");
+                else showError("حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى.");
+                
+                btn.disabled = false; 
+                btn.innerHTML = '<span>إنشاء الحساب</span> <i class="fas fa-user-plus"></i>';
+                btn.classList.replace('bg-[#4ADE80]', 'bg-[#1A3C34]');
+                btn.classList.replace('text-[#1A3C34]', 'text-white');
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
