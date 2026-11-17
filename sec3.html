@@ -763,21 +763,21 @@
                             <i class="fas fa-chevron-left text-gray-400 group-hover:text-[#1A3C34] group-hover:-translate-x-2 transition-transform"></i>
                         </a>`;
                     return `
-                    <div class="gradient-hero rounded-3xl mx-4 mb-10 p-10 md:p-14 text-white relative shadow-2xl text-center animate-fade-in">
-                        <h2 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">الثالث <span class="text-[#4ADE80]">الثانوي</span></h2>
-                        <div class="max-w-xl mx-auto relative">
-                            <input type="text" oninput="app.handleSearch(event)" value="${state.searchQuery}" placeholder="ابحث عن مادة، مذكرة، أو ملف..." class="w-full bg-white text-gray-800 rounded-full py-4 px-12 focus:outline-none shadow-lg text-right" dir="rtl">
+                    <div role="navigation" aria-label="مسار التنقل" class="container mx-auto px-5 max-w-3xl mb-4 flex items-center gap-3 text-sm font-bold text-gray-500 overflow-x-auto whitespace-nowrap">
+                        <a href="general" aria-label="رجوع" class="w-11 h-11 rounded-xl bg-white border border-[#eee] shadow-sm flex items-center justify-center text-[#1A3C34] shrink-0 active:scale-95 transition"><i class="fas fa-arrow-right"></i></a>
+                        <a href="/" class="hover:text-[#1A3C34] shrink-0">الرئيسية</a><i class="fas fa-chevron-left text-[10px] opacity-60 shrink-0"></i><a href="secondary" class="hover:text-[#1A3C34] shrink-0">المرحلة الثانوية</a><i class="fas fa-chevron-left text-[10px] opacity-60 shrink-0"></i><a href="general" class="hover:text-[#1A3C34] shrink-0">الثانوية العامة</a><i class="fas fa-chevron-left text-[10px] opacity-60 shrink-0"></i><span class="text-[#1A3C34] shrink-0">الصف الثالث</span>
+                    </div>
+                    <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-white relative shadow-xl text-center animate-fade-in">
+                        <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-1">الصف الثالث <span class="text-[#4ADE80]">الثانوي</span></h2><p class="text-sm md:text-base font-semibold text-green-100/90 mb-1">الثانوية العامة</p>
+                        <div class="max-w-xl mx-auto relative mt-5">
+                            <input type="text" oninput="app.handleSearch(event)" value="${state.searchQuery}" placeholder="ابحث عن مادة، مذكرة، أو ملف..." class="w-full bg-white text-gray-800 rounded-full py-4 px-12 text-base focus:outline-none shadow-lg text-right" dir="rtl">
                             <i class="fas fa-search absolute right-5 top-1/2 -translate-y-1/2 text-[#1A3C34]"></i>
                         </div>
                     </div>
-                    <div class="container mx-auto px-6 max-w-5xl mb-6">
-                        <a href="general" class="inline-flex items-center gap-2 bg-white px-5 py-2 rounded-xl font-bold text-sm shadow-sm border border-[#eee] hover:bg-gray-50 transition text-[#1A3C34]"><i class="fas fa-arrow-right"></i> الثانوية العامة</a>
-                    </div>
-                    <div class="container mx-auto px-4 max-w-7xl">${halalBannerHTML}</div>
                     <div id="dynamicSearchResults"></div>
                     <div id="subjectsArea" class="container mx-auto px-4 max-w-7xl mb-8"></div>
-                    <div class="container mx-auto px-4 max-w-3xl mb-16 animate-fade-in">
-                        <h3 class="text-2xl font-bold text-[#111816] mb-8 text-center border-b pb-4">اختر الشعبة الدراسية</h3>
+                    <div class="container mx-auto px-5 max-w-xl mb-12 animate-fade-in">
+                        <h3 class="text-xl md:text-2xl font-extrabold text-[#1A3C34] mb-5 text-center">اختر شعبتك الدراسية</h3>
                         <div class="flex flex-col gap-4">
                             ${trackCard('science_math', 'fa-square-root-variable', 'علمي رياضة', 'رياضيات - فيزياء - كيمياء')}
                             ${trackCard('science_bio', 'fa-dna', 'علمي علوم', 'أحياء - جيولوجيا - فيزياء')}
@@ -785,7 +785,7 @@
                             ${trackCard('all', 'fa-layer-group', 'عرض جميع المواد', 'تصفح كافة المواد')}
                         </div>
                     </div>
-                    <section class="container mx-auto px-6 mb-16 animate-fade-in"><div class="max-w-md mx-auto"><!-- البطاقة الأولى: جدول الثانوية العامة (مفتوحة ومميزة) -->
+                    <section class="container mx-auto px-5 mb-12 animate-fade-in"><div class="max-w-md mx-auto"><!-- البطاقة الأولى: جدول الثانوية العامة (مفتوحة ومميزة) -->
                             <a href="schedule" class="bg-gradient-to-br from-[#1A3C34] to-[#2C5F52] p-8 rounded-[32px] shadow-lg card-hover cursor-pointer text-center group relative overflow-hidden flex flex-col items-center justify-center">
                                 <!-- دوائر زخرفية في الخلفية -->
                                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-white opacity-5 rounded-full blur-2xl"></div>

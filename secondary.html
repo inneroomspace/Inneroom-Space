@@ -763,26 +763,31 @@
                             <i class="fas fa-chevron-left text-gray-400 group-hover:text-[#1A3C34] group-hover:-translate-x-2 transition-transform"></i>
                         </a>`;
                     return `
-                    <div class="gradient-hero rounded-3xl mx-4 mb-10 p-10 md:p-14 text-white relative shadow-2xl text-center animate-fade-in">
-                        <h2 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">المرحلة <span class="text-[#4ADE80]">الثانوية</span></h2>
+                    <div role="navigation" aria-label="مسار التنقل" class="container mx-auto px-5 max-w-3xl mb-4 flex items-center gap-3 text-sm font-bold text-gray-500 overflow-x-auto whitespace-nowrap">
+                        <a href="/" aria-label="رجوع" class="w-11 h-11 rounded-xl bg-white border border-[#eee] shadow-sm flex items-center justify-center text-[#1A3C34] shrink-0 active:scale-95 transition"><i class="fas fa-arrow-right"></i></a>
+                        <a href="/" class="hover:text-[#1A3C34] shrink-0">الرئيسية</a><i class="fas fa-chevron-left text-[10px] opacity-60 shrink-0"></i><span class="text-[#1A3C34] shrink-0">المرحلة الثانوية</span>
                     </div>
-                    <div class="container mx-auto px-6 max-w-5xl mb-6">
-                        <a href="/" class="inline-flex items-center gap-2 bg-white px-5 py-2 rounded-xl font-bold text-sm shadow-sm border border-[#eee] hover:bg-gray-50 transition text-[#1A3C34]"><i class="fas fa-arrow-right"></i> الرئيسية</a>
+                    <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-white relative shadow-xl text-center animate-fade-in">
+                        <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-1">المرحلة <span class="text-[#4ADE80]">الثانوية</span></h2><p class="text-sm md:text-base font-semibold text-green-100/90 mb-1">الخطوة ١ من ٣: اختر النظام الدراسي</p>
                     </div>
-                    <div class="container mx-auto px-4 max-w-7xl">${halalBannerHTML}</div>
-                    <h3 class="text-2xl font-bold text-center mb-8">اختر النظام الدراسي</h3>
-                    <section class="container mx-auto px-6 max-w-4xl mb-16 animate-fade-in">
-                        <div class="grid grid-cols-2 sm:grid-cols-2 gap-6">
-                            <a href="general" class="group bg-white p-10 rounded-[32px] border-2 border-[#eee] shadow-sm hover:border-[#1A3C34] hover:-translate-y-1 hover:shadow-lg transition-all text-center flex flex-col items-center gap-4 col-span-2 sm:col-span-1">
-                                <div class="w-20 h-20 rounded-3xl bg-[#E6EFEC] text-[#1A3C34] group-hover:bg-[#1A3C34] group-hover:text-white transition-colors flex items-center justify-center text-4xl"><i class="fas fa-book-open"></i></div>
-                                <h3 class="font-extrabold text-2xl text-[#1A3C34]">الثانوية العامة</h3>
-                                <p class="text-sm font-semibold text-gray-500">الأول - الثاني - الثالث</p>
-                            </a>
-                            <a href="bac" class="group bg-white p-10 rounded-[32px] border-2 border-[#eee] shadow-sm hover:border-[#1A3C34] hover:-translate-y-1 hover:shadow-lg transition-all text-center flex flex-col items-center gap-4 col-span-2 sm:col-span-1">
-                                <div class="w-20 h-20 rounded-3xl bg-[#E6EFEC] text-[#1A3C34] group-hover:bg-[#1A3C34] group-hover:text-white transition-colors flex items-center justify-center text-4xl"><i class="fas fa-award"></i></div>
-                                <h3 class="font-extrabold text-2xl text-[#1A3C34]">البكالوريا المصرية</h3>
-                                <p class="text-sm font-semibold text-gray-500">الأول - الثاني - الثالث</p>
-                            </a>
+                    <section class="container mx-auto px-5 max-w-xl mb-12 animate-fade-in">
+                        <div class="mb-5 text-center">
+                            <h3 class="text-xl md:text-2xl font-extrabold text-[#1A3C34]">اختر نظامك الدراسي</h3>
+                            <p class="text-sm text-gray-500 font-semibold mt-1">الثانوية العامة أو البكالوريا المصرية</p>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            <a href="general" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-white border-[#eee] hover:border-[#1A3C34] hover:shadow-lg"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-[#E6EFEC] text-[#1A3C34] group-hover:bg-[#1A3C34] group-hover:text-white"><i class="fas fa-book-open"></i></div>
+                                <div class="flex-1 text-right min-w-0">
+                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الثانوية العامة</h3>
+                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">الصف الأول - الثاني - الثالث</p>
+                                </div>
+                                <i class="fas fa-chevron-left text-gray-300 text-lg group-hover:text-[#1A3C34] group-hover:-translate-x-1 transition"></i></a>
+                            <a href="bac" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-white border-[#eee] hover:border-[#1A3C34] hover:shadow-lg"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-[#E6EFEC] text-[#1A3C34] group-hover:bg-[#1A3C34] group-hover:text-white"><i class="fas fa-award"></i></div>
+                                <div class="flex-1 text-right min-w-0">
+                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">البكالوريا المصرية</h3>
+                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">الصف الأول - الثاني - الثالث</p>
+                                </div>
+                                <i class="fas fa-chevron-left text-gray-300 text-lg group-hover:text-[#1A3C34] group-hover:-translate-x-1 transition"></i></a>
                         </div>
                     </section>`;
                 },
