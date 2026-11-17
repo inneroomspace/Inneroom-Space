@@ -115,6 +115,7 @@
                     <button id="mobileMenuBtn" class="lg:hidden text-[#1A3C34] text-2xl hover:bg-gray-50 w-10 h-10 rounded-lg flex items-center justify-center transition"><i class="fas fa-bars"></i></button>
                     <h2 id="pageTitle" class="text-lg md:text-xl font-extrabold text-[#1A3C34]">إدارة المذكرات والملفات</h2>
                 </div>
+                <button id="logoutBtn2" class="bg-red-50 text-red-500 hover:bg-red-500 hover:text-white px-4 h-10 rounded-xl font-bold text-sm transition flex items-center gap-2"><i class="fas fa-sign-out-alt"></i> <span>خروج</span></button>
             </header>
 
             <div class="p-4 md:p-8">
@@ -297,6 +298,7 @@
         const firebaseApp = initializeApp(firebaseConfig);
         const auth = getAuth(firebaseApp);
         const db = getFirestore(firebaseApp);
+        const ADMIN_EMAIL = 'al-zain@admin.site';
         const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 
         const showToast = (msg, type = 'success') => {
@@ -308,6 +310,8 @@
         };
 
         onAuthStateChanged(auth, (user) => {
+            // حساب طالب مسجّل في نفس المتصفح؟ مينفعش يدخل الداشبورد
+            if (user && user.email !== ADMIN_EMAIL) { signOut(auth); return; }
             if (user) {
                 document.getElementById('authOverlay').classList.add('hidden');
                 document.getElementById('dashboardUI').classList.remove('hidden');
@@ -331,6 +335,7 @@
         });
 
         document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
+        document.getElementById('logoutBtn2').addEventListener('click', () => signOut(auth));
 
         document.getElementById('mobileMenuBtn').addEventListener('click', () => {
             document.getElementById('adminSidebar').classList.toggle('translate-x-full');
