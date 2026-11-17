@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة صفحتي YouTube و More</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+  body{font-family:'Cairo',sans-serif;background:#F8FAFB;color:#1A3C34}
+  .input-field{background:#F9FAFB}
+  .input-field:focus{border-color:#1A3C34;background:#fff;box-shadow:0 0 0 4px rgba(26,60,52,.1)}
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- Login -->
+<div id="authOverlay" class="fixed inset-0 bg-[#F3F5F4] z-50 flex items-center justify-center p-4">
+  <form id="loginForm" class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 space-y-4">
+    <h2 class="text-2xl font-extrabold">تسجيل دخول الإدارة</h2>
+    <input id="email" type="email" required dir="ltr" placeholder="admin email" class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+    <input id="password" type="password" required dir="ltr" placeholder="••••••••" class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+    <div id="loginError" class="hidden text-red-500 text-sm font-bold bg-red-50 p-3 rounded-xl text-center"></div>
+    <button class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold">دخول</button>
+  </form>
+</div>
+
+<!-- App -->
+<div id="appRoot" class="hidden max-w-6xl mx-auto p-4 md:p-8">
+  <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <h1 class="text-xl md:text-2xl font-extrabold"><i class="fas fa-sliders ml-2"></i>إدارة المحتوى</h1>
+    <div class="flex gap-2">
+      <button id="importBtn" class="px-4 py-2 rounded-xl bg-yellow-50 text-yellow-700 border border-yellow-200 font-bold text-sm"><i class="fas fa-download ml-1"></i>استيراد البيانات الحالية</button>
+      <a href="admininneroomalzain.html" class="px-4 py-2 rounded-xl bg-white border font-bold text-sm"><i class="fas fa-arrow-right ml-1"></i>الداش بورد</a>
+      <button id="logoutBtn" class="px-4 py-2 rounded-xl bg-red-50 text-red-500 font-bold text-sm">خروج</button>
+    </div>
+  </header>
+
+  <div class="flex gap-2 mb-6">
+    <button data-page="youtube" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-xl font-bold"><i class="fab fa-youtube ml-2"></i>صفحة YouTube</button>
+    <button data-page="more" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-xl font-bold"><i class="fas fa-ellipsis ml-2"></i>صفحة More</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <form id="itemForm" class="lg:col-span-4 bg-white rounded-3xl shadow-sm border p-5 space-y-3 h-fit">
+      <h3 id="formTitle" class="font-bold text-lg">إضافة عنصر جديد</h3>
+      <div><label class="block text-sm font-bold mb-1">العنوان</label>
+        <input id="fTitle" required class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+      <div><label class="block text-sm font-bold mb-1">الرابط</label>
+        <input id="fUrl" type="url" required dir="ltr" placeholder="https://..." class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+      <div><label class="block text-sm font-bold mb-1">وصف (اختياري)</label>
+        <textarea id="fDesc" rows="2" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></textarea></div>
+      <div><label class="block text-sm font-bold mb-1">المادة / التصنيف</label>
+        <select id="fSubject" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="general">عام / شامل</option><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="second_language">اللغة الأجنبية الثانية</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="religion">التربية الدينية</option><option value="national">التربية الوطنية</option></select></div>
+      <label class="flex items-center gap-2 text-sm font-bold"><input id="fRec" type="checkbox"> موصى به ⭐</label>
+      <div>
+        <label class="block text-sm font-bold mb-1">الصورة</label>
+        <input id="fFile" type="file" accept="image/*" class="w-full text-sm">
+        <input id="fImgUrl" type="text" dir="ltr" placeholder="أو الصق رابط الصورة / اسم الملف مثل mo1.jpg" class="input-field w-full mt-2 px-4 py-2 rounded-xl border outline-none text-sm">
+        <img id="preview" class="hidden mt-2 w-full h-36 object-cover rounded-xl border" alt="">
+      </div>
+      <div><label class="block text-sm font-bold mb-1">الترتيب (رقم أصغر = أول)</label>
+        <input id="fOrder" type="number" value="1" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+      <div class="flex gap-2">
+        <button id="saveBtn" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold">نشر</button>
+        <button type="button" id="cancelBtn" class="hidden px-4 bg-gray-200 rounded-xl font-bold">إلغاء</button>
+      </div>
+    </form>
+
+    <section class="lg:col-span-8 bg-white rounded-3xl shadow-sm border p-5">
+      <h3 class="font-bold text-lg mb-4">المحتوى الحالي (<span id="count">0</span>)</h3>
+      <div id="list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden px-5 py-3 rounded-xl text-white font-bold shadow-xl z-[100]"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, query, where, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8HmM3eU6R8RobNqr3ossLNhYL2M4kk7M",
+  authDomain: "inneroom-7d0cf.firebaseapp.com",
+  projectId: "inneroom-7d0cf",
+  storageBucket: "inneroom-7d0cf.firebasestorage.app",
+  messagingSenderId: "701895837377",
+  appId: "1:701895837377:web:52fe673b1daddcaab57640"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app), db = getFirestore(app);
+const COL = 'siteContent';
+const ADMIN_EMAIL = 'al-zain@admin.site'; // غيّره لإيميل الأدمن في المشروع الجديد
+
+const $ = id => document.getElementById(id);
+const toast = (m, err) => { const t = $('toast'); t.textContent = m; t.className = `fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl text-white font-bold shadow-xl z-[100] ${err ? 'bg-red-500' : 'bg-[#1A3C34]'}`; setTimeout(() => t.classList.add('hidden'), 3000); };
+
+let page = 'youtube', editingId = null, items = {}, unsub = null, imageData = '';
+
+// Auth
+onAuthStateChanged(auth, u => {
+  if (u && u.email !== ADMIN_EMAIL) { signOut(auth); return; }
+  $('authOverlay').classList.toggle('hidden', !!u);
+  $('appRoot').classList.toggle('hidden', !u);
+  if (u) load();
+});
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  try { await signInWithEmailAndPassword(auth, $('email').value, $('password').value); $('loginError').classList.add('hidden'); }
+  catch { $('loginError').textContent = 'البيانات غير صحيحة.'; $('loginError').classList.remove('hidden'); }
+});
+$('logoutBtn').onclick = () => signOut(auth);
+
+// Tabs
+function paintTabs() {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const on = b.dataset.page === page;
+    b.className = `tab-btn flex-1 md:flex-none px-6 py-3 rounded-xl font-bold ${on ? 'bg-[#1A3C34] text-white' : 'bg-white border text-[#1A3C34]'}`;
+  });
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => { page = b.dataset.page; reset(); paintTabs(); load(); });
+
+// Image: compress to JPEG data URL (stored in Firestore, no Storage plan needed)
+$('fFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const max = 900, r = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = img.width * r; c.height = img.height * r;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    imageData = c.toDataURL('image/jpeg', 0.78);
+    $('preview').src = imageData; $('preview').classList.remove('hidden'); $('fImgUrl').value = '';
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+});
+$('fImgUrl').addEventListener('input', e => {
+  imageData = ''; const v = e.target.value.trim();
+  $('preview').src = v; $('preview').classList.toggle('hidden', !v);
+});
+
+function reset() {
+  editingId = null; imageData = ''; $('itemForm').reset(); $('fOrder').value = (Object.keys(items).length || 0) + 1;
+  $('preview').classList.add('hidden'); $('cancelBtn').classList.add('hidden');
+  $('formTitle').textContent = 'إضافة عنصر جديد'; $('saveBtn').textContent = 'نشر';
+}
+$('cancelBtn').onclick = reset;
+
+// Save
+$('itemForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('saveBtn').disabled = true;
+  const data = {
+    page, subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
+    image: imageData || $('fImgUrl').value.trim() || (editingId ? items[editingId].image || '' : ''),
+    order: Number($('fOrder').value) || 0
+  };
+  try {
+    if (editingId) { await updateDoc(doc(db, COL, editingId), data); toast('تم التحديث ✅'); }
+    else { data.createdAt = serverTimestamp(); await addDoc(collection(db, COL), data); toast('تمت الإضافة 🚀'); }
+    reset();
+  } catch (err) { toast(err.message, true); }
+  $('saveBtn').disabled = false;
+});
+
+// List
+function load() {
+  if (unsub) unsub();
+  unsub = onSnapshot(query(collection(db, COL), where('page', '==', page)), snap => {
+    items = {}; const rows = [];
+    snap.forEach(d => { items[d.id] = d.data(); rows.push([d.id, d.data()]); });
+    rows.sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0));
+    $('count').textContent = rows.length;
+    if (!editingId) $('fOrder').value = rows.length + 1;
+    $('list').innerHTML = rows.length ? '' : '<p class="text-gray-400 font-bold col-span-full text-center py-10">لا يوجد محتوى بعد.</p>';
+    rows.forEach(([id, d]) => {
+      const el = document.createElement('div');
+      el.className = 'border rounded-2xl overflow-hidden bg-gray-50 flex flex-col';
+      el.innerHTML = `
+        ${d.image ? `<img src="${d.image}" class="w-full h-32 object-cover" alt="">` : `<div class="h-32 bg-gray-200 flex items-center justify-center text-gray-400"><i class="fas fa-image text-2xl"></i></div>`}
+        <div class="p-3 flex-1">
+          <div class="text-xs text-gray-400 mb-1">ترتيب: ${d.order ?? 0}</div>
+          <div class="font-bold"></div><div class="text-xs text-green-700 font-bold subj"></div>
+          <a class="text-xs text-blue-600 break-all" dir="ltr" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="flex gap-2 p-3 pt-0">
+          <button class="edit flex-1 py-2 rounded-lg bg-blue-50 text-blue-600 font-bold text-sm">تعديل</button>
+          <button class="del flex-1 py-2 rounded-lg bg-red-50 text-red-500 font-bold text-sm">حذف</button>
+        </div>`;
+      el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (SUBJ[d.subject] || '') + (d.recommended ? ' ⭐' : '');
+      const a = el.querySelector('a'); a.textContent = d.url; a.href = d.url;
+      el.querySelector('.edit').onclick = () => {
+        editingId = id; imageData = '';
+        $('fTitle').value = d.title; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
+        $('fImgUrl').value = d.image && !d.image.startsWith('data:') ? d.image : ''; $('fOrder').value = d.order ?? 0;
+        $('preview').src = d.image || ''; $('preview').classList.toggle('hidden', !d.image);
+        $('formTitle').textContent = 'تعديل العنصر'; $('saveBtn').textContent = 'حفظ التعديل'; $('cancelBtn').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      el.querySelector('.del').onclick = async () => {
+        if (!confirm('تأكيد الحذف؟')) return;
+        try { await deleteDoc(doc(db, COL, id)); toast('تم الحذف'); } catch (err) { toast(err.message, true); }
+      };
+      $('list').appendChild(el);
+    });
+  }, err => toast('خطأ في القراءة: ' + err.message, true));
+}
+
+const SUBJ = {"general": "عام / شامل", "arabic": "اللغة العربية", "english": "اللغة الإنجليزية", "second_language": "اللغة الأجنبية الثانية", "physics": "الفيزياء", "chemistry": "الكيمياء", "biology": "الأحياء", "math": "الرياضيات", "history": "التاريخ", "geography": "الجغرافيا", "statistics": "الإحصاء", "religion": "التربية الدينية", "national": "التربية الوطنية"};
+const SEED = [{"page": "youtube", "subject": "arabic", "title": "أ. محمد صلاح - بسطتهالك", "description": "من أفضل القنوات لشرح مادة اللغة العربية وفروعها المتعددة بأسلوب سلس وممتع، مع التركيز على نواتج التعلم والتدريب المستمر.", "url": "https://youtube.com/@mohamedsalah.bassthalk?si=Z-sf3S5PbetjEt3F", "image": "mo1.jpg", "recommended": true, "order": 1}, {"page": "youtube", "subject": "english", "title": "أ. احمد طارق - عبقري لغة", "description": "شرح مبسط وممتع للغة الإنجليزية يشمل القواعد، الكلمات، ومهارات الحل والترجمة، ليجعلك عبقرياً في المادة.", "url": "https://youtube.com/@mr-genius.?si=H05Xk9K4ynkzXBhU", "image": "genius.jpg", "recommended": true, "order": 2}, {"page": "youtube", "subject": "chemistry", "title": "أ. خالد صقر", "description": "الأسطورة في شرح الكيمياء، يقدم محتوى يربط المادة بالتجارب العملية مع حل شامل لكل الأفكار المتوقعة في الامتحانات.", "url": "https://youtube.com/@khaledsakr8181?si=vfYcYSf1TfElGGPm", "image": "kh.jpg", "recommended": true, "order": 3}, {"page": "youtube", "subject": "chemistry", "title": "أ. محمد عبد الجواد", "description": "من أشهر الأساتذة في شرح مادة الكيمياء، يتميز بتبسيط المعادلات المعقدة وحل كم كبير من الأسئلة والتدريبات لضمان التفوق.", "url": "https://youtube.com/@magfullmark?si=uXZl-jvbvmNXMShW", "image": "mag.jpg", "recommended": true, "order": 4}, {"page": "youtube", "subject": "physics", "title": "أ. محمود مجدي", "description": "شرح وافي لمادة الفيزياء يعتمد على الفهم العميق للقوانين واستنتاجها، مع حل الأفكار العليا وتبسيط المسائل المعقدة.", "url": "https://youtube.com/@physicsmahmoudmagdy?si=30uPrX2N89GCXRMe", "image": "ma.jpg", "recommended": true, "order": 5}, {"page": "youtube", "subject": "physics", "title": "م. محمد فتحي", "description": "شرح تفصيلي لمنهج الفيزياء وتطبيقاته المختلفة، مع مراجعات قوية ومكثفة تساعد الطالب على الإلمام بكافة أفكار المنهج.", "url": "https://youtube.com/@mr.mohamedfathy0?si=2cLQwDosqxsV--Uq", "image": "mohamedfathy.jpg", "recommended": true, "order": 6}, {"page": "youtube", "subject": "biology", "title": "د. حسام عيسي", "description": "قناة متميزة لشرح مادة الأحياء بأسلوب علمي دقيق، بالإضافة إلى تقديم دعم نفسي وتحفيز مستمر للطلاب خلال فترة الدراسة.", "url": "https://youtube.com/@drhossameissa?si=Ue9hjf8E2OUvm9fm", "image": "drhossam.jpg", "recommended": false, "order": 7}, {"page": "youtube", "subject": "biology", "title": "د. أحمد الجوهري", "description": "شرح متميز واحترافي لمادة الأحياء، يركز على الفهم العميق للجزئيات الدقيقة وحل بنوك أسئلة متنوعة لمواكبة النظام الحديث.", "url": "https://youtube.com/@gohary?si=Lp_uMMqWHmlGAS9X", "image": "gohary.jpg", "recommended": false, "order": 8}, {"page": "youtube", "subject": "biology", "title": "د. مجدي فودة", "description": "من أفضل قنوات شرح مادة الأحياء للثانوية العامة بأسلوب علمي دقيق ومبسط يساعد الطالب على استيعاب المادة بسهولة.", "url": "https://youtube.com/@drmagdyfouda?si=0_nMTwoE6pU99Gyc", "image": "foouda.jpg", "recommended": false, "order": 9}, {"page": "youtube", "subject": "biology", "title": "أ. محمد كمال", "description": "يقدم محتوى تعليمي قوي لمادة الأحياء، مع التركيز على نواتج التعلم وتدريب الطلاب على أسئلة المستويات العليا.", "url": "https://youtube.com/@khedivemohamedkamal?si=DYlEc6PlJdUgI3JA", "image": "mokamal.jpg", "recommended": false, "order": 10}, {"page": "youtube", "subject": "biology", "title": "أ. منى الجنيدي", "description": "شرح تفصيلي وممتع لمادة الأحياء، يجمع بين سلاسة توصيل المعلومة وكثافة التدريب والتطبيق العملي.", "url": "https://youtube.com/@biogeomonaelgnedy1?si=80M9I_xy7RH_qjly", "image": "mona.jpg", "recommended": false, "order": 11}, {"page": "youtube", "subject": "biology", "title": "أ. هدير أشرف", "description": "أسلوب مبسط ورائع في شرح مادة الأحياء للثانوية العامة، يسهل على الطلاب استيعاب المفاهيم البيولوجية المعقدة.", "url": "https://youtube.com/@miss.hadeerashraf?si=6GqGG1AdMNIHbsWk", "image": "hader.jpg", "recommended": false, "order": 12}, {"page": "youtube", "subject": "biology", "title": "د. ميار هشام", "description": "شرح متميز ومبتكر لمادة الأحياء، مع التركيز على الرسومات التوضيحية لضمان فهم وحفظ أجزاء المنهج بسهولة.", "url": "https://youtube.com/@dr.mayarhesham?si=mujO7EnK1lc0Blv5", "image": "mayar.jpg", "recommended": false, "order": 13}, {"page": "youtube", "subject": "biology", "title": "أ. ماجد أمام", "description": "قناة رائعة ومتميزة في شرح الأحياء (والجيولوجيا)، بأسلوب ممتع لا يجعلك تشعر بالملل ويزيد من تركيزك في المادة.", "url": "https://youtube.com/@geomagedemam?si=fwvODip-XADubUQS", "image": "geo.jpg", "recommended": false, "order": 14}, {"page": "youtube", "subject": "biology", "title": "أ. التهامي", "description": "شرح قوي لمادة الأحياء، يعتمد على تبسيط المعلومات الدسمة وتدريب الطلاب على أنماط الأسئلة المختلفة.", "url": "https://youtube.com/@-eltohamy4167?si=Gfdu4S916gvNVmMM", "image": "tohamy.jpg", "recommended": false, "order": 15}, {"page": "youtube", "subject": "biology", "title": "أ. محمد صالح (الموسوعة)", "description": "قناة الموسوعة تقدم محتوى شامل ووافي في مادة الأحياء، مع ربط المنهج بالواقع لسهولة التذكر والفهم.", "url": "https://youtube.com/@elmwso3a_mohamed_saleh?si=40wUQ-p8mPnqIzo0", "image": "elmwso3a.jpg", "recommended": false, "order": 16}, {"page": "youtube", "subject": "biology", "title": "د. محمد أيمن", "description": "من القنوات الهامة التي تركز على الجانب التحليلي لمادة الأحياء، وتساعد الطالب في فهم التفاصيل العلمية الدقيقة.", "url": "https://youtube.com/@drmohamedayman?si=URMCDIaMDH5r5p6y", "image": "ayman.jpg", "recommended": false, "order": 17}, {"page": "youtube", "subject": "arabic", "title": "أ. محمد طارق - القيصر", "description": "قناة القيصر تقدم شرحاً متكاملاً للغة العربية بفروعها، مع التدريب المكثف على قطع القراءة المتحررة والنصوص.", "url": "https://youtube.com/@mr.mohamed_tarek?si=DU0ngPEqv75HFbzf", "image": "qaeser.jpg", "recommended": false, "order": 18}, {"page": "youtube", "subject": "arabic", "title": "أ. تامر عاشور", "description": "شرح وافي وسلس لمادة اللغة العربية، يركز على تأسيس الطالب بشكل سليم وتدريبه على التعامل مع امتحانات النظام الجديد.", "url": "https://youtube.com/@mrtamerashour?si=XR5gSR9A2HGZXINX", "image": "ashour.jpg", "recommended": false, "order": 19}, {"page": "youtube", "subject": "arabic", "title": "أ. عبدالله الشهاوي", "description": "قناة رائعة لتبسيط اللغة العربية، متميزة جداً في شرح القواعد النحوية والبلاغية بأسلوب يناسب جميع مستويات الطلاب.", "url": "https://youtube.com/@abdullahalshahawy?si=Ez98fpipLUNu60RO", "image": "abdulla.jpg", "recommended": false, "order": 20}, {"page": "youtube", "subject": "arabic", "title": "أ. وليد الأحمدي", "description": "شرح احترافي للغة العربية يهتم بأدق التفاصيل، مع مراجعات نهائية قوية تضمن لك الدرجة النهائية في المادة.", "url": "https://youtube.com/@elwalidarabic?si=AGTmQU0CPprwYtqB", "image": "elwalid.jpg", "recommended": false, "order": 21}, {"page": "youtube", "subject": "arabic", "title": "أ. رضا الفاروق", "description": "من أعمدة شرح اللغة العربية في مصر، يقدم محتوى ضخم وشامل لكل صغيرة وكبيرة في المنهج لتأسيس طالب قوي علمياً.", "url": "https://youtube.com/@redaelfaroukofficial?si=yiSwA3yWrfuzhYAX", "image": "reda.jpg", "recommended": true, "order": 22}, {"page": "youtube", "subject": "english", "title": "أ. محمد راضوان (إنجلشاوي)", "description": "قناة إنجلشاوي تقدم شرحاً ممتعاً لمادة اللغة الإنجليزية، بأسلوب يعتمد على التأسيس القوي وحل العقد اللغوية لدى الطلاب.", "url": "https://youtube.com/@mahmoudradwan.englishawy?si=fTZ0fHefMMAzHOWu", "image": "englishawy.jpg", "recommended": false, "order": 23}, {"page": "youtube", "subject": "english", "title": "أ. عمر السخاوي", "description": "شرح مبسط ومميز لقواعد اللغة الإنجليزية وكلماتها، مع التركيز على مهارات الترجمة والقطعة لتأهيل الطالب للامتحان.", "url": "https://youtube.com/@omar_elsakhawi?si=DRXGdZnwwodNsH16", "image": "elsekhawi.jpg", "recommended": false, "order": 24}, {"page": "youtube", "subject": "english", "title": "أ. شريف المصري", "description": "قناة رائعة للمرحلة الثانوية تقدم شروحات وافية وحلول كثيرة لأسئلة اللغة الإنجليزية بأسلوب هادئ ومنظم.", "url": "https://youtube.com/@mr.sherifelmassry?si=F2h68yQpEjo62prq", "image": "elmassry.jpg", "recommended": false, "order": 25}, {"page": "youtube", "subject": "english", "title": "م. مى ماجدي", "description": "شرح تفاعلي وجميل لمادة اللغة الإنجليزية، يبسط الجرامر بشكل كبير ويساعد الطلاب في التغلب على صعوبات المادة.", "url": "https://youtube.com/@moreenglish88?si=E4pbMYMEco428HdL", "image": "maimagdy.jpg", "recommended": false, "order": 26}, {"page": "youtube", "subject": "english", "title": "أ. عبد الحميد حامد", "description": "قناة متميزة تهدف للوصول بك للدرجة النهائية (Full Mark) من خلال شروحات مركزة وتدريبات مستمرة.", "url": "https://youtube.com/@fullmarkinenglish?si=WKaZSHFE-L4R7WAo", "image": "fullmark.jpg", "recommended": false, "order": 27}, {"page": "youtube", "subject": "english", "title": "د. محمد ايمن", "description": "شرح مبتكر وسريع يجعلك تتقن اللغة الإنجليزية وتتفادى الأخطاء الشائعة، مع مراجعات هامة جداً لليالي الامتحانات.", "url": "https://youtube.com/@genotv22?si=FttBXnMoT0Uhpzg6", "image": "geno.jpg", "recommended": false, "order": 28}, {"page": "youtube", "subject": "english", "title": "أ. ابراهيم فريد", "description": "من القنوات الموثوقة لشرح الإنجليزية، تتميز بالتنظيم والتدرج في المستوى لضمان استيعاب الطالب بالكامل.", "url": "https://youtube.com/@ibrahimfarid?si=V3qf9DiYQIHayIKY", "image": "ibrahimfarid.jpg", "recommended": false, "order": 29}, {"page": "youtube", "subject": "general", "title": "الخطة التعليمية", "description": "منصة شاملة تقدم شروحات وتدريبات في جميع مواد الثانوية العامة، لنخبة من المعلمين المتميزين.", "url": "https://youtube.com/@elkheta-senior3?si=njEMPq8-RSDd3eFD", "image": "elketa.jpg", "recommended": false, "order": 30}, {"page": "more", "subject": "general", "title": "منصة بسطتهالك", "description": "بقيادة مستر محمد صلاح ونخبة من المدرسين المتميزين لشرح المنهج بأسلوب مبسط وشيق.", "url": "https://bassthalk.com/", "image": "mo.jpg", "recommended": false, "order": 1}, {"page": "more", "subject": "english", "title": "منصة أ. احمد طارق - عبقري لغة", "description": "شرح مبسط وممتع للغة الإنجليزية يشمل القواعد، الكلمات، ومهارات الحل والترجمة، ليجعلك عبقرياً في المادة.", "url": "https://www.ahmed-tarek.net/", "image": "genius.jpg", "recommended": false, "order": 2}, {"page": "more", "subject": "biology", "title": "منصة د. حسام عيسي", "description": "منصة متميزة لشرح مادة الأحياء بأسلوب علمي دقيق، بالإضافة إلى تقديم دعم نفسي وتحفيز مستمر للطلاب.", "url": "https://www.drhossamissa.com/", "image": "drhossam.jpg", "recommended": false, "order": 3}, {"page": "more", "subject": "chemistry", "title": "منصة الأسطورة", "description": "اسطورة الكيمياء مستر خالد صقر، شرح مبسط، تجارب عملية وتدريبات مكثفة لنظام التابلت.", "url": "https://www.khaled-sakr.com/", "image": "kh.jpg", "recommended": false, "order": 4}, {"page": "more", "subject": "chemistry", "title": "منصة أ. محمد عبد الجواد", "description": "من أشهر الأساتذة في شرح مادة الكيمياء، يتميز بتبسيط المعادلات وحل كم كبير من الأسئلة والتدريبات.", "url": "https://magacademy.co/", "image": "mag.jpg", "recommended": false, "order": 5}, {"page": "more", "subject": "physics", "title": "منصة آينشتاين", "description": "فيزياء الثانوية العامة مع مستر محمود مجدي، نركز على الفهم العميق للفيزياء وحل الأفكار العليا.", "url": "https://mahmoud-magdy.com/", "image": "ma.jpg", "recommended": false, "order": 6}, {"page": "more", "subject": "physics", "title": "منصة م. محمد فتحي", "description": "شرح وافي لمنهج الفيزياء وتطبيقاته المختلفة، مع مراجعات قوية ومكثفة لضمان التفوق.", "url": "https://www.mohamadfathy.com/", "image": "mohamedfathy.jpg", "recommended": false, "order": 7}];
+$('importBtn').onclick = async () => {
+  if (!confirm('هيتم استيراد ' + SEED.length + ' عنصر (قنوات اليوتيوب + المنصات) من الصفحات القديمة. الاستيراد آمن لو اتعمل أكتر من مرة (مش هيكرر)، بس أي عنصر محذوف منهم هيرجع. تكمل؟')) return;
+  try {
+    const batch = writeBatch(db);
+    SEED.forEach((it, i) => batch.set(doc(db, COL, `seed-${it.page}-${String(it.order).padStart(3,'0')}`), { ...it, createdAt: serverTimestamp() }));
+    await batch.commit(); toast('تم استيراد ' + SEED.length + ' عنصر ✅');
+  } catch (err) { toast(err.message, true); }
+};
+paintTabs();
+</script>
+</body>
+</html>

@@ -153,13 +153,13 @@
     <nav class="glass-nav fixed w-full z-50 top-0">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <!-- اللوجو -->
-            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index'">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
                 <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
                     <i class="fas fa-graduation-cap text-xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg md:text-xl font-bold text-[#111816] leading-tight">منصة الثانوية</h1>
-                    <p class="text-[10px] md:text-xs text-[#1A3C34] font-bold opacity-80">inneroom Space</p>
+                    <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
+                    <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
                 </div>
             </div>
             
@@ -743,14 +743,14 @@
     <!-- Footer -->
     <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
         <div class="container mx-auto px-6 text-center">
-            <div class="flex justify-center items-center gap-2 mb-4 cursor-pointer" onclick="window.location.href='index.html'">
+            <div class="flex justify-center items-center gap-2 mb-4">
                 <i class="fas fa-book-reader text-white opacity-70"></i>
-                <span class="font-bold text-lg">منصة الثانوية</span>
+                <span class="font-bold text-lg">inneroom Space</span>
             </div>
-            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الثانوية العامة ٢٠٢٦.</p>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
             
             <!-- روابط التواصل الاجتماعي -->
-            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
                 <!-- Facebook -->
                 <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
                     <i class="fab fa-facebook-f text-lg"></i>
@@ -773,11 +773,24 @@
                 </a>
             </div>
 
+            <!-- روابط إضافية (سياسة الخصوصية ومن نحن) -->
+            <div class="mb-8 flex justify-center items-center gap-6">
+                <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    سياسة الخصوصية
+                </a>
+                <span class="text-white opacity-20 text-sm">|</span>
+                <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    من نحن
+                </a>
+            </div>
+
+            <!-- حقوق المطور -->
             <div class="mb-6">
                 <p class="text-sm font-bold tracking-wide">
                     Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
                 </p>
             </div>
+            
             <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
         </div>
     </footer>
@@ -847,6 +860,49 @@
             document.getElementById('comingSoonModal').classList.remove('active');
         }
     </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyC8HmM3eU6R8RobNqr3ossLNhYL2M4kk7M", authDomain: "inneroom-7d0cf.firebaseapp.com", projectId: "inneroom-7d0cf",
+  storageBucket: "inneroom-7d0cf.firebasestorage.app", messagingSenderId: "701895837377", appId: "1:701895837377:web:52fe673b1daddcaab57640"
+});
+const db = getFirestore(app);
+const PAGE = 'youtube';
+const STYLE = {
+  general:['purple','fa-layer-group','قنوات عامة'], arabic:['blue','fa-book-quran','اللغة العربية'], english:['indigo','fa-language','اللغة الإنجليزية'],
+  second_language:['pink','fa-globe','اللغة الأجنبية الثانية'], physics:['yellow','fa-atom','الفيزياء'], chemistry:['red','fa-flask','الكيمياء'],
+  biology:['green','fa-dna','الأحياء'], math:['orange','fa-square-root-variable','الرياضيات'], history:['amber','fa-landmark','التاريخ'],
+  geography:['teal','fa-earth-africa','الجغرافيا'], statistics:['cyan','fa-chart-pie','الإحصاء'], religion:['emerald','fa-mosque','التربية الدينية'], national:['slate','fa-flag','التربية الوطنية']
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^(https?:|mailto:)/i.test(u) ? u : '#';
+function card(d) {
+  const [c, icon, label] = STYLE[d.subject] || ['gray','fa-book', d.subject || ''];
+  const ph = 'https://placehold.co/1080x1080/f8fafc/1A3C34?text=' + encodeURIComponent(d.title || '');
+  return `<div data-subject="${esc(d.subject)}" class="channel-card bg-white rounded-[32px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+    <div class="platform-image-wrapper bg-${c}-50/30"><img src="${esc(d.image)}" onerror="this.onerror=null;this.src='${ph}'" alt="${esc(d.title)}"></div>
+    <div class="p-8 flex-grow flex flex-col text-right">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-bold text-${c}-600 bg-${c}-50 px-3 py-1 rounded-full"><i class="fas ${icon} ml-1"></i> ${esc(label)}</span>
+        ${d.recommended ? '<span class="text-[10px] font-bold text-gray-500"><i class="fas fa-star text-yellow-400"></i> موصى به</span>' : ''}
+      </div>
+      <h3 class="font-bold text-xl text-[#1A3C34] mb-3">${esc(d.title)}</h3>
+      <p class="text-sm text-gray-500 mb-8 leading-relaxed">${esc(d.description)}</p>
+      <a href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener" class="mt-auto w-full bg-[#FF0000] text-white py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#CC0000] transition shadow-lg shadow-red-900/20">الذهاب للقناة <i class="fab fa-youtube text-lg"></i></a>
+    </div></div>`;
+}
+const grid = document.getElementById('channelsGrid');
+const tail = "";
+onSnapshot(query(collection(db, 'siteContent'), where('page', '==', PAGE)), snap => {
+  if (snap.empty) return; // لو مفيش بيانات لسه، يفضل المحتوى الثابت القديم ظاهر
+  const rows = snap.docs.map(d => d.data()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  grid.innerHTML = rows.map(card).join('') + tail;
+  const active = document.querySelector('.filter-btn.active');
+  if (active) active.click();
+}, err => console.error('Firestore:', err));
+</script>
 </body>
 </html>
 
