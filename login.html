@@ -275,7 +275,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
@@ -290,6 +290,26 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        // مزامنة ملف الطالب: لو الحساب قديم ومالوش ملف في Firestore بنعمله تلقائيًا (ليظهر في لوحة التحكم)
+        const __PF_APP = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        async function ensureProfile(db, user) {
+            try {
+                if (sessionStorage.getItem('pf_' + user.uid)) return;
+                const ref = doc(db, 'artifacts', __PF_APP, 'users', user.uid, 'profile', 'info');
+                const s = await getDoc(ref);
+                if (!s.exists()) {
+                    await setDoc(ref, {
+                        fullName: user.displayName || localStorage.getItem('student_name') || (user.email || '').split('@')[0],
+                        track: localStorage.getItem('student_track') || 'علمي علوم',
+                        email: user.email || '', uid: user.uid, isPremium: false, joinedAt: new Date()
+                    });
+                } else if (!s.data().email) {
+                    await updateDoc(ref, { email: user.email || '', uid: user.uid });
+                }
+                sessionStorage.setItem('pf_' + user.uid, '1');
+            } catch (e) { console.warn('profile sync', e); }
+        }
 
         const showError = (msg) => {
             const errDiv = document.getElementById('authError');
@@ -321,7 +341,7 @@
         // دالة المراقبة: ستقوم بتوجيه الطالب تلقائياً إذا كان مسجلاً بالفعل
         onAuthStateChanged(auth, (user) => {
             if (user && !user.isAnonymous) {
-                window.location.href = 'dashboard';
+                ensureProfile(db, user).finally(() => { window.location.href = 'dashboard'; });
             }
         });
 
@@ -347,7 +367,8 @@
                     localStorage.setItem('student_name', userCredential.user.displayName);
                 }
 
-                // الانتقال التلقائي الصريح والمباشر!
+                // مزامنة الملف الشخصي ثم الانتقال
+                await Promise.race([ensureProfile(db, userCredential.user), new Promise(r => setTimeout(r, 2500))]);
                 window.location.href = 'dashboard';
                 
             } catch (error) {

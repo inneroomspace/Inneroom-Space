@@ -225,6 +225,11 @@
                                     <label class="block text-sm font-bold mb-2">اختر الطالب <span id="tcCount" class="text-xs text-gray-400 font-semibold"></span></label>
                                     <select id="tcStudent" size="5" class="input-field w-full px-3 py-2 rounded-xl border border-gray-200 outline-none"></select>
                                 </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1 text-gray-500">مش لاقي الطالب؟ الصق الـ UID بتاعه</label>
+                                    <p class="text-[11px] text-gray-400 font-semibold mb-2">من Firebase ← Authentication ← عمود "User UID"</p>
+                                    <input type="text" id="tcManualUid" dir="ltr" placeholder="مثال: 8fK3a..." class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-left">
+                                </div>
                                 <div class="grid grid-cols-2 gap-4">
                                     <div><label class="block text-sm font-bold mb-2">من تاريخ</label><input type="date" id="tcStart" required class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
                                     <div><label class="block text-sm font-bold mb-2">إلى تاريخ</label><input type="date" id="tcEnd" required class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
@@ -575,11 +580,13 @@
                         if (d.id !== 'info') return;
                         const uid = d.ref.parent.parent?.id;
                         const x = d.data();
-                        if (uid) app.students.push({ uid, name: x.fullName || 'بدون اسم', track: x.track || '', email: x.email || '' });
+                        if (uid) { const SG = { general: 'ثانوية عامة', bac: 'بكالوريا', university: 'كليات' };
+                        const lbl = [SG[x.stage] || '', x.grade ? 'ص' + x.grade : '', x.field || x.track || ''].filter(Boolean).join(' ');
+                        app.students.push({ uid, name: x.fullName || 'بدون اسم', track: lbl, email: x.email || '' }); }
                     });
                     app.students.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
                     app.filterStudents();
-                } catch (err) { showToast("تعذر تحميل الطلاب - تأكد من قواعد Firestore", "error"); }
+                } catch (err) { console.error(err); showToast("تعذر تحميل الطلاب: " + (err.code || err.message), "error"); }
             },
 
             filterStudents: () => {
@@ -587,7 +594,7 @@
                 const sel = document.getElementById('tcStudent');
                 const list = app.students.filter(s => !q || (s.name + ' ' + s.email + ' ' + s.uid).toLowerCase().includes(q));
                 sel.innerHTML = list.map(s => `<option value="${s.uid}">${s.name} — ${s.track}${s.email ? ' — ' + s.email : ' — ' + s.uid.slice(0, 6)}</option>`).join('');
-                document.getElementById('tcCount').innerText = `(${list.length})`;
+                document.getElementById('tcCount').innerText = app.students.length ? `(${list.length})` : '(مفيش طلاب ظاهرين - استخدم الـ UID تحت)';
                 if (list.length === 1) sel.selectedIndex = 0;
             },
 
@@ -612,11 +619,12 @@
 
             handleTimeCode: async (e) => {
                 e.preventDefault();
-                const uid = document.getElementById('tcStudent').value;
+                const manualUid = document.getElementById('tcManualUid').value.trim();
+                const uid = manualUid || document.getElementById('tcStudent').value;
                 const startV = document.getElementById('tcStart').value, endV = document.getElementById('tcEnd').value;
                 if (!uid) return showToast("اختار الطالب الأول", "error");
                 if (!startV || !endV || endV < startV) return showToast("تأكد من تواريخ البداية والنهاية", "error");
-                const stu = app.students.find(s => s.uid === uid);
+                const stu = app.students.find(s => s.uid === uid) || { name: manualUid ? 'طالب (UID يدوي)' : '', email: '' };
                 const btn = document.getElementById('tcSubmit'); btn.disabled = true;
                 try {
                     const code = app.genCode();

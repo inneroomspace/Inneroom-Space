@@ -173,11 +173,72 @@
                 </div>
 
                 <div class="input-group">
+                    <label class="block text-sm font-bold text-slate-700 mb-3 ml-1">مرحلتك الدراسية</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regStage" value="general" required class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-book-open mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الثانوية العامة</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regStage" value="bac" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-award mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">البكالوريا المصرية</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regStage" value="university" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-building-columns mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الكليات</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-semibold mt-2 mr-1"><i class="fas fa-lock ml-1"></i>المرحلتان الابتدائية والإعدادية قريبًا</p>
+                </div>
+
+                <div class="input-group hidden" id="regGradeGroup">
+                    <label class="block text-sm font-bold text-slate-700 mb-3 ml-1">الصف الدراسي</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regGrade" value="1" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-1 mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الأول</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regGrade" value="2" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-2 mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الثاني</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regGrade" value="3" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-3 mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الثالث</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group hidden" id="regTrackGroup">
                     <label class="block text-sm font-bold text-slate-700 mb-3 ml-1">الشعبة الدراسية</label>
                     <div class="grid grid-cols-3 gap-3">
                         <!-- علمي علوم -->
                         <label class="cursor-pointer relative">
-                            <input type="radio" name="regTrack" value="علمي علوم" required class="peer sr-only">
+                            <input type="radio" name="regTrack" value="علمي علوم" class="peer sr-only">
                             <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100">
                                 <i class="fas fa-dna mb-2 text-xl"></i>
                                 <span class="text-[11px] sm:text-xs">علمي علوم</span>
@@ -206,6 +267,44 @@
                                 <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]">
                                     <i class="fas fa-check-circle text-xs"></i>
                                 </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group hidden" id="regFieldGroup">
+                    <label class="block text-sm font-bold text-slate-700 mb-3 ml-1" id="regFieldLabel">المسار الدراسي</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regField" value="الطب وعلوم الحياة" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-heart-pulse mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الطب وعلوم الحياة</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regField" value="الهندسة وعلوم الحاسب" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-microchip mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الهندسة وعلوم الحاسب</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regField" value="الأعمال" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-chart-line mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الأعمال</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regField" value="الآداب والفنون" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-palette mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">الآداب والفنون</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
                             </div>
                         </label>
                     </div>
@@ -272,6 +371,25 @@
 
     </div>
 
+    <script>
+        // إظهار الأسئلة حسب المرحلة المختارة
+        (function () {
+            const val = (n) => document.querySelector('input[name="' + n + '"]:checked')?.value || '';
+            const setReq = (name, on) => { const r = document.querySelector('input[name="' + name + '"]'); if (r) r.required = on; };
+            const toggle = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
+            window.updateRegForm = () => {
+                const stage = val('regStage'), grade = val('regGrade');
+                const needGrade = stage === 'general' || stage === 'bac';
+                const gTrack = stage === 'general' && grade === '3';
+                const needField = (stage === 'bac' && grade === '3') || stage === 'university';
+                toggle('regGradeGroup', needGrade); setReq('regGrade', needGrade);
+                toggle('regTrackGroup', gTrack); setReq('regTrack', gTrack);
+                toggle('regFieldGroup', needField); setReq('regField', needField);
+                document.getElementById('regFieldLabel').innerText = stage === 'university' ? 'مجال الكلية' : 'المسار الدراسي';
+            };
+            document.addEventListener('change', (e) => { if (/^reg(Stage|Grade)$/.test(e.target.name)) updateRegForm(); });
+        })();
+    </script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -368,7 +486,9 @@
             const name = document.getElementById('regName').value;
             const password = document.getElementById('regPassword').value;
             const confirmPassword = document.getElementById('regConfirmPassword').value;
-            const track = document.querySelector('input[name="regTrack"]:checked')?.value || "علمي علوم";
+            const pick = (n) => document.querySelector('input[name="' + n + '"]:checked')?.value || '';
+            const stage = pick('regStage'), grade = pick('regGrade'), field = pick('regField');
+            const track = pick('regTrack');   // الشعبة (للثانوية العامة - الصف الثالث فقط)
             
             if (password !== confirmPassword) {
                 showError("كلمتا المرور غير متطابقتين، يرجى التأكد منهما.");
@@ -382,7 +502,9 @@
                 
                 // تخزين البيانات فوراً في المتصفح 
                 localStorage.setItem('student_name', name);
-                localStorage.setItem('student_track', track);
+                localStorage.setItem('student_track', track || 'علمي علوم');
+                localStorage.setItem('student_stage', stage);
+                localStorage.setItem('student_grade', grade);
 
                 // إنشاء الحساب (الخطوة الوحيدة التي ننتظرها)
                 const userCredential = await createUserWithEmailAndPassword(auth, document.getElementById('regEmail').value, document.getElementById('regPassword').value);
@@ -400,6 +522,9 @@
                     email: user.email,
                     uid: user.uid,
                     track: track,
+                    stage: stage,
+                    grade: grade,
+                    field: field,
                     isPremium: false,
                     joinedAt: new Date()
                 }).catch(e => console.log(e));
