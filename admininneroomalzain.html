@@ -677,9 +677,7 @@
                     app.tcMsg('تم إنشاء الكود وربطه بحساب الطالب ✅', true);
                 } catch (err) {
                     console.error(err);
-                    app.tcMsg(err.code === 'permission-denied'
-                        ? 'مرفوض (permission-denied): تأكد إن قواعد Firestore الجديدة منشورة وإنك داخل بإيميل الأدمن.'
-                        : 'حصل خطأ: ' + (err.code || err.message));
+                    app.tcMsg('فشل الحفظ: ' + (err.code || '') + ' | الإيميل الحالي: ' + (auth.currentUser?.email || 'غير مسجل') + ' | المسار: artifacts/' + APP_ID + '/timeCodes | ' + (err.message || ''));
                 } finally {
                     btn.disabled = false; btn.querySelector('span').innerText = 'إنشاء الكود وتفعيله';
                 }
