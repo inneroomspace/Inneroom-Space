@@ -57,6 +57,8 @@
         <select id="fSubject" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="general">عام / شامل</option><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="second_language">اللغة الأجنبية الثانية</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="religion">التربية الدينية</option><option value="national">التربية الوطنية</option></select></div>
       <div id="courseFields" class="hidden space-y-3">
         <div><label class="block text-sm font-bold mb-1">اسم المدرس</label><input id="fTeacher" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+        <div><label class="block text-sm font-bold mb-1">الصف الدراسي</label>
+          <select id="fGrade" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="any">لكل الصفوف</option><option value="primary">الابتدائي</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option><option value="sec1">أولى ثانوي</option><option value="sec2">تانية ثانوي</option><option value="sec3">تالتة ثانوي</option></select></div>
         <div><label class="block text-sm font-bold mb-1">طريقة الدخول للكورس</label>
           <select id="fAccess" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="code">بكود اشتراك 🔒</option><option value="free">مجاني للجميع 🎁</option></select></div>
         <div><label class="block text-sm font-bold mb-1">السعر / الاشتراك (يظهر على الصورة)</label><input id="fPrice" placeholder="مثال: 200 جنيه / شهر" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
@@ -169,7 +171,7 @@ $('fImgUrl').addEventListener('input', e => {
 });
 
 function reset() {
-  editingId = null; imageData = ''; $('itemForm').reset(); $('fAccess').value = 'code'; $('fOrder').value = (Object.keys(items).length || 0) + 1;
+  editingId = null; imageData = ''; $('itemForm').reset(); $('fAccess').value = 'code'; $('fGrade').value = 'any'; $('fOrder').value = (Object.keys(items).length || 0) + 1;
   $('preview').classList.add('hidden'); $('cancelBtn').classList.add('hidden');
   $('formTitle').textContent = 'إضافة عنصر جديد'; $('saveBtn').textContent = 'نشر';
 }
@@ -179,7 +181,7 @@ $('cancelBtn').onclick = reset;
 $('itemForm').addEventListener('submit', async e => {
   e.preventDefault(); $('saveBtn').disabled = true;
   const data = {
-    page, access: page === 'courses' ? $('fAccess').value : 'free', teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
+    page, access: page === 'courses' ? $('fAccess').value : 'free', grade: page === 'courses' ? $('fGrade').value : 'any', teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
     image: imageData || $('fImgUrl').value.trim() || (editingId ? items[editingId].image || '' : ''),
     order: Number($('fOrder').value) || 0
   };
@@ -221,11 +223,11 @@ function load() {
           <button class="edit flex-1 py-2 rounded-lg bg-blue-50 text-blue-600 font-bold text-sm">تعديل</button>
           <button class="del flex-1 py-2 rounded-lg bg-red-50 text-red-500 font-bold text-sm">حذف</button>
         </div>`;
-      el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (d.teacher ? d.teacher + ' • ' : '') + (SUBJ[d.subject] || '') + (page === 'courses' ? (d.access === 'free' ? ' • 🎁 مجاني' : ' • 🔒 بكود') : '') + (d.recommended ? ' ⭐' : '');
+      el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (d.teacher ? d.teacher + ' • ' : '') + (SUBJ[d.subject] || '') + (page === 'courses' ? (d.access === 'free' ? ' • 🎁 مجاني' : ' • 🔒 بكود') + ' • ' + ({primary:'الابتدائي',prep1:'1 إعدادي',prep2:'2 إعدادي',prep3:'3 إعدادي',sec1:'1 ثانوي',sec2:'2 ثانوي',sec3:'3 ثانوي'}[d.grade] || 'كل الصفوف') : '') + (d.recommended ? ' ⭐' : '');
       const a = el.querySelector('a'); a.textContent = d.url; a.href = d.url;
       el.querySelector('.edit').onclick = () => {
         editingId = id; imageData = '';
-        $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fAccess').value = d.access === 'free' ? 'free' : 'code'; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
+        $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fAccess').value = d.access === 'free' ? 'free' : 'code'; $('fGrade').value = d.grade || 'any'; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
         $('fImgUrl').value = d.image && !d.image.startsWith('data:') ? d.image : ''; $('fOrder').value = d.order ?? 0;
         $('preview').src = d.image || ''; $('preview').classList.toggle('hidden', !d.image);
         $('formTitle').textContent = 'تعديل العنصر'; $('saveBtn').textContent = 'حفظ التعديل'; $('cancelBtn').classList.remove('hidden');
