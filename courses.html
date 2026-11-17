@@ -203,16 +203,51 @@
             <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
         </div>
     </footer>
+
+<!-- Code / login modals -->
+<div id="codeModal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="modal-content">
+    <div class="w-14 h-14 bg-[#1A3C34]/10 text-[#1A3C34] rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fas fa-key"></i></div>
+    <h3 class="font-extrabold text-lg text-[#1A3C34] mb-1">اشترك في الكورس</h3>
+    <p id="codeCourse" class="text-sm text-gray-500 font-semibold mb-4"></p>
+    <input id="codeInput" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="ادخل كود الاشتراك" class="w-full text-center tracking-widest font-bold px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-[#1A3C34] mb-2">
+    <div id="codeErr" class="hidden text-red-500 text-sm font-bold bg-red-50 p-2 rounded-xl mb-2"></div>
+    <div class="flex gap-2">
+      <button id="codeGo" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold">تفعيل</button>
+      <button onclick="document.getElementById('codeModal').classList.remove('active')" class="px-5 bg-gray-100 rounded-xl font-bold">إلغاء</button>
+    </div>
+  </div>
+</div>
+<div id="loginModal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="modal-content">
+    <div class="w-14 h-14 bg-[#1A3C34]/10 text-[#1A3C34] rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fas fa-user-lock"></i></div>
+    <h3 class="font-extrabold text-lg text-[#1A3C34] mb-1">سجّل دخولك الأول</h3>
+    <p class="text-sm text-gray-500 font-semibold mb-4">لازم يكون عندك حساب على المنصة عشان تشترك في الكورس وتفضل مشترك.</p>
+    <div class="flex gap-2">
+      <a href="login" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold">تسجيل الدخول</a>
+      <a href="register" class="flex-1 bg-gray-100 text-[#1A3C34] py-3 rounded-xl font-bold">حساب جديد</a>
+    </div>
+  </div>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getFirestore, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// مشروع حسابات الطلاب (نفس إعداد index) — لازم يكون الـ default app عشان نقرأ نفس جلسة تسجيل الدخول
+const authApp = initializeApp({ apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY", authDomain: "inneroom.firebaseapp.com", projectId: "inneroom",
+  storageBucket: "inneroom.firebasestorage.app", messagingSenderId: "326108755915", appId: "1:326108755915:web:5d42c213643b36fc18284e" });
+const auth = getAuth(authApp);
+// مشروع الكورسات والاشتراكات
 const db = getFirestore(initializeApp({ apiKey: "AIzaSyC8HmM3eU6R8RobNqr3ossLNhYL2M4kk7M", authDomain: "inneroom-7d0cf.firebaseapp.com", projectId: "inneroom-7d0cf",
-  storageBucket: "inneroom-7d0cf.firebasestorage.app", messagingSenderId: "701895837377", appId: "1:701895837377:web:52fe673b1daddcaab57640" }));
+  storageBucket: "inneroom-7d0cf.firebasestorage.app", messagingSenderId: "701895837377", appId: "1:701895837377:web:52fe673b1daddcaab57640" }, 'courses'));
+
 const SUBJ = { general:'عام', arabic:'اللغة العربية', english:'اللغة الإنجليزية', second_language:'لغة أجنبية ثانية', physics:'الفيزياء', chemistry:'الكيمياء', biology:'الأحياء', math:'الرياضيات', history:'التاريخ', geography:'الجغرافيا', statistics:'الإحصاء', religion:'التربية الدينية', national:'التربية الوطنية' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe = u => /^https?:/i.test(u) ? u : '#';
-let rows = [], cur = 'all';
+let rows = [], cur = 'all', user = null, enrolled = new Set(), unsubEnr = null, pending = null, busy = false;
 const $ = id => document.getElementById(id);
+
 function chips() {
   const subs = [...new Set(rows.map(r => r.subject).filter(Boolean))];
   $('chips').innerHTML = subs.length < 2 ? '' : [['all','الكل'], ...subs.map(s => [s, SUBJ[s] || s])].map(([k, v]) =>
@@ -225,17 +260,65 @@ function draw() {
   $('empty').classList.toggle('hidden', rows.length > 0);
   $('grid').innerHTML = list.map(d => {
     const ph = 'https://placehold.co/800x500/e6efec/1A3C34?text=' + encodeURIComponent(d.title || '');
-    return `<a href="${esc(safe(d.url))}" target="_blank" rel="noopener" class="group bg-white rounded-[28px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
-      <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden"><img src="${esc(d.image)}" onerror="this.onerror=null;this.src='${ph}'" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-        ${d.price ? `<span class="absolute top-3 left-3 bg-[#1A3C34] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">${esc(d.price)}</span>` : ''}</div>
+    const free = d.access === 'free', on = free || enrolled.has(d.id);
+    return `<div data-id="${esc(d.id)}" class="course-card cursor-pointer group bg-white rounded-[28px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+      <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden"><img src="${esc(d.image)}" onerror="this.onerror=null;this.src='${ph}'" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${on ? '' : 'brightness-90'}">
+        ${d.price ? `<span class="absolute top-3 left-3 bg-[#1A3C34] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">${esc(d.price)}</span>` : ''}
+        <span class="absolute top-3 right-3 ${on ? 'bg-green-500' : 'bg-black/60'} text-white text-xs font-bold px-3 py-1.5 rounded-full shadow"><i class="fas ${free ? 'fa-gift' : on ? 'fa-circle-check' : 'fa-lock'} ml-1"></i>${free ? 'مجاني' : on ? 'مشترك' : 'مقفول'}</span></div>
       <div class="p-5 flex flex-col gap-1 text-right flex-grow">
         <span class="text-[11px] font-bold text-green-700">${esc(SUBJ[d.subject] || '')}</span>
         <h3 class="font-extrabold text-lg text-[#1A3C34] leading-snug">${esc(d.title)}</h3>
         <p class="text-sm text-gray-500 font-semibold"><i class="fas fa-user-tie ml-1 text-[#4ADE80]"></i>${esc(d.teacher || '')}</p>
-      </div></a>`;
+        <div class="mt-3 ${on ? 'bg-[#1A3C34] text-white' : 'bg-[#1A3C34]/10 text-[#1A3C34]'} text-center py-2.5 rounded-xl font-bold text-sm"><i class="fas ${on ? 'fa-play' : 'fa-key'} ml-1"></i>${on ? 'ادخل الكورس' : 'اشترك بالكود'}</div>
+      </div></div>`;
   }).join('');
+  $('grid').querySelectorAll('.course-card').forEach(c => c.onclick = () => openCourse(c.dataset.id));
 }
+
+function openCourse(id) {
+  const c = rows.find(r => r.id === id); if (!c) return;
+  if (c.access === 'free' || (user && enrolled.has(id))) { window.open(safe(c.url), '_blank', 'noopener'); return; }
+  if (!user) { $('loginModal').classList.add('active'); return; }
+  pending = c; $('codeCourse').textContent = c.title || ''; $('codeInput').value = ''; $('codeErr').classList.add('hidden');
+  $('codeModal').classList.add('active'); setTimeout(() => $('codeInput').focus(), 50);
+}
+const showErr = m => { $('codeErr').textContent = m; $('codeErr').classList.remove('hidden'); };
+
+async function redeem() {
+  if (busy || !pending || !user) return;
+  const code = $('codeInput').value.replace(/\s+/g, '').toUpperCase();
+  if (!code) return showErr('اكتب الكود الأول.');
+  if (/[\/]/.test(code)) return showErr('الكود غير صحيح.');
+  busy = true; $('codeGo').disabled = true; $('codeErr').classList.add('hidden');
+  try {
+    const codeRef = doc(db, 'codes', code), snap = await getDoc(codeRef);
+    if (!snap.exists()) throw new Error('الكود غير صحيح.');
+    const c = snap.data();
+    if (c.courseId !== pending.id) throw new Error('الكود ده مش خاص بالكورس ده.');
+    if (c.used) throw new Error('الكود ده اتستخدم قبل كده.');
+    const batch = writeBatch(db);
+    batch.update(codeRef, { used: true, usedBy: user.uid, usedAt: serverTimestamp() });
+    batch.set(doc(db, 'enrollments', user.uid + '_' + pending.id), { uid: user.uid, courseId: pending.id, code, createdAt: serverTimestamp() });
+    await batch.commit();
+    $('codeModal').classList.remove('active');
+    const c2 = pending; pending = null; window.open(safe(c2.url), '_blank', 'noopener');
+  } catch (e) {
+    showErr(e.message && !/permission|insufficient/i.test(e.message) ? e.message : 'تعذر تفعيل الكود، جرّب تاني أو كلّم الدعم.');
+  }
+  busy = false; $('codeGo').disabled = false;
+}
+$('codeGo').onclick = redeem;
+$('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') redeem(); });
+
+onAuthStateChanged(auth, u => {
+  user = u && !u.isAnonymous ? u : null;
+  if (unsubEnr) { unsubEnr(); unsubEnr = null; }
+  enrolled = new Set(); draw();
+  if (user) unsubEnr = onSnapshot(query(collection(db, 'enrollments'), where('uid', '==', user.uid)),
+    snap => { enrolled = new Set(snap.docs.map(d => d.data().courseId)); draw(); }, err => console.error(err));
+});
+
 onSnapshot(query(collection(db, 'siteContent'), where('page', '==', 'courses')), snap => {
-  rows = snap.docs.map(d => d.data()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)); draw();
+  rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)); draw();
 }, err => { console.error(err); $('empty').classList.remove('hidden'); });
 </script></body></html>

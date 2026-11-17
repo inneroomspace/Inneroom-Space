@@ -57,6 +57,8 @@
         <select id="fSubject" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="general">عام / شامل</option><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="second_language">اللغة الأجنبية الثانية</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="religion">التربية الدينية</option><option value="national">التربية الوطنية</option></select></div>
       <div id="courseFields" class="hidden space-y-3">
         <div><label class="block text-sm font-bold mb-1">اسم المدرس</label><input id="fTeacher" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+        <div><label class="block text-sm font-bold mb-1">طريقة الدخول للكورس</label>
+          <select id="fAccess" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="code">بكود اشتراك 🔒</option><option value="free">مجاني للجميع 🎁</option></select></div>
         <div><label class="block text-sm font-bold mb-1">السعر / الاشتراك (يظهر على الصورة)</label><input id="fPrice" placeholder="مثال: 200 جنيه / شهر" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
       </div>
       <label class="flex items-center gap-2 text-sm font-bold"><input id="fRec" type="checkbox"> موصى به ⭐</label>
@@ -85,6 +87,20 @@
   </section>
 </div>
 
+<section id="codesSection" class="hidden mt-6 bg-white rounded-3xl shadow-sm border p-5">
+  <h3 class="font-bold text-lg mb-4"><i class="fas fa-key ml-2"></i>أكواد الاشتراك</h3>
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4">
+    <select id="cCourse" class="input-field md:col-span-6 px-4 py-3 rounded-xl border outline-none"></select>
+    <input id="cCount" type="number" min="1" max="50" value="10" class="input-field md:col-span-2 px-4 py-3 rounded-xl border outline-none" placeholder="العدد">
+    <button id="cGen" class="md:col-span-4 bg-[#1A3C34] text-white py-3 rounded-xl font-bold">توليد أكواد</button>
+  </div>
+  <div class="flex gap-2 mb-3 text-sm font-bold">
+    <button id="cCopyFree" class="px-4 py-2 rounded-xl bg-blue-50 text-blue-600">نسخ الأكواد غير المستخدمة للكورس المختار</button>
+    <span class="text-gray-400 self-center">إجمالي: <span id="cTotal">0</span></span>
+  </div>
+  <div id="cList" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+</section>
+
 <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden px-5 py-3 rounded-xl text-white font-bold shadow-xl z-[100]"></div>
 
 <script type="module">
@@ -108,7 +124,7 @@ const ADMIN_EMAIL = 'al-zain@admin.site'; // غيّره لإيميل الأدم�
 const $ = id => document.getElementById(id);
 const toast = (m, err) => { const t = $('toast'); t.textContent = m; t.className = `fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl text-white font-bold shadow-xl z-[100] ${err ? 'bg-red-500' : 'bg-[#1A3C34]'}`; setTimeout(() => t.classList.add('hidden'), 3000); };
 
-let page = 'youtube', editingId = null, items = {}, unsub = null, imageData = '';
+let page = 'youtube', editingId = null, items = {}, unsub = null, unsubCodes = null, imageData = '';
 
 // Auth
 onAuthStateChanged(auth, u => {
@@ -153,7 +169,7 @@ $('fImgUrl').addEventListener('input', e => {
 });
 
 function reset() {
-  editingId = null; imageData = ''; $('itemForm').reset(); $('fOrder').value = (Object.keys(items).length || 0) + 1;
+  editingId = null; imageData = ''; $('itemForm').reset(); $('fAccess').value = 'code'; $('fOrder').value = (Object.keys(items).length || 0) + 1;
   $('preview').classList.add('hidden'); $('cancelBtn').classList.add('hidden');
   $('formTitle').textContent = 'إضافة عنصر جديد'; $('saveBtn').textContent = 'نشر';
 }
@@ -163,7 +179,7 @@ $('cancelBtn').onclick = reset;
 $('itemForm').addEventListener('submit', async e => {
   e.preventDefault(); $('saveBtn').disabled = true;
   const data = {
-    page, teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
+    page, access: page === 'courses' ? $('fAccess').value : 'free', teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
     image: imageData || $('fImgUrl').value.trim() || (editingId ? items[editingId].image || '' : ''),
     order: Number($('fOrder').value) || 0
   };
@@ -178,6 +194,9 @@ $('itemForm').addEventListener('submit', async e => {
 // List
 function load() {
   if (unsub) unsub();
+  if (unsubCodes) { unsubCodes(); unsubCodes = null; }
+  $('codesSection').classList.toggle('hidden', page !== 'courses');
+  if (page === 'courses') loadCodes();
   $('contentGrid').classList.toggle('hidden', page === 'teachers'); $('courseFields').classList.toggle('hidden', page !== 'courses');
   $('teachersSection').classList.toggle('hidden', page !== 'teachers');
   if (page === 'teachers') return loadTeachers();
@@ -185,7 +204,7 @@ function load() {
     items = {}; const rows = [];
     snap.forEach(d => { items[d.id] = d.data(); rows.push([d.id, d.data()]); });
     rows.sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0));
-    $('count').textContent = rows.length;
+    $('count').textContent = rows.length; fillCourseSelect();
     if (!editingId) $('fOrder').value = rows.length + 1;
     $('list').innerHTML = rows.length ? '' : '<p class="text-gray-400 font-bold col-span-full text-center py-10">لا يوجد محتوى بعد.</p>';
     rows.forEach(([id, d]) => {
@@ -202,11 +221,11 @@ function load() {
           <button class="edit flex-1 py-2 rounded-lg bg-blue-50 text-blue-600 font-bold text-sm">تعديل</button>
           <button class="del flex-1 py-2 rounded-lg bg-red-50 text-red-500 font-bold text-sm">حذف</button>
         </div>`;
-      el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (d.teacher ? d.teacher + ' • ' : '') + (SUBJ[d.subject] || '') + (d.recommended ? ' ⭐' : '');
+      el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (d.teacher ? d.teacher + ' • ' : '') + (SUBJ[d.subject] || '') + (page === 'courses' ? (d.access === 'free' ? ' • 🎁 مجاني' : ' • 🔒 بكود') : '') + (d.recommended ? ' ⭐' : '');
       const a = el.querySelector('a'); a.textContent = d.url; a.href = d.url;
       el.querySelector('.edit').onclick = () => {
         editingId = id; imageData = '';
-        $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
+        $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fAccess').value = d.access === 'free' ? 'free' : 'code'; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
         $('fImgUrl').value = d.image && !d.image.startsWith('data:') ? d.image : ''; $('fOrder').value = d.order ?? 0;
         $('preview').src = d.image || ''; $('preview').classList.toggle('hidden', !d.image);
         $('formTitle').textContent = 'تعديل العنصر'; $('saveBtn').textContent = 'حفظ التعديل'; $('cancelBtn').classList.remove('hidden');
@@ -219,6 +238,54 @@ function load() {
       $('list').appendChild(el);
     });
   }, err => toast('خطأ في القراءة: ' + err.message, true));
+}
+
+// ===== أكواد الاشتراك =====
+let codesCache = [];
+function fillCourseSelect() {
+  const sel = $('cCourse'); if (!sel) return; const keep = sel.value;
+  sel.innerHTML = Object.entries(items).filter(([, d]) => d.access !== 'free').map(([id, d]) => `<option value="${id}"></option>`).join('');
+  [...sel.options].forEach(o => { const d = items[o.value]; o.textContent = d.title + (d.teacher ? ' — ' + d.teacher : ''); });
+  if (keep && items[keep]) sel.value = keep;
+}
+function genCode() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint32Array(10));
+  return [...r].map(n => A[n % A.length]).join('');
+}
+$('cGen').onclick = async () => {
+  const cid = $('cCourse').value, n = Math.min(50, Math.max(1, Number($('cCount').value) || 1));
+  if (!cid) return toast('اختار كورس الأول', true);
+  $('cGen').disabled = true;
+  try {
+    const b = writeBatch(db);
+    for (let i = 0; i < n; i++) b.set(doc(db, 'codes', genCode()), { courseId: cid, courseTitle: items[cid].title, used: false, createdAt: serverTimestamp() });
+    await b.commit(); toast('تم توليد ' + n + ' كود ✅');
+  } catch (err) { toast(err.message, true); }
+  $('cGen').disabled = false;
+};
+$('cCopyFree').onclick = async () => {
+  const cid = $('cCourse').value, free = codesCache.filter(c => c.courseId === cid && !c.used).map(c => c.id);
+  if (!free.length) return toast('مفيش أكواد غير مستخدمة للكورس ده', true);
+  try { await navigator.clipboard.writeText(free.join('\n')); toast('تم نسخ ' + free.length + ' كود'); } catch { toast('تعذر النسخ', true); }
+};
+function loadCodes() {
+  unsubCodes = onSnapshot(collection(db, 'codes'), snap => {
+    codesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((x, y) => (y.createdAt?.seconds || 0) - (x.createdAt?.seconds || 0));
+    $('cTotal').textContent = codesCache.length;
+    $('cList').innerHTML = codesCache.length ? '' : '<p class="text-gray-400 font-bold col-span-full text-center py-6">لا توجد أكواد بعد.</p>';
+    codesCache.forEach(c => {
+      const el = document.createElement('div');
+      el.className = 'border rounded-xl p-3 flex items-center gap-2 ' + (c.used ? 'bg-gray-50 opacity-70' : 'bg-green-50/40');
+      el.innerHTML = `<div class="flex-1 min-w-0"><div class="font-extrabold tracking-widest cd" dir="ltr" style="text-align:right"></div><div class="text-xs text-gray-500 ct truncate"></div></div>
+        <span class="text-xs font-bold px-2 py-1 rounded-full ${c.used ? 'bg-red-50 text-red-600' : 'bg-green-100 text-green-700'}">${c.used ? 'مستخدم' : 'متاح'}</span>
+        <button class="cp px-2 text-blue-600"><i class="fas fa-copy"></i></button><button class="dl px-2 text-red-500"><i class="fas fa-trash"></i></button>`;
+      el.querySelector('.cd').textContent = c.id; el.querySelector('.ct').textContent = c.courseTitle || '';
+      el.querySelector('.cp').onclick = () => navigator.clipboard.writeText(c.id).then(() => toast('تم النسخ'));
+      el.querySelector('.dl').onclick = async () => { if (confirm('حذف الكود؟ (اشتراك الطالب اللي فعّله مش هيتأثر)')) deleteDoc(doc(db, 'codes', c.id)).catch(e => toast(e.message, true)); };
+      $('cList').appendChild(el);
+    });
+  }, err => toast('خطأ في قراءة الأكواد: ' + err.message, true));
 }
 
 const ST = { new: ['جديد','bg-blue-50 text-blue-600'], accepted: ['مقبول','bg-green-50 text-green-700'], rejected: ['مرفوض','bg-red-50 text-red-600'] };
