@@ -397,6 +397,8 @@
                 updateProfile(user, { displayName: name }).catch(e => console.log(e));
                 setDoc(doc(db, 'artifacts', appIdString, 'users', user.uid, 'profile', 'info'), {
                     fullName: name,
+                    email: user.email,
+                    uid: user.uid,
                     track: track,
                     isPremium: false,
                     joinedAt: new Date()

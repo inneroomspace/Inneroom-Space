@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | إدارة المنصة الشاملة</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #F8FAFB; color: #1A3C34; }
+        .sidebar-active { background-color: rgba(255, 255, 255, 0.1); border-right: 4px solid #4ADE80; }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(26, 60, 52, 0.05); }
+        .input-field { background-color: #F9FAFB; }
+        .input-field:focus { border-color: #1A3C34; background-color: #FFFFFF; box-shadow: 0 0 0 4px rgba(26, 60, 52, 0.1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #1A3C34; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div id="authOverlay" class="fixed inset-0 bg-[#F3F5F4] z-[100] overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-4 md:p-8">
+            <div class="w-full max-w-5xl bg-white rounded-3xl md:rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col-reverse md:flex-row md:min-h-[600px] animate-fade-in">
+                <div class="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-center text-right">
+                    <div class="mb-6 md:mb-8 border-b border-gray-100 pb-4 md:pb-6">
+                        <h2 class="text-2xl md:text-3xl font-bold text-[#1A3C34] mb-2">تسجيل دخول الإدارة</h2>
+                        <p class="text-gray-500 text-sm font-semibold">هذه اللوحة مخصصة لمالك المنصة فقط.</p>
+                    </div>
+                    <form id="adminLoginForm" class="space-y-4 md:space-y-5">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">البريد الإلكتروني</label>
+                            <div class="relative">
+                                <i class="fas fa-envelope absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                <input type="email" id="adminEmail" required class="input-field pr-12 w-full px-4 py-3 rounded-xl border border-gray-200 outline-none transition" placeholder="admin@inneroom.com" dir="ltr">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">كلمة المرور</label>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                <input type="password" id="adminPassword" required class="input-field pr-12 w-full px-4 py-3 rounded-xl border border-gray-200 outline-none transition" placeholder="••••••••" dir="ltr">
+                            </div>
+                        </div>
+                        <button type="submit" id="loginBtn" class="w-full bg-[#1A3C34] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#142E28] transition-all shadow-lg hover:shadow-xl mt-4 flex items-center justify-center gap-2">
+                            <span>دخول آمن</span> <i class="fas fa-shield-alt"></i>
+                        </button>
+                    </form>
+                    <div id="loginError" class="mt-4 text-red-500 text-sm font-bold hidden text-center bg-red-50 py-3 rounded-xl">البيانات غير صحيحة.</div>
+                </div>
+                <div class="flex w-full md:w-1/2 bg-gradient-to-br from-[#1A3C34] to-[#2C5F52] p-8 md:p-12 text-white flex-col justify-between relative overflow-hidden text-right">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                    <div class="relative z-10 mb-4 md:mb-0">
+                        <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 mb-4 shadow-xl">
+                            <i class="fas fa-crown text-2xl"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-4xl font-extrabold mb-3 leading-tight">مركز تحكم<br><span class="text-[#4ADE80]">منصة الثانوية</span></h2>
+                        <p class="text-white/80 text-sm font-semibold leading-relaxed max-w-sm">إدارة المحتوى، المنصات، التفاعل، وأدوات الطلاب بسهولة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardUI" class="hidden flex min-h-screen relative">
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm transition-opacity"></div>
+
+        <aside id="adminSidebar" class="w-72 bg-[#1A3C34] text-white flex-shrink-0 flex flex-col fixed inset-y-0 right-0 transform translate-x-full lg:translate-x-0 lg:relative z-50 transition-transform duration-300 ease-in-out h-screen shadow-2xl lg:shadow-none">
+            <div class="p-6 md:p-8 border-b border-white/10 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-[#1A3C34]"><i class="fas fa-crown text-xl"></i></div>
+                    <div>
+                        <h1 id="adminNameDisplay" class="font-bold leading-tight truncate">لوحة التحكم</h1>
+                        <span class="text-[10px] text-[#4ADE80] font-bold">Owner</span>
+                    </div>
+                </div>
+                <button id="closeSidebarBtn" class="lg:hidden text-white/50 hover:text-white text-2xl transition"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <nav class="flex-grow p-4 space-y-2 mt-2 overflow-y-auto">
+                <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">أقسام المحتوى</div>
+                <a href="#" onclick="app.switchTab('materials', this)" class="nav-btn sidebar-active flex items-center gap-4 px-4 py-3 rounded-xl transition font-bold"><i class="fas fa-book w-5"></i> المذكرات والملفات</a>
+                <a href="#" onclick="app.switchTab('platforms', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-laptop-code w-5"></i> المنصات والقنوات</a>
+                <a href="#" onclick="app.switchTab('tools', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-heart w-5"></i> أدوات وتحفيز</a>
+                <a href="#" onclick="app.switchTab('articles', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-newspaper w-5"></i> إدارة المدونة</a>
+                
+                <div class="my-4 border-b border-white/10"></div>
+                <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">المجتمع والتفاعل</div>
+                <a href="#" onclick="app.switchTab('users', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-bell w-5"></i> إرسال إشعارات</a>
+                <a href="#" onclick="app.switchTab('interactions', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-comments w-5"></i> التفاعل والرسائل</a>
+
+                <div class="my-4 border-b border-white/10"></div>
+                <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">الاشتراكات</div>
+                <a href="#" onclick="app.switchTab('timecodes', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-key w-5"></i> أكواد تنظيم الوقت</a>
+
+                <div class="my-4 border-b border-white/10"></div>
+                <a href="blog.html" target="_blank" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-external-link-alt w-5"></i> معاينة المدونة</a>
+                <a href="track.html" target="_blank" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-external-link-alt w-5"></i> معاينة المذكرات</a>
+            </nav>
+
+            <div class="p-6 border-t border-white/10">
+                <button id="logoutBtn" class="w-full bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white py-3 rounded-xl font-bold transition flex items-center justify-center gap-2"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+            </div>
+        </aside>
+
+        <main class="flex-grow flex flex-col max-h-screen overflow-y-auto w-full overflow-x-hidden relative">
+            <header class="bg-white border-b px-4 md:px-8 py-4 sticky top-0 z-10 flex justify-between items-center shadow-sm">
+                <div class="flex items-center gap-4">
+                    <button id="mobileMenuBtn" class="lg:hidden text-[#1A3C34] text-2xl hover:bg-gray-50 w-10 h-10 rounded-lg flex items-center justify-center transition"><i class="fas fa-bars"></i></button>
+                    <h2 id="pageTitle" class="text-lg md:text-xl font-extrabold text-[#1A3C34]">إدارة المذكرات والملفات</h2>
+                </div>
+            </header>
+
+            <div class="p-4 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 border-r-4 border-r-[#1A3C34]">
+                        <div class="w-12 h-12 bg-green-50 text-[#1A3C34] rounded-xl flex items-center justify-center text-xl"><i id="statsIcon" class="fas fa-database"></i></div>
+                        <div>
+                            <p id="statsLabel" class="text-xs text-gray-400 font-bold">إجمالي العناصر بالقسم</p>
+                            <h3 id="statsTotalCount" class="text-2xl font-bold text-[#111816]">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+                    <section class="xl:col-span-4" id="formSection">
+                        <div class="glass-card p-6 md:p-8 rounded-[2rem] shadow-sm sticky top-24">
+                            <h3 id="formTitle" class="text-xl font-bold mb-6 flex items-center gap-2">
+                                <i class="fas fa-plus-circle text-[#1A3C34]"></i> إضافة محتوى جديد
+                            </h3>
+
+                            <form id="form-materials" class="space-y-4 admin-form block">
+                                <div><label class="block text-sm font-bold mb-2">اسم الملف / المذكرة</label><input type="text" id="mTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">المادة الدراسية</label>
+                                    <select id="mSubject" onchange="app.toggleSubCategory()" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+                                        <option value="arabic">اللغة العربية</option>
+                                        <option value="english">اللغة الإنجليزية</option>
+                                        <option value="second_lang">اللغة الأجنبية الثانية</option>
+                                        <option value="physics">الفيزياء</option>
+                                        <option value="chemistry">الكيمياء</option>
+                                        <option value="biology">الأحياء</option>
+                                        <option value="pure_math">الرياضيات البحتة</option>
+                                        <option value="app_math">الرياضيات التطبيقية</option>
+                                        <option value="history">التاريخ</option>
+                                        <option value="geography">الجغرافيا</option>
+                                        <option value="stat">الإحصاء</option>
+                                        <option value="religion">التربية الدينية</option>
+                                        <option value="national">التربية الوطنية</option>
+                                    </select>
+                                </div>
+                                <div id="subCatDiv" class="hidden">
+                                    <label class="block text-sm font-bold mb-2">اللغة الثانية</label>
+                                    <select id="mSubCategory" class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+                                        <option value="french">الفرنسية</option>
+                                        <option value="german">الألمانية</option>
+                                        <option value="italian">الإيطالية</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">نوع الملف</label>
+                                    <select id="mType" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+                                        <option value="مذكرة">مذكرة / شرح</option>
+                                        <option value="امتحان">امتحان / تدريب</option>
+                                        <option value="كتاب">كتاب خارجي / بنك أسئلة</option>
+                                        <option value="نموذج استرشادي">نموذج استرشادي للوزارة</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">سنة الإصدار</label>
+                                    <select id="mYear" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+                                        <option value="2026">2026</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                    </select>
+                                </div>
+                                <div><label class="block text-sm font-bold mb-2 text-[#1A3C34]">رابط الملف</label><input type="url" id="mLink" required class="input-field w-full px-4 py-3 rounded-xl border border-[#4ADE80] outline-none text-left" dir="ltr"></div>
+                                <div><label class="block text-sm font-bold mb-2 text-gray-500">رابط الإجابات (اختياري)</label><input type="url" id="mAnswerLink" class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
+                                <div class="flex gap-4 pt-4">
+                                    <button type="submit" id="submitMaterialBtn" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2"><span>نشر الملف</span></button>
+                                    <button type="button" onclick="app.cancelEdit()" id="cancelEditBtn" class="hidden flex-1 bg-gray-200 text-gray-700 py-3 rounded-xl font-bold shadow-md hover:bg-gray-300 transition-all">إلغاء</button>
+                                </div>
+                            </form>
+
+                            <form id="form-articles" class="space-y-4 admin-form hidden">
+                                <div><label class="block text-sm font-bold mb-2">عنوان المقال</label><input type="text" id="aTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                <div><label class="block text-sm font-bold mb-2">معرف الرابط (ID بالإنجليزي)</label><input type="text" id="aId" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div><label class="block text-sm font-bold mb-2">اسم الكاتب</label><input type="text" id="aAuthor" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                    <div><label class="block text-sm font-bold mb-2">تاريخ النشر</label><input type="text" id="aDate" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                </div>
+                                <div><label class="block text-sm font-bold mb-2">مقتطف (وصف قصير)</label><textarea id="aExcerpt" required rows="2" class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none resize-none"></textarea></div>
+                                <div><label class="block text-sm font-bold mb-2">المحتوى (يدعم HTML)</label><textarea id="aContent" required rows="6" class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none resize-none"></textarea></div>
+                                <button type="submit" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2"><span>نشر المقال</span></button>
+                            </form>
+
+                            <form id="form-platforms" class="space-y-4 admin-form hidden">
+                                <div><label class="block text-sm font-bold mb-2">اسم المنصة</label><input type="text" id="pTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                <button type="submit" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2">إضافة منصة</button>
+                            </form>
+
+                            <form id="form-tools" class="space-y-4 admin-form hidden">
+                                <div><label class="block text-sm font-bold mb-2">اسم الأداة</label><input type="text" id="tTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                <button type="submit" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2">إضافة الأداة</button>
+                            </form>
+
+                            <form id="form-users" class="space-y-4 admin-form hidden">
+                                <div><label class="block text-sm font-bold mb-2 text-red-500">عنوان الإشعار</label><input type="text" id="nTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-red-200 outline-none"></div>
+                                <div><label class="block text-sm font-bold mb-2 text-red-500">نص الإشعار</label><textarea id="nMessage" required rows="3" class="input-field w-full px-4 py-3 rounded-xl border border-red-200 outline-none"></textarea></div>
+                                <button type="submit" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold shadow-md hover:bg-red-600 transition-all flex justify-center items-center gap-2">إرسال الإشعار للطلاب</button>
+                            </form>
+
+                            <form id="form-timecodes" class="space-y-4 admin-form hidden">
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">ابحث عن الطالب (الاسم / الإيميل)</label>
+                                    <input type="text" id="tcSearch" oninput="app.filterStudents()" placeholder="اكتب جزء من الاسم..." class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-2">اختر الطالب <span id="tcCount" class="text-xs text-gray-400 font-semibold"></span></label>
+                                    <select id="tcStudent" size="5" class="input-field w-full px-3 py-2 rounded-xl border border-gray-200 outline-none"></select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div><label class="block text-sm font-bold mb-2">من تاريخ</label><input type="date" id="tcStart" required class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                    <div><label class="block text-sm font-bold mb-2">إلى تاريخ</label><input type="date" id="tcEnd" required class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="app.setDuration(30)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">شهر</button>
+                                    <button type="button" onclick="app.setDuration(90)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">3 شهور</button>
+                                    <button type="button" onclick="app.setDuration(180)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">6 شهور</button>
+                                    <button type="button" onclick="app.setDuration(365)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">سنة</button>
+                                </div>
+                                <button type="submit" id="tcSubmit" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2"><i class="fas fa-key"></i> <span>إنشاء الكود وتفعيله</span></button>
+                                <div id="tcResult" class="hidden bg-green-50 border border-green-200 rounded-2xl p-4 text-center">
+                                    <p class="text-xs font-bold text-gray-500 mb-1">الكود (ابعته للطالب)</p>
+                                    <p id="tcResultCode" class="text-2xl font-black tracking-widest text-[#1A3C34] mb-3" dir="ltr"></p>
+                                    <button type="button" onclick="app.copyCode(document.getElementById('tcResultCode').innerText)" class="bg-[#1A3C34] text-white px-5 py-2 rounded-xl text-sm font-bold"><i class="fas fa-copy ml-1"></i> نسخ الكود</button>
+                                </div>
+                            </form>
+
+                            <form id="form-interactions" class="space-y-4 admin-form hidden">
+                                <div><label class="block text-sm font-bold mb-2">موضوع النقاش</label><textarea id="dTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></textarea></div>
+                                <button type="submit" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2">نشر موضوع</button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section class="xl:col-span-8 w-full min-w-0" id="tableSection">
+                        <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden h-full flex flex-col min-h-[500px]">
+                            <div class="p-4 md:p-6 border-b flex justify-between items-center bg-gray-50 flex-shrink-0">
+                                <h3 class="font-bold text-base md:text-lg"><i class="fas fa-list-ul text-[#1A3C34] ml-2"></i> البيانات المدرجة بالقسم</h3>
+                            </div>
+                            <div class="overflow-x-auto w-full flex-grow">
+                                <table class="w-full text-right whitespace-nowrap lg:whitespace-normal">
+                                    <thead id="tableHeader" class="text-xs text-gray-400 bg-white border-b"></thead>
+                                    <tbody id="dataTable" class="text-sm"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- رسائل التنبيهات Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-4 rounded-xl shadow-2xl transition-all translate-y-[200%] z-[200] flex items-center gap-4">
+        <i id="toastIcon" class="fas fa-info-circle text-xl"></i><span id="toastMsg" class="font-bold text-sm"></span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, collectionGroup, addDoc, setDoc, getDocs, onSnapshot, doc, deleteDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
+            authDomain: "inneroom.firebaseapp.com",
+            projectId: "inneroom",
+            storageBucket: "inneroom.firebasestorage.app",
+            messagingSenderId: "326108755915",
+            appId: "1:326108755915:web:5d42c213643b36fc18284e"
+        };
+
+        const firebaseApp = initializeApp(firebaseConfig);
+        const auth = getAuth(firebaseApp);
+        const db = getFirestore(firebaseApp);
+        const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const showToast = (msg, type = 'success') => {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            document.getElementById('toastIcon').className = type === 'success' ? "fas fa-check-circle text-green-400 text-xl" : "fas fa-exclamation-circle text-red-400 text-xl";
+            toast.classList.remove('translate-y-[200%]');
+            setTimeout(() => toast.classList.add('translate-y-[200%]'), 3500);
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('authOverlay').classList.add('hidden');
+                document.getElementById('dashboardUI').classList.remove('hidden');
+                app.initDashboard();
+            } else {
+                document.getElementById('authOverlay').classList.remove('hidden');
+                document.getElementById('dashboardUI').classList.add('hidden');
+            }
+        });
+
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            try {
+                await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value, document.getElementById('adminPassword').value);
+            } catch (error) {
+                document.getElementById('loginError').classList.remove('hidden');
+                btn.innerHTML = '<span>دخول آمن</span> <i class="fas fa-shield-alt"></i>';
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('adminSidebar').classList.toggle('translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('hidden');
+        });
+        document.getElementById('sidebarOverlay').addEventListener('click', () => {
+            document.getElementById('adminSidebar').classList.add('translate-x-full');
+            document.getElementById('sidebarOverlay').classList.add('hidden');
+        });
+
+        window.app = {
+            currentTab: 'materials',
+            unsubscribeDB: null,
+            editingId: null,
+            loadedData: {},
+
+            initDashboard: () => {
+                app.switchTab('materials', document.querySelector('.nav-btn'));
+                
+                document.getElementById('form-materials').addEventListener('submit', e => app.handleUpload(e, 'materials'));
+                document.getElementById('form-platforms').addEventListener('submit', e => app.handleUpload(e, 'platforms'));
+                document.getElementById('form-tools').addEventListener('submit', e => app.handleUpload(e, 'tools'));
+                document.getElementById('form-users').addEventListener('submit', e => app.handleUpload(e, 'users'));
+                document.getElementById('form-interactions').addEventListener('submit', e => app.handleUpload(e, 'interactions'));
+                document.getElementById('form-articles').addEventListener('submit', e => app.handleUpload(e, 'articles'));
+                document.getElementById('form-timecodes').addEventListener('submit', e => app.handleTimeCode(e));
+            },
+
+            toggleSubCategory: () => {
+                const subj = document.getElementById('mSubject').value;
+                document.getElementById('subCatDiv').classList.toggle('hidden', subj !== 'second_lang');
+            },
+
+            cancelEdit: () => {
+                app.editingId = null;
+                document.getElementById('form-materials').reset();
+                app.toggleSubCategory();
+                document.querySelector('#submitMaterialBtn span').innerText = "نشر الملف";
+                document.getElementById('cancelEditBtn').classList.add('hidden');
+            },
+
+            switchTab: (tabId, btnElement) => {
+                if(window.innerWidth < 1024) { document.getElementById('adminSidebar').classList.add('translate-x-full'); document.getElementById('sidebarOverlay').classList.add('hidden'); }
+                
+                app.currentTab = tabId;
+                app.cancelEdit();
+                
+                document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('sidebar-active', 'opacity-100'); btn.classList.add('opacity-70'); });
+                if(btnElement) { btnElement.classList.add('sidebar-active', 'opacity-100'); btnElement.classList.remove('opacity-70'); }
+
+                document.querySelectorAll('.admin-form').forEach(f => f.classList.add('hidden'));
+                document.getElementById(`form-${tabId}`).classList.remove('hidden');
+
+                const pageTitle = document.getElementById('pageTitle'), formTitle = document.getElementById('formTitle'), th = document.getElementById('tableHeader');
+                
+                if (tabId === 'materials') {
+                    pageTitle.innerText = "إدارة المذكرات والملفات"; formTitle.innerHTML = `<i class="fas fa-file-pdf text-[#1A3C34]"></i> رفع ملف جديد`;
+                    th.innerHTML = `<tr><th class="p-4">اسم الملف</th><th class="p-4">المادة</th><th class="p-4">النوع / السنة</th><th class="p-4 text-center">إجراءات</th></tr>`;
+                } else if (tabId === 'users') {
+                    pageTitle.innerText = "إدارة الإشعارات"; formTitle.innerHTML = `<i class="fas fa-bell text-[#1A3C34]"></i> إرسال إشعار جديد`;
+                    th.innerHTML = `<tr><th class="p-4">عنوان الإشعار</th><th class="p-4 w-1/2">النص</th><th class="p-4 text-center">التاريخ</th><th class="p-4 text-center">إجراءات</th></tr>`;
+                } else if (tabId === 'articles') {
+                    pageTitle.innerText = "إدارة المدونة والمقالات"; formTitle.innerHTML = `<i class="fas fa-newspaper text-[#1A3C34]"></i> نشر مقال جديد`;
+                    th.innerHTML = `<tr><th class="p-4">عنوان المقال</th><th class="p-4">الكاتب</th><th class="p-4 text-center">تاريخ النشر</th><th class="p-4 text-center">إجراءات</th></tr>`;
+                } else if (tabId === 'timecodes') {
+                    pageTitle.innerText = "أكواد تنظيم الوقت"; formTitle.innerHTML = `<i class="fas fa-key text-[#1A3C34]"></i> تفعيل كود لطالب`;
+                    th.innerHTML = `<tr><th class="p-4">الكود</th><th class="p-4">الطالب</th><th class="p-4">المدة</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
+                    app.loadStudents();
+                    if (!document.getElementById('tcStart').value) document.getElementById('tcStart').value = new Date().toISOString().slice(0,10);
+                } else {
+                    pageTitle.innerText = "قسم الإدارة"; formTitle.innerHTML = `<i class="fas fa-plus text-[#1A3C34]"></i> إضافة محتوى`;
+                    th.innerHTML = `<tr><th class="p-4">العنوان</th><th class="p-4">القسم</th><th class="p-4 text-center">تاريخ النشر</th><th class="p-4 text-center">إجراءات</th></tr>`;
+                }
+
+                app.loadData();
+            },
+
+            loadData: () => {
+                if (app.unsubscribeDB) app.unsubscribeDB();
+                
+                let collectionName = app.currentTab === 'users' ? 'notifications' : app.currentTab;
+                const dbCollection = app.currentTab === 'timecodes' ? collection(db, 'artifacts', APP_ID, 'timeCodes') : collection(db, collectionName);
+                
+                app.unsubscribeDB = onSnapshot(dbCollection, (snapshot) => {
+                    const tbody = document.getElementById('dataTable');
+                    document.getElementById('statsTotalCount').innerText = snapshot.size;
+                    app.loadedData = {};
+                    
+                    if(snapshot.empty) { tbody.innerHTML = `<tr><td colspan="5" class="text-center p-8 text-gray-400 font-bold">لا توجد بيانات مسجلة في هذا القسم حتى الآن.</td></tr>`; return; }
+                    
+                    tbody.innerHTML = '';
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        app.loadedData[docSnap.id] = data;
+                        
+                        let rowHTML = `<tr class="border-b hover:bg-gray-50 transition ${app.editingId === docSnap.id ? 'bg-blue-50' : ''}">`;
+                        
+                        let dateString = "الآن";
+                        if(data.createdAt && data.createdAt.seconds) {
+                            dateString = new Date(data.createdAt.seconds * 1000).toLocaleDateString('ar-EG');
+                        }
+                        
+                        if (app.currentTab === 'materials') {
+                            rowHTML += `
+                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'بدون اسم'}</td>
+                                <td class="p-4 text-xs font-bold text-gray-500">${data.subject || 'عام'}</td>
+                                <td class="p-4 text-xs font-bold text-gray-500">${data.type || 'ملف'} <span class="bg-[#E6EFEC] px-2 py-1 rounded mx-1">${data.year || ''}</span></td>
+                                <td class="p-4 text-center">
+                                    <div class="flex justify-center gap-2">
+                                        <button onclick="app.editMaterial('${docSnap.id}')" class="w-8 h-8 rounded bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition"><i class="fas fa-edit"></i></button>
+                                        <button onclick="app.deleteItem('${docSnap.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>`;
+                        } else if (app.currentTab === 'users') {
+                             rowHTML += `
+                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[150px]">${data.title || 'إشعار'}</td>
+                                <td class="p-4 text-xs font-bold text-gray-500 truncate max-w-[250px]">${data.message || ''}</td>
+                                <td class="p-4 text-center text-xs text-gray-400">${dateString}</td>
+                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}', 'notifications')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
+                        } else if (app.currentTab === 'timecodes') {
+                            const now = Date.now(), st = data.startAt?.seconds * 1000, en = data.endAt?.seconds * 1000;
+                            const fmt = (ms) => ms ? new Date(ms).toLocaleDateString('ar-EG') : '-';
+                            let badge = '<span class="px-2 py-1 rounded bg-green-100 text-green-700 text-xs font-bold">مفعّل</span>';
+                            if (now < st) badge = '<span class="px-2 py-1 rounded bg-blue-100 text-blue-700 text-xs font-bold">لم يبدأ</span>';
+                            else if (now > en) badge = '<span class="px-2 py-1 rounded bg-gray-200 text-gray-600 text-xs font-bold">منتهي</span>';
+                            const entered = data.redeemedAt ? '<span class="block text-[10px] text-green-600 font-bold mt-1">الطالب أدخل الكود ✓</span>' : '<span class="block text-[10px] text-gray-400 font-bold mt-1">لم يُدخل بعد</span>';
+                            rowHTML += `
+                                <td class="p-4 font-black text-[#1A3C34] tracking-wider" dir="ltr">${docSnap.id}</td>
+                                <td class="p-4 text-xs font-bold text-gray-600">${data.studentName || 'طالب'}<span class="block text-[10px] text-gray-400 font-semibold">${data.studentEmail || ''}</span></td>
+                                <td class="p-4 text-xs font-bold text-gray-500">${fmt(st)} ← ${fmt(en)}</td>
+                                <td class="p-4 text-center">${badge}${entered}</td>
+                                <td class="p-4 text-center"><div class="flex justify-center gap-2">
+                                    <button onclick="app.copyCode('${docSnap.id}')" class="w-8 h-8 rounded bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition"><i class="fas fa-copy"></i></button>
+                                    <button onclick="app.deleteTimeCode('${docSnap.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
+                                </div></td>`;
+                        } else if (app.currentTab === 'articles') {
+                             rowHTML += `
+                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'بدون عنوان'}</td>
+                                <td class="p-4 text-xs font-bold text-[#4ADE80]">${data.author || 'المدير'}</td>
+                                <td class="p-4 text-center text-xs text-gray-400">${data.date || dateString}</td>
+                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
+                        } else {
+                             rowHTML += `
+                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'عنصر'}</td>
+                                <td class="p-4 text-xs font-bold text-gray-500">عام</td>
+                                <td class="p-4 text-center text-xs text-gray-400">${dateString}</td>
+                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
+                        }
+                        
+                        rowHTML += `</tr>`; tbody.innerHTML += rowHTML;
+                    });
+                }, (error) => {
+                    console.error("خطأ في قراءة لوحة التحكم:", error);
+                    showToast("خطأ في قراءة البيانات، تحقق من الصلاحيات", "error");
+                });
+            },
+
+            editMaterial: (id) => {
+                const data = app.loadedData[id];
+                app.editingId = id;
+                
+                document.getElementById('mTitle').value = data.title || '';
+                document.getElementById('mSubject').value = data.subject || 'arabic';
+                app.toggleSubCategory();
+                if(data.subject === 'second_lang') {
+                    document.getElementById('mSubCategory').value = data.subCategory || 'french';
+                }
+                document.getElementById('mType').value = data.type || 'مذكرة';
+                document.getElementById('mYear').value = data.year || '2026';
+                document.getElementById('mLink').value = data.fileUrl || '';
+                document.getElementById('mAnswerLink').value = data.answerUrl || '';
+
+                document.querySelector('#submitMaterialBtn span').innerText = "تحديث المذكرة";
+                document.getElementById('cancelEditBtn').classList.remove('hidden');
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast("جاهز للتعديل.. احفظ التغييرات عند الانتهاء", "success");
+            },
+
+            handleUpload: async (e, tabType) => {
+                e.preventDefault();
+                const submitBtns = document.querySelectorAll('button[type="submit"]');
+                submitBtns.forEach(b => b.disabled = true);
+                
+                try {
+                    let docData = {};
+                    let targetCollection = tabType;
+                    
+                    if (tabType === 'users') {
+                        targetCollection = 'notifications';
+                        docData = { 
+                            title: document.getElementById('nTitle').value, 
+                            message: document.getElementById('nMessage').value, 
+                            type: 'global_notification'
+                        };
+                    } else if (tabType === 'materials') {
+                        docData = { 
+                            title: document.getElementById('mTitle').value, 
+                            subject: document.getElementById('mSubject').value,
+                            type: document.getElementById('mType').value, 
+                            year: document.getElementById('mYear').value,
+                            fileUrl: document.getElementById('mLink').value,
+                            answerUrl: document.getElementById('mAnswerLink').value || null,
+                            isExternalLink: true, 
+                        };
+                        if(docData.subject === 'second_lang') {
+                            docData.subCategory = document.getElementById('mSubCategory').value;
+                        }
+                    } else if (tabType === 'articles') {
+                        docData = { 
+                            title: document.getElementById('aTitle').value, 
+                            id: document.getElementById('aId').value,
+                            author: document.getElementById('aAuthor').value,
+                            date: document.getElementById('aDate').value,
+                            excerpt: document.getElementById('aExcerpt').value,
+                            content: document.getElementById('aContent').value
+                        };
+                    }
+
+                    const dbCollection = collection(db, targetCollection);
+
+                    if (app.editingId && tabType === 'materials') {
+                        await updateDoc(doc(db, targetCollection, app.editingId), docData);
+                        showToast("تم تحديث المذكرة بنجاح! ✅");
+                        app.cancelEdit();
+                    } else {
+                        docData.createdAt = serverTimestamp();
+                        await addDoc(dbCollection, docData);
+                        showToast(tabType === 'users' ? "تم إرسال الإشعار لجميع الطلاب بنجاح! 🔔" : "تمت الإضافة بنجاح! 🚀");
+                        document.getElementById(`form-${tabType}`).reset();
+                        if(tabType === 'materials') app.toggleSubCategory();
+                    }
+
+                } catch (error) { 
+                    showToast(error.message, "error"); 
+                } finally { 
+                    submitBtns.forEach(b => b.disabled = false); 
+                }
+            },
+
+            students: [],
+
+            loadStudents: async () => {
+                if (app.students.length) { app.filterStudents(); return; }
+                try {
+                    const snap = await getDocs(collectionGroup(db, 'profile'));
+                    app.students = [];
+                    snap.forEach(d => {
+                        if (d.id !== 'info') return;
+                        const uid = d.ref.parent.parent?.id;
+                        const x = d.data();
+                        if (uid) app.students.push({ uid, name: x.fullName || 'بدون اسم', track: x.track || '', email: x.email || '' });
+                    });
+                    app.students.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+                    app.filterStudents();
+                } catch (err) { showToast("تعذر تحميل الطلاب - تأكد من قواعد Firestore", "error"); }
+            },
+
+            filterStudents: () => {
+                const q = document.getElementById('tcSearch').value.trim().toLowerCase();
+                const sel = document.getElementById('tcStudent');
+                const list = app.students.filter(s => !q || (s.name + ' ' + s.email + ' ' + s.uid).toLowerCase().includes(q));
+                sel.innerHTML = list.map(s => `<option value="${s.uid}">${s.name} — ${s.track}${s.email ? ' — ' + s.email : ' — ' + s.uid.slice(0, 6)}</option>`).join('');
+                document.getElementById('tcCount').innerText = `(${list.length})`;
+                if (list.length === 1) sel.selectedIndex = 0;
+            },
+
+            setDuration: (days) => {
+                const st = document.getElementById('tcStart').value || new Date().toISOString().slice(0,10);
+                document.getElementById('tcStart').value = st;
+                const d = new Date(st + 'T00:00:00'); d.setDate(d.getDate() + days);
+                document.getElementById('tcEnd').value = d.toISOString().slice(0,10);
+            },
+
+            genCode: () => {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                const a = new Uint32Array(8); crypto.getRandomValues(a);
+                const c = Array.from(a, n => chars[n % chars.length]).join('');
+                return c.slice(0, 4) + '-' + c.slice(4);
+            },
+
+            copyCode: async (code) => {
+                try { await navigator.clipboard.writeText(code); showToast("تم نسخ الكود: " + code); }
+                catch (e) { showToast("الكود: " + code); }
+            },
+
+            handleTimeCode: async (e) => {
+                e.preventDefault();
+                const uid = document.getElementById('tcStudent').value;
+                const startV = document.getElementById('tcStart').value, endV = document.getElementById('tcEnd').value;
+                if (!uid) return showToast("اختار الطالب الأول", "error");
+                if (!startV || !endV || endV < startV) return showToast("تأكد من تواريخ البداية والنهاية", "error");
+                const stu = app.students.find(s => s.uid === uid);
+                const btn = document.getElementById('tcSubmit'); btn.disabled = true;
+                try {
+                    const code = app.genCode();
+                    await setDoc(doc(db, 'artifacts', APP_ID, 'timeCodes', code), {
+                        code, uid,
+                        studentName: stu?.name || '', studentEmail: stu?.email || null,
+                        startAt: new Date(startV + 'T00:00:00'),
+                        endAt: new Date(endV + 'T23:59:59'),
+                        redeemedAt: null,
+                        feature: 'time_management',
+                        createdAt: serverTimestamp()
+                    });
+                    document.getElementById('tcResultCode').innerText = code;
+                    document.getElementById('tcResult').classList.remove('hidden');
+                    showToast("تم إنشاء الكود وربطه بحساب الطالب 🔑");
+                } catch (err) { showToast(err.message, "error"); }
+                finally { btn.disabled = false; }
+            },
+
+            deleteTimeCode: async (code) => {
+                if (!confirm("حذف الكود هيقفل الخدمة على الطالب فورًا. متأكد؟")) return;
+                try { await deleteDoc(doc(db, 'artifacts', APP_ID, 'timeCodes', code)); showToast("تم حذف الكود 🗑️"); }
+                catch (err) { showToast("حدث خطأ أثناء الحذف", "error"); }
+            },
+
+            deleteItem: async (id, forceCollection = null) => {
+                if(!confirm("هل أنت متأكد من الحذف نهائياً؟ لا يمكن التراجع عن هذا الإجراء.")) return;
+                try {
+                    const collectionName = forceCollection || app.currentTab;
+                    await deleteDoc(doc(db, collectionName, id));
+                    showToast("تم الحذف بنجاح 🗑️");
+                    if (app.editingId === id) app.cancelEdit();
+                } catch (err) { showToast("حدث خطأ أثناء الحذف", "error"); }
+            }
+        };
+    </script>
+</body>
+</html>
+
+

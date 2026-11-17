@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنظيم الوقت والامتحانات | inneroom Space</title>
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #F8FAFB; color: #0F172A; }
+        .gradient-hero { background: linear-gradient(135deg, #1A3C34 0%, #2C5F52 100%); }
+        .code-input { letter-spacing: .35em; text-transform: uppercase; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        .fade-up { animation: fadeUp .5s ease forwards; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="px-5 py-4 flex items-center justify-between max-w-xl w-full mx-auto">
+        <a href="/" class="w-11 h-11 rounded-xl bg-white border border-[#eee] shadow-sm flex items-center justify-center text-[#1A3C34]" aria-label="الرئيسية"><i class="fas fa-arrow-right"></i></a>
+        <span class="font-extrabold text-[#1A3C34]">inneroom Space</span>
+        <span class="w-11"></span>
+    </header>
+
+    <main class="flex-1 px-5 pb-10 max-w-xl w-full mx-auto">
+        <div class="gradient-hero text-white rounded-3xl p-7 text-center shadow-xl mb-6">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-3xl mb-4"><i class="fas fa-clock"></i></div>
+            <h1 class="text-2xl font-extrabold mb-1">تنظيم الوقت والامتحانات</h1>
+            <p class="text-sm text-green-100/90 font-semibold">خدمة مخصصة للمشتركين بكود</p>
+        </div>
+
+        <!-- تحميل -->
+        <div id="stLoading" class="bg-white rounded-3xl border border-[#eee] shadow-sm p-10 text-center"><i class="fas fa-spinner fa-spin text-3xl text-[#1A3C34]"></i></div>
+
+        <!-- لازم تسجيل دخول -->
+        <div id="stLogin" class="hidden fade-up bg-white rounded-3xl border border-[#eee] shadow-sm p-7 text-center">
+            <h2 class="text-xl font-extrabold text-[#1A3C34] mb-2">سجّل دخولك الأول</h2>
+            <p class="text-sm text-gray-500 font-semibold mb-6">الكود بيتفعّل على حسابك، فمحتاجين تدخل بحسابك.</p>
+            <a href="login" class="block w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-extrabold mb-3">تسجيل الدخول</a>
+            <a href="register" class="block w-full bg-[#E6EFEC] text-[#1A3C34] py-4 rounded-2xl font-extrabold">إنشاء حساب جديد</a>
+        </div>
+
+        <!-- إدخال الكود -->
+        <div id="stGate" class="hidden fade-up bg-white rounded-3xl border border-[#eee] shadow-sm p-7">
+            <h2 class="text-xl font-extrabold text-[#1A3C34] mb-1 text-center">اكتب كود الاشتراك</h2>
+            <p id="stGateNote" class="text-sm text-gray-500 font-semibold mb-5 text-center">اكتب الكود اللي وصلك من الدعم لتفعيل الخدمة.</p>
+            <input id="stCode" type="text" maxlength="9" dir="ltr" placeholder="XXXX-XXXX" autocomplete="off" class="code-input w-full text-center text-2xl font-black bg-[#F1F5F9] border-2 border-transparent focus:border-[#1A3C34] focus:bg-white rounded-2xl py-4 outline-none">
+            <p id="stError" class="hidden mt-3 text-sm font-bold text-red-600 bg-red-50 border border-red-100 rounded-xl py-3 px-4 text-center"></p>
+            <button id="stBtn" class="w-full mt-4 bg-[#1A3C34] text-white py-4 rounded-2xl font-extrabold text-base shadow-lg active:scale-[0.98] transition">تفعيل الكود</button>
+
+            <div class="mt-7 pt-6 border-t border-gray-100 text-center">
+                <p class="text-sm font-bold text-gray-600 mb-3">معندكش كود؟ تواصل مع الدعم لشراء كود</p>
+                <a id="stWa" href="https://wa.me/201283462502" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 w-full bg-[#25D366] text-white py-4 rounded-2xl font-extrabold shadow-lg shadow-[#25D366]/30">
+                    <i class="fab fa-whatsapp text-2xl"></i> تواصل مع الدعم على واتساب
+                </a>
+            </div>
+        </div>
+
+        <!-- نجاح -->
+        <div id="stOk" class="hidden fade-up bg-white rounded-3xl border border-[#eee] shadow-sm p-10 text-center">
+            <div class="w-20 h-20 mx-auto rounded-full bg-green-50 text-[#4ADE80] flex items-center justify-center text-4xl mb-4"><i class="fas fa-circle-check"></i></div>
+            <h2 class="text-xl font-extrabold text-[#1A3C34] mb-1">تم التفعيل بنجاح</h2>
+            <p class="text-sm text-gray-500 font-semibold">جاري تحويلك للخدمة...</p>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
+            authDomain: "inneroom.firebaseapp.com",
+            projectId: "inneroom",
+            storageBucket: "inneroom.firebasestorage.app",
+            messagingSenderId: "326108755915",
+            appId: "1:326108755915:web:5d42c213643b36fc18284e"
+        };
+        const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const fbApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const auth = getAuth(fbApp), db = getFirestore(fbApp);
+        const TARGET = 'help';   // صفحة تنظيم الوقت
+
+        const $ = (id) => document.getElementById(id);
+        const show = (id) => { ['stLoading','stLogin','stGate','stOk'].forEach(x => $(x).classList.toggle('hidden', x !== id)); };
+        const err = (m) => { $('stError').innerText = m; $('stError').classList.remove('hidden'); };
+        const isActive = (d) => { const n = Date.now(); return n >= d.startAt.seconds * 1000 && n <= d.endAt.seconds * 1000; };
+        const goOn = () => { show('stOk'); setTimeout(() => location.replace(TARGET), 900); };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user || user.isAnonymous) { show('stLogin'); return; }
+            try {
+                const snap = await getDocs(query(collection(db, 'artifacts', APP_ID, 'timeCodes'), where('uid', '==', user.uid)));
+                const codes = snap.docs.map(d => d.data());
+                if (codes.some(c => c.redeemedAt && isActive(c))) { location.replace(TARGET); return; }
+                if (codes.length && codes.every(c => Date.now() > c.endAt.seconds * 1000)) {
+                    $('stGateNote').innerText = 'اشتراكك السابق انتهى. للتجديد تواصل مع الدعم أو اكتب كود جديد.';
+                }
+            } catch (e) { console.warn(e); }
+            $('stWa').href = 'https://wa.me/201283462502?text=' + encodeURIComponent('عايز أشترك في خدمة تنظيم الوقت والامتحانات على المنصة. اسمي: ' + (user.displayName || ''));
+            show('stGate');
+        });
+
+        const normalize = (v) => { const c = v.toUpperCase().replace(/[^A-Z0-9]/g, ''); return c.length > 4 ? c.slice(0, 4) + '-' + c.slice(4, 8) : c; };
+        $('stCode').addEventListener('input', (e) => { e.target.value = normalize(e.target.value); $('stError').classList.add('hidden'); });
+        $('stCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('stBtn').click(); });
+
+        $('stBtn').addEventListener('click', async () => {
+            const user = auth.currentUser; if (!user) return;
+            const code = normalize($('stCode').value);
+            if (code.length !== 9) return err('اكتب الكود كامل (8 حروف وأرقام).');
+            $('stBtn').disabled = true; $('stBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            try {
+                const ref = doc(db, 'artifacts', APP_ID, 'timeCodes', code);
+                const s = await getDoc(ref);
+                if (!s.exists() || s.data().uid !== user.uid) throw new Error('bad');
+                const d = s.data();
+                const n = Date.now();
+                if (n < d.startAt.seconds * 1000) { err('الكود صحيح لكنه هيشتغل من ' + new Date(d.startAt.seconds * 1000).toLocaleDateString('ar-EG')); return; }
+                if (n > d.endAt.seconds * 1000) { err('الكود ده انتهت مدته. للتجديد تواصل مع الدعم.'); return; }
+                if (!d.redeemedAt) await updateDoc(ref, { redeemedAt: serverTimestamp() });
+                goOn();
+            } catch (e) {
+                err('الكود غير صحيح أو غير مرتبط بحسابك. تأكد منه أو تواصل مع الدعم.');
+            } finally {
+                $('stBtn').disabled = false; $('stBtn').innerText = 'تفعيل الكود';
+            }
+        });
+    </script>
+</body>
+</html>
