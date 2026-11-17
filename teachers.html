@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>انشر كورساتك | inneroom Space</title><meta name="description" content="انضم كمدرس وانشر كورساتك على منصة inneroom Space">
+<link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+        :root {
+            --bg-body: #F3F5F4;          
+            --text-main: #111816;        
+            --green-brand: #1A3C34;      
+            --green-bg-rich: #142E28;    
+            --green-light: #2C5F52;
+            --yellow-accent: #FFB800;
+            --radius-xl: 32px;
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        
+        .card-hover { transition: var(--transition); border: 1px solid transparent; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: var(--shadow-card); border-color: var(--green-brand); }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 60, 52, 0.1);
+        }
+
+        .gradient-hero {
+            background: linear-gradient(135deg, var(--green-brand) 0%, var(--green-light) 100%);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        /* إخفاء شريط التمرير للفلاتر مع الحفاظ على القدرة على التمرير */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--green-brand); border-radius: 10px; }
+
+        .platform-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; 
+            background-color: #fff;
+            overflow: hidden;
+        }
+        .platform-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            padding: 1.5rem; 
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .platform-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.2s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        /* ستايل الأزرار النشطة للفلتر */
+        .filter-btn { transition: all 0.3s ease; }
+    </style></head><body class="text-right">
+<nav class="glass-nav fixed w-full z-50 top-0">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- اللوجو -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
+                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
+                    <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
+                </div>
+            </div>
+            
+            <!-- زر الرئيسية بشكل البيت -->
+            <a href="/" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                <span class="hidden sm:inline">الرئيسية</span>
+                <i class="fas fa-home text-lg"></i>
+            </a>
+        </div>
+    </nav>
+<main class="flex-grow pt-28 pb-10">
+  <div class="gradient-hero mx-4 mb-8 p-8 md:p-12 text-white text-center shadow-2xl animate-fade-in max-w-7xl md:mx-auto">
+    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/30"><i class="fas fa-chalkboard-user text-3xl text-[#4ADE80]"></i></div>
+    <h2 class="text-3xl md:text-5xl font-extrabold">انشر <span class="text-[#4ADE80]">كورساتك</span> معانا</h2>
+    <p class="text-sm md:text-base opacity-90 mt-2">باشتراك • بدون تعقيد</p>
+  </div>
+
+  <section class="container mx-auto px-6 max-w-3xl mb-10">
+    <div class="flex flex-col gap-3"><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">1</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-paper-plane"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">قدّم</h3></div><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">2</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-comments"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">نكلمك</h3></div><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">3</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-rocket"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">انشر</h3></div></div>
+  </section>
+
+  <section id="apply" class="container mx-auto px-6 max-w-xl mb-10">
+    <form id="f" class="bg-white rounded-[32px] shadow-xl border border-gray-100 p-6 md:p-8 space-y-4">
+      <input id="hp" tabindex="-1" autocomplete="off" class="hidden">
+      <input id="aName" required maxlength="80" placeholder="اسمك" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-[#1A3C34] focus:bg-white">
+      <input id="aPhone" type="tel" dir="ltr" required maxlength="20" placeholder="رقم واتساب" style="text-align:right" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-[#1A3C34] focus:bg-white">
+      <input id="aSubject" required maxlength="60" placeholder="المادة اللي بتدرسها" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-[#1A3C34] focus:bg-white">
+      <input id="aLink" type="url" dir="ltr" maxlength="300" placeholder="رابط قناتك أو صفحتك (اختياري)" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-[#1A3C34] focus:bg-white">
+      <button id="aBtn" class="w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-extrabold text-lg hover:bg-[#142E28] transition shadow-lg">قدّم الآن</button>
+      <div id="aMsg" class="hidden text-center text-sm font-bold p-3 rounded-xl"></div>
+    </form>
+  </section>
+</main>
+<footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">inneroom Space</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
+            
+            <!-- روابط التواصل الاجتماعي -->
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <!-- Twitter (Classic) -->
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <!-- روابط إضافية (سياسة الخصوصية ومن نحن) -->
+            <div class="mb-8 flex justify-center items-center gap-6">
+                <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    سياسة الخصوصية
+                </a>
+                <span class="text-white opacity-20 text-sm">|</span>
+                <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    من نحن
+                </a>
+            </div>
+
+            <!-- حقوق المطور -->
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const db = getFirestore(initializeApp({ apiKey: "AIzaSyC8HmM3eU6R8RobNqr3ossLNhYL2M4kk7M", authDomain: "inneroom-7d0cf.firebaseapp.com", projectId: "inneroom-7d0cf",
+  storageBucket: "inneroom-7d0cf.firebasestorage.app", messagingSenderId: "701895837377", appId: "1:701895837377:web:52fe673b1daddcaab57640" }));
+const $ = id => document.getElementById(id);
+const msg = (t, ok) => { const m = $('aMsg'); m.textContent = t; m.className = 'text-center text-sm font-bold p-3 rounded-xl ' + (ok ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'); };
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); if ($('hp').value) return;
+  let last = 0; try { last = Number(localStorage.getItem('teacherApplied') || 0); } catch {}
+  if (Date.now() - last < 60000) return msg('استنى دقيقة قبل طلب تاني.', false);
+  $('aBtn').disabled = true;
+  try {
+    await addDoc(collection(db, 'teacherApplications'), { name: $('aName').value.trim(), phone: $('aPhone').value.trim(), email: '', subject: $('aSubject').value.trim(),
+      stage: '', link: $('aLink').value.trim(), about: '', status: 'new', createdAt: serverTimestamp() });
+    try { localStorage.setItem('teacherApplied', Date.now()); } catch {}
+    $('f').reset(); msg('وصلنا طلبك ✅ هنكلمك على واتساب', true);
+  } catch (err) { console.error(err); msg('حصل خطأ، حاول تاني.', false); }
+  $('aBtn').disabled = false;
+});
+</script></body></html>

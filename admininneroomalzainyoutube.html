@@ -40,9 +40,11 @@
   <div class="flex gap-2 mb-6">
     <button data-page="youtube" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-xl font-bold"><i class="fab fa-youtube ml-2"></i>صفحة YouTube</button>
     <button data-page="more" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-xl font-bold"><i class="fas fa-ellipsis ml-2"></i>صفحة More</button>
+    <button data-page="courses" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-xl font-bold"><i class="fas fa-circle-play ml-2"></i>الكورسات</button>
+    <button data-page="teachers" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-xl font-bold"><i class="fas fa-chalkboard-user ml-2"></i>طلبات المدرسين <span id="newCount" class="hidden bg-red-500 text-white text-xs rounded-full px-2 py-0.5 mr-1"></span></button>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <div id="contentGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <form id="itemForm" class="lg:col-span-4 bg-white rounded-3xl shadow-sm border p-5 space-y-3 h-fit">
       <h3 id="formTitle" class="font-bold text-lg">إضافة عنصر جديد</h3>
       <div><label class="block text-sm font-bold mb-1">العنوان</label>
@@ -53,6 +55,10 @@
         <textarea id="fDesc" rows="2" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></textarea></div>
       <div><label class="block text-sm font-bold mb-1">المادة / التصنيف</label>
         <select id="fSubject" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="general">عام / شامل</option><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="second_language">اللغة الأجنبية الثانية</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="religion">التربية الدينية</option><option value="national">التربية الوطنية</option></select></div>
+      <div id="courseFields" class="hidden space-y-3">
+        <div><label class="block text-sm font-bold mb-1">اسم المدرس</label><input id="fTeacher" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+        <div><label class="block text-sm font-bold mb-1">السعر / الاشتراك (يظهر على الصورة)</label><input id="fPrice" placeholder="مثال: 200 جنيه / شهر" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+      </div>
       <label class="flex items-center gap-2 text-sm font-bold"><input id="fRec" type="checkbox"> موصى به ⭐</label>
       <div>
         <label class="block text-sm font-bold mb-1">الصورة</label>
@@ -73,6 +79,10 @@
       <div id="list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
   </div>
+<section id="teachersSection" class="hidden bg-white rounded-3xl shadow-sm border p-5">
+    <h3 class="font-bold text-lg mb-4">طلبات المدرسين (<span id="tCount">0</span>)</h3>
+    <div id="tList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </section>
 </div>
 
 <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden px-5 py-3 rounded-xl text-white font-bold shadow-xl z-[100]"></div>
@@ -153,7 +163,7 @@ $('cancelBtn').onclick = reset;
 $('itemForm').addEventListener('submit', async e => {
   e.preventDefault(); $('saveBtn').disabled = true;
   const data = {
-    page, subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
+    page, teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
     image: imageData || $('fImgUrl').value.trim() || (editingId ? items[editingId].image || '' : ''),
     order: Number($('fOrder').value) || 0
   };
@@ -168,6 +178,9 @@ $('itemForm').addEventListener('submit', async e => {
 // List
 function load() {
   if (unsub) unsub();
+  $('contentGrid').classList.toggle('hidden', page === 'teachers'); $('courseFields').classList.toggle('hidden', page !== 'courses');
+  $('teachersSection').classList.toggle('hidden', page !== 'teachers');
+  if (page === 'teachers') return loadTeachers();
   unsub = onSnapshot(query(collection(db, COL), where('page', '==', page)), snap => {
     items = {}; const rows = [];
     snap.forEach(d => { items[d.id] = d.data(); rows.push([d.id, d.data()]); });
@@ -189,11 +202,11 @@ function load() {
           <button class="edit flex-1 py-2 rounded-lg bg-blue-50 text-blue-600 font-bold text-sm">تعديل</button>
           <button class="del flex-1 py-2 rounded-lg bg-red-50 text-red-500 font-bold text-sm">حذف</button>
         </div>`;
-      el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (SUBJ[d.subject] || '') + (d.recommended ? ' ⭐' : '');
+      el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (d.teacher ? d.teacher + ' • ' : '') + (SUBJ[d.subject] || '') + (d.recommended ? ' ⭐' : '');
       const a = el.querySelector('a'); a.textContent = d.url; a.href = d.url;
       el.querySelector('.edit').onclick = () => {
         editingId = id; imageData = '';
-        $('fTitle').value = d.title; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
+        $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
         $('fImgUrl').value = d.image && !d.image.startsWith('data:') ? d.image : ''; $('fOrder').value = d.order ?? 0;
         $('preview').src = d.image || ''; $('preview').classList.toggle('hidden', !d.image);
         $('formTitle').textContent = 'تعديل العنصر'; $('saveBtn').textContent = 'حفظ التعديل'; $('cancelBtn').classList.remove('hidden');
@@ -204,6 +217,37 @@ function load() {
         try { await deleteDoc(doc(db, COL, id)); toast('تم الحذف'); } catch (err) { toast(err.message, true); }
       };
       $('list').appendChild(el);
+    });
+  }, err => toast('خطأ في القراءة: ' + err.message, true));
+}
+
+const ST = { new: ['جديد','bg-blue-50 text-blue-600'], accepted: ['مقبول','bg-green-50 text-green-700'], rejected: ['مرفوض','bg-red-50 text-red-600'] };
+function loadTeachers() {
+  unsub = onSnapshot(collection(db, 'teacherApplications'), snap => {
+    const rows = snap.docs.map(d => [d.id, d.data()]).sort((x, y) => (y[1].createdAt?.seconds || 0) - (x[1].createdAt?.seconds || 0));
+    $('tCount').textContent = rows.length;
+    const n = rows.filter(r => (r[1].status || 'new') === 'new').length;
+    $('newCount').textContent = n; $('newCount').classList.toggle('hidden', !n);
+    $('tList').innerHTML = rows.length ? '' : '<p class="text-gray-400 font-bold col-span-full text-center py-10">لا توجد طلبات بعد.</p>';
+    rows.forEach(([id, d]) => {
+      const st = ST[d.status || 'new'] || ST.new, el = document.createElement('div');
+      el.className = 'border rounded-2xl p-4 bg-gray-50 space-y-2';
+      el.innerHTML = `<div class="flex justify-between items-start gap-2"><div class="font-bold nm"></div><span class="text-xs font-bold px-3 py-1 rounded-full ${st[1]}">${st[0]}</span></div>
+        <div class="text-sm text-green-800 font-bold sb"></div>
+        <div class="text-sm" dir="ltr" style="text-align:right"><a class="wa text-blue-600" target="_blank" rel="noopener"></a></div>
+        <div class="text-xs text-gray-500 em" dir="ltr" style="text-align:right"></div>
+        <a class="lk text-xs text-blue-600 break-all hidden" dir="ltr" target="_blank" rel="noopener"></a>
+        <p class="text-sm text-gray-700 ab whitespace-pre-line"></p>
+        <div class="flex gap-2 pt-1"><button class="ok flex-1 py-2 rounded-lg bg-green-50 text-green-700 font-bold text-sm">قبول</button><button class="no flex-1 py-2 rounded-lg bg-yellow-50 text-yellow-700 font-bold text-sm">رفض</button><button class="rm flex-1 py-2 rounded-lg bg-red-50 text-red-500 font-bold text-sm">حذف</button></div>`;
+      const q = s => el.querySelector(s);
+      q('.nm').textContent = d.name; q('.sb').textContent = [d.subject, d.stage].filter(Boolean).join(' — ');
+      const ph = (d.phone || '').replace(/\D/g, ''); q('.wa').textContent = d.phone || ''; q('.wa').href = 'https://wa.me/' + (ph.startsWith('0') ? '2' + ph : ph);
+      q('.em').textContent = d.email || ''; q('.ab').textContent = d.about || '';
+      if (/^https?:/i.test(d.link || '')) { q('.lk').textContent = d.link; q('.lk').href = d.link; q('.lk').classList.remove('hidden'); }
+      const setSt = s => updateDoc(doc(db, 'teacherApplications', id), { status: s }).catch(err => toast(err.message, true));
+      q('.ok').onclick = () => setSt('accepted'); q('.no').onclick = () => setSt('rejected');
+      q('.rm').onclick = async () => { if (confirm('حذف الطلب نهائيًا؟')) deleteDoc(doc(db, 'teacherApplications', id)).catch(err => toast(err.message, true)); };
+      $('tList').appendChild(el);
     });
   }, err => toast('خطأ في القراءة: ' + err.message, true));
 }

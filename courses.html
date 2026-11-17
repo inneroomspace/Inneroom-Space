@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الكورسات | inneroom Space</title><meta name="description" content="كورسات من أفضل المدرسين على منصة inneroom Space">
+<link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+        :root {
+            --bg-body: #F3F5F4;          
+            --text-main: #111816;        
+            --green-brand: #1A3C34;      
+            --green-bg-rich: #142E28;    
+            --green-light: #2C5F52;
+            --yellow-accent: #FFB800;
+            --radius-xl: 32px;
+            --shadow-card: 0 10px 40px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        
+        .card-hover { transition: var(--transition); border: 1px solid transparent; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: var(--shadow-card); border-color: var(--green-brand); }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 60, 52, 0.1);
+        }
+
+        .gradient-hero {
+            background: linear-gradient(135deg, var(--green-brand) 0%, var(--green-light) 100%);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        /* إخفاء شريط التمرير للفلاتر مع الحفاظ على القدرة على التمرير */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--green-brand); border-radius: 10px; }
+
+        .platform-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; 
+            background-color: #fff;
+            overflow: hidden;
+        }
+        .platform-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            padding: 1.5rem; 
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .platform-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.2s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        /* ستايل الأزرار النشطة للفلتر */
+        .filter-btn { transition: all 0.3s ease; }
+    </style></head><body class="text-right">
+<nav class="glass-nav fixed w-full z-50 top-0">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- اللوجو -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
+                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
+                    <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
+                </div>
+            </div>
+            
+            <!-- زر الرئيسية بشكل البيت -->
+            <a href="/" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                <span class="hidden sm:inline">الرئيسية</span>
+                <i class="fas fa-home text-lg"></i>
+            </a>
+        </div>
+    </nav>
+<main class="flex-grow pt-28 pb-10">
+  <div class="gradient-hero mx-4 mb-8 p-8 md:p-12 text-white text-center shadow-2xl animate-fade-in max-w-7xl md:mx-auto">
+    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/30"><i class="fas fa-circle-play text-3xl text-[#4ADE80]"></i></div>
+    <h2 class="text-3xl md:text-5xl font-extrabold">الكورسات</h2>
+    <p class="text-sm md:text-base opacity-90 mt-2">اختار كورسك وابدأ</p>
+  </div>
+
+  <div id="chips" class="container mx-auto px-6 max-w-7xl mb-6 flex overflow-x-auto gap-3 pb-2 scrollbar-hide md:flex-wrap md:justify-center"></div>
+
+  <section class="container mx-auto px-6 max-w-7xl mb-12">
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="empty" class="hidden text-center py-16 bg-white rounded-[32px] border-2 border-dashed border-gray-200">
+      <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300"><i class="fas fa-circle-play text-3xl"></i></div>
+      <h3 class="font-bold text-[#1A3C34] text-xl">أول الكورسات قريبًا</h3>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 max-w-3xl mb-6">
+    <a href="teachers" class="group flex items-center gap-4 bg-white rounded-3xl border-2 border-[#1A3C34]/10 p-4 md:p-5 shadow-sm card-hover">
+      <div class="w-14 h-14 bg-[#1A3C34] text-[#4ADE80] rounded-2xl flex items-center justify-center text-2xl flex-shrink-0"><i class="fas fa-chalkboard-user"></i></div>
+      <div class="flex-grow"><h3 class="font-extrabold text-lg text-[#1A3C34]">أنت مدرس؟</h3><p class="text-sm text-gray-500 font-semibold">انشر كورساتك هنا</p></div>
+      <i class="fas fa-chevron-left text-gray-300 group-hover:text-[#1A3C34] group-hover:-translate-x-1 transition"></i>
+    </a>
+  </section>
+</main>
+<footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">inneroom Space</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
+            
+            <!-- روابط التواصل الاجتماعي -->
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <!-- Twitter (Classic) -->
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <!-- روابط إضافية (سياسة الخصوصية ومن نحن) -->
+            <div class="mb-8 flex justify-center items-center gap-6">
+                <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    سياسة الخصوصية
+                </a>
+                <span class="text-white opacity-20 text-sm">|</span>
+                <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    من نحن
+                </a>
+            </div>
+
+            <!-- حقوق المطور -->
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const db = getFirestore(initializeApp({ apiKey: "AIzaSyC8HmM3eU6R8RobNqr3ossLNhYL2M4kk7M", authDomain: "inneroom-7d0cf.firebaseapp.com", projectId: "inneroom-7d0cf",
+  storageBucket: "inneroom-7d0cf.firebasestorage.app", messagingSenderId: "701895837377", appId: "1:701895837377:web:52fe673b1daddcaab57640" }));
+const SUBJ = { general:'عام', arabic:'اللغة العربية', english:'اللغة الإنجليزية', second_language:'لغة أجنبية ثانية', physics:'الفيزياء', chemistry:'الكيمياء', biology:'الأحياء', math:'الرياضيات', history:'التاريخ', geography:'الجغرافيا', statistics:'الإحصاء', religion:'التربية الدينية', national:'التربية الوطنية' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe = u => /^https?:/i.test(u) ? u : '#';
+let rows = [], cur = 'all';
+const $ = id => document.getElementById(id);
+function chips() {
+  const subs = [...new Set(rows.map(r => r.subject).filter(Boolean))];
+  $('chips').innerHTML = subs.length < 2 ? '' : [['all','الكل'], ...subs.map(s => [s, SUBJ[s] || s])].map(([k, v]) =>
+    `<button data-k="${esc(k)}" class="whitespace-nowrap px-6 py-2.5 rounded-full font-bold text-sm border ${k === cur ? 'bg-[#1A3C34] text-white border-[#1A3C34] shadow-md' : 'bg-white text-gray-500 border-gray-200'}">${esc(v)}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b => b.onclick = () => { cur = b.dataset.k; draw(); });
+}
+function draw() {
+  chips();
+  const list = rows.filter(r => cur === 'all' || r.subject === cur);
+  $('empty').classList.toggle('hidden', rows.length > 0);
+  $('grid').innerHTML = list.map(d => {
+    const ph = 'https://placehold.co/800x500/e6efec/1A3C34?text=' + encodeURIComponent(d.title || '');
+    return `<a href="${esc(safe(d.url))}" target="_blank" rel="noopener" class="group bg-white rounded-[28px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+      <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden"><img src="${esc(d.image)}" onerror="this.onerror=null;this.src='${ph}'" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        ${d.price ? `<span class="absolute top-3 left-3 bg-[#1A3C34] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">${esc(d.price)}</span>` : ''}</div>
+      <div class="p-5 flex flex-col gap-1 text-right flex-grow">
+        <span class="text-[11px] font-bold text-green-700">${esc(SUBJ[d.subject] || '')}</span>
+        <h3 class="font-extrabold text-lg text-[#1A3C34] leading-snug">${esc(d.title)}</h3>
+        <p class="text-sm text-gray-500 font-semibold"><i class="fas fa-user-tie ml-1 text-[#4ADE80]"></i>${esc(d.teacher || '')}</p>
+      </div></a>`;
+  }).join('');
+}
+onSnapshot(query(collection(db, 'siteContent'), where('page', '==', 'courses')), snap => {
+  rows = snap.docs.map(d => d.data()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)); draw();
+}, err => { console.error(err); $('empty').classList.remove('hidden'); });
+</script></body></html>
