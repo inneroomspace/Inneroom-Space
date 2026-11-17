@@ -223,7 +223,8 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold mb-2">اختر الطالب <span id="tcCount" class="text-xs text-gray-400 font-semibold"></span></label>
-                                    <select id="tcStudent" size="5" class="input-field w-full px-3 py-2 rounded-xl border border-gray-200 outline-none"></select>
+                                    <div id="tcList" class="max-h-52 overflow-y-auto rounded-xl border border-gray-200 bg-white divide-y divide-gray-100"></div>
+                                    <div id="tcPicked" class="hidden mt-3 bg-green-50 border border-green-200 text-[#1A3C34] rounded-xl px-4 py-3 text-sm font-bold flex items-center justify-between gap-2"></div>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold mb-1 text-gray-500">مش لاقي الطالب؟ الصق الـ UID بتاعه</label>
@@ -231,8 +232,8 @@
                                     <input type="text" id="tcManualUid" dir="ltr" placeholder="مثال: 8fK3a..." class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-left">
                                 </div>
                                 <div class="grid grid-cols-2 gap-4">
-                                    <div><label class="block text-sm font-bold mb-2">من تاريخ</label><input type="date" id="tcStart" required class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
-                                    <div><label class="block text-sm font-bold mb-2">إلى تاريخ</label><input type="date" id="tcEnd" required class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                    <div><label class="block text-sm font-bold mb-2">من تاريخ</label><input type="date" id="tcStart" class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                    <div><label class="block text-sm font-bold mb-2">إلى تاريخ</label><input type="date" id="tcEnd" class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
                                 </div>
                                 <div class="flex flex-wrap gap-2">
                                     <button type="button" onclick="app.setDuration(30)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">شهر</button>
@@ -240,7 +241,8 @@
                                     <button type="button" onclick="app.setDuration(180)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">6 شهور</button>
                                     <button type="button" onclick="app.setDuration(365)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">سنة</button>
                                 </div>
-                                <button type="submit" id="tcSubmit" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2"><i class="fas fa-key"></i> <span>إنشاء الكود وتفعيله</span></button>
+                                <button type="button" onclick="app.handleTimeCode(event)" id="tcSubmit" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2"><i class="fas fa-key"></i> <span>إنشاء الكود وتفعيله</span></button>
+                                <p id="tcMsg" class="hidden text-sm font-bold rounded-xl px-4 py-3 text-center"></p>
                                 <div id="tcResult" class="hidden bg-green-50 border border-green-200 rounded-2xl p-4 text-center">
                                     <p class="text-xs font-bold text-gray-500 mb-1">الكود (ابعته للطالب)</p>
                                     <p id="tcResultCode" class="text-2xl font-black tracking-widest text-[#1A3C34] mb-3" dir="ltr"></p>
@@ -398,6 +400,7 @@
                     th.innerHTML = `<tr><th class="p-4">الكود</th><th class="p-4">الطالب</th><th class="p-4">المدة</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
                     app.loadStudents();
                     if (!document.getElementById('tcStart').value) document.getElementById('tcStart').value = new Date().toISOString().slice(0,10);
+                    if (!document.getElementById('tcEnd').value) app.setDuration(30);
                 } else {
                     pageTitle.innerText = "قسم الإدارة"; formTitle.innerHTML = `<i class="fas fa-plus text-[#1A3C34]"></i> إضافة محتوى`;
                     th.innerHTML = `<tr><th class="p-4">العنوان</th><th class="p-4">القسم</th><th class="p-4 text-center">تاريخ النشر</th><th class="p-4 text-center">إجراءات</th></tr>`;
@@ -570,6 +573,14 @@
             },
 
             students: [],
+            selectedUid: '',
+
+            tcMsg: (text, ok = false) => {
+                const el = document.getElementById('tcMsg');
+                if (!text) { el.classList.add('hidden'); return; }
+                el.className = 'text-sm font-bold rounded-xl px-4 py-3 text-center ' + (ok ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-600 border border-red-200');
+                el.innerText = text;
+            },
 
             loadStudents: async () => {
                 if (app.students.length) { app.filterStudents(); return; }
@@ -580,22 +591,42 @@
                         if (d.id !== 'info') return;
                         const uid = d.ref.parent.parent?.id;
                         const x = d.data();
-                        if (uid) { const SG = { general: 'ثانوية عامة', bac: 'بكالوريا', university: 'كليات' };
-                        const lbl = [SG[x.stage] || '', x.grade ? 'ص' + x.grade : '', x.field || x.track || ''].filter(Boolean).join(' ');
-                        app.students.push({ uid, name: x.fullName || 'بدون اسم', track: lbl, email: x.email || '' }); }
+                        if (uid) {
+                            const SG = { general: 'ثانوية عامة', bac: 'بكالوريا', university: 'كليات' };
+                            const lbl = [SG[x.stage] || '', x.grade ? 'ص' + x.grade : '', x.field || x.track || ''].filter(Boolean).join(' ');
+                            app.students.push({ uid, name: x.fullName || 'بدون اسم', track: lbl, email: x.email || '' });
+                        }
                     });
                     app.students.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
                     app.filterStudents();
-                } catch (err) { console.error(err); showToast("تعذر تحميل الطلاب: " + (err.code || err.message), "error"); }
+                } catch (err) {
+                    console.error(err);
+                    app.filterStudents();
+                    app.tcMsg('تعذر تحميل الطلاب (' + (err.code || err.message) + '). تأكد من نشر قواعد Firestore، أو استخدم الـ UID اليدوي.');
+                }
             },
 
             filterStudents: () => {
                 const q = document.getElementById('tcSearch').value.trim().toLowerCase();
-                const sel = document.getElementById('tcStudent');
+                const box = document.getElementById('tcList');
                 const list = app.students.filter(s => !q || (s.name + ' ' + s.email + ' ' + s.uid).toLowerCase().includes(q));
-                sel.innerHTML = list.map(s => `<option value="${s.uid}">${s.name} — ${s.track}${s.email ? ' — ' + s.email : ' — ' + s.uid.slice(0, 6)}</option>`).join('');
-                document.getElementById('tcCount').innerText = app.students.length ? `(${list.length})` : '(مفيش طلاب ظاهرين - استخدم الـ UID تحت)';
-                if (list.length === 1) sel.selectedIndex = 0;
+                document.getElementById('tcCount').innerText = `(${list.length})`;
+                if (!list.length) { box.innerHTML = '<p class="p-4 text-center text-xs text-gray-400 font-bold">مفيش طلاب ظاهرين. استخدم الـ UID اليدوي تحت.</p>'; return; }
+                box.innerHTML = list.map(s => `
+                    <button type="button" onclick="app.pickStudent('${s.uid}')" class="w-full text-right px-4 py-3 hover:bg-green-50 transition flex flex-col ${s.uid === app.selectedUid ? 'bg-green-50' : ''}">
+                        <span class="font-bold text-sm text-[#1A3C34]">${s.name}</span>
+                        <span class="text-[11px] text-gray-400 font-semibold">${[s.track, s.email || s.uid.slice(0, 6)].filter(Boolean).join(' — ')}</span>
+                    </button>`).join('');
+            },
+
+            pickStudent: (uid) => {
+                app.selectedUid = uid;
+                const s = app.students.find(x => x.uid === uid);
+                const chip = document.getElementById('tcPicked');
+                chip.innerHTML = `<span><i class="fas fa-user-check ml-1"></i> ${s ? s.name : uid}</span><button type="button" onclick="app.pickStudent('')" class="text-red-500 text-xs"><i class="fas fa-times"></i></button>`;
+                chip.classList.toggle('hidden', !uid);
+                app.tcMsg('');
+                app.filterStudents();
             },
 
             setDuration: (days) => {
@@ -618,19 +649,23 @@
             },
 
             handleTimeCode: async (e) => {
-                e.preventDefault();
+                if (e && e.preventDefault) e.preventDefault();
+                app.tcMsg('');
+                document.getElementById('tcResult').classList.add('hidden');
                 const manualUid = document.getElementById('tcManualUid').value.trim();
-                const uid = manualUid || document.getElementById('tcStudent').value;
+                const uid = manualUid || app.selectedUid;
                 const startV = document.getElementById('tcStart').value, endV = document.getElementById('tcEnd').value;
-                if (!uid) return showToast("اختار الطالب الأول", "error");
-                if (!startV || !endV || endV < startV) return showToast("تأكد من تواريخ البداية والنهاية", "error");
-                const stu = app.students.find(s => s.uid === uid) || { name: manualUid ? 'طالب (UID يدوي)' : '', email: '' };
+                if (!uid) return app.tcMsg('اختار الطالب من القايمة، أو الصق الـ UID بتاعه.');
+                if (!startV || !endV) return app.tcMsg('حدد تاريخ البداية والنهاية (أو اضغط شهر / 3 شهور...).');
+                if (endV < startV) return app.tcMsg('تاريخ النهاية لازم يكون بعد تاريخ البداية.');
+                const stu = app.students.find(s => s.uid === uid) || { name: 'طالب (UID يدوي)', email: '' };
                 const btn = document.getElementById('tcSubmit'); btn.disabled = true;
+                btn.querySelector('span').innerText = 'جاري الإنشاء...';
                 try {
                     const code = app.genCode();
                     await setDoc(doc(db, 'artifacts', APP_ID, 'timeCodes', code), {
                         code, uid,
-                        studentName: stu?.name || '', studentEmail: stu?.email || null,
+                        studentName: stu.name || '', studentEmail: stu.email || null,
                         startAt: new Date(startV + 'T00:00:00'),
                         endAt: new Date(endV + 'T23:59:59'),
                         redeemedAt: null,
@@ -639,9 +674,15 @@
                     });
                     document.getElementById('tcResultCode').innerText = code;
                     document.getElementById('tcResult').classList.remove('hidden');
-                    showToast("تم إنشاء الكود وربطه بحساب الطالب 🔑");
-                } catch (err) { showToast(err.message, "error"); }
-                finally { btn.disabled = false; }
+                    app.tcMsg('تم إنشاء الكود وربطه بحساب الطالب ✅', true);
+                } catch (err) {
+                    console.error(err);
+                    app.tcMsg(err.code === 'permission-denied'
+                        ? 'مرفوض (permission-denied): تأكد إن قواعد Firestore الجديدة منشورة وإنك داخل بإيميل الأدمن.'
+                        : 'حصل خطأ: ' + (err.code || err.message));
+                } finally {
+                    btn.disabled = false; btn.querySelector('span').innerText = 'إنشاء الكود وتفعيله';
+                }
             },
 
             deleteTimeCode: async (code) => {
