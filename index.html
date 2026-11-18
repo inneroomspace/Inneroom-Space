@@ -214,6 +214,8 @@
             </div>
             
             <div class="flex items-center gap-3">
+                <!-- تبويب باقات المتابعة -->
+                <a href="packages" class="flex items-center gap-2 bg-[#FFB800] text-[#111816] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:brightness-95 transition" title="باقات متابعة الأطفال"><i class="fas fa-user-graduate"></i><span class="hidden sm:inline">باقات المتابعة</span><span class="sm:hidden">الباقات</span></a>
                 <!-- زر الإشعارات تمت إضافته هنا -->
                 <button onclick="window.toggleNotifications()" class="relative bg-white border border-gray-200 text-[#1A3C34] w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-gray-50 group" title="آخر التحديثات">
                     <i class="fas fa-bell text-lg group-hover:scale-110 transition-transform"></i>
@@ -876,6 +878,18 @@
                         </div>
                         ${state.stagesReady ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${['primary','prep','secondary','university'].map(k => CAT.nodeItem(k, state.stages)).join('')}</div>` : CAT.spinner()}
                     
+                    </section>
+                    <section class="container mx-auto px-5 max-w-4xl mb-12 animate-fade-in">
+                        <a href="packages?stage=primary" class="block bg-gradient-to-l from-[#1A3C34] to-[#2C5F52] text-white rounded-3xl p-6 shadow-xl hover:scale-[1.01] transition">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center text-2xl flex-shrink-0"><i class="fas fa-user-graduate"></i></div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-extrabold mb-1">باقات متابعة الأطفال</h3>
+                                    <p class="text-sm font-semibold text-green-100/90 leading-relaxed">بنذاكر مع طفلك ونحل الواجب معاه — شات أو مكالمة أو فيديو. <span class="text-[#FFB800] font-bold">جرّب مجانًا 48 ساعة</span></p>
+                                </div>
+                                <i class="fas fa-chevron-left opacity-70"></i>
+                            </div>
+                        </a>
                     </section>
                     <section class="container mx-auto px-6 mb-16 animate-fade-in">
                         <div class="text-center mb-10">

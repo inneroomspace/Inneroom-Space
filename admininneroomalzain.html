@@ -97,6 +97,7 @@
                 <div class="my-4 border-b border-white/10"></div>
                 <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">الاشتراكات</div>
                 <a href="#" onclick="app.switchTab('timecodes', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-key w-5"></i> أكواد تنظيم الوقت</a>
+                <a href="#" onclick="app.switchTab('packages', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-user-graduate w-5"></i> طلبات الباقات</a>
 
                 <div class="my-4 border-b border-white/10"></div>
                 <a href="blog.html" target="_blank" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-external-link-alt w-5"></i> معاينة المدونة</a>
@@ -235,6 +236,12 @@
                                 <button type="button" onclick="app.resetStages()" class="w-full bg-red-50 text-red-500 py-3 rounded-xl font-bold text-sm hover:bg-red-500 hover:text-white transition">إرجاع كل القوالب للوضع الافتراضي</button>
                             </form>
 
+                            <form id="form-packages" class="space-y-4 admin-form hidden">
+                                <p class="text-sm font-bold text-gray-600 leading-relaxed">طلبات باقات متابعة الأطفال (تجربة مجانية واشتراكات). غيّر حالة الطلب من الجدول، واضغط أيقونة واتساب للتواصل مع ولي الأمر.</p>
+                                <div id="pkgSummary" class="grid grid-cols-2 gap-2 text-center"></div>
+                                <p class="text-xs text-gray-400 font-semibold leading-relaxed">الأسعار والمواعيد وإعدادات التجربة بتتعدل من ملف <b>packages-config.js</b>. التجربة مرة واحدة لكل رقم موبايل.</p>
+                            </form>
+
                             <form id="form-timecodes" class="space-y-4 admin-form hidden">
                                 <div>
                                     <label class="block text-sm font-bold mb-2">ابحث عن الطالب (الاسم / الإيميل)</label>
@@ -297,6 +304,7 @@
     </div>
 
     <script src="catalog.js"></script>
+    <script src="packages-config.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -444,6 +452,9 @@
                 } else if (tabId === 'stages') {
                     pageTitle.innerText = "التحكم في المراحل والقوالب"; formTitle.innerHTML = `<i class="fas fa-toggle-on text-[#1A3C34]"></i> حالة القوالب`;
                     th.innerHTML = `<tr><th class="p-4">القالب</th><th class="p-4">الفروع</th><th class="p-4 text-center">الحالة</th></tr>`;
+                } else if (tabId === 'packages') {
+                    pageTitle.innerText = "طلبات باقات المتابعة"; formTitle.innerHTML = `<i class="fas fa-user-graduate text-[#1A3C34]"></i> متابعة الطلبات`;
+                    th.innerHTML = `<tr><th class="p-4">الطلب</th><th class="p-4">ولي الأمر</th><th class="p-4">الطفل / الباقة</th><th class="p-4">الميعاد</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
                 } else if (tabId === 'timecodes') {
                     pageTitle.innerText = "أكواد تنظيم الوقت"; formTitle.innerHTML = `<i class="fas fa-key text-[#1A3C34]"></i> تفعيل كود لطالب`;
                     th.innerHTML = `<tr><th class="p-4">الكود</th><th class="p-4">الطالب</th><th class="p-4">المدة</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
@@ -462,6 +473,7 @@
             loadData: () => {
                 if (app.unsubscribeDB) app.unsubscribeDB();
                 if (app.currentTab === 'stages') return app.loadStages();
+                if (app.currentTab === 'packages') return app.loadPackages();
                 
                 let collectionName = app.currentTab === 'users' ? 'notifications' : app.currentTab;
                 const dbCollection = app.currentTab === 'timecodes' ? collection(db, 'artifacts', APP_ID, 'timeCodes') : collection(db, collectionName);
@@ -637,6 +649,48 @@
                 } finally { 
                     submitBtns.forEach(b => b.disabled = false); 
                 }
+            },
+
+            PKG_STATUS: { new: 'جديد', contacted: 'تم التواصل', trial: 'تجربة جارية', paid: 'مشترك', ended: 'منتهي', cancelled: 'ملغي' },
+            loadPackages: () => {
+                const C = window.PKG_CONFIG, ST = app.PKG_STATUS;
+                const tbody = document.getElementById('dataTable');
+                app.unsubscribeDB = onSnapshot(collection(db, 'packageRequests'), (snap) => {
+                    const rows = []; snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+                    rows.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                    document.getElementById('statsTotalCount').innerText = rows.length;
+                    const cnt = (k) => rows.filter(r => r.status === k).length;
+                    document.getElementById('pkgSummary').innerHTML = [['new', 'bg-red-50 text-red-600'], ['trial', 'bg-yellow-50 text-yellow-700'], ['paid', 'bg-green-50 text-green-700'], ['contacted', 'bg-blue-50 text-blue-600']]
+                        .map(([k, c]) => `<div class="rounded-xl p-3 ${c}"><p class="text-2xl font-black">${cnt(k)}</p><p class="text-[11px] font-bold">${ST[k]}</p></div>`).join('');
+                    if (!rows.length) { tbody.innerHTML = `<tr><td colspan="6" class="text-center p-8 text-gray-400 font-bold">لا توجد طلبات حتى الآن.</td></tr>`; return; }
+                    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                    const gradeName = (r) => { const g = (C.stages[r.stage]?.grades || []).find(x => x[0] === r.grade); return g ? g[1] : (r.grade || ''); };
+                    const dayName = (k) => (C.days.find(x => x[0] === k) || [k, k])[1];
+                    const slotName = (k) => (C.slots.find(x => x[0] === k) || [k, k])[1];
+                    tbody.innerHTML = rows.map(r => {
+                        const p = C.packages.find(x => x.id === r.packageId) || { name: r.packageId };
+                        const date = r.createdAt?.seconds ? new Date(r.createdAt.seconds * 1000).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : 'الآن';
+                        const ends = r.trialEndsAt?.seconds ? `<span class="block text-[10px] text-yellow-600 font-bold">تنتهي: ${new Date(r.trialEndsAt.seconds * 1000).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })}</span>` : '';
+                        const wa = 'https://wa.me/20' + String(r.phone || '').replace(/^0/, '');
+                        const opts = Object.entries(ST).map(([k, v]) => `<option value="${k}" ${k === r.status ? 'selected' : ''}>${v}</option>`).join('');
+                        return `<tr class="border-b hover:bg-gray-50 ${r.status === 'new' ? 'bg-red-50/30' : ''}">
+                            <td class="p-4 text-xs font-bold text-gray-500"><span class="font-black text-[#1A3C34] tracking-wider" dir="ltr">${esc(r.id.slice(0, 6).toUpperCase())}</span><span class="block text-[10px] text-gray-400 font-semibold">${date}</span></td>
+                            <td class="p-4 text-xs font-bold text-gray-700">${esc(r.parentName)}<span class="block text-[11px] text-gray-400 font-semibold" dir="ltr">${esc(r.phone)}</span></td>
+                            <td class="p-4 text-xs font-bold text-gray-700">${esc(r.childName)} <span class="text-gray-400">(${esc(gradeName(r))})</span><span class="block text-[11px] text-[#1A3C34]">${esc(p.name)} • ${r.isTrial ? 'تجربة مجانية' : esc(r.price) + ' ج'}</span>${r.notes ? `<span class="block text-[10px] text-gray-400 font-semibold max-w-[200px] truncate" title="${esc(r.notes)}">${esc(r.notes)}</span>` : ''}</td>
+                            <td class="p-4 text-xs font-bold text-gray-500">${(r.days || []).map(dayName).join('، ')}<span class="block text-[11px] text-gray-400">${esc(slotName(r.slot))}</span>${ends}</td>
+                            <td class="p-4 text-center"><select onchange="app.setPkgStatus('${r.id}', this.value)" class="px-2 py-2 rounded-lg border border-gray-200 font-bold text-xs">${opts}</select></td>
+                            <td class="p-4 text-center"><div class="flex justify-center gap-2">
+                                <a href="${wa}" target="_blank" class="w-8 h-8 rounded bg-green-50 text-[#25D366] hover:bg-[#25D366] hover:text-white transition flex items-center justify-center"><i class="fab fa-whatsapp"></i></a>
+                                <button onclick="app.deleteItem('${r.id}', 'packageRequests')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
+                            </div></td></tr>`;
+                    }).join('');
+                }, (err) => showToast('تعذر قراءة الطلبات: ' + (err.code || err.message), 'error'));
+            },
+            setPkgStatus: async (id, status) => {
+                const patch = { status };
+                if (status === 'trial') patch.trialEndsAt = new Date(Date.now() + (window.PKG_CONFIG.trialHours || 48) * 3600 * 1000);
+                try { await updateDoc(doc(db, 'packageRequests', id), patch); showToast('تم تحديث الحالة ✅'); }
+                catch (err) { showToast('فشل التحديث: ' + (err.code || err.message), 'error'); }
             },
 
             stageStatuses: {},
