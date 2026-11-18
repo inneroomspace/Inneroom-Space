@@ -335,7 +335,7 @@ $('clearF').onclick = () => { F = { q: '', grade: 'all', subject: 'all', mode: '
 
 function openCourse(id) {
   const c = rows.find(r => r.id === id); if (!c) return;
-  if (c.access === 'free' || (user && enrolled.has(id))) { window.open(safe(c.url), '_blank', 'noopener'); return; }
+  if (c.access === 'free' || (user && enrolled.has(id))) { location.href = 'course?id=' + encodeURIComponent(id); return; }
   if (!user) { $('loginModal').classList.add('active'); return; }
   pending = c; $('codeCourse').textContent = c.title || ''; $('codeInput').value = ''; $('codeErr').classList.add('hidden');
   $('codeModal').classList.add('active'); setTimeout(() => $('codeInput').focus(), 50);
@@ -359,7 +359,7 @@ async function redeem() {
     batch.set(doc(db, 'enrollments', user.uid + '_' + pending.id), { uid: user.uid, courseId: pending.id, code, createdAt: serverTimestamp() });
     await batch.commit();
     $('codeModal').classList.remove('active');
-    const c2 = pending; pending = null; window.open(safe(c2.url), '_blank', 'noopener');
+    const c2 = pending; pending = null; location.href = 'course?id=' + encodeURIComponent(c2.id);
   } catch (e) {
     showErr(e.message && !/permission|insufficient/i.test(e.message) ? e.message : 'تعذر تفعيل الكود، جرّب تاني أو كلّم الدعم.');
   }

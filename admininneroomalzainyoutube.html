@@ -62,6 +62,9 @@
         <div><label class="block text-sm font-bold mb-1">طريقة الدخول للكورس</label>
           <select id="fAccess" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="code">بكود اشتراك 🔒</option><option value="free">مجاني للجميع 🎁</option></select></div>
         <div><label class="block text-sm font-bold mb-1">السعر / الاشتراك (يظهر على الصورة)</label><input id="fPrice" placeholder="مثال: 200 جنيه / شهر" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+        <div><label class="block text-sm font-bold mb-1">دروس الكورس (بتتعرض جوه المنصة)</label>
+          <textarea id="fLessons" rows="8" dir="ltr" placeholder="# الباب الأول&#10;المقدمة | https://youtu.be/xxxx | 12:30&#10;الدرس الثاني | https://www.facebook.com/.../videos/123&#10;# الباب الثاني&#10;الدرس الثالث | https://vimeo.com/123456789" class="input-field w-full px-4 py-3 rounded-xl border outline-none text-sm font-mono"></textarea>
+          <p class="text-[11px] text-gray-500 font-semibold mt-1 leading-relaxed">كل درس في سطر: <b>العنوان | الرابط | المدة</b> (المدة اختيارية).<br>سطر يبدأ بعلامة <b>#</b> = عنوان باب/قسم. بيدعم YouTube وFacebook (Public) وVimeo وGoogle Drive وملفات mp4.<br>لو سيبتها فاضية بيتعرض "الرابط" فوق كدرس واحد.</p></div>
       </div>
       <div>
         <label class="block text-sm font-bold mb-1">يظهر في أي مرحلة / صف؟</label>
@@ -215,14 +218,47 @@ function reset() {
 }
 $('cancelBtn').onclick = reset;
 
+// الدروس: نص (سطر لكل درس) <-> مصفوفة
+function parseLessons(txt) {
+  const out = []; let section = '';
+  const lines = String(txt || '').split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const ln = lines[i].trim(); if (!ln) continue;
+    if (ln.startsWith('#')) { section = ln.replace(/^#+\s*/, '').trim(); continue; }
+    const parts = ln.split('|').map(x => x.trim());
+    let title, url, duration = '';
+    if (parts.length === 1 && /^https?:/i.test(parts[0])) { title = 'الدرس ' + (out.length + 1); url = parts[0]; }
+    else { title = parts[0]; url = parts[1] || ''; duration = parts[2] || ''; }
+    if (!/^https:\/\//i.test(url)) return { error: 'سطر ' + (i + 1) + ': الرابط لازم يبدأ بـ https://' };
+    if (!title) title = 'الدرس ' + (out.length + 1);
+    const l = { title, url }; if (section) l.section = section; if (duration) l.duration = duration;
+    out.push(l);
+  }
+  return { lessons: out };
+}
+function lessonsToText(arr) {
+  if (!Array.isArray(arr)) return '';
+  let last = '', out = [];
+  arr.forEach(l => { if (!l || !l.url) return; if (l.section && l.section !== last) { out.push('# ' + l.section); last = l.section; } out.push([l.title || '', l.url, l.duration || ''].filter((x, i) => i < 2 || x).join(' | ')); });
+  return out.join('\n');
+}
+
 // Save
 $('itemForm').addEventListener('submit', async e => {
-  e.preventDefault(); if (!getLevels().length) return toast('اختار مرحلة أو صف واحد على الأقل', true); $('saveBtn').disabled = true;
+  e.preventDefault(); if (!getLevels().length) return toast('اختار مرحلة أو صف واحد على الأقل', true);
+  let lessons = [];
+  if (page === 'courses') {
+    const r = parseLessons($('fLessons').value); if (r.error) return toast(r.error, true);
+    lessons = r.lessons;
+    if (!lessons.length && !$('fUrl').value.trim()) return toast('اكتب دروس الكورس أو حط رابط', true);
+  }
+  $('saveBtn').disabled = true;
   const data = {
-    page, access: page === 'courses' ? $('fAccess').value : 'free', grade: page === 'courses' ? CAT.legacyGrade(getLevels()) : 'any', levels: getLevels(), teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
+    page, access: page === 'courses' ? $('fAccess').value : 'free', grade: page === 'courses' ? CAT.legacyGrade(getLevels()) : 'any', levels: getLevels(), teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim() || (lessons[0] ? lessons[0].url : ''), description: $('fDesc').value.trim(),
     image: imageData || $('fImgUrl').value.trim() || (editingId ? items[editingId].image || '' : ''),
     order: Number($('fOrder').value) || 0
   };
+  if (page === 'courses') data.lessons = lessons;
   try {
     if (editingId) { await updateDoc(doc(db, COL, editingId), data); toast('تم التحديث ✅'); }
     else { data.createdAt = serverTimestamp(); await addDoc(collection(db, COL), data); toast('تمت الإضافة 🚀'); }
@@ -237,7 +273,7 @@ function load() {
   if (unsubCodes) { unsubCodes(); unsubCodes = null; }
   $('codesSection').classList.toggle('hidden', page !== 'courses');
   if (page === 'courses') loadCodes();
-  $('contentGrid').classList.toggle('hidden', page === 'teachers'); $('courseFields').classList.toggle('hidden', page !== 'courses');
+  $('fUrl').required = page !== 'courses'; $('contentGrid').classList.toggle('hidden', page === 'teachers'); $('courseFields').classList.toggle('hidden', page !== 'courses');
   $('teachersSection').classList.toggle('hidden', page !== 'teachers');
   if (page === 'teachers') return loadTeachers();
   unsub = onSnapshot(query(collection(db, COL), where('page', '==', page)), snap => {
@@ -265,7 +301,7 @@ function load() {
       el.querySelector('.lv').textContent = '📍 ' + levelsText(d); const a = el.querySelector('a'); a.textContent = d.url; a.href = d.url;
       el.querySelector('.edit').onclick = () => {
         editingId = id; imageData = '';
-        $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fAccess').value = d.access === 'free' ? 'free' : 'code'; $('fGrade').value = d.grade || 'any'; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
+        $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fAccess').value = d.access === 'free' ? 'free' : 'code'; $('fGrade').value = d.grade || 'any'; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url || ''; $('fLessons').value = lessonsToText(d.lessons); $('fDesc').value = d.description || '';
         $('fImgUrl').value = d.image && !d.image.startsWith('data:') ? d.image : ''; $('fOrder').value = d.order ?? 0;
         $('preview').src = d.image || ''; $('preview').classList.toggle('hidden', !d.image);
         setLevels(Array.isArray(d.levels) && d.levels.length ? d.levels : (CAT.levels.every(l => CAT.itemMatches(d, l.key)) ? ['all'] : CAT.levels.map(l => l.key).filter(k => CAT.itemMatches(d, k)))); $('formTitle').textContent = 'تعديل العنصر'; $('saveBtn').textContent = 'حفظ التعديل'; $('cancelBtn').classList.remove('hidden');

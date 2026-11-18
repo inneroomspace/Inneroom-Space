@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الكورس | inneroom Space</title><meta name="description" content="شاهد الكورس كامل جوه منصة inneroom Space">
+<link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+        :root {
+            --bg-body: #F3F5F4;
+            --text-main: #111816;
+            --green-brand: #1A3C34;
+            --green-bg-rich: #142E28;
+            --green-light: #2C5F52;
+            --yellow-accent: #FFB800;
+            --nav-h: 76px;
+        }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg-body); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+        .glass-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(26,60,52,0.1); }
+        button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--yellow-accent); outline-offset: 2px; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--green-brand); border-radius: 10px; }
+
+        /* الفيديو يفضل ظاهر فوق وانت بتنزل في قايمة الدروس على الموبايل */
+        #stage { background: var(--bg-body); padding-bottom: 12px; }
+        @media (max-width: 1023px) { #stage { position: sticky; top: var(--nav-h); z-index: 30; } }
+        #frameBox iframe, #frameBox video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+        @media (min-width: 1024px) { #lessonsBox { max-height: calc(100vh - var(--nav-h) - 40px); overflow-y: auto; position: sticky; top: calc(var(--nav-h) + 16px); } }
+    </style></head><body class="text-right">
+
+<nav id="nav" class="glass-nav fixed w-full z-50 top-0">
+  <div class="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center gap-3">
+    <div class="flex items-center gap-3 cursor-pointer group min-w-0" onclick="location.href='/'">
+      <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg flex-shrink-0"><i class="fas fa-graduation-cap text-xl"></i></div>
+      <div class="min-w-0"><h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1><p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p></div>
+    </div>
+    <a href="courses" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm flex-shrink-0">
+      <span>كل الكورسات</span><i class="fas fa-arrow-left"></i>
+    </a>
+  </div>
+</nav>
+
+<main class="flex-grow pt-28 pb-10">
+  <!-- حالات الصفحة: تحميل / مش موجود / تسجيل دخول / تفعيل بالكود -->
+  <section id="state" class="container mx-auto px-4 max-w-xl">
+    <div class="text-center py-16 text-gray-400 font-bold"><i class="fas fa-circle-notch fa-spin text-2xl mb-3"></i><p>بنحمّل الكورس...</p></div>
+  </section>
+
+  <!-- مشغّل الكورس -->
+  <section id="player" class="hidden container mx-auto px-4 max-w-7xl">
+    <div class="mb-4">
+      <p id="cMeta" class="text-xs font-bold text-green-700"></p>
+      <h2 id="cTitle" class="text-2xl md:text-3xl font-extrabold text-[#1A3C34] leading-snug"></h2>
+      <p id="cTeacher" class="text-sm text-gray-500 font-semibold mt-1"></p>
+    </div>
+
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
+      <div>
+        <div id="stage">
+          <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-lg" id="frameBox"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+          <p class="text-xs font-bold text-gray-400" id="lessonCount"></p>
+          <h3 id="lessonTitle" class="font-extrabold text-lg text-[#1A3C34] leading-snug mt-0.5"></h3>
+          <p id="hostHint" class="hidden text-xs text-gray-500 font-semibold mt-2 bg-gray-50 rounded-xl p-2"></p>
+          <div class="grid grid-cols-3 gap-2 mt-4">
+            <button id="btnPrev" class="py-2.5 rounded-xl font-bold text-sm bg-gray-100 text-[#1A3C34] disabled:opacity-40"><i class="fas fa-chevron-right ml-1"></i>السابق</button>
+            <button id="btnDone" class="py-2.5 rounded-xl font-bold text-sm border border-[#1A3C34]/20 text-[#1A3C34]"></button>
+            <button id="btnNext" class="py-2.5 rounded-xl font-bold text-sm bg-[#1A3C34] text-white disabled:opacity-40">التالي<i class="fas fa-chevron-left mr-1"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <aside id="lessonsBox" class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="p-4">
+          <div class="flex items-center justify-between text-sm font-extrabold text-[#1A3C34]"><span>محتوى الكورس</span><span id="progTxt" class="text-xs font-bold text-gray-500"></span></div>
+          <div class="h-2 bg-gray-100 rounded-full mt-2 overflow-hidden"><div id="progBar" class="h-full bg-[#1A3C34] rounded-full" style="width:0%"></div></div>
+        </div>
+        <div id="lessonList"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, query, where, getDocs, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// مشروع حسابات الطلاب (نفس إعداد courses/index) — لازم يكون الـ default app عشان نقرأ نفس جلسة تسجيل الدخول
+const authApp = initializeApp({ apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY", authDomain: "inneroom.firebaseapp.com", projectId: "inneroom",
+  storageBucket: "inneroom.firebasestorage.app", messagingSenderId: "326108755915", appId: "1:326108755915:web:5d42c213643b36fc18284e" });
+const auth = getAuth(authApp);
+// مشروع الكورسات والاشتراكات
+const db = getFirestore(initializeApp({ apiKey: "AIzaSyC8HmM3eU6R8RobNqr3ossLNhYL2M4kk7M", authDomain: "inneroom-7d0cf.firebaseapp.com", projectId: "inneroom-7d0cf",
+  storageBucket: "inneroom-7d0cf.firebasestorage.app", messagingSenderId: "701895837377", appId: "1:701895837377:web:52fe673b1daddcaab57640" }, 'courses'));
+
+const SUBJ = { general:'عام', arabic:'اللغة العربية', english:'اللغة الإنجليزية', second_language:'لغة أجنبية ثانية', physics:'الفيزياء', chemistry:'الكيمياء', biology:'الأحياء', math:'الرياضيات', history:'التاريخ', geography:'الجغرافيا', statistics:'الإحصاء', religion:'التربية الدينية', national:'التربية الوطنية' };
+const GNAME = { primary:'الابتدائي', prep1:'أولى إعدادي', prep2:'تانية إعدادي', prep3:'تالتة إعدادي', sec1:'أولى ثانوي', sec2:'تانية ثانوي', sec3:'تالتة ثانوي' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const cid = new URLSearchParams(location.search).get('id');
+
+let course = null, user = null, enrolled = false, courseReady = false, authReady = false, loadErr = '', busy = false;
+let lessons = [], cur = 0, prog = { last: 0, done: [] };
+
+// ارتفاع الشريط العلوي (عشان الفيديو يثبت تحته على الموبايل)
+const setNavH = () => document.documentElement.style.setProperty('--nav-h', $('nav').offsetHeight + 'px');
+setNavH(); addEventListener('resize', setNavH); addEventListener('load', setNavH);
+
+/* ---------- تحويل أي رابط لعرض جوه المنصة ---------- */
+function toEmbed(raw) {
+  let u; try { u = new URL(String(raw || '').trim()); } catch { return null; }
+  if (u.protocol !== 'https:') return null;
+  const h = u.hostname.toLowerCase().replace(/^(www\.|m\.)/, '');
+  const p = u.pathname, q = u.searchParams;
+
+  // YouTube (فيديو، قايمة تشغيل، shorts، live)
+  if (h === 'youtube.com' || h === 'youtu.be' || h === 'youtube-nocookie.com') {
+    const list = q.get('list'); let id = null;
+    if (h === 'youtu.be') id = p.slice(1).split('/')[0];
+    else if (p === '/watch') id = q.get('v');
+    else { const m = p.match(/^\/(embed|shorts|live|v)\/([\w-]+)/); if (m) id = m[2]; }
+    const base = 'https://www.youtube-nocookie.com/embed/';
+    if (id && /^[\w-]+$/.test(id)) return { kind: 'iframe', host: 'youtube', src: base + id + '?rel=0&playsinline=1' + (list ? '&list=' + encodeURIComponent(list) : '') };
+    if (list) return { kind: 'iframe', host: 'youtube', src: base + 'videoseries?rel=0&playsinline=1&list=' + encodeURIComponent(list) };
+    return null;
+  }
+  // Facebook (فيديو، watch، reel، fb.watch) — لازم الفيديو يكون Public
+  if (h === 'facebook.com' || h === 'fb.watch' || h === 'fb.com')
+    return { kind: 'iframe', host: 'facebook', src: 'https://www.facebook.com/plugins/video.php?show_text=false&t=0&href=' + encodeURIComponent(u.href) };
+  // Vimeo
+  if (h === 'vimeo.com' || h === 'player.vimeo.com') {
+    const m = p.match(/(\d{5,})(?:\/|$)/); if (m) return { kind: 'iframe', host: 'vimeo', src: 'https://player.vimeo.com/video/' + m[1] + (q.get('h') ? '?h=' + encodeURIComponent(q.get('h')) : '') };
+    return null;
+  }
+  // Google Drive
+  if (h === 'drive.google.com') {
+    const m = p.match(/\/file\/d\/([\w-]+)/), id = m ? m[1] : q.get('id');
+    if (id && /^[\w-]+$/.test(id)) return { kind: 'iframe', host: 'drive', src: 'https://drive.google.com/file/d/' + id + '/preview' };
+    return null;
+  }
+  // ملف فيديو مباشر
+  if (/\.(mp4|webm|ogg|m4v)$/i.test(p)) return { kind: 'video', host: 'file', src: u.href };
+  // أي موقع تاني: نحاول نعرضه جوه إطار معزول (مينفعش يحوّل الصفحة الأساسية)
+  return { kind: 'iframe', host: 'other', src: u.href };
+}
+
+function mountLesson(l) {
+  const box = $('frameBox'); box.innerHTML = '';
+  const e = toEmbed(l.url);
+  $('hostHint').classList.add('hidden');
+  if (!e) {
+    box.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center text-white/80 text-center p-6"><i class="fas fa-triangle-exclamation text-3xl mb-3"></i><p class="font-bold">رابط الدرس ده مش مدعوم للعرض.</p><p class="text-sm opacity-70 mt-1">بلّغ الدعم عشان يتظبط.</p></div>';
+    return;
+  }
+  if (e.kind === 'video') {
+    const v = document.createElement('video');
+    v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.setAttribute('controlsList', 'nodownload');
+    v.src = e.src; v.addEventListener('ended', () => setDone(cur, true));
+    box.appendChild(v);
+  } else {
+    const f = document.createElement('iframe');
+    f.src = e.src; f.title = l.title; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write';
+    if (e.host === 'other') f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms');
+    box.appendChild(f);
+    if (e.host === 'other') { $('hostHint').textContent = 'لو الفيديو مش بيظهر، يبقى الموقع المستضيف بيمنع عرضه جوه مواقع تانية. ابعت للدعم عشان نحوّله لمصدر مدعوم.'; $('hostHint').classList.remove('hidden'); }
+  }
+}
+
+/* ---------- الدروس والتقدّم ---------- */
+function getLessons(c) {
+  let L = Array.isArray(c.lessons) ? c.lessons.filter(l => l && l.url).map((l, i) => ({ title: l.title || 'الدرس ' + (i + 1), url: String(l.url), section: l.section || '', duration: l.duration || '' })) : [];
+  if (!L.length && c.url) L = [{ title: c.title || 'الكورس', url: String(c.url), section: '', duration: '' }];
+  return L;
+}
+const pkey = () => 'prog_' + (user ? user.uid : 'guest') + '_' + cid;
+function loadProg() { try { const p = JSON.parse(localStorage.getItem(pkey()) || 'null'); if (p && Array.isArray(p.done)) return p; } catch {} return { last: 0, done: [] }; }
+function saveProg() { try { localStorage.setItem(pkey(), JSON.stringify(prog)); } catch {} }
+function setDone(i, v) {
+  const u = lessons[i]?.url; if (!u) return;
+  const has = prog.done.includes(u);
+  if (v && !has) prog.done.push(u); else if (!v && has) prog.done = prog.done.filter(x => x !== u);
+  saveProg(); paint();
+}
+
+function paint() {
+  const l = lessons[cur], total = lessons.length, nDone = lessons.filter(x => prog.done.includes(x.url)).length;
+  $('lessonCount').textContent = 'الدرس ' + (cur + 1) + ' من ' + total;
+  $('lessonTitle').textContent = l.title;
+  $('btnPrev').disabled = cur === 0; $('btnNext').disabled = cur === total - 1;
+  const dn = prog.done.includes(l.url);
+  $('btnDone').innerHTML = dn ? '<i class="fas fa-circle-check ml-1 text-green-600"></i>خلصته' : '<i class="far fa-circle ml-1"></i>علّم خلص';
+  $('progTxt').textContent = nDone + ' / ' + total;
+  $('progBar').style.width = (total ? Math.round(nDone / total * 100) : 0) + '%';
+
+  let last = null, h = '';
+  lessons.forEach((x, i) => {
+    if (x.section && x.section !== last) { h += `<div class="px-4 pt-4 pb-1 text-xs font-extrabold text-[#1A3C34]/70 border-t border-gray-100">${esc(x.section)}</div>`; last = x.section; }
+    const on = i === cur, d = prog.done.includes(x.url);
+    h += `<button data-i="${i}" class="w-full flex items-center gap-3 text-right px-4 py-3 border-t border-gray-100 transition ${on ? 'bg-[#1A3C34] text-white' : 'hover:bg-[#1A3C34]/5'}">
+      <span class="w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm font-bold ${on ? 'bg-white/20' : d ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}">${d ? '<i class="fas fa-check"></i>' : i + 1}</span>
+      <span class="flex-1 font-bold text-sm leading-snug">${esc(x.title)}</span>${x.duration ? `<span class="text-xs opacity-70 whitespace-nowrap">${esc(x.duration)}</span>` : ''}</button>`;
+  });
+  $('lessonList').innerHTML = h;
+  $('lessonList').querySelectorAll('button').forEach(b => b.onclick = () => select(+b.dataset.i));
+}
+
+function select(i, scroll = true) {
+  if (i < 0 || i >= lessons.length) return;
+  cur = i; prog.last = i; saveProg(); mountLesson(lessons[i]); paint();
+  if (scroll && innerWidth < 1024) scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('btnPrev').onclick = () => select(cur - 1);
+$('btnNext').onclick = () => { setDone(cur, true); select(cur + 1); };
+$('btnDone').onclick = () => setDone(cur, !prog.done.includes(lessons[cur].url));
+
+/* ---------- حالات الصفحة ---------- */
+function card(icon, title, text, extra = '') {
+  $('player').classList.add('hidden'); $('state').classList.remove('hidden');
+  $('state').innerHTML = `<div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 text-center">
+    <div class="w-14 h-14 bg-[#1A3C34]/10 text-[#1A3C34] rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fas ${icon}"></i></div>
+    <h3 class="font-extrabold text-lg text-[#1A3C34] mb-1">${esc(title)}</h3>
+    <p class="text-sm text-gray-500 font-semibold mb-4">${esc(text)}</p>${extra}</div>`;
+}
+
+function render() {
+  if (!courseReady || !authReady) return;
+  if (loadErr) return card('fa-circle-exclamation', loadErr, 'ارجع لصفحة الكورسات واختار كورس تاني.', '<a href="courses" class="inline-block bg-[#1A3C34] text-white px-6 py-3 rounded-xl font-bold">كل الكورسات</a>');
+  const free = course.access === 'free';
+  if (!free && !user) return card('fa-user-lock', 'سجّل دخولك الأول', 'لازم يكون عندك حساب على المنصة عشان تشترك في الكورس وتفضل مشترك.',
+    '<div class="flex gap-2"><a href="login" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold">تسجيل الدخول</a><a href="register" class="flex-1 bg-gray-100 text-[#1A3C34] py-3 rounded-xl font-bold">حساب جديد</a></div>');
+  if (!free && !enrolled) {
+    card('fa-key', 'اشترك في الكورس', course.title || '',
+      `<input id="codeInput" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="ادخل كود الاشتراك" class="w-full text-center tracking-widest font-bold px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-[#1A3C34] mb-2">
+       <div id="codeErr" class="hidden text-red-500 text-sm font-bold bg-red-50 p-2 rounded-xl mb-2"></div>
+       <button id="codeGo" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold">تفعيل</button>`);
+    $('codeGo').onclick = redeem; $('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') redeem(); });
+    return;
+  }
+  lessons = getLessons(course);
+  if (!lessons.length) return card('fa-hourglass-half', 'الدروس قريبًا', 'الكورس ده لسه محدّش رفع فيه دروس.', '<a href="courses" class="inline-block bg-[#1A3C34] text-white px-6 py-3 rounded-xl font-bold">كل الكورسات</a>');
+
+  $('state').classList.add('hidden'); $('player').classList.remove('hidden');
+  document.title = (course.title || 'الكورس') + ' | inneroom Space';
+  $('cMeta').textContent = [SUBJ[course.subject], GNAME[course.grade]].filter(Boolean).join(' • ');
+  $('cTitle').textContent = course.title || '';
+  $('cTeacher').innerHTML = course.teacher ? '<i class="fas fa-user-tie ml-1 text-[#4ADE80]"></i>' + esc(course.teacher) : '';
+  prog = loadProg();
+  select(Math.min(Math.max(prog.last | 0, 0), lessons.length - 1), false);
+}
+
+async function redeem() {
+  if (busy || !user || !course) return;
+  const err = m => { $('codeErr').textContent = m; $('codeErr').classList.remove('hidden'); };
+  const code = $('codeInput').value.replace(/\s+/g, '').toUpperCase();
+  if (!code) return err('اكتب الكود الأول.');
+  if (/[\/]/.test(code)) return err('الكود غير صحيح.');
+  busy = true; $('codeGo').disabled = true; $('codeErr').classList.add('hidden');
+  try {
+    const codeRef = doc(db, 'codes', code), snap = await getDoc(codeRef);
+    if (!snap.exists()) throw new Error('الكود غير صحيح.');
+    const c = snap.data();
+    if (c.courseId !== course.id) throw new Error('الكود ده مش خاص بالكورس ده.');
+    if (c.used) throw new Error('الكود ده اتستخدم قبل كده.');
+    const batch = writeBatch(db);
+    batch.update(codeRef, { used: true, usedBy: user.uid, usedAt: serverTimestamp() });
+    batch.set(doc(db, 'enrollments', user.uid + '_' + course.id), { uid: user.uid, courseId: course.id, code, createdAt: serverTimestamp() });
+    await batch.commit();
+    enrolled = true; busy = false; render(); return;
+  } catch (e) {
+    err(e.message && !/permission|insufficient/i.test(e.message) ? e.message : 'تعذر تفعيل الكود، جرّب تاني أو كلّم الدعم.');
+  }
+  busy = false; if ($('codeGo')) $('codeGo').disabled = false;
+}
+
+/* ---------- تحميل البيانات ---------- */
+(async () => {
+  if (!cid) { loadErr = 'الكورس مش موجود'; courseReady = true; render(); return; }
+  try {
+    const s = await getDoc(doc(db, 'siteContent', cid));
+    if (!s.exists() || s.data().page !== 'courses') loadErr = 'الكورس مش موجود';
+    else course = { id: s.id, ...s.data() };
+  } catch (e) { console.error(e); loadErr = 'تعذر تحميل الكورس'; }
+  courseReady = true; render();
+})();
+
+onAuthStateChanged(auth, async u => {
+  user = u && !u.isAnonymous ? u : null; enrolled = false;
+  if (user) {
+    try { const snap = await getDocs(query(collection(db, 'enrollments'), where('uid', '==', user.uid))); enrolled = snap.docs.some(d => d.data().courseId === cid); }
+    catch (e) { console.error(e); }
+  }
+  authReady = true; render();
+});
+</script></body></html>
