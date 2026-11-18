@@ -80,6 +80,10 @@
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
+<script>
+    // طالب مسجل بالفعل؟ حوّله للداشبورد فورًا بدون ما الصفحة تترسم
+    try { if (localStorage.getItem('inr_session')) location.replace('dashboard'); } catch (e) {}
+    </script>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4 md:p-6 relative">
 
@@ -392,8 +396,13 @@
     </script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        // دخول أسرع: بدون iframe الـ popup، والجلسة محفوظة بشكل دائم في المتصفح
+        const getAuthFast = (a) => { try { return initializeAuth(a, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); } catch (e) { return getAuth(a); } };
+        const cacheSession = (u) => { try { if (u && !u.isAnonymous) localStorage.setItem('inr_session', JSON.stringify({ uid: u.uid })); else localStorage.removeItem('inr_session'); } catch (e) {} };
+        let registering = false;   // لمنع التحويل قبل ما نحفظ بيانات الطالب
+
 
         const firebaseConfig = {
             apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
@@ -406,7 +415,7 @@
         const appIdString = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        const auth = getAuthFast(app);
         const db = getFirestore(app);
 
         const showError = (msg) => {
@@ -438,8 +447,9 @@
 
         // دالة المراقبة: ستقوم بتوجيه الطالب تلقائياً إذا كان مسجلاً بالفعل
         onAuthStateChanged(auth, (user) => {
-            if (user && !user.isAnonymous) {
-                window.location.href = 'dashboard';
+            if (user && !user.isAnonymous && !registering) {
+                cacheSession(user);
+                window.location.replace('dashboard');
             }
         });
 
@@ -507,6 +517,7 @@
                 localStorage.setItem('student_grade', grade);
 
                 // إنشاء الحساب (الخطوة الوحيدة التي ننتظرها)
+                registering = true;
                 const userCredential = await createUserWithEmailAndPassword(auth, document.getElementById('regEmail').value, document.getElementById('regPassword').value);
                 const user = userCredential.user;
 
@@ -515,9 +526,8 @@
                 btn.classList.replace('bg-[#1A3C34]', 'bg-[#4ADE80]');
                 btn.classList.replace('text-white', 'text-[#1A3C34]');
 
-                // تحديث البيانات في الخلفية (بدون await) لكي لا ننتظرها ولا تعطل الانتقال أبداً!
-                updateProfile(user, { displayName: name }).catch(e => console.log(e));
-                setDoc(doc(db, 'artifacts', appIdString, 'users', user.uid, 'profile', 'info'), {
+                // لازم نستنى حفظ البيانات قبل التحويل، لأن التحويل بيقطع أي طلب شغال
+                const __saveProfile = setDoc(doc(db, 'artifacts', appIdString, 'users', user.uid, 'profile', 'info'), {
                     fullName: name,
                     email: user.email,
                     uid: user.uid,
@@ -527,12 +537,16 @@
                     field: field,
                     isPremium: false,
                     joinedAt: new Date()
-                }).catch(e => console.log(e));
-
-                // انتقال إجباري مباشر وفوري دون أي انتظار!
-                window.location.href = 'dashboard';
+                });
+                await Promise.race([
+                    Promise.allSettled([updateProfile(user, { displayName: name }), __saveProfile]),
+                    new Promise(r => setTimeout(r, 4000))
+                ]);
+                cacheSession(user);
+                window.location.replace('dashboard');
 
             } catch (error) {
+                registering = false;
                 if(error.code === 'auth/email-already-in-use') showError("هذا البريد مسجل مسبقاً، يرجى تسجيل الدخول.");
                 else if(error.code === 'auth/weak-password') showError("كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل.");
                 else showError("حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى.");

@@ -135,7 +135,7 @@
     <script src="catalog.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, onSnapshot, query, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -637,18 +637,10 @@
         const init = async () => {
             const fbApp = initializeApp(firebaseConfig);
             const db = getFirestore(fbApp);
-            const auth = getAuth(fbApp);
-
-            // تجاوز تسجيل الدخول في حال كانت الخاصية معطلة في إعداداتك
+            // المحتوى عام (قراءة مفتوحة): مفيش داعي لدخول مجهول. بنحافظ على جلسة الطالب كما هي.
             try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch(e) {
-                console.warn("إعدادات المصادقة غير مفعلة، جاري السحب العام...", e);
-            }
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(getAuth(fbApp), __initial_auth_token);
+            } catch(e) { console.warn('auth', e); }
 
             try {
                 // حالة القوالب (مفتوح / قريبًا / مغلق) من الداشبورد

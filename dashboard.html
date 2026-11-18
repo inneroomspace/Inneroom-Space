@@ -92,6 +92,17 @@
             </div>
         </div>
 
+        <!-- اشتراكاتي -->
+        <section id="subsSection" class="mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 bg-yellow-50 text-yellow-500 rounded-2xl flex items-center justify-center"><i class="fas fa-crown"></i></div>
+                <h3 class="font-extrabold text-xl md:text-2xl text-[#1A3C34]">اشتراكاتي</h3>
+            </div>
+            <div id="subsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 animate-pulse"><div class="h-5 bg-gray-100 rounded w-1/2 mb-4"></div><div class="h-3 bg-gray-100 rounded w-3/4 mb-3"></div><div class="h-3 bg-gray-100 rounded w-1/3"></div></div>
+            </div>
+        </section>
+
         <!-- رسالة تحفيزية -->
         <div class="bg-[#1A3C34] text-white p-6 rounded-2xl shadow-sm text-center mb-8 relative overflow-hidden group hover:shadow-lg transition-all border border-white/10">
             <i class="fas fa-quote-right absolute top-2 right-4 text-3xl opacity-20 group-hover:scale-110 transition-transform text-white"></i>
@@ -467,8 +478,8 @@
     <!-- سكربت قاعدة البيانات (فايربيس): يعمل كإضافة في الخلفية -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
@@ -481,7 +492,7 @@
         const appIdString = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 
         const firebaseApp = initializeApp(firebaseConfig);
-        const auth = getAuth(firebaseApp);
+        const auth = (() => { try { return initializeAuth(firebaseApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); } catch (e) { return getAuth(firebaseApp); } })();
         const db = getFirestore(firebaseApp);
 
         let currentUserUid = null;
@@ -494,10 +505,99 @@
             } catch(e) { console.error("Error saving todos", e); }
         };
 
+        // لو الحساب قديم ومالوش ملف في Firestore بنعمله هنا (عشان يظهر في لوحة التحكم)
+        async function ensureProfile(user) {
+            try {
+                const ref = doc(db, 'artifacts', appIdString, 'users', user.uid, 'profile', 'info');
+                const s = await getDoc(ref);
+                if (!s.exists()) {
+                    await setDoc(ref, {
+                        fullName: user.displayName || localStorage.getItem('student_name') || (user.email || '').split('@')[0],
+                        track: localStorage.getItem('student_track') || 'علمي علوم',
+                        email: user.email || '', uid: user.uid, isPremium: false, joinedAt: new Date()
+                    });
+                } else if (!s.data().email) {
+                    await updateDoc(ref, { email: user.email || '', uid: user.uid });
+                }
+            } catch (e) { console.warn('profile sync', e); }
+        }
+
+        // ---------- اشتراكاتي ----------
+        const DAY = 86400000;
+        const fmtDate = (ms) => new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        function subCard({ icon, tone, title, badge, badgeCls, lines, bar, btnHref, btnText, btnCls }) {
+            return `<div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center text-2xl ${tone}"><i class="${icon}"></i></div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-extrabold text-lg text-[#111816] leading-snug">${title}</h4>
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-1.5 ${badgeCls}">${badge}</span>
+                    </div>
+                </div>
+                <div class="space-y-1.5 text-sm font-semibold text-gray-600">${lines.map(l => `<p>${l}</p>`).join('')}</div>
+                ${bar != null ? `<div class="h-2.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-[#4ADE80] rounded-full transition-all" style="width:${bar}%"></div></div>` : ''}
+                <a href="${btnHref}" class="mt-auto text-center py-3.5 rounded-2xl font-extrabold text-sm transition active:scale-[0.98] ${btnCls}">${btnText}</a>
+            </div>`;
+        }
+
+        function timeSubCard(codes) {
+            const now = Date.now();
+            const list = codes.map(c => ({ ...c, st: c.startAt.seconds * 1000, en: c.endAt.seconds * 1000 }));
+            const active = list.filter(c => now >= c.st && now <= c.en).sort((a, b) => b.en - a.en);
+            const base = { icon: 'fas fa-clock', tone: 'bg-[#E6EFEC] text-[#1A3C34]', title: 'تنظيم الوقت والامتحانات' };
+            const a = active.find(c => c.redeemedAt) || active[0];
+            if (a && a.redeemedAt) {
+                const left = Math.max(0, Math.ceil((a.en - now) / DAY)), total = Math.max(1, Math.round((a.en - a.st) / DAY)), used = Math.min(100, Math.round(((now - a.st) / (a.en - a.st)) * 100));
+                return subCard({ ...base, badge: 'مفعّل', badgeCls: 'bg-green-50 text-green-700',
+                    lines: [`<i class="far fa-calendar ml-2 text-gray-400"></i>من ${fmtDate(a.st)} إلى ${fmtDate(a.en)}`, `<i class="fas fa-hourglass-half ml-2 text-gray-400"></i>متبقي <b class="text-[#1A3C34]">${left}</b> يوم من ${total}`],
+                    bar: used, btnHref: 'help', btnText: 'فتح الخدمة', btnCls: 'bg-[#1A3C34] text-white hover:bg-[#142E28]' });
+            }
+            if (a) {
+                return subCard({ ...base, badge: 'كودك جاهز', badgeCls: 'bg-blue-50 text-blue-700',
+                    lines: [`<i class="far fa-calendar ml-2 text-gray-400"></i>صالح حتى ${fmtDate(a.en)}`, 'اكتب الكود اللي وصلك لتفعيل الخدمة.'],
+                    btnHref: 'time-access', btnText: 'تفعيل الكود', btnCls: 'bg-[#4ADE80] text-[#1A3C34] hover:bg-[#3bcf70]' });
+            }
+            const up = list.filter(c => c.st > now).sort((x, y) => x.st - y.st)[0];
+            if (up) {
+                return subCard({ ...base, badge: 'لم يبدأ بعد', badgeCls: 'bg-yellow-50 text-yellow-700',
+                    lines: [`<i class="far fa-calendar ml-2 text-gray-400"></i>يبدأ ${fmtDate(up.st)} وينتهي ${fmtDate(up.en)}`],
+                    btnHref: 'time-access', btnText: 'تفاصيل', btnCls: 'bg-gray-100 text-gray-700 hover:bg-gray-200' });
+            }
+            if (list.length) {
+                const last = list.sort((x, y) => y.en - x.en)[0];
+                return subCard({ ...base, tone: 'bg-gray-100 text-gray-400', badge: 'منتهي', badgeCls: 'bg-gray-100 text-gray-600',
+                    lines: [`<i class="far fa-calendar-xmark ml-2 text-gray-400"></i>انتهى في ${fmtDate(last.en)}`],
+                    btnHref: 'time-access', btnText: 'تجديد الاشتراك', btnCls: 'bg-[#1A3C34] text-white hover:bg-[#142E28]' });
+            }
+            return subCard({ ...base, tone: 'bg-gray-100 text-gray-400', badge: 'غير مشترك', badgeCls: 'bg-gray-100 text-gray-600',
+                lines: ['نظّم وقتك وجدول مذاكرتك وأنقذ المتراكم.', 'الاشتراك بكود من الدعم.'],
+                btnHref: 'time-access', btnText: 'اشترك الآن', btnCls: 'bg-[#1A3C34] text-white hover:bg-[#142E28]' });
+        }
+
+        async function loadSubscriptions(user) {
+            const box = document.getElementById('subsList');
+            try {
+                const snap = await getDocs(query(collection(db, 'artifacts', appIdString, 'timeCodes'), where('uid', '==', user.uid)));
+                const codes = snap.docs.map(d => d.data()).filter(c => c.startAt && c.endAt);
+                box.innerHTML = timeSubCard(codes);
+            } catch (e) {
+                console.warn('subscriptions', e);
+                box.innerHTML = timeSubCard([]);
+            }
+        }
+
         onAuthStateChanged(auth, async (user) => {
-            if (!user || user.isAnonymous) return;
+            if (!user || user.isAnonymous) {
+                // مفيش جلسة حقيقية: نمسح الكاش ونرجّعه لصفحة الدخول
+                try { localStorage.removeItem('inr_session'); } catch (e) {}
+                window.location.replace('login');
+                return;
+            }
+            try { localStorage.setItem('inr_session', JSON.stringify({ uid: user.uid })); } catch (e) {}
 
             currentUserUid = user.uid;
+            ensureProfile(user).then(() => loadSubscriptions(user));
 
             // جلب بيانات الطالب
             try {

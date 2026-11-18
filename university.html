@@ -221,7 +221,7 @@
                 </button>
 
                 <!-- أزرار الدخول -->
-                <div id="userNavUI" class="flex items-center gap-4">
+                <div id="userNavUI" data-kind="guest" class="flex items-center gap-4">
                     <div class="relative inline-block text-right">
                         <button id="menuBtn" onclick="app.toggleMenu(event)" class="bg-[#1A3C34] text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-[#142E28]" aria-label="القائمة">
                             <i class="fas fa-bars text-lg"></i>
@@ -353,11 +353,65 @@
             if (m && !m.classList.contains('hidden') && b && !b.contains(e.target) && !m.contains(e.target)) m.classList.add('hidden');
         });
     </script>
+    <script>
+        // عرض حالة الدخول فورًا من الكاش، من غير ما نستنى Firebase (بيمنع الوميض)
+        window.__userNavHTML = function (name) { return `
+                                    <div class="relative inline-block text-right">
+                                        <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
+                                            <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
+                                        </button>
+                                        <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden transform transition-all duration-200">
+                                            <div class="px-5 py-4 bg-green-50/50 border-b border-gray-50 flex items-center gap-3">
+                                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#1A3C34] shadow-sm">
+                                                    <i class="fas fa-graduation-cap text-sm"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="text-[10px] text-gray-500 font-bold mb-0.5">مرحباً بك في منصتك</p>
+                                                    <p class="text-sm text-[#1A3C34] font-extrabold truncate">${name}</p>
+                                                </div>
+                                            </div>
+                                            <div class="p-2">
+                                                <a href="dashboard" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3">
+                                                    <div class="w-8 h-8 bg-green-100/50 text-[#1A3C34] rounded-lg flex items-center justify-center"><i class="fas fa-table-columns"></i></div>
+                                                      حسابي
+                                                </a>
+                                                <a href="https://wa.me/201283462502" target="_blank" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3">
+                                                    <div class="w-8 h-8 bg-green-100/50 text-[#25D366] rounded-lg flex items-center justify-center"><i class="fab fa-whatsapp text-lg"></i></div>
+                                                    التواصل مع الدعم
+                                                </a>
+                                            </div>
+                                            <div class="p-2 border-t border-gray-50 bg-gray-50/50">
+                                                <button onclick="app.showLogoutModal()" class="w-full text-right px-4 py-3 text-sm text-red-600 font-bold hover:bg-red-50 rounded-xl transition flex items-center gap-3">
+                                                    <div class="w-8 h-8 bg-red-100/50 text-red-600 rounded-lg flex items-center justify-center"><i class="fas fa-sign-out-alt relative right-0.5"></i></div>
+                                                    تسجيل الخروج
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `; };
+        (function () {
+            try {
+                var n = document.getElementById('userNavUI');
+                if (localStorage.getItem('inr_session') && n) {
+                    var nm = (localStorage.getItem('student_name') || 'طالب بالمنصة').replace(/[<>&"']/g, '');
+                    n.dataset.kind = 'user';
+                    n.innerHTML = window.__userNavHTML(nm);
+                }
+                window.app = window.app || {};
+                window.app.showLogoutModal = function () { var d = document.getElementById('userMenuDropdown'); if (d) d.classList.add('hidden'); var m = document.getElementById('logoutModal'); if (m) m.classList.add('active'); };
+                window.app.closeLogoutModal = function () { var m = document.getElementById('logoutModal'); if (m) m.classList.remove('active'); };
+            } catch (e) {}
+        })();
+    </script>
     <script src="catalog.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, query, onSnapshot, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        // دخول أسرع: بدون iframe الـ popup، والجلسة محفوظة بشكل دائم في المتصفح
+        const getAuthFast = (a) => { try { return initializeAuth(a, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); } catch (e) { return getAuth(a); } };
+        const cacheSession = (u) => { try { if (u && !u.isAnonymous) localStorage.setItem('inr_session', JSON.stringify({ uid: u.uid })); else localStorage.removeItem('inr_session'); } catch (e) {} };
+
         // مزامنة ملف الطالب: لو الحساب قديم ومالوش ملف في Firestore بنعمله تلقائيًا (ليظهر في لوحة التحكم)
         const __PF_APP = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         async function ensureProfile(db, user) {
@@ -469,18 +523,20 @@
 
                 try {
                     const fbApp = initializeApp(firebaseConfig);
-                    const auth = getAuth(fbApp);
+                    const auth = getAuthFast(fbApp);
                     const db = getFirestore(fbApp);
-                    onSnapshot(doc(db, 'settings', 'stages'), (s) => { state.stages = s.exists() ? (s.data().statuses || {}) : {}; state.stagesReady = true; app.render(); }, () => { state.stagesReady = true; app.render(); });
-                    setTimeout(() => { if (!state.stagesReady) { state.stagesReady = true; app.render(); } }, 4000);
+                    onSnapshot(doc(db, 'settings', 'stages'), (s) => { state.stages = s.exists() ? (s.data().statuses || {}) : {}; state.stagesReady = true; app.renderSoon(); }, () => { state.stagesReady = true; app.renderSoon(); });
+                    setTimeout(() => { if (!state.stagesReady) { state.stagesReady = true; app.renderSoon(); } }, 4000);
 
                     onAuthStateChanged(auth, (user) => {
                         state.user = user;
+                        cacheSession(user);
                         if (user && !user.isAnonymous) ensureProfile(db, user);
                         const navUI = document.getElementById('userNavUI');
                         
                         if (user && !user.isAnonymous) {
-                            if(navUI) {
+                            if(navUI && navUI.dataset.kind !== 'user') {
+                                navUI.dataset.kind = 'user';
                                 navUI.innerHTML = `
                                     <div class="relative inline-block text-right">
                                         <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
@@ -493,7 +549,7 @@
                                                 </div>
                                                 <div>
                                                     <p class="text-[10px] text-gray-500 font-bold mb-0.5">مرحباً بك في منصتك</p>
-                                                    <p class="text-sm text-[#1A3C34] font-extrabold truncate">طالب بالمنصة</p>
+                                                    <p class="text-sm text-[#1A3C34] font-extrabold truncate">${(localStorage.getItem('student_name') || 'طالب بالمنصة').replace(/[<>&"']/g, '')}</p>
                                                 </div>
                                             </div>
                                             <div class="p-2">
@@ -517,7 +573,8 @@
                                 `;
                             }
                         } else {
-                            if(navUI) {
+                            if(navUI && navUI.dataset.kind !== 'guest') {
+                                navUI.dataset.kind = 'guest';
                                 navUI.innerHTML = `
                                     <div class="relative inline-block text-right">
                                         <button id="menuBtn" onclick="app.toggleMenu(event)" class="bg-[#1A3C34] text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-[#142E28]">
@@ -536,12 +593,13 @@
                             }
                         }
 
-                        if (user) {
+                        if (!state.__live) {
+                            state.__live = true;
                             // تم تصحيح المسار ليكون materials الرئيسي عشان البحث يشتغل صح
                             const qMaterials = collection(db, 'materials');
                             onSnapshot(qMaterials, (snap) => {
                                 state.materials = snap.docs.map(d => ({id: d.id, ...d.data()}));
-                                app.render(); // تحديث نتائج البحث والبيانات
+                                app.renderSoon(); // تحديث نتائج البحث والبيانات
                             });
 
                             // جلب الإشعارات
@@ -589,9 +647,7 @@
                         }
                     });
                     
-                    if(!auth.currentUser) {
-                         await signInAnonymously(auth);
-                    }
+                    
 
                 } catch (e) { console.error(e); }
             },
@@ -664,6 +720,7 @@
                 try {
                     const auth = getAuth();
                     await signOut(auth);
+                    try { localStorage.removeItem('inr_session'); } catch (e) {}
                     app.closeLogoutModal();
                 } catch (error) {
                     console.error("حدث خطأ أثناء تسجيل الخروج", error);
@@ -764,6 +821,18 @@
                     html += '</div>';
                     subjectsArea.innerHTML = html;
                 }
+            },
+
+            renderSoon: () => {
+                if (app.__rp) return;
+                app.__rp = requestAnimationFrame(() => {
+                    app.__rp = 0;
+                    const ae = document.activeElement;
+                    const keep = !!(ae && ae.tagName === 'INPUT' && ae.getAttribute('oninput'));
+                    const pos = keep ? ae.selectionStart : null;
+                    app.render();
+                    if (keep) { const ni = document.querySelector('#mainContainer input[oninput]'); if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (e) {} } }
+                });
             },
 
             render: () => {
