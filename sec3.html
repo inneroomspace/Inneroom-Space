@@ -353,6 +353,7 @@
             if (m && !m.classList.contains('hidden') && b && !b.contains(e.target) && !m.contains(e.target)) m.classList.add('hidden');
         });
     </script>
+    <script src="catalog.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -390,6 +391,8 @@
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         const state = {
             user: null,
+            stages: {},
+            stagesReady: false,
             currentView: 'home',
             currentTrack: null,
             currentSubjectTab: 'notes',
@@ -468,6 +471,8 @@
                     const fbApp = initializeApp(firebaseConfig);
                     const auth = getAuth(fbApp);
                     const db = getFirestore(fbApp);
+                    onSnapshot(doc(db, 'settings', 'stages'), (s) => { state.stages = s.exists() ? (s.data().statuses || {}) : {}; state.stagesReady = true; app.render(); }, () => { state.stagesReady = true; app.render(); });
+                    setTimeout(() => { if (!state.stagesReady) { state.stagesReady = true; app.render(); } }, 4000);
 
                     onAuthStateChanged(auth, (user) => {
                         state.user = user;
@@ -697,7 +702,7 @@
 
                 if (state.searchQuery.length > 1) {
                     const searchResultsFiles = state.materials.filter(m => 
-                        m.title.toLowerCase().includes(state.searchQuery)
+                        m.title.toLowerCase().includes(state.searchQuery) && CAT.matLevel(m) === 'gen3'
                     );
 
                     resultsArea.innerHTML = `
@@ -712,6 +717,7 @@
                                         <div class="w-8 h-8 bg-red-50 text-red-500 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fas fa-file-pdf"></i></div>
                                         <div class="text-right overflow-hidden">
                                             <h4 class="font-bold truncate">${m.title}</h4>
+                                            <p class="text-[10px] text-gray-400 font-semibold truncate">${CAT.levelLabel(CAT.matLevel(m))}</p>
                                         </div>
                                     </div>
                                 `).join('') : `<p class="text-center text-gray-400 py-4 font-bold col-span-full">لا توجد مصادر لحد الان.</p>`}
@@ -774,6 +780,12 @@
 
             views: {
                 home: () => {
+                    const __e = CAT.effective('gen3', state.stages);
+                    if (state.stagesReady && __e !== 'open') return `<div class="container mx-auto px-5 max-w-3xl mb-4">${CAT.crumbs([['الرئيسية','/'],['المرحلة الثانوية','secondary'],['الثانوية العامة','general']], 'الصف الثالث')}</div>` + CAT.closedNotice(__e, 'general', 'الثانوية العامة');
+                    return app.views.homeOrig();
+                },
+
+                homeOrig: () => {
                     const trackCard = (id, icon, title, subtitle) => `
                         <a href="track?t=${id}" class="cursor-pointer group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 border flex items-center gap-6 bg-white text-[#111816] border-[#eee] hover:border-[#1A3C34] shadow-sm hover:shadow-lg">
                             <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl bg-[#E6EFEC] text-[#1A3C34] group-hover:bg-[#1A3C34] group-hover:text-white transition-colors"><i class="fas ${icon}"></i></div>
@@ -853,7 +865,7 @@
 
                     <!-- قسم ترشيحات اليوتيوب -->
                     <section class="container mx-auto px-6 mb-16 animate-fade-in">
-                        <a href="youtube" class="block bg-[#FEF2F2] p-8 rounded-[40px] border border-red-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col md:flex-row items-center gap-6 text-right group">
+                        <a href="youtube?l=gen3" class="block bg-[#FEF2F2] p-8 rounded-[40px] border border-red-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col md:flex-row items-center gap-6 text-right group">
                             <div class="relative w-20 h-20 bg-white rounded-3xl shadow-sm flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
                                 <div class="absolute inset-0 bg-red-500/20 rounded-3xl blur-md group-hover:bg-red-500/30 transition-all"></div>
                                 <i class="fab fa-youtube text-[#FF0000] text-4xl group-hover:animate-pulse relative z-10"></i>
@@ -946,7 +958,7 @@
 
                         <!-- زر عرض المزيد من المنصات -->
                         <div class="text-center animate-fade-in mt-6">
-                            <a href="more" class="inline-flex items-center justify-center gap-3 bg-white text-[#1A3C34] px-10 py-4 rounded-full font-bold text-sm border-2 border-[#1A3C34] hover:bg-[#1A3C34] hover:text-white transition-all duration-300 shadow-md group">
+                            <a href="more?l=gen3" class="inline-flex items-center justify-center gap-3 bg-white text-[#1A3C34] px-10 py-4 rounded-full font-bold text-sm border-2 border-[#1A3C34] hover:bg-[#1A3C34] hover:text-white transition-all duration-300 shadow-md group">
                                 <span>عرض المزيد من المنصات</span>
                                 <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
                             </a>

@@ -54,14 +54,22 @@
       <div><label class="block text-sm font-bold mb-1">وصف (اختياري)</label>
         <textarea id="fDesc" rows="2" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></textarea></div>
       <div><label class="block text-sm font-bold mb-1">المادة / التصنيف</label>
-        <select id="fSubject" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="general">عام / شامل</option><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="second_language">اللغة الأجنبية الثانية</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="religion">التربية الدينية</option><option value="national">التربية الوطنية</option></select></div>
+        <select id="fSubject" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="general">عام / شامل</option><option value="arabic">اللغة العربية</option><option value="english">اللغة الإنجليزية</option><option value="second_language">اللغة الأجنبية الثانية</option><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="religion">التربية الدينية</option><option value="national">التربية الوطنية</option><option value="science">العلوم</option><option value="social">الدراسات الاجتماعية</option><option value="computer">الحاسب الآلي</option></select></div>
       <div id="courseFields" class="hidden space-y-3">
         <div><label class="block text-sm font-bold mb-1">اسم المدرس</label><input id="fTeacher" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
-        <div><label class="block text-sm font-bold mb-1">الصف الدراسي</label>
+        <div class="hidden"><label class="block text-sm font-bold mb-1">الصف الدراسي</label>
           <select id="fGrade" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="any">لكل الصفوف</option><option value="primary">الابتدائي</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option><option value="sec1">أولى ثانوي</option><option value="sec2">تانية ثانوي</option><option value="sec3">تالتة ثانوي</option></select></div>
         <div><label class="block text-sm font-bold mb-1">طريقة الدخول للكورس</label>
           <select id="fAccess" class="input-field w-full px-4 py-3 rounded-xl border outline-none"><option value="code">بكود اشتراك 🔒</option><option value="free">مجاني للجميع 🎁</option></select></div>
         <div><label class="block text-sm font-bold mb-1">السعر / الاشتراك (يظهر على الصورة)</label><input id="fPrice" placeholder="مثال: 200 جنيه / شهر" class="input-field w-full px-4 py-3 rounded-xl border outline-none"></div>
+      </div>
+      <div>
+        <label class="block text-sm font-bold mb-1">يظهر في أي مرحلة / صف؟</label>
+        <div id="levelsBox" class="border rounded-xl p-3 bg-gray-50 space-y-3 max-h-64 overflow-y-auto"></div>
+        <div class="flex gap-2 mt-2">
+          <button type="button" id="lvAll" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-green-50 text-green-700">كل المراحل</button>
+          <button type="button" id="lvNone" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-gray-100 text-gray-600">مسح الاختيار</button>
+        </div>
       </div>
       <label class="flex items-center gap-2 text-sm font-bold"><input id="fRec" type="checkbox"> موصى به ⭐</label>
       <div>
@@ -79,7 +87,10 @@
     </form>
 
     <section class="lg:col-span-8 bg-white rounded-3xl shadow-sm border p-5">
-      <h3 class="font-bold text-lg mb-4">المحتوى الحالي (<span id="count">0</span>)</h3>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h3 class="font-bold text-lg">المحتوى الحالي (<span id="count">0</span>)</h3>
+        <select id="listLevel" class="input-field px-3 py-2 rounded-xl border outline-none text-sm font-bold"></select>
+      </div>
       <div id="list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
   </div>
@@ -105,6 +116,7 @@
 
 <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden px-5 py-3 rounded-xl text-white font-bold shadow-xl z-[100]"></div>
 
+<script src="catalog.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -124,6 +136,32 @@ const COL = 'siteContent';
 const ADMIN_EMAIL = 'al-zain@admin.site'; // غيّره لإيميل الأدمن في المشروع الجديد
 
 const $ = id => document.getElementById(id);
+
+// ===== المراحل / الصفوف =====
+function buildLevels() {
+  $('levelsBox').innerHTML = CAT.levelGroups.map(([g, keys]) => `
+    <div><div class="text-xs font-extrabold text-[#1A3C34] mb-1">${g}</div>
+      <div class="grid grid-cols-2 gap-1">${keys.map(k => `<label class="flex items-center gap-2 text-xs font-bold bg-white border rounded-lg px-2 py-1.5"><input type="checkbox" class="lv-cb" value="${k}"> ${CAT.levelLabel(k).replace(g + ' - ', '')}</label>`).join('')}</div></div>`).join('');
+  $('listLevel').innerHTML = '<option value="all">كل المراحل</option>' + CAT.levels.map(l => `<option value="${l.key}">${l.label}</option>`).join('');
+  $('listLevel').onchange = () => load();
+  $('lvAll').onclick = () => document.querySelectorAll('.lv-cb').forEach(c => c.checked = true);
+  $('lvNone').onclick = () => document.querySelectorAll('.lv-cb').forEach(c => c.checked = false);
+  setLevels(['gen3']);
+}
+function setLevels(list) {
+  const all = list.includes('all');
+  document.querySelectorAll('.lv-cb').forEach(c => c.checked = all || list.includes(c.value));
+}
+function getLevels() {
+  const cbs = [...document.querySelectorAll('.lv-cb')], on = cbs.filter(c => c.checked).map(c => c.value);
+  return on.length === cbs.length ? ['all'] : on;
+}
+function levelsText(d) {
+  const keys = CAT.levels.map(l => l.key).filter(k => CAT.itemMatches(d, k));
+  if (keys.length === CAT.levels.length) return 'كل المراحل';
+  return keys.map(k => CAT.levelLabel(k)).join(' • ');
+}
+buildLevels();
 const toast = (m, err) => { const t = $('toast'); t.textContent = m; t.className = `fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl text-white font-bold shadow-xl z-[100] ${err ? 'bg-red-500' : 'bg-[#1A3C34]'}`; setTimeout(() => t.classList.add('hidden'), 3000); };
 
 let page = 'youtube', editingId = null, items = {}, unsub = null, unsubCodes = null, imageData = '';
@@ -173,15 +211,15 @@ $('fImgUrl').addEventListener('input', e => {
 function reset() {
   editingId = null; imageData = ''; $('itemForm').reset(); $('fAccess').value = 'code'; $('fGrade').value = 'any'; $('fOrder').value = (Object.keys(items).length || 0) + 1;
   $('preview').classList.add('hidden'); $('cancelBtn').classList.add('hidden');
-  $('formTitle').textContent = 'إضافة عنصر جديد'; $('saveBtn').textContent = 'نشر';
+  setLevels(['gen3']); $('formTitle').textContent = 'إضافة عنصر جديد'; $('saveBtn').textContent = 'نشر';
 }
 $('cancelBtn').onclick = reset;
 
 // Save
 $('itemForm').addEventListener('submit', async e => {
-  e.preventDefault(); $('saveBtn').disabled = true;
+  e.preventDefault(); if (!getLevels().length) return toast('اختار مرحلة أو صف واحد على الأقل', true); $('saveBtn').disabled = true;
   const data = {
-    page, access: page === 'courses' ? $('fAccess').value : 'free', grade: page === 'courses' ? $('fGrade').value : 'any', teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
+    page, access: page === 'courses' ? $('fAccess').value : 'free', grade: page === 'courses' ? CAT.legacyGrade(getLevels()) : 'any', levels: getLevels(), teacher: $('fTeacher').value.trim(), price: $('fPrice').value.trim(), subject: $('fSubject').value, recommended: $('fRec').checked, title: $('fTitle').value.trim(), url: $('fUrl').value.trim(), description: $('fDesc').value.trim(),
     image: imageData || $('fImgUrl').value.trim() || (editingId ? items[editingId].image || '' : ''),
     order: Number($('fOrder').value) || 0
   };
@@ -209,14 +247,14 @@ function load() {
     $('count').textContent = rows.length; fillCourseSelect();
     if (!editingId) $('fOrder').value = rows.length + 1;
     $('list').innerHTML = rows.length ? '' : '<p class="text-gray-400 font-bold col-span-full text-center py-10">لا يوجد محتوى بعد.</p>';
-    rows.forEach(([id, d]) => {
+    rows.filter(([, d]) => $('listLevel').value === 'all' || CAT.itemMatches(d, $('listLevel').value)).forEach(([id, d]) => {
       const el = document.createElement('div');
       el.className = 'border rounded-2xl overflow-hidden bg-gray-50 flex flex-col';
       el.innerHTML = `
         ${d.image ? `<img src="${d.image}" class="w-full h-32 object-cover" alt="">` : `<div class="h-32 bg-gray-200 flex items-center justify-center text-gray-400"><i class="fas fa-image text-2xl"></i></div>`}
         <div class="p-3 flex-1">
           <div class="text-xs text-gray-400 mb-1">ترتيب: ${d.order ?? 0}</div>
-          <div class="font-bold"></div><div class="text-xs text-green-700 font-bold subj"></div>
+          <div class="font-bold"></div><div class="text-xs text-green-700 font-bold subj"></div><div class="text-[11px] text-gray-500 lv mt-0.5"></div>
           <a class="text-xs text-blue-600 break-all" dir="ltr" target="_blank" rel="noopener"></a>
         </div>
         <div class="flex gap-2 p-3 pt-0">
@@ -224,13 +262,13 @@ function load() {
           <button class="del flex-1 py-2 rounded-lg bg-red-50 text-red-500 font-bold text-sm">حذف</button>
         </div>`;
       el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (d.teacher ? d.teacher + ' • ' : '') + (SUBJ[d.subject] || '') + (page === 'courses' ? (d.access === 'free' ? ' • 🎁 مجاني' : ' • 🔒 بكود') + ' • ' + ({primary:'الابتدائي',prep1:'1 إعدادي',prep2:'2 إعدادي',prep3:'3 إعدادي',sec1:'1 ثانوي',sec2:'2 ثانوي',sec3:'3 ثانوي'}[d.grade] || 'كل الصفوف') : '') + (d.recommended ? ' ⭐' : '');
-      const a = el.querySelector('a'); a.textContent = d.url; a.href = d.url;
+      el.querySelector('.lv').textContent = '📍 ' + levelsText(d); const a = el.querySelector('a'); a.textContent = d.url; a.href = d.url;
       el.querySelector('.edit').onclick = () => {
         editingId = id; imageData = '';
         $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fAccess').value = d.access === 'free' ? 'free' : 'code'; $('fGrade').value = d.grade || 'any'; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url; $('fDesc').value = d.description || '';
         $('fImgUrl').value = d.image && !d.image.startsWith('data:') ? d.image : ''; $('fOrder').value = d.order ?? 0;
         $('preview').src = d.image || ''; $('preview').classList.toggle('hidden', !d.image);
-        $('formTitle').textContent = 'تعديل العنصر'; $('saveBtn').textContent = 'حفظ التعديل'; $('cancelBtn').classList.remove('hidden');
+        setLevels(Array.isArray(d.levels) && d.levels.length ? d.levels : (CAT.levels.every(l => CAT.itemMatches(d, l.key)) ? ['all'] : CAT.levels.map(l => l.key).filter(k => CAT.itemMatches(d, k)))); $('formTitle').textContent = 'تعديل العنصر'; $('saveBtn').textContent = 'حفظ التعديل'; $('cancelBtn').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
       el.querySelector('.del').onclick = async () => {
@@ -321,7 +359,7 @@ function loadTeachers() {
   }, err => toast('خطأ في القراءة: ' + err.message, true));
 }
 
-const SUBJ = {"general": "عام / شامل", "arabic": "اللغة العربية", "english": "اللغة الإنجليزية", "second_language": "اللغة الأجنبية الثانية", "physics": "الفيزياء", "chemistry": "الكيمياء", "biology": "الأحياء", "math": "الرياضيات", "history": "التاريخ", "geography": "الجغرافيا", "statistics": "الإحصاء", "religion": "التربية الدينية", "national": "التربية الوطنية"};
+const SUBJ = {"general": "عام / شامل", "arabic": "اللغة العربية", "english": "اللغة الإنجليزية", "second_language": "اللغة الأجنبية الثانية", "physics": "الفيزياء", "chemistry": "الكيمياء", "biology": "الأحياء", "math": "الرياضيات", "history": "التاريخ", "geography": "الجغرافيا", "statistics": "الإحصاء", "religion": "التربية الدينية", "national": "التربية الوطنية", "science": "العلوم", "social": "الدراسات الاجتماعية", "computer": "الحاسب الآلي"};
 const SEED = [{"page": "youtube", "subject": "arabic", "title": "أ. محمد صلاح - بسطتهالك", "description": "من أفضل القنوات لشرح مادة اللغة العربية وفروعها المتعددة بأسلوب سلس وممتع، مع التركيز على نواتج التعلم والتدريب المستمر.", "url": "https://youtube.com/@mohamedsalah.bassthalk?si=Z-sf3S5PbetjEt3F", "image": "mo1.jpg", "recommended": true, "order": 1}, {"page": "youtube", "subject": "english", "title": "أ. احمد طارق - عبقري لغة", "description": "شرح مبسط وممتع للغة الإنجليزية يشمل القواعد، الكلمات، ومهارات الحل والترجمة، ليجعلك عبقرياً في المادة.", "url": "https://youtube.com/@mr-genius.?si=H05Xk9K4ynkzXBhU", "image": "genius.jpg", "recommended": true, "order": 2}, {"page": "youtube", "subject": "chemistry", "title": "أ. خالد صقر", "description": "الأسطورة في شرح الكيمياء، يقدم محتوى يربط المادة بالتجارب العملية مع حل شامل لكل الأفكار المتوقعة في الامتحانات.", "url": "https://youtube.com/@khaledsakr8181?si=vfYcYSf1TfElGGPm", "image": "kh.jpg", "recommended": true, "order": 3}, {"page": "youtube", "subject": "chemistry", "title": "أ. محمد عبد الجواد", "description": "من أشهر الأساتذة في شرح مادة الكيمياء، يتميز بتبسيط المعادلات المعقدة وحل كم كبير من الأسئلة والتدريبات لضمان التفوق.", "url": "https://youtube.com/@magfullmark?si=uXZl-jvbvmNXMShW", "image": "mag.jpg", "recommended": true, "order": 4}, {"page": "youtube", "subject": "physics", "title": "أ. محمود مجدي", "description": "شرح وافي لمادة الفيزياء يعتمد على الفهم العميق للقوانين واستنتاجها، مع حل الأفكار العليا وتبسيط المسائل المعقدة.", "url": "https://youtube.com/@physicsmahmoudmagdy?si=30uPrX2N89GCXRMe", "image": "ma.jpg", "recommended": true, "order": 5}, {"page": "youtube", "subject": "physics", "title": "م. محمد فتحي", "description": "شرح تفصيلي لمنهج الفيزياء وتطبيقاته المختلفة، مع مراجعات قوية ومكثفة تساعد الطالب على الإلمام بكافة أفكار المنهج.", "url": "https://youtube.com/@mr.mohamedfathy0?si=2cLQwDosqxsV--Uq", "image": "mohamedfathy.jpg", "recommended": true, "order": 6}, {"page": "youtube", "subject": "biology", "title": "د. حسام عيسي", "description": "قناة متميزة لشرح مادة الأحياء بأسلوب علمي دقيق، بالإضافة إلى تقديم دعم نفسي وتحفيز مستمر للطلاب خلال فترة الدراسة.", "url": "https://youtube.com/@drhossameissa?si=Ue9hjf8E2OUvm9fm", "image": "drhossam.jpg", "recommended": false, "order": 7}, {"page": "youtube", "subject": "biology", "title": "د. أحمد الجوهري", "description": "شرح متميز واحترافي لمادة الأحياء، يركز على الفهم العميق للجزئيات الدقيقة وحل بنوك أسئلة متنوعة لمواكبة النظام الحديث.", "url": "https://youtube.com/@gohary?si=Lp_uMMqWHmlGAS9X", "image": "gohary.jpg", "recommended": false, "order": 8}, {"page": "youtube", "subject": "biology", "title": "د. مجدي فودة", "description": "من أفضل قنوات شرح مادة الأحياء للثانوية العامة بأسلوب علمي دقيق ومبسط يساعد الطالب على استيعاب المادة بسهولة.", "url": "https://youtube.com/@drmagdyfouda?si=0_nMTwoE6pU99Gyc", "image": "foouda.jpg", "recommended": false, "order": 9}, {"page": "youtube", "subject": "biology", "title": "أ. محمد كمال", "description": "يقدم محتوى تعليمي قوي لمادة الأحياء، مع التركيز على نواتج التعلم وتدريب الطلاب على أسئلة المستويات العليا.", "url": "https://youtube.com/@khedivemohamedkamal?si=DYlEc6PlJdUgI3JA", "image": "mokamal.jpg", "recommended": false, "order": 10}, {"page": "youtube", "subject": "biology", "title": "أ. منى الجنيدي", "description": "شرح تفصيلي وممتع لمادة الأحياء، يجمع بين سلاسة توصيل المعلومة وكثافة التدريب والتطبيق العملي.", "url": "https://youtube.com/@biogeomonaelgnedy1?si=80M9I_xy7RH_qjly", "image": "mona.jpg", "recommended": false, "order": 11}, {"page": "youtube", "subject": "biology", "title": "أ. هدير أشرف", "description": "أسلوب مبسط ورائع في شرح مادة الأحياء للثانوية العامة، يسهل على الطلاب استيعاب المفاهيم البيولوجية المعقدة.", "url": "https://youtube.com/@miss.hadeerashraf?si=6GqGG1AdMNIHbsWk", "image": "hader.jpg", "recommended": false, "order": 12}, {"page": "youtube", "subject": "biology", "title": "د. ميار هشام", "description": "شرح متميز ومبتكر لمادة الأحياء، مع التركيز على الرسومات التوضيحية لضمان فهم وحفظ أجزاء المنهج بسهولة.", "url": "https://youtube.com/@dr.mayarhesham?si=mujO7EnK1lc0Blv5", "image": "mayar.jpg", "recommended": false, "order": 13}, {"page": "youtube", "subject": "biology", "title": "أ. ماجد أمام", "description": "قناة رائعة ومتميزة في شرح الأحياء (والجيولوجيا)، بأسلوب ممتع لا يجعلك تشعر بالملل ويزيد من تركيزك في المادة.", "url": "https://youtube.com/@geomagedemam?si=fwvODip-XADubUQS", "image": "geo.jpg", "recommended": false, "order": 14}, {"page": "youtube", "subject": "biology", "title": "أ. التهامي", "description": "شرح قوي لمادة الأحياء، يعتمد على تبسيط المعلومات الدسمة وتدريب الطلاب على أنماط الأسئلة المختلفة.", "url": "https://youtube.com/@-eltohamy4167?si=Gfdu4S916gvNVmMM", "image": "tohamy.jpg", "recommended": false, "order": 15}, {"page": "youtube", "subject": "biology", "title": "أ. محمد صالح (الموسوعة)", "description": "قناة الموسوعة تقدم محتوى شامل ووافي في مادة الأحياء، مع ربط المنهج بالواقع لسهولة التذكر والفهم.", "url": "https://youtube.com/@elmwso3a_mohamed_saleh?si=40wUQ-p8mPnqIzo0", "image": "elmwso3a.jpg", "recommended": false, "order": 16}, {"page": "youtube", "subject": "biology", "title": "د. محمد أيمن", "description": "من القنوات الهامة التي تركز على الجانب التحليلي لمادة الأحياء، وتساعد الطالب في فهم التفاصيل العلمية الدقيقة.", "url": "https://youtube.com/@drmohamedayman?si=URMCDIaMDH5r5p6y", "image": "ayman.jpg", "recommended": false, "order": 17}, {"page": "youtube", "subject": "arabic", "title": "أ. محمد طارق - القيصر", "description": "قناة القيصر تقدم شرحاً متكاملاً للغة العربية بفروعها، مع التدريب المكثف على قطع القراءة المتحررة والنصوص.", "url": "https://youtube.com/@mr.mohamed_tarek?si=DU0ngPEqv75HFbzf", "image": "qaeser.jpg", "recommended": false, "order": 18}, {"page": "youtube", "subject": "arabic", "title": "أ. تامر عاشور", "description": "شرح وافي وسلس لمادة اللغة العربية، يركز على تأسيس الطالب بشكل سليم وتدريبه على التعامل مع امتحانات النظام الجديد.", "url": "https://youtube.com/@mrtamerashour?si=XR5gSR9A2HGZXINX", "image": "ashour.jpg", "recommended": false, "order": 19}, {"page": "youtube", "subject": "arabic", "title": "أ. عبدالله الشهاوي", "description": "قناة رائعة لتبسيط اللغة العربية، متميزة جداً في شرح القواعد النحوية والبلاغية بأسلوب يناسب جميع مستويات الطلاب.", "url": "https://youtube.com/@abdullahalshahawy?si=Ez98fpipLUNu60RO", "image": "abdulla.jpg", "recommended": false, "order": 20}, {"page": "youtube", "subject": "arabic", "title": "أ. وليد الأحمدي", "description": "شرح احترافي للغة العربية يهتم بأدق التفاصيل، مع مراجعات نهائية قوية تضمن لك الدرجة النهائية في المادة.", "url": "https://youtube.com/@elwalidarabic?si=AGTmQU0CPprwYtqB", "image": "elwalid.jpg", "recommended": false, "order": 21}, {"page": "youtube", "subject": "arabic", "title": "أ. رضا الفاروق", "description": "من أعمدة شرح اللغة العربية في مصر، يقدم محتوى ضخم وشامل لكل صغيرة وكبيرة في المنهج لتأسيس طالب قوي علمياً.", "url": "https://youtube.com/@redaelfaroukofficial?si=yiSwA3yWrfuzhYAX", "image": "reda.jpg", "recommended": true, "order": 22}, {"page": "youtube", "subject": "english", "title": "أ. محمد راضوان (إنجلشاوي)", "description": "قناة إنجلشاوي تقدم شرحاً ممتعاً لمادة اللغة الإنجليزية، بأسلوب يعتمد على التأسيس القوي وحل العقد اللغوية لدى الطلاب.", "url": "https://youtube.com/@mahmoudradwan.englishawy?si=fTZ0fHefMMAzHOWu", "image": "englishawy.jpg", "recommended": false, "order": 23}, {"page": "youtube", "subject": "english", "title": "أ. عمر السخاوي", "description": "شرح مبسط ومميز لقواعد اللغة الإنجليزية وكلماتها، مع التركيز على مهارات الترجمة والقطعة لتأهيل الطالب للامتحان.", "url": "https://youtube.com/@omar_elsakhawi?si=DRXGdZnwwodNsH16", "image": "elsekhawi.jpg", "recommended": false, "order": 24}, {"page": "youtube", "subject": "english", "title": "أ. شريف المصري", "description": "قناة رائعة للمرحلة الثانوية تقدم شروحات وافية وحلول كثيرة لأسئلة اللغة الإنجليزية بأسلوب هادئ ومنظم.", "url": "https://youtube.com/@mr.sherifelmassry?si=F2h68yQpEjo62prq", "image": "elmassry.jpg", "recommended": false, "order": 25}, {"page": "youtube", "subject": "english", "title": "م. مى ماجدي", "description": "شرح تفاعلي وجميل لمادة اللغة الإنجليزية، يبسط الجرامر بشكل كبير ويساعد الطلاب في التغلب على صعوبات المادة.", "url": "https://youtube.com/@moreenglish88?si=E4pbMYMEco428HdL", "image": "maimagdy.jpg", "recommended": false, "order": 26}, {"page": "youtube", "subject": "english", "title": "أ. عبد الحميد حامد", "description": "قناة متميزة تهدف للوصول بك للدرجة النهائية (Full Mark) من خلال شروحات مركزة وتدريبات مستمرة.", "url": "https://youtube.com/@fullmarkinenglish?si=WKaZSHFE-L4R7WAo", "image": "fullmark.jpg", "recommended": false, "order": 27}, {"page": "youtube", "subject": "english", "title": "د. محمد ايمن", "description": "شرح مبتكر وسريع يجعلك تتقن اللغة الإنجليزية وتتفادى الأخطاء الشائعة، مع مراجعات هامة جداً لليالي الامتحانات.", "url": "https://youtube.com/@genotv22?si=FttBXnMoT0Uhpzg6", "image": "geno.jpg", "recommended": false, "order": 28}, {"page": "youtube", "subject": "english", "title": "أ. ابراهيم فريد", "description": "من القنوات الموثوقة لشرح الإنجليزية، تتميز بالتنظيم والتدرج في المستوى لضمان استيعاب الطالب بالكامل.", "url": "https://youtube.com/@ibrahimfarid?si=V3qf9DiYQIHayIKY", "image": "ibrahimfarid.jpg", "recommended": false, "order": 29}, {"page": "youtube", "subject": "general", "title": "الخطة التعليمية", "description": "منصة شاملة تقدم شروحات وتدريبات في جميع مواد الثانوية العامة، لنخبة من المعلمين المتميزين.", "url": "https://youtube.com/@elkheta-senior3?si=njEMPq8-RSDd3eFD", "image": "elketa.jpg", "recommended": false, "order": 30}, {"page": "more", "subject": "general", "title": "منصة بسطتهالك", "description": "بقيادة مستر محمد صلاح ونخبة من المدرسين المتميزين لشرح المنهج بأسلوب مبسط وشيق.", "url": "https://bassthalk.com/", "image": "mo.jpg", "recommended": false, "order": 1}, {"page": "more", "subject": "english", "title": "منصة أ. احمد طارق - عبقري لغة", "description": "شرح مبسط وممتع للغة الإنجليزية يشمل القواعد، الكلمات، ومهارات الحل والترجمة، ليجعلك عبقرياً في المادة.", "url": "https://www.ahmed-tarek.net/", "image": "genius.jpg", "recommended": false, "order": 2}, {"page": "more", "subject": "biology", "title": "منصة د. حسام عيسي", "description": "منصة متميزة لشرح مادة الأحياء بأسلوب علمي دقيق، بالإضافة إلى تقديم دعم نفسي وتحفيز مستمر للطلاب.", "url": "https://www.drhossamissa.com/", "image": "drhossam.jpg", "recommended": false, "order": 3}, {"page": "more", "subject": "chemistry", "title": "منصة الأسطورة", "description": "اسطورة الكيمياء مستر خالد صقر، شرح مبسط، تجارب عملية وتدريبات مكثفة لنظام التابلت.", "url": "https://www.khaled-sakr.com/", "image": "kh.jpg", "recommended": false, "order": 4}, {"page": "more", "subject": "chemistry", "title": "منصة أ. محمد عبد الجواد", "description": "من أشهر الأساتذة في شرح مادة الكيمياء، يتميز بتبسيط المعادلات وحل كم كبير من الأسئلة والتدريبات.", "url": "https://magacademy.co/", "image": "mag.jpg", "recommended": false, "order": 5}, {"page": "more", "subject": "physics", "title": "منصة آينشتاين", "description": "فيزياء الثانوية العامة مع مستر محمود مجدي، نركز على الفهم العميق للفيزياء وحل الأفكار العليا.", "url": "https://mahmoud-magdy.com/", "image": "ma.jpg", "recommended": false, "order": 6}, {"page": "more", "subject": "physics", "title": "منصة م. محمد فتحي", "description": "شرح وافي لمنهج الفيزياء وتطبيقاته المختلفة، مع مراجعات قوية ومكثفة لضمان التفوق.", "url": "https://www.mohamadfathy.com/", "image": "mohamedfathy.jpg", "recommended": false, "order": 7}];
 $('importBtn').onclick = async () => {
   if (!confirm('هيتم استيراد ' + SEED.length + ' عنصر (قنوات اليوتيوب + المنصات) من الصفحات القديمة. الاستيراد آمن لو اتعمل أكتر من مرة (مش هيكرر)، بس أي عنصر محذوف منهم هيرجع. تكمل؟')) return;

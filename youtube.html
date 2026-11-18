@@ -134,6 +134,8 @@
         /* ستايل الأزرار النشطة للفلتر */
         .filter-btn { transition: all 0.3s ease; }
     </style>
+<style>html[data-lv="other"] #channelsGrid > * { display: none !important; }</style>
+<script>(function(){var l=new URLSearchParams(location.search).get('l');if(l&&l!=='gen3')document.documentElement.setAttribute('data-lv','other');})();</script>
 </head>
 <body class="text-right">
 
@@ -173,6 +175,7 @@
 
     <!-- Main Content -->
     <main class="flex-grow pt-28 pb-10">
+        <div id="lvBar" class="container mx-auto px-6 max-w-7xl mb-4 empty:hidden"></div>
         
         <!-- Hero Section -->
         <div class="gradient-hero mx-4 mb-8 p-10 md:p-14 text-white relative shadow-2xl text-center animate-fade-in max-w-7xl md:mx-auto">
@@ -861,6 +864,7 @@
         }
     </script>
 
+<script src="catalog.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getFirestore, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -870,12 +874,20 @@ const app = initializeApp({
 });
 const db = getFirestore(app);
 const PAGE = 'youtube';
+const LV = new URLSearchParams(location.search).get('l');   // المرحلة/الصف المطلوب
+const FN = 'filterChannels';
 const STYLE = {
   general:['purple','fa-layer-group','قنوات عامة'], arabic:['blue','fa-book-quran','اللغة العربية'], english:['indigo','fa-language','اللغة الإنجليزية'],
   second_language:['pink','fa-globe','اللغة الأجنبية الثانية'], physics:['yellow','fa-atom','الفيزياء'], chemistry:['red','fa-flask','الكيمياء'],
   biology:['green','fa-dna','الأحياء'], math:['orange','fa-square-root-variable','الرياضيات'], history:['amber','fa-landmark','التاريخ'],
-  geography:['teal','fa-earth-africa','الجغرافيا'], statistics:['cyan','fa-chart-pie','الإحصاء'], religion:['emerald','fa-mosque','التربية الدينية'], national:['slate','fa-flag','التربية الوطنية']
+  geography:['teal','fa-earth-africa','الجغرافيا'], statistics:['cyan','fa-chart-pie','الإحصاء'], religion:['emerald','fa-mosque','التربية الدينية'], science:['green','fa-flask-vial','العلوم'], social:['teal','fa-earth-africa','الدراسات الاجتماعية'], computer:['slate','fa-laptop','الحاسب الآلي'],
+  national:['slate','fa-flag','التربية الوطنية']
 };
+if (LV && CAT.byKey[LV] || LV === 'uni') {
+  const nd = CAT.byKey[LV];
+  const trail = LV === 'uni' ? [['الرئيسية', '/'], ['الكليات', 'university']] : CAT.trail(LV).concat([[nd.short || nd.label, CAT.gradeHref(LV)]]);
+  document.getElementById('lvBar').innerHTML = CAT.crumbs(trail, 'ترشيحات اليوتيوب');
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^(https?:|mailto:)/i.test(u) ? u : '#';
 function card(d) {
@@ -895,13 +907,21 @@ function card(d) {
 }
 const grid = document.getElementById('channelsGrid');
 const tail = "";
+const bar = document.querySelector('#filterContainer .flex');
+const clsOn = bar.querySelector('.filter-btn.active')?.className || '', clsOff = bar.querySelector('.filter-btn:not(.active)')?.className || '', allLabel = bar.querySelector('.filter-btn.active')?.textContent.trim() || 'الكل';
+const empty = '<div class="col-span-full text-center py-20 bg-white rounded-3xl border-2 border-dashed border-gray-200"><div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300"><i class="fas fa-folder-open text-3xl"></i></div><p class="text-gray-400 font-bold">لا يوجد محتوى لهذا الصف حتى الآن</p><p class="text-xs text-gray-400 mt-2">هنضيف قريبًا.</p></div>';
 onSnapshot(query(collection(db, 'siteContent'), where('page', '==', PAGE)), snap => {
-  if (snap.empty) return; // لو مفيش بيانات لسه، يفضل المحتوى الثابت القديم ظاهر
-  const rows = snap.docs.map(d => d.data()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-  grid.innerHTML = rows.map(card).join('') + tail;
+  document.documentElement.removeAttribute('data-lv');
+  if (snap.empty && (!LV || LV === 'gen3')) return; // لو مفيش بيانات لسه، يفضل المحتوى الثابت القديم ظاهر
+  let rows = snap.docs.map(d => d.data()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  if (LV) rows = rows.filter(d => CAT.itemMatches(d, LV));
+  grid.innerHTML = rows.length ? rows.map(card).join('') + tail : empty;
+  const subs = [...new Set(rows.map(r => r.subject))];
+  bar.innerHTML = `<button onclick="${FN}('all', this)" class="${clsOn}">${allLabel}</button>` +
+    subs.map(sb => `<button onclick="${FN}('${esc(sb)}', this)" class="${clsOff}">${esc((STYLE[sb] || [])[2] || sb)}</button>`).join('');
   const active = document.querySelector('.filter-btn.active');
   if (active) active.click();
-}, err => console.error('Firestore:', err));
+}, err => { document.documentElement.removeAttribute('data-lv'); console.error('Firestore:', err); });
 </script>
 </body>
 </html>

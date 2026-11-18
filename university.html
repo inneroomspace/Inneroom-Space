@@ -23,16 +23,16 @@
 
     <!-- Open Graph (لتحسين شكل الرابط عند المشاركة على فيسبوك وواتساب) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="الكليات | inneroom Space">
+    <meta property="og:title" content="الثانوية العامة | inneroom Space">
     <meta property="og:description" content="بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الإعدادي والثانوي والكليات.">
     <meta property="og:image" content="3th.png"> 
     <meta property="og:url" content="https://inneroom.firebaseapp.com/"> <!-- يمكنك تغيير الرابط للدومين الأساسي لاحقاً -->
-    <meta property="og:site_name" content="الكليات | inneroom Space">
+    <meta property="og:site_name" content="الثانوية العامة | inneroom Space">
 
     <!-- Twitter Cards (لتحسين شكل الرابط عند المشاركة على تويتر) -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@Inneroom_Space">
-    <meta name="twitter:title" content="الكليات | inneroom Space">
+    <meta name="twitter:title" content="الثانوية العامة | inneroom Space">
     <meta name="twitter:description" content="بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الإعدادي والثانوي والكليات.">
     <meta name="twitter:image" content="3th.png">
 
@@ -353,6 +353,7 @@
             if (m && !m.classList.contains('hidden') && b && !b.contains(e.target) && !m.contains(e.target)) m.classList.add('hidden');
         });
     </script>
+    <script src="catalog.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -390,6 +391,8 @@
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         const state = {
             user: null,
+            stages: {},
+            stagesReady: false,
             currentView: 'home',
             currentTrack: null,
             currentSubjectTab: 'notes',
@@ -468,6 +471,8 @@
                     const fbApp = initializeApp(firebaseConfig);
                     const auth = getAuth(fbApp);
                     const db = getFirestore(fbApp);
+                    onSnapshot(doc(db, 'settings', 'stages'), (s) => { state.stages = s.exists() ? (s.data().statuses || {}) : {}; state.stagesReady = true; app.render(); }, () => { state.stagesReady = true; app.render(); });
+                    setTimeout(() => { if (!state.stagesReady) { state.stagesReady = true; app.render(); } }, 4000);
 
                     onAuthStateChanged(auth, (user) => {
                         state.user = user;
@@ -712,6 +717,7 @@
                                         <div class="w-8 h-8 bg-red-50 text-red-500 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fas fa-file-pdf"></i></div>
                                         <div class="text-right overflow-hidden">
                                             <h4 class="font-bold truncate">${m.title}</h4>
+                                            <p class="text-[10px] text-gray-400 font-semibold truncate">${CAT.levelLabel(CAT.matLevel(m))}</p>
                                         </div>
                                     </div>
                                 `).join('') : `<p class="text-center text-gray-400 py-4 font-bold col-span-full">لا توجد مصادر لحد الان.</p>`}
@@ -774,24 +780,12 @@
 
             views: {
                 home: () => {
-                    const trackCard = (id, icon, title, subtitle) => `
-                        <a href="track?t=${id}" class="cursor-pointer group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 border flex items-center gap-6 bg-white text-[#111816] border-[#eee] hover:border-[#1A3C34] shadow-sm hover:shadow-lg">
-                            <div class="w-14 h-14 rounded-full flex items-center justify-center text-2xl bg-[#E6EFEC] text-[#1A3C34] group-hover:bg-[#1A3C34] group-hover:text-white transition-colors"><i class="fas ${icon}"></i></div>
-                            <div class="flex-grow text-right">
-                                <h4 class="font-bold text-xl group-hover:text-[#1A3C34]">${title}</h4>
-                                <p class="text-xs opacity-70 text-gray-500 mt-1">${subtitle}</p>
-                            </div>
-                            <i class="fas fa-chevron-left text-gray-400 group-hover:text-[#1A3C34] group-hover:-translate-x-2 transition-transform"></i>
-                        </a>`;
-                    return `
-                    <div role="navigation" aria-label="مسار التنقل" class="container mx-auto px-5 max-w-3xl mb-4 flex items-center gap-3 text-sm font-bold text-gray-500 overflow-x-auto whitespace-nowrap">
-                        <a href="/" aria-label="رجوع" class="w-11 h-11 rounded-xl bg-white border border-[#eee] shadow-sm flex items-center justify-center text-[#1A3C34] shrink-0 active:scale-95 transition"><i class="fas fa-arrow-right"></i></a>
-                        <a href="/" class="hover:text-[#1A3C34] shrink-0">الرئيسية</a><i class="fas fa-chevron-left text-[10px] opacity-60 shrink-0"></i><span class="text-[#1A3C34] shrink-0">الكليات</span>
-                    </div>
-                    <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-white relative shadow-xl text-center animate-fade-in">
+                    const __e = CAT.effective('university', state.stages);
+                    const __top = `<div class="container mx-auto px-5 max-w-3xl mb-4">${CAT.crumbs([['الرئيسية','/']], 'الكليات')}</div><div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-white relative shadow-xl text-center animate-fade-in">
                         <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-1">طلاب <span class="text-[#4ADE80]">الكليات</span></h2><p class="text-sm md:text-base font-semibold text-green-100/90 mb-1">قريبًا مع بداية العام الدراسي</p>
-                    </div>
-                    <section class="container mx-auto px-5 max-w-3xl mb-8 animate-fade-in">
+                    </div>`;
+                    if (state.stagesReady && __e !== 'open') return __top + CAT.closedNotice(__e, '/', 'الرئيسية');
+                    return __top + `<section class="container mx-auto px-5 max-w-3xl mb-8 animate-fade-in">
                         <div class="bg-white rounded-3xl border-2 border-[#1A3C34]/15 shadow-sm p-6 md:p-8">
                             <div class="flex items-center gap-4 mb-5">
                                 <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-2xl"><i class="fas fa-calendar-check"></i></div>
@@ -815,188 +809,10 @@
                         </div>
                     </div>
                     <section class="container mx-auto px-5 max-w-3xl mb-12 animate-fade-in">
-                        <div id="facList" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div data-n="الطب البشري"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-user-doctor"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الطب البشري</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="طب الأسنان"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-tooth"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">طب الأسنان</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الصيدلة"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-pills"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الصيدلة</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الطب البيطري"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-paw"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الطب البيطري</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="العلاج الطبيعي"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-person-walking"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">العلاج الطبيعي</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="التمريض"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-hand-holding-medical"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">التمريض</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="العلوم الصحية التطبيقية"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-microscope"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">العلوم الصحية التطبيقية</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الهندسة"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-gears"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الهندسة</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الحاسبات والمعلومات"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-laptop-code"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الحاسبات والمعلومات</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الذكاء الاصطناعي"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-robot"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الذكاء الاصطناعي</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="العلوم"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-flask"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">العلوم</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الزراعة"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-seedling"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الزراعة</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="التجارة"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-chart-line"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">التجارة</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الاقتصاد والعلوم السياسية"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-scale-balanced"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الاقتصاد والعلوم السياسية</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الحقوق"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-gavel"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الحقوق</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الآداب"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-book-open-reader"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الآداب</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الألسن"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-language"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الألسن</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="دار العلوم"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-book-quran"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">دار العلوم</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="التربية"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-chalkboard-user"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">التربية</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="التربية النوعية"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-shapes"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">التربية النوعية</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="التربية الرياضية"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-futbol"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">التربية الرياضية</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="رياض الأطفال"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-child-reaching"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">رياض الأطفال</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الإعلام"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-bullhorn"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الإعلام</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الفنون الجميلة"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-palette"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الفنون الجميلة</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الفنون التطبيقية"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-pen-ruler"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الفنون التطبيقية</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="السياحة والفنادق"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-hotel"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">السياحة والفنادق</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الآثار"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-landmark"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الآثار</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="الخدمة الاجتماعية"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-hands-holding-child"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">الخدمة الاجتماعية</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="التخطيط العمراني"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-city"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">التخطيط العمراني</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                            <div data-n="كليات جامعة الأزهر"><button type="button" onclick="app.openModal()" class="group w-full flex items-center gap-4 rounded-3xl border-2 p-4 md:p-5 min-h-[96px] shadow-sm transition-all duration-200 active:scale-[0.98] bg-gray-50 border-gray-200 opacity-80"><div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl font-extrabold transition-colors bg-gray-200 text-gray-400"><i class="fas fa-mosque"></i></div>
-                                <div class="flex-1 text-right min-w-0">
-                                    <h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">كليات جامعة الأزهر</h3>
-                                    <p class="text-sm text-gray-500 font-semibold mt-0.5">قيد التجهيز</p><span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full mt-2 bg-gray-200 text-gray-500">قريبًا</span>
-                                </div>
-                                <i class="fas fa-lock text-gray-400 text-lg"></i></button></div>
-                        </div>
+                        ${state.stagesReady ? `<div id="facList" class="grid grid-cols-1 sm:grid-cols-2 gap-4">${CAT.FACS.map(f => '<div data-n="' + f[1] + '">' + CAT.nodeItem('fac_' + f[0], state.stages) + '</div>').join('')}</div>` : CAT.spinner()}
+                    </section><section class="container mx-auto px-5 max-w-xl mb-12 animate-fade-in">
+                        <div class="mb-5 text-center"><h3 class="text-xl md:text-2xl font-extrabold text-[#1A3C34]">اليوتيوب والمنصات والكورسات</h3><p class="text-sm text-gray-500 font-semibold mt-1">لطلاب الكليات</p></div>
+                        <div class="grid grid-cols-1 gap-4">${CAT.extras('uni')}</div>
                     </section>`;
                 },
 

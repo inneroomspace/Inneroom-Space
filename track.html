@@ -59,7 +59,7 @@
                     <i class="fas fa-graduation-cap text-xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold text-[#111816] leading-tight">منصة الثانوية</h1>
+                    <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
                     <p class="text-xs text-[#1A3C34] font-bold opacity-80">inneroom Space</p>
                 </div>
             </div>
@@ -79,6 +79,7 @@
 
     <main class="flex-grow pt-28 pb-10 container mx-auto px-4 max-w-7xl">
         <div class="mb-10 text-center animate-fade-in">
+            <div id="trailArea" class="mb-5"></div>
             <h2 id="trackTitle" class="text-3xl font-extrabold text-[#1A3C34] mb-2">جاري التحميل</h2>
             <p id="trackSubtitle" class="text-gray-500 font-semibold">تصفح المواد الخاصة بهذه الشعبة</p>
         </div>
@@ -131,10 +132,11 @@
         </div>
     </div>
 
+    <script src="catalog.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, onSnapshot, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, onSnapshot, query, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
@@ -147,6 +149,8 @@
         
         const urlParams = new URLSearchParams(window.location.search);
         const currentTrack = urlParams.get('t') || 'all';
+        const LEVEL = urlParams.get('l') || 'gen3';      // المرحلة/الصف (الافتراضي: الثانوية العامة - تالتة)
+        const FAC = urlParams.get('fac');               // الكلية (للكليات فقط)
 
         const trackNames = {
             'science_math': { title: 'شعبة علمي رياضة', sub: 'الرياضيات والفيزياء والكيمياء واللغات' },
@@ -171,6 +175,28 @@
             'stat': { name: 'الإحصاء', icon: 'fa-chart-pie', tracks: ['all', 'lit'] }
         };
 
+        // مواد المراحل التانية (غير الثانوية العامة تالتة) بتيجي من catalog.js
+        if (LEVEL !== 'gen3') {
+            Object.keys(subjectsData).forEach(k => delete subjectsData[k]);
+            if (LEVEL !== 'uni') CAT.subjectsFor(LEVEL, currentTrack).forEach(([k, v]) => { subjectsData[k] = { name: v.name, icon: v.icon, tracks: ['all', currentTrack] }; });
+        }
+        const rebuildUni = () => {
+            if (LEVEL !== 'uni') return;
+            Object.keys(subjectsData).forEach(k => delete subjectsData[k]);
+            state.materials.filter(m => CAT.matLevel(m) === 'uni' && m.fac === FAC).forEach(m => {
+                if (!subjectsData[m.subject]) subjectsData[m.subject] = { name: m.subjectName || m.subject, icon: 'fa-book', tracks: ['all'] };
+            });
+            if (state.currentSubject && !subjectsData[state.currentSubject]) subjectsData[state.currentSubject] = { name: state.currentSubject.replace(/^u_/, '').replace(/_/g, ' '), icon: 'fa-book', tracks: ['all'] };
+        };
+
+        // الحماية: لو القالب مقفول من الداشبورد
+        const nodeKey = () => LEVEL === 'uni' ? (FAC ? 'fac_' + FAC : 'university') : (LEVEL === 'bac3' && currentTrack !== 'all' ? 'b3_' + currentTrack : LEVEL);
+        const guard = () => {
+            if (!state.stagesReady) return CAT.spinner();
+            const e = CAT.effective(nodeKey(), state.stages);
+            return e === 'open' ? null : CAT.closedNotice(e, CAT.gradeHref(LEVEL), 'رجوع');
+        };
+
         const secondLangCategories = {
             'german': { name: 'اللغة الألمانية', icon: '🇩🇪', color: 'bg-yellow-100 text-yellow-800' },
             'french': { name: 'اللغة الفرنسية', icon: '🇫🇷', color: 'bg-blue-100 text-blue-800' },
@@ -179,6 +205,8 @@
 
         const state = {
             materials: [], 
+            stages: {},
+            stagesReady: false,
             currentSubject: null,
             currentSubCategory: null,
             currentTab: 'notes',
@@ -328,8 +356,24 @@
         };
 
         const renderSubjects = () => {
-            document.getElementById('trackTitle').innerText = trackNames[currentTrack]?.title || 'المواد الدراسية';
-            document.getElementById('trackSubtitle').innerText = trackNames[currentTrack]?.sub || '';
+            const facName = (CAT.FACS.find(f => f[0] === FAC) || [])[1];
+            const b3Name = (CAT.byKey['b3_' + currentTrack] || {}).short;
+            if (LEVEL === 'gen3') {
+                document.getElementById('trackTitle').innerText = trackNames[currentTrack]?.title || 'المواد الدراسية';
+                document.getElementById('trackSubtitle').innerText = trackNames[currentTrack]?.sub || '';
+            } else if (LEVEL === 'uni') {
+                document.getElementById('trackTitle').innerText = facName || 'الكليات';
+                document.getElementById('trackSubtitle').innerText = 'المواد والمذكرات المتاحة للكلية';
+            } else {
+                document.getElementById('trackTitle').innerText = LEVEL === 'bac3' && b3Name ? 'مسار ' + b3Name : CAT.levelLabel(LEVEL);
+                document.getElementById('trackSubtitle').innerText = 'المواد والمذكرات المتاحة';
+            }
+            const lvNode = CAT.byKey[LEVEL];
+            const trail = LEVEL === 'uni' ? [['الرئيسية', '/'], ['الكليات', 'university']] : CAT.trail(LEVEL).concat([[lvNode.short || lvNode.label, CAT.gradeHref(LEVEL)]]);
+            const cur = LEVEL === 'uni' ? (facName || 'المواد') : (LEVEL === 'bac3' && b3Name ? b3Name : 'المواد');
+            document.getElementById('trailArea').innerHTML = CAT.crumbs(trail, cur);
+            const gd = guard();
+            if (gd) { document.getElementById('mainContentArea').innerHTML = gd; return; }
 
             let conceptsHtml = `
                 <div class="mb-12 animate-fade-in">
@@ -378,6 +422,9 @@
                 </div>
             `;
 
+            if (LEVEL !== 'gen3') {
+                conceptsHtml = `<div class="flex items-center gap-3 mb-6 animate-fade-in"><div class="w-12 h-12 bg-white border border-gray-100 text-[#1A3C34] rounded-2xl flex items-center justify-center shadow-sm"><i class="fas fa-layer-group text-xl"></i></div><h3 class="text-2xl font-bold text-[#1A3C34]">المواد الدراسية</h3></div>`;
+            }
             let subjectsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in" style="animation-delay: 0.2s;">`;
             Object.entries(subjectsData).forEach(([id, sub]) => {
                 if(sub.tracks.includes(currentTrack) || currentTrack === 'all') {
@@ -391,12 +438,15 @@
                     `;
                 }
             });
+            if (subjectsHtml.indexOf('openSubject') === -1) subjectsHtml += `<div class="col-span-full text-center py-16 bg-white rounded-3xl border-2 border-dashed border-gray-200"><div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300"><i class="fas fa-folder-open text-3xl"></i></div><p class="text-gray-400 font-bold">لا توجد مواد هنا لسه</p><p class="text-xs text-gray-400 mt-2">هنضيف المحتوى قريبًا.</p></div>`;
             subjectsHtml += `</div>`;
             document.getElementById('mainContentArea').innerHTML = conceptsHtml + subjectsHtml;
         };
 
         const renderSubjectContent = () => {
             const sub = subjectsData[state.currentSubject];
+            const gd2 = guard();
+            if (gd2) { document.getElementById('mainContentArea').innerHTML = gd2; return; }
             
             if (state.isLoadingDB && state.materials.length === 0) {
                 document.getElementById('mainContentArea').innerHTML = `
@@ -446,6 +496,8 @@
             };
 
             const filteredItems = state.materials.filter(m => {
+                if (CAT.matLevel(m) !== LEVEL) return false;
+                if (LEVEL === 'uni' && m.fac !== FAC) return false;
                 if (m.subject !== state.currentSubject) return false;
                 if (state.currentSubject === 'second_lang' && m.subCategory !== state.currentSubCategory) return false;
                 if (state.currentYearFilter !== 'all' && m.year !== state.currentYearFilter) return false;
@@ -565,6 +617,7 @@
             renderSubjects();
             
             try {
+                if (LEVEL === 'uni' && subjectParam && !subjectsData[subjectParam]) subjectsData[subjectParam] = { name: subjectParam.replace(/^u_/, '').replace(/_/g, ' '), icon: 'fa-book', tracks: ['all'] };
                 if (subjectParam && subjectsData[subjectParam]) {
                     window.history.replaceState({ subject: subjectParam, subCategory: subcatParam || null }, '', window.location.href);
                     state.currentSubject = subjectParam;
@@ -598,13 +651,20 @@
             }
 
             try {
+                // حالة القوالب (مفتوح / قريبًا / مغلق) من الداشبورد
+                const refresh = () => { if (state.currentSubject) renderSubjectContent(); else renderSubjects(); };
+                onSnapshot(doc(db, 'settings', 'stages'), (s) => { state.stages = s.exists() ? (s.data().statuses || {}) : {}; state.stagesReady = true; refresh(); },
+                           () => { state.stagesReady = true; refresh(); });
+                setTimeout(() => { if (!state.stagesReady) { state.stagesReady = true; refresh(); } }, 4000);
+
                 // سحب المذكرات
                 const qMaterials = collection(db, 'materials');
                 onSnapshot(qMaterials, (snap) => {
                     const dbMaterials = snap.docs.map(d => ({id: d.id, ...d.data()}));
                     state.materials = [...dbMaterials];
                     state.isLoadingDB = false; 
-                    if(state.currentSubject) renderSubjectContent();
+                    rebuildUni();
+                    if(state.currentSubject) renderSubjectContent(); else if (LEVEL === 'uni') renderSubjects();
                 }, (error) => {
                     console.error("خطأ أثناء جلب الملفات:", error);
                     state.isLoadingDB = false; 

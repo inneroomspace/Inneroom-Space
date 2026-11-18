@@ -86,6 +86,7 @@
             <nav class="flex-grow p-4 space-y-2 mt-2 overflow-y-auto">
                 <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">أقسام المحتوى</div>
                 <a href="#" onclick="app.switchTab('materials', this)" class="nav-btn sidebar-active flex items-center gap-4 px-4 py-3 rounded-xl transition font-bold"><i class="fas fa-book w-5"></i> المذكرات والملفات</a>
+                <a href="#" onclick="app.switchTab('stages', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-toggle-on w-5"></i> التحكم في المراحل</a>
                 <a href="admininneroomalzainyoutube.html" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-laptop-code w-5"></i> المنصات والقنوات</a>
                 <a href="#" onclick="app.switchTab('articles', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-newspaper w-5"></i> إدارة المدونة</a>
                 
@@ -137,6 +138,18 @@
                             <form id="form-materials" class="space-y-4 admin-form block">
                                 <div><label class="block text-sm font-bold mb-2">اسم الملف / المذكرة</label><input type="text" id="mTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
                                 <div>
+                                    <label class="block text-sm font-bold mb-2">المرحلة / الصف</label>
+                                    <select id="mLevel" onchange="app.onLevelChange()" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></select>
+                                </div>
+                                <div id="mFacDiv" class="hidden">
+                                    <label class="block text-sm font-bold mb-2">الكلية</label>
+                                    <select id="mFac" class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></select>
+                                </div>
+                                <div id="mSubjectNameDiv" class="hidden">
+                                    <label class="block text-sm font-bold mb-2">اسم المادة</label>
+                                    <input type="text" id="mSubjectName" placeholder="مثال: تشريح 1" class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+                                </div>
+                                <div id="mSubjectDiv">
                                     <label class="block text-sm font-bold mb-2">المادة الدراسية</label>
                                     <select id="mSubject" onchange="app.toggleSubCategory()" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
                                         <option value="arabic">اللغة العربية</option>
@@ -210,6 +223,18 @@
                                 <button type="submit" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold shadow-md hover:bg-red-600 transition-all flex justify-center items-center gap-2">إرسال الإشعار للطلاب</button>
                             </form>
 
+                            <form id="form-stages" class="space-y-4 admin-form hidden">
+                                <p class="text-sm font-bold text-gray-600 leading-relaxed">من هنا بتتحكم في حالة كل قالب في المنصة (مرحلة / نظام / صف / مسار / كلية). التغيير بيظهر للطلاب فورًا.</p>
+                                <ul class="text-xs font-semibold text-gray-500 space-y-1.5">
+                                    <li><span class="inline-block w-2 h-2 rounded-full bg-green-500 ml-2"></span><b>مفتوح:</b> الطالب يدخل عادي.</li>
+                                    <li><span class="inline-block w-2 h-2 rounded-full bg-yellow-400 ml-2"></span><b>قريبًا:</b> يظهر بعلامة "قريبًا" ومش بيفتح.</li>
+                                    <li><span class="inline-block w-2 h-2 rounded-full bg-gray-400 ml-2"></span><b>مغلق مؤقتًا:</b> يظهر بقفل ومش بيفتح.</li>
+                                    <li><span class="inline-block w-2 h-2 rounded-full bg-red-400 ml-2"></span><b>مخفي:</b> مش بيظهر خالص.</li>
+                                </ul>
+                                <p class="text-xs text-gray-400 font-semibold">لو قفلت قالب كبير (زي المرحلة الثانوية) كل اللي جواه بيتقفل معاه.</p>
+                                <button type="button" onclick="app.resetStages()" class="w-full bg-red-50 text-red-500 py-3 rounded-xl font-bold text-sm hover:bg-red-500 hover:text-white transition">إرجاع كل القوالب للوضع الافتراضي</button>
+                            </form>
+
                             <form id="form-timecodes" class="space-y-4 admin-form hidden">
                                 <div>
                                     <label class="block text-sm font-bold mb-2">ابحث عن الطالب (الاسم / الإيميل)</label>
@@ -251,6 +276,7 @@
                         <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden h-full flex flex-col min-h-[500px]">
                             <div class="p-4 md:p-6 border-b flex justify-between items-center bg-gray-50 flex-shrink-0">
                                 <h3 class="font-bold text-base md:text-lg"><i class="fas fa-list-ul text-[#1A3C34] ml-2"></i> البيانات المدرجة بالقسم</h3>
+                                <select id="levelFilter" onchange="app.loadData()" class="hidden input-field px-3 py-2 rounded-xl border border-gray-200 outline-none text-sm font-bold"></select>
                             </div>
                             <div class="overflow-x-auto w-full flex-grow">
                                 <table class="w-full text-right whitespace-nowrap lg:whitespace-normal">
@@ -270,6 +296,7 @@
         <i id="toastIcon" class="fas fa-info-circle text-xl"></i><span id="toastMsg" class="font-bold text-sm"></span>
     </div>
 
+    <script src="catalog.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -342,6 +369,7 @@
             loadedData: {},
 
             initDashboard: () => {
+                app.fillLevels();
                 app.switchTab('materials', document.querySelector('.nav-btn'));
                 
                 document.getElementById('form-materials').addEventListener('submit', e => app.handleUpload(e, 'materials'));
@@ -349,6 +377,32 @@
                 document.getElementById('form-users').addEventListener('submit', e => app.handleUpload(e, 'users'));
                 document.getElementById('form-articles').addEventListener('submit', e => app.handleUpload(e, 'articles'));
                 document.getElementById('form-timecodes').addEventListener('submit', e => app.handleTimeCode(e));
+            },
+
+            fillLevels: () => {
+                const opt = (k, l, sel) => `<option value="${k}" ${sel ? 'selected' : ''}>${l}</option>`;
+                document.getElementById('mLevel').innerHTML = CAT.levelGroups.map(([g, keys]) =>
+                    `<optgroup label="${g}">${keys.map(k => opt(k, CAT.levelLabel(k), k === 'gen3')).join('')}</optgroup>`).join('');
+                document.getElementById('mFac').innerHTML = CAT.FACS.map(f => opt(f[0], f[1])).join('');
+                document.getElementById('levelFilter').innerHTML = opt('all', 'كل المراحل') + CAT.levels.map(l => opt(l.key, l.label)).join('');
+                app.onLevelChange();
+            },
+
+            onLevelChange: (keepSubject) => {
+                const lv = document.getElementById('mLevel').value;
+                const uni = lv === 'uni';
+                document.getElementById('mFacDiv').classList.toggle('hidden', !uni);
+                document.getElementById('mSubjectNameDiv').classList.toggle('hidden', !uni);
+                document.getElementById('mSubjectDiv').classList.toggle('hidden', uni);
+                document.getElementById('mSubjectName').required = uni;
+                const sel = document.getElementById('mSubject');
+                const prev = sel.value;
+                if (!uni) {
+                    const list = CAT.subjectsFor(lv);
+                    sel.innerHTML = list.map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+                    if (keepSubject !== false && list.some(([k]) => k === prev)) sel.value = prev;
+                }
+                app.toggleSubCategory();
             },
 
             toggleSubCategory: () => {
@@ -359,7 +413,7 @@
             cancelEdit: () => {
                 app.editingId = null;
                 document.getElementById('form-materials').reset();
-                app.toggleSubCategory();
+                app.onLevelChange(false);
                 document.querySelector('#submitMaterialBtn span').innerText = "نشر الملف";
                 document.getElementById('cancelEditBtn').classList.add('hidden');
             },
@@ -387,6 +441,9 @@
                 } else if (tabId === 'articles') {
                     pageTitle.innerText = "إدارة المدونة والمقالات"; formTitle.innerHTML = `<i class="fas fa-newspaper text-[#1A3C34]"></i> نشر مقال جديد`;
                     th.innerHTML = `<tr><th class="p-4">عنوان المقال</th><th class="p-4">الكاتب</th><th class="p-4 text-center">تاريخ النشر</th><th class="p-4 text-center">إجراءات</th></tr>`;
+                } else if (tabId === 'stages') {
+                    pageTitle.innerText = "التحكم في المراحل والقوالب"; formTitle.innerHTML = `<i class="fas fa-toggle-on text-[#1A3C34]"></i> حالة القوالب`;
+                    th.innerHTML = `<tr><th class="p-4">القالب</th><th class="p-4">الفروع</th><th class="p-4 text-center">الحالة</th></tr>`;
                 } else if (tabId === 'timecodes') {
                     pageTitle.innerText = "أكواد تنظيم الوقت"; formTitle.innerHTML = `<i class="fas fa-key text-[#1A3C34]"></i> تفعيل كود لطالب`;
                     th.innerHTML = `<tr><th class="p-4">الكود</th><th class="p-4">الطالب</th><th class="p-4">المدة</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
@@ -398,11 +455,13 @@
                     th.innerHTML = `<tr><th class="p-4">العنوان</th><th class="p-4">القسم</th><th class="p-4 text-center">تاريخ النشر</th><th class="p-4 text-center">إجراءات</th></tr>`;
                 }
 
+                document.getElementById('levelFilter').classList.toggle('hidden', tabId !== 'materials');
                 app.loadData();
             },
 
             loadData: () => {
                 if (app.unsubscribeDB) app.unsubscribeDB();
+                if (app.currentTab === 'stages') return app.loadStages();
                 
                 let collectionName = app.currentTab === 'users' ? 'notifications' : app.currentTab;
                 const dbCollection = app.currentTab === 'timecodes' ? collection(db, 'artifacts', APP_ID, 'timeCodes') : collection(db, collectionName);
@@ -417,6 +476,7 @@
                     tbody.innerHTML = '';
                     snapshot.forEach(docSnap => {
                         const data = docSnap.data();
+                        if (app.currentTab === 'materials') { const f = document.getElementById('levelFilter').value; if (f !== 'all' && CAT.matLevel(data) !== f) return; }
                         app.loadedData[docSnap.id] = data;
                         
                         let rowHTML = `<tr class="border-b hover:bg-gray-50 transition ${app.editingId === docSnap.id ? 'bg-blue-50' : ''}">`;
@@ -429,7 +489,7 @@
                         if (app.currentTab === 'materials') {
                             rowHTML += `
                                 <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'بدون اسم'}</td>
-                                <td class="p-4 text-xs font-bold text-gray-500">${data.subject || 'عام'}</td>
+                                <td class="p-4 text-xs font-bold text-gray-500">${data.subjectName || (CAT.SUBJ[data.subject] ? CAT.SUBJ[data.subject][0] : (data.subject || 'عام'))}<span class="block text-[10px] text-[#1A3C34] font-semibold mt-0.5">${CAT.levelLabel(CAT.matLevel(data))}${data.fac ? ' • ' + (CAT.FACS.find(f => f[0] === data.fac)?.[1] || data.fac) : ''}</span></td>
                                 <td class="p-4 text-xs font-bold text-gray-500">${data.type || 'ملف'} <span class="bg-[#E6EFEC] px-2 py-1 rounded mx-1">${data.year || ''}</span></td>
                                 <td class="p-4 text-center">
                                     <div class="flex justify-center gap-2">
@@ -475,6 +535,7 @@
                         
                         rowHTML += `</tr>`; tbody.innerHTML += rowHTML;
                     });
+                    if (!tbody.innerHTML) tbody.innerHTML = `<tr><td colspan="5" class="text-center p-8 text-gray-400 font-bold">مفيش ملفات في المرحلة دي لسه.</td></tr>`;
                 }, (error) => {
                     console.error("خطأ في قراءة لوحة التحكم:", error);
                     showToast("خطأ في قراءة البيانات، تحقق من الصلاحيات", "error");
@@ -486,7 +547,14 @@
                 app.editingId = id;
                 
                 document.getElementById('mTitle').value = data.title || '';
-                document.getElementById('mSubject').value = data.subject || 'arabic';
+                document.getElementById('mLevel').value = CAT.matLevel(data);
+                app.onLevelChange(false);
+                if (CAT.matLevel(data) === 'uni') {
+                    document.getElementById('mFac').value = data.fac || 'med';
+                    document.getElementById('mSubjectName').value = data.subjectName || '';
+                } else {
+                    document.getElementById('mSubject').value = data.subject || 'arabic';
+                }
                 app.toggleSubCategory();
                 if(data.subject === 'second_lang') {
                     document.getElementById('mSubCategory').value = data.subCategory || 'french';
@@ -529,6 +597,13 @@
                             answerUrl: document.getElementById('mAnswerLink').value || null,
                             isExternalLink: true, 
                         };
+                        docData.level = document.getElementById('mLevel').value;
+                        if (docData.level === 'uni') {
+                            const nm = document.getElementById('mSubjectName').value.trim();
+                            docData.fac = document.getElementById('mFac').value;
+                            docData.subjectName = nm;
+                            docData.subject = 'u_' + nm.replace(/\s+/g, '_');
+                        }
                         if(docData.subject === 'second_lang') {
                             docData.subCategory = document.getElementById('mSubCategory').value;
                         }
@@ -562,6 +637,56 @@
                 } finally { 
                     submitBtns.forEach(b => b.disabled = false); 
                 }
+            },
+
+            stageStatuses: {},
+
+            loadStages: () => {
+                app.unsubscribeDB = onSnapshot(doc(db, 'settings', 'stages'), (snap) => {
+                    app.stageStatuses = snap.exists() ? (snap.data().statuses || {}) : {};
+                    app.renderStages();
+                }, (err) => showToast('تعذر قراءة الإعدادات: ' + (err.code || err.message), 'error'));
+            },
+
+            renderStages: () => {
+                const ov = app.stageStatuses, tbody = document.getElementById('dataTable');
+                document.getElementById('statsTotalCount').innerText = CAT.nodes.length;
+                const kids = (k) => CAT.nodes.filter(n => n.parent === k);
+                const desc = (k) => kids(k).flatMap(c => [c.key, ...desc(c.key)]);
+                const cls = { open: 'bg-green-50 text-green-700', soon: 'bg-yellow-50 text-yellow-700', locked: 'bg-gray-100 text-gray-600', hidden: 'bg-red-50 text-red-600' };
+                const rows = [];
+                const walk = (k, depth) => {
+                    const n = CAT.byKey[k], st = CAT.status(k, ov), eff = CAT.effective(k, ov), ch = kids(k);
+                    const options = Object.entries(CAT.STATUS).map(([v, l]) => `<option value="${v}" ${v === st ? 'selected' : ''}>${l}</option>`).join('');
+                    rows.push(`<tr class="border-b hover:bg-gray-50"><td class="p-3 font-bold text-[#1A3C34]" style="padding-right:${12 + depth * 22}px">${depth ? '↳ ' : ''}${n.label}${eff !== st ? '<span class="block text-[10px] text-gray-400 font-semibold">مقفول بسبب القالب الأعلى</span>' : ''}</td>
+                        <td class="p-3 text-xs">${ch.length ? `<div class="flex gap-1 flex-wrap"><button onclick="app.setBranch('${k}','open')" class="px-2 py-1 rounded bg-green-50 text-green-700 font-bold">فتح الكل</button><button onclick="app.setBranch('${k}','locked')" class="px-2 py-1 rounded bg-gray-100 text-gray-600 font-bold">قفل الكل</button><button onclick="app.setBranch('${k}','soon')" class="px-2 py-1 rounded bg-yellow-50 text-yellow-700 font-bold">قريبًا للكل</button></div>` : ''}</td>
+                        <td class="p-3 text-center"><select onchange="app.setStageStatus('${k}', this.value)" class="px-3 py-2 rounded-lg border border-gray-200 font-bold text-xs ${cls[st]}">${options}</select></td></tr>`);
+                    ch.forEach(c => walk(c.key, depth + 1));
+                };
+                CAT.nodes.filter(n => !n.parent).forEach(n => walk(n.key, 0));
+                tbody.innerHTML = rows.join('');
+            },
+
+            setStageStatus: async (key, value) => {
+                try {
+                    await setDoc(doc(db, 'settings', 'stages'), { statuses: { [key]: value }, updatedAt: serverTimestamp() }, { merge: true });
+                    showToast('تم تحديث الحالة ✅');
+                } catch (err) { showToast('فشل الحفظ: ' + (err.code || err.message), 'error'); }
+            },
+
+            setBranch: async (key, value) => {
+                const desc = (k) => CAT.nodes.filter(n => n.parent === k).flatMap(c => [c.key, ...desc(c.key)]);
+                const map = {}; [key, ...desc(key)].forEach(k => map[k] = value);
+                try {
+                    await setDoc(doc(db, 'settings', 'stages'), { statuses: map, updatedAt: serverTimestamp() }, { merge: true });
+                    showToast('تم تحديث كل الفروع ✅');
+                } catch (err) { showToast('فشل الحفظ: ' + (err.code || err.message), 'error'); }
+            },
+
+            resetStages: async () => {
+                if (!confirm('هترجّع كل القوالب للوضع الافتراضي. متأكد؟')) return;
+                try { await setDoc(doc(db, 'settings', 'stages'), { statuses: {}, updatedAt: serverTimestamp() }); showToast('تم الإرجاع للوضع الافتراضي'); }
+                catch (err) { showToast('فشل: ' + (err.code || err.message), 'error'); }
             },
 
             students: [],
