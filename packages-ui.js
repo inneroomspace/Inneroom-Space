@@ -22,7 +22,7 @@
   function head() {
     return `<div class="container mx-auto px-5 max-w-3xl mb-4">${window.CAT && CAT.crumbs ? CAT.crumbs([['الرئيسية', '/']], 'باقات المتابعة') : ''}</div>
     <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-white relative shadow-xl text-center animate-fade-in">
-      <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-2">باقات <span class="text-[#4ADE80]">متابعة الأطفال</span></h2>
+      <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-2">باقات <span class="text-[#4ADE80]">المتابعة الدراسية</span></h2>
       <p class="text-sm md:text-base font-semibold text-green-100/90">بنذاكر مع طفلك ونتابع واجبه يوميًا — شات أو مكالمة أو فيديو</p>
       <div class="inline-flex items-center gap-2 mt-4 bg-white/15 border border-white/20 px-4 py-2 rounded-full text-sm font-bold"><i class="fas fa-gift text-[#4ADE80]"></i> جرّب مجانًا ${C.trialHours} ساعة قبل ما تدفع</div>
     </div>`;
@@ -79,17 +79,17 @@
 
   function done() {
     const d = S.done, p = pkgOf(d.packageId);
-    const msg = `${d.isTrial ? 'طلب تجربة مجانية' : 'طلب اشتراك'} — ${p.name}\nكود الطلب: ${d.code}\nولي الأمر: ${d.parentName}\nالطفل: ${d.childName}\nالمرحلة: ${C.stages[d.stage].name}`;
+    const msg = `${d.isTrial ? 'طلب تجربة مجانية' : 'طلب اشتراك — محتاج رقم التحويل'} — ${p.name}\nكود الطلب: ${d.code}\nولي الأمر: ${d.parentName}\nالطفل: ${d.childName}\nالمرحلة: ${C.stages[d.stage].name}`;
     return `<div class="max-w-xl mx-auto bg-white rounded-[28px] shadow-xl border border-gray-100 p-6 md:p-8 text-center animate-fade-in">
       <div class="w-20 h-20 mx-auto rounded-full bg-green-50 text-[#1A3C34] flex items-center justify-center text-3xl mb-4"><i class="fas fa-check"></i></div>
-      <h3 class="text-xl font-extrabold text-[#1A3C34] mb-1">وصلنا طلبك!</h3>
+      <h3 class="text-xl font-extrabold text-[#1A3C34] mb-1">وصلنا طلبك</h3>
       <p class="text-sm text-gray-500 font-semibold mb-4">كود الطلب: <b class="text-[#1A3C34] tracking-widest" dir="ltr">${esc(d.code)}</b></p>
       ${d.isTrial ? `<p class="text-sm font-bold text-gray-600 leading-relaxed mb-5">هنكلمك على واتساب خلال ساعات نحدد ميعاد بداية التجربة (${C.trialHours} ساعة مجانًا). اضغط الزر عشان تسرّع الرد 👇</p>`
       : `<div class="text-right bg-green-50 rounded-2xl p-4 mb-5 text-sm font-bold text-gray-700 leading-loose">
           <p>المبلغ المطلوب: <b class="text-[#1A3C34]">${d.price} جنيه</b></p>
-          <p>InstaPay / محفظة: <b dir="ltr" class="text-[#1A3C34]">${C.payment.instapay}</b> <button type="button" onclick="PKGUI.copy('${C.payment.instapay}')" class="text-xs bg-white border border-gray-200 rounded-lg px-2 py-1 mr-1"><i class="fas fa-copy"></i> نسخ</button></p>
+          <p>طرق الدفع: <b class="text-[#1A3C34]">${esc(C.payment.methods)}</b></p>
           <p class="text-xs text-gray-500 font-semibold mt-1">${esc(C.payment.note)}</p></div>`}
-      <a href="${esc(waLink(msg))}" target="_blank" class="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-4 rounded-2xl font-bold shadow-lg"><i class="fab fa-whatsapp text-xl"></i> ${d.isTrial ? 'كلمنا على واتساب' : 'ابعت إيصال التحويل على واتساب'}</a>
+      <a href="${esc(waLink(msg))}" target="_blank" class="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-4 rounded-2xl font-bold shadow-lg"><i class="fab fa-whatsapp text-xl"></i> ${d.isTrial ? 'كلمنا على واتساب' : 'تواصل مع الدعم لاستلام رقم التحويل'}</a>
       <button type="button" onclick="PKGUI.reset()" class="mt-4 text-sm font-bold text-gray-400 hover:text-[#1A3C34]">طلب جديد</button></div>`;
   }
 
@@ -157,7 +157,6 @@
     toggleDay(k) { const d = S.f.days; const i = d.indexOf(k); i < 0 ? d.push(k) : d.splice(i, 1); rerender(); },
     setSlot(k) { S.f.slot = k; rerender(); },
     reset() { S.step = 'list'; S.done = null; S.f = { parentName: '', phone: '', childName: '', grade: '', days: [], slot: '', notes: '', safe: false }; rerender(true); },
-    copy(t) { try { navigator.clipboard.writeText(t); } catch (e) {} },
     submit
   };
 })();
