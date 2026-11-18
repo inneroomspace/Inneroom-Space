@@ -1,7 +1,7 @@
 // حارس صفحة تنظيم الوقت: ضيف السطر ده جوه <head> في help.html:
 // <script type="module" src="time-guard.js"></script>
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -20,7 +20,7 @@ const deny = () => location.replace(GATE);
 
 try {
     const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const auth = getAuth(app), db = getFirestore(app);
+    const auth = (() => { try { return initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); } catch (e) { return getAuth(app); } })(), db = getFirestore(app);
     onAuthStateChanged(auth, async (user) => {
         if (!user || user.isAnonymous) return deny();
         try {
