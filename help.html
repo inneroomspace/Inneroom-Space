@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة الثانوية | مخطط لم المتراكم</title>
+    <title>مخطط لم المتراكم | inneroom Space</title>
   
     <!-- تحسينات محركات البحث -->
-    <meta name="description" content="مخطط لم المتراكم من منصة الثانوية - لتنظيم وقتك وجدولة جلسات المذاكرة وإنقاذ ما تراكم عليك من مواد الثانوية العامة.">
+    <meta name="description" content="مخطط لم المتراكم من منصة inneroom Space - لتنظيم وقتك وجدولة جلسات المذاكرة وإنقاذ ما تراكم عليك من مواد دراسية.">
     <meta name="keywords" content="جدول مذاكرة, لم المتراكم, ثانوية عامة, تنظيم الوقت, جدول دراسي, منصة تعليمية, inneroom space">
     <meta name="author" content="inneroom Space">
     <meta name="robots" content="index, follow">
@@ -15,10 +15,9 @@
     <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
   
-      <!-- Google AdSense -->
+    <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3035314735536376" crossorigin="anonymous"></script>
 
-  
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
@@ -307,6 +306,12 @@
                 display: inline-block;
             }
         }
+
+        /* Logout modal (same as home page) */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: white; padding: 2rem; border-radius: 24px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); transform: scale(0.9); transition: transform 0.2s ease; }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
     </style>
     <script type="module" src="time-guard.js"></script>
 </head>
@@ -328,22 +333,55 @@
         </div>
     </div>
 
+    <!-- Modal for Logout Confirmation -->
+    <div id="logoutModal" class="modal-overlay no-print" onclick="app.closeLogoutModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-sign-out-alt text-2xl relative right-1"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#1A3C34] mb-2">تسجيل الخروج</h3>
+            <p class="text-gray-600 mb-6 font-semibold">هل أنت متأكد أنك تريد تسجيل الخروج من حسابك ؟</p>
+            <div class="flex gap-3">
+                <button onclick="app.confirmLogout()" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition">نعم، خروج</button>
+                <button onclick="app.closeLogoutModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-bold transition">تراجع</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Navbar -->
     <nav class="glass-nav fixed w-full z-50 top-0 no-print">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index'">
+            <!-- اللوجو -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
                 <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
                     <i class="fas fa-graduation-cap text-xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg md:text-xl font-bold text-[#111816] leading-tight">منصة الثانوية</h1>
-                    <p class="text-[10px] md:text-xs text-[#1A3C34] font-bold opacity-80">inneroom Space</p>
+                    <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
+                    <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
                 </div>
             </div>
-            <a href="index" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
-                <span class="hidden sm:inline">الرئيسية</span>
-                <i class="fas fa-home text-lg"></i>
-            </a>
+            
+            <div class="flex items-center gap-3">
+                <!-- زر الرئيسية بشكل البيت -->
+                <a href="/" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 h-10 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                    <span class="hidden sm:inline">الرئيسية</span>
+                    <i class="fas fa-home text-lg"></i>
+                </a>
+
+                <!-- أيقونة الطالب / تسجيل الدخول -->
+                <div id="userNavUI" data-kind="guest" class="flex items-center gap-4">
+                    <div class="relative inline-block text-right">
+                        <button id="menuBtn" onclick="app.toggleMenu(event)" class="bg-[#1A3C34] text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-[#142E28]" aria-label="القائمة">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <div id="authMenuDropdown" class="hidden absolute left-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden">
+                            <a href="login" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition border-b border-gray-50 flex items-center gap-3"><i class="fas fa-sign-in-alt w-5 text-center text-lg"></i> تسجيل الدخول</a>
+                            <a href="register" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition flex items-center gap-3"><i class="fas fa-user-plus w-5 text-center text-lg"></i> إنشاء حساب</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -444,6 +482,11 @@
                                 </div>
                             </div>
 
+                            <!-- رسالة تنبيه في حالة وجود حقول فارغة -->
+                            <div id="formError" class="hidden text-red-600 bg-red-50 border border-red-200 text-xs font-bold px-4 py-3 rounded-xl text-center">
+                                يرجى تعبئة جميع البيانات لإضافة الجلسة.
+                            </div>
+
                             <button onclick="addTask()" class="w-full mt-2 bg-[#1A3C34] text-white py-4 rounded-2xl font-black text-lg flex items-center justify-center gap-3 hover:bg-[#112923] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#1A3C34]/20 group">
                                 <span>إضافة للجدول</span>
                                 <i class="fas fa-plus group-hover:rotate-90 transition-transform duration-300"></i> 
@@ -458,7 +501,7 @@
                     <!-- ترويسة الطباعة -->
                     <div class="hidden print-only mb-8 text-center border-b-2 border-[#1A3C34] pb-6">
                         <h1 class="text-3xl font-black text-[#1A3C34] mb-2">مخطط إنقاذ المتراكم</h1>
-                        <p class="text-gray-600 font-bold">منصة الثانوية | Inneroom Space</p>
+                        <p class="text-gray-600 font-bold">inneroom Space | منصتك التعليمية</p>
                     </div>
 
                     <!-- شريط تحكم الجدول -->
@@ -494,38 +537,163 @@
     <!-- Footer (No Print) -->
     <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto no-print">
         <div class="container mx-auto px-6 text-center">
-            <div class="flex justify-center items-center gap-2 mb-4 cursor-pointer" onclick="window.location.href='index'">
+            <div class="flex justify-center items-center gap-2 mb-4">
                 <i class="fas fa-book-reader text-white opacity-70"></i>
-                <span class="font-bold text-lg">منصة الثانوية</span>
+                <span class="font-bold text-lg">inneroom Space</span>
             </div>
-            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب الثانوية العامة ٢٠٢٦.</p>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
             
-            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+            <!-- روابط التواصل الاجتماعي -->
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
+                <!-- Facebook -->
                 <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
                     <i class="fab fa-facebook-f text-lg"></i>
                 </a>
+                <!-- Twitter (Classic) -->
                 <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
                     <i class="fab fa-twitter text-lg"></i>
                 </a>
+                <!-- Instagram -->
                 <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
                     <i class="fab fa-instagram text-lg"></i>
                 </a>
+                <!-- WhatsApp -->
                 <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
                     <i class="fab fa-whatsapp text-xl"></i>
                 </a>
+                <!-- Email -->
                 <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
                     <i class="fas fa-envelope text-lg"></i>
                 </a>
             </div>
 
+            <!-- روابط إضافية (سياسة الخصوصية ومن نحن) -->
+            <div class="mb-8 flex justify-center items-center gap-6">
+                <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    سياسة الخصوصية
+                </a>
+                <span class="text-white opacity-20 text-sm">|</span>
+                <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    من نحن
+                </a>
+            </div>
+
+            <!-- حقوق المطور -->
             <div class="mb-6">
                 <p class="text-sm font-bold tracking-wide">
                     Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
                 </p>
             </div>
+            
             <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
         </div>
     </footer>
+
+    <!-- منطق حالة الدخول (نفس الصفحة الرئيسية) -->
+    <script>
+        window.app = {
+            toggleMenu: (e) => { if (e) e.stopPropagation(); document.getElementById('authMenuDropdown')?.classList.toggle('hidden'); },
+            toggleUserMenu: (e) => { if (e) e.stopPropagation(); document.getElementById('userMenuDropdown')?.classList.toggle('hidden'); },
+            showLogoutModal: () => { document.getElementById('userMenuDropdown')?.classList.add('hidden'); document.getElementById('logoutModal')?.classList.add('active'); },
+            closeLogoutModal: () => document.getElementById('logoutModal')?.classList.remove('active')
+        };
+        document.addEventListener('click', (e) => {
+            ['authMenuDropdown', 'userMenuDropdown'].forEach((id) => {
+                const m = document.getElementById(id);
+                if (m && !m.classList.contains('hidden') && !m.parentElement.contains(e.target)) m.classList.add('hidden');
+            });
+        });
+        window.__userNavHTML = function (name) { return `
+            <div class="relative inline-block text-right">
+                <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
+                    <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
+                </button>
+                <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden">
+                    <div class="px-5 py-4 bg-green-50/50 border-b border-gray-50 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#1A3C34] shadow-sm"><i class="fas fa-graduation-cap text-sm"></i></div>
+                        <div>
+                            <p class="text-[10px] text-gray-500 font-bold mb-0.5">مرحباً بك في منصتك</p>
+                            <p class="text-sm text-[#1A3C34] font-extrabold truncate">${name}</p>
+                        </div>
+                    </div>
+                    <div class="p-2">
+                        <a href="dashboard" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3">
+                            <div class="w-8 h-8 bg-green-100/50 text-[#1A3C34] rounded-lg flex items-center justify-center"><i class="fas fa-table-columns"></i></div> حسابي
+                        </a>
+                        <a href="https://wa.me/201283462502" target="_blank" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3">
+                            <div class="w-8 h-8 bg-green-100/50 text-[#25D366] rounded-lg flex items-center justify-center"><i class="fab fa-whatsapp text-lg"></i></div> التواصل مع الدعم
+                        </a>
+                    </div>
+                    <div class="p-2 border-t border-gray-50 bg-gray-50/50">
+                        <button onclick="app.showLogoutModal()" class="w-full text-right px-4 py-3 text-sm text-red-600 font-bold hover:bg-red-50 rounded-xl transition flex items-center gap-3">
+                            <div class="w-8 h-8 bg-red-100/50 text-red-600 rounded-lg flex items-center justify-center"><i class="fas fa-sign-out-alt relative right-0.5"></i></div> تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+            </div>`; };
+        window.__guestNavHTML = `
+            <div class="relative inline-block text-right">
+                <button id="menuBtn" onclick="app.toggleMenu(event)" class="bg-[#1A3C34] text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-[#142E28]" aria-label="القائمة"><i class="fas fa-bars text-lg"></i></button>
+                <div id="authMenuDropdown" class="hidden absolute left-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden">
+                    <a href="login" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition border-b border-gray-50 flex items-center gap-3"><i class="fas fa-sign-in-alt w-5 text-center text-lg"></i> تسجيل الدخول</a>
+                    <a href="register" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition flex items-center gap-3"><i class="fas fa-user-plus w-5 text-center text-lg"></i> إنشاء حساب</a>
+                </div>
+            </div>`;
+        // عرض فوري من الكاش لمنع الوميض
+        (function () {
+            try {
+                const n = document.getElementById('userNavUI');
+                if (localStorage.getItem('inr_session') && n) {
+                    n.dataset.kind = 'user';
+                    n.innerHTML = window.__userNavHTML((localStorage.getItem('student_name') || 'طالب بالمنصة').replace(/[<>&"']/g, ''));
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
+            authDomain: "inneroom.firebaseapp.com",
+            projectId: "inneroom",
+            storageBucket: "inneroom.firebasestorage.app",
+            messagingSenderId: "326108755915",
+            appId: "1:326108755915:web:5d42c213643b36fc18284e"
+        };
+        try {
+            const fbApp = initializeApp(firebaseConfig);
+            let auth;
+            try { auth = initializeAuth(fbApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); } catch (e) { auth = getAuth(fbApp); }
+
+            window.app.confirmLogout = async () => {
+                try {
+                    await signOut(auth);
+                    try { localStorage.removeItem('inr_session'); } catch (e) {}
+                    window.app.closeLogoutModal();
+                } catch (err) { console.error('logout error', err); }
+            };
+
+            onAuthStateChanged(auth, (user) => {
+                try {
+                    if (user && !user.isAnonymous) localStorage.setItem('inr_session', JSON.stringify({ uid: user.uid }));
+                    else localStorage.removeItem('inr_session');
+                } catch (e) {}
+                const navUI = document.getElementById('userNavUI');
+                if (!navUI) return;
+                if (user && !user.isAnonymous) {
+                    if (navUI.dataset.kind !== 'user') {
+                        navUI.dataset.kind = 'user';
+                        navUI.innerHTML = window.__userNavHTML((localStorage.getItem('student_name') || user.displayName || 'طالب بالمنصة').replace(/[<>&"']/g, ''));
+                    }
+                } else if (navUI.dataset.kind !== 'guest') {
+                    navUI.dataset.kind = 'guest';
+                    navUI.innerHTML = window.__guestNavHTML;
+                }
+            });
+        } catch (e) { console.warn('auth init failed', e); }
+    </script>
 
     <!-- ملفات مكتبة Flatpickr -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -565,7 +733,6 @@
             document.getElementById('confirmMessage').innerText = message;
             
             const iconContainer = document.getElementById('confirmIconContainer');
-            const icon = document.getElementById('confirmIcon');
             const confirmBtn = document.getElementById('confirmActionBtn');
 
             if (isDanger) {
@@ -641,18 +808,27 @@
         // منطق المهام والجدول
         // ----------------------------------------------------
         function saveTasksToStorage() {
-            localStorage.setItem('studentStudySchedule', JSON.stringify(tasksList));
+            try {
+                localStorage.setItem('studentStudySchedule', JSON.stringify(tasksList));
+            } catch (e) {
+                console.error('تعذر حفظ الجدول:', e);
+            }
         }
 
         function loadSavedTasks() {
-            const savedData = localStorage.getItem('studentStudySchedule');
-            if (savedData) {
-                tasksList = JSON.parse(savedData);
-                if (tasksList.length > 0) {
-                    generateSchedule();
-                } else {
-                    clearScheduleUI();
+            try {
+                const savedData = localStorage.getItem('studentStudySchedule');
+                if (savedData) {
+                    tasksList = JSON.parse(savedData);
+                    if (tasksList.length > 0) {
+                        generateSchedule();
+                    } else {
+                        clearScheduleUI();
+                    }
                 }
+            } catch (e) {
+                console.error('تعذر تحميل الجدول:', e);
+                clearScheduleUI();
             }
         }
 
@@ -685,11 +861,13 @@
             const date = document.getElementById('taskDate').value;
             const startTime = document.getElementById('taskTime').value;
             const duration = parseFloat(document.getElementById('taskDuration').value);
+            const formError = document.getElementById('formError');
 
             if (!subject || !details || !date || !startTime || isNaN(duration) || duration <= 0) {
-                alert('يرجى تعبئة جميع البيانات لإضافة الجلسة.');
+                formError.classList.remove('hidden');
                 return;
             }
+            formError.classList.add('hidden');
 
             const endTime = calculateEndTime(startTime, duration);
             const datetimeSort = new Date(`${date}T${startTime}`).getTime();
@@ -796,5 +974,3 @@
     </script>
 </body>
 </html>
-
-
