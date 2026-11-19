@@ -25,6 +25,10 @@
         ::-webkit-scrollbar-thumb { background: var(--green-brand); border-radius: 10px; }
 
         html, body { overflow-x: hidden; max-width: 100%; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #fff; padding: 2rem; border-radius: 24px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1); transform: scale(.9); transition: transform .2s ease; }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
         .nav-ic { height: 40px; min-width: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; transition: all .3s ease; font-weight: 700; font-size: 14px; }
         .nav-ic.light { background: rgba(26,60,52,.08); color: var(--green-brand); padding: 0 12px; }
         .nav-ic.light:hover { background: var(--green-brand); color: #fff; }
@@ -57,10 +61,15 @@
     <div class="flex items-center gap-2">
       <a href="courses" class="nav-ic light" title="كل الكورسات"><i class="fas fa-layer-group"></i><span>الكورسات</span></a>
       <a href="/" class="nav-ic light" style="padding:0;width:40px" title="الرئيسية" aria-label="الرئيسية"><i class="fas fa-home text-lg"></i></a>
-      <div class="relative">
-        <button id="acctBtn" type="button" class="nav-ic dark" aria-label="الحساب" aria-haspopup="true" aria-expanded="false"><i class="fas fa-bars text-lg"></i></button>
-        <div id="acctMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden"></div>
-      </div>
+      <div id="userNavUI" data-kind="guest" class="flex items-center"><div class="relative inline-block text-right">
+                        <button id="menuBtn" onclick="app.toggleMenu(event)" class="bg-[#1A3C34] text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-[#142E28]" aria-label="القائمة">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <div id="authMenuDropdown" class="hidden absolute left-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden">
+                            <a href="login" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition border-b border-gray-50 flex items-center gap-3"><i class="fas fa-sign-in-alt w-5 text-center text-lg"></i> تسجيل الدخول</a>
+                            <a href="register" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition flex items-center gap-3"><i class="fas fa-user-plus w-5 text-center text-lg"></i> إنشاء حساب</a>
+                        </div>
+                    </div></div>
     </div>
   </div>
 </nav>
@@ -89,12 +98,10 @@
           <h3 id="lessonTitle" class="font-extrabold text-lg text-[#1A3C34] leading-snug mt-0.5"></h3>
           <p id="hostHint" class="hidden text-xs text-gray-500 font-semibold mt-2 bg-gray-50 rounded-xl p-2"></p>
           <div class="flex flex-wrap gap-2 mt-3">
-            <button id="btnReload" type="button" class="flex-1 min-w-[140px] py-2 rounded-xl text-xs font-bold bg-gray-50 text-[#1A3C34] border border-gray-200"><i class="fas fa-rotate-right ml-1"></i>إعادة تحميل الفيديو</button>
-            <a id="btnSource" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] text-center py-2 rounded-xl text-xs font-bold bg-gray-50 text-[#1A3C34] border border-gray-200"><i class="fas fa-up-right-from-square ml-1"></i>فتح من المصدر</a>
+            <button id="btnReload" type="button" class="w-full py-2 rounded-xl text-xs font-bold bg-gray-50 text-[#1A3C34] border border-gray-200"><i class="fas fa-rotate-right ml-1"></i>إعادة تحميل الفيديو</button>
           </div>
-          <div class="grid grid-cols-3 gap-2 mt-4">
+          <div class="grid grid-cols-2 gap-2 mt-4">
             <button id="btnPrev" class="py-2.5 rounded-xl font-bold text-sm bg-gray-100 text-[#1A3C34] disabled:opacity-40"><i class="fas fa-chevron-right ml-1"></i>السابق</button>
-            <button id="btnDone" class="py-2.5 rounded-xl font-bold text-sm border border-[#1A3C34]/20 text-[#1A3C34]"></button>
             <button id="btnNext" class="py-2.5 rounded-xl font-bold text-sm bg-[#1A3C34] text-white disabled:opacity-40">التالي<i class="fas fa-chevron-left mr-1"></i></button>
           </div>
         </div>
@@ -111,6 +118,20 @@
   </section>
 </main>
 
+<!-- Modal for Logout Confirmation (نفس الرئيسية) -->
+<div id="logoutModal" class="modal-overlay" onclick="app.closeLogoutModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-sign-out-alt text-2xl relative right-1"></i>
+        </div>
+        <h3 class="text-xl font-bold text-[#1A3C34] mb-2">تسجيل الخروج</h3>
+        <p class="text-gray-600 mb-6 font-semibold">هل أنت متأكد أنك تريد تسجيل الخروج من حسابك ؟</p>
+        <div class="flex gap-3">
+            <button onclick="app.confirmLogout()" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition">نعم، خروج</button>
+            <button onclick="app.closeLogoutModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-bold transition">تراجع</button>
+        </div>
+    </div>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -186,7 +207,6 @@ function mountLesson(l, force = false) {
   mountedKey = key;
   box.innerHTML = '';
   $('hostHint').classList.add('hidden');
-  const src = $('btnSource'); src.href = /^https:/i.test(l.url) ? l.url : '#'; src.classList.toggle('hidden', src.href.slice(-1) === '#');
   if (!e) {
     box.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center text-white/80 text-center p-6"><i class="fas fa-triangle-exclamation text-3xl mb-3"></i><p class="font-bold">رابط الدرس ده مش مدعوم للعرض.</p><p class="text-sm opacity-70 mt-1">بلّغ الدعم عشان يتظبط.</p></div>';
     return;
@@ -237,8 +257,6 @@ function paint() {
   $('lessonCount').textContent = 'الدرس ' + (cur + 1) + ' من ' + total;
   $('lessonTitle').textContent = l.title;
   $('btnPrev').disabled = cur === 0; $('btnNext').disabled = cur === total - 1;
-  const dn = prog.done.includes(l.url);
-  $('btnDone').innerHTML = dn ? '<i class="fas fa-circle-check ml-1 text-green-600"></i>خلصته' : '<i class="far fa-circle ml-1"></i>علّم خلص';
   $('progTxt').textContent = nDone + ' / ' + total;
   $('progBar').style.width = (total ? Math.round(nDone / total * 100) : 0) + '%';
 
@@ -261,7 +279,6 @@ function select(i, scroll = true) {
 }
 $('btnPrev').onclick = () => select(cur - 1);
 $('btnNext').onclick = () => { setDone(cur, true); select(cur + 1); };
-$('btnDone').onclick = () => setDone(cur, !prog.done.includes(lessons[cur].url));
 
 /* ---------- حالات الصفحة ---------- */
 function card(icon, title, text, extra = '') {
@@ -298,31 +315,65 @@ function render() {
   select(Math.min(Math.max(prog.last | 0, 0), lessons.length - 1), false);
 }
 
-/* ---------- قايمة الحساب ---------- */
-const acctBtn = $('acctBtn'), acctMenu = $('acctMenu');
-const mItem = (href, icon, label, cls = '') => `<a href="${href}" class="acct-item ${cls}"><i class="fas ${icon}"></i>${label}</a>`;
+/* ---------- قايمة الحساب (نفس شكل وسلوك الصفحة الرئيسية بالظبط) ---------- */
+let authKnown = false;
+const stuName = () => (localStorage.getItem('student_name') || (user && user.displayName) || 'طالب بالمنصة').replace(/[<>&"']/g, '');
+const GUEST_HTML = `<div class="relative inline-block text-right">
+                        <button id="menuBtn" onclick="app.toggleMenu(event)" class="bg-[#1A3C34] text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-[#142E28]" aria-label="القائمة">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <div id="authMenuDropdown" class="hidden absolute left-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden">
+                            <a href="login" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition border-b border-gray-50 flex items-center gap-3"><i class="fas fa-sign-in-alt w-5 text-center text-lg"></i> تسجيل الدخول</a>
+                            <a href="register" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition flex items-center gap-3"><i class="fas fa-user-plus w-5 text-center text-lg"></i> إنشاء حساب</a>
+                        </div>
+                    </div>`;
+const userHTML = () => `
+  <div class="relative inline-block text-right">
+    <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
+      <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
+    </button>
+    <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden">
+      <div class="px-5 py-4 bg-green-50/50 border-b border-gray-50 flex items-center gap-3">
+        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#1A3C34] shadow-sm"><i class="fas fa-graduation-cap text-sm"></i></div>
+        <div class="min-w-0"><p class="text-[10px] text-gray-500 font-bold mb-0.5">مرحباً بك في منصتك</p><p class="text-sm text-[#1A3C34] font-extrabold truncate">${stuName()}</p></div>
+      </div>
+      <div class="p-2">
+        <a href="dashboard" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3">
+          <div class="w-8 h-8 bg-green-100/50 text-[#1A3C34] rounded-lg flex items-center justify-center"><i class="fas fa-table-columns"></i></div>حسابي
+        </a>
+        <a href="https://wa.me/201283462502" target="_blank" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3">
+          <div class="w-8 h-8 bg-green-100/50 text-[#25D366] rounded-lg flex items-center justify-center"><i class="fab fa-whatsapp text-lg"></i></div>التواصل مع الدعم
+        </a>
+      </div>
+      <div class="p-2 border-t border-gray-50 bg-gray-50/50">
+        <button onclick="app.showLogoutModal()" class="w-full text-right px-4 py-3 text-sm text-red-600 font-bold hover:bg-red-50 rounded-xl transition flex items-center gap-3">
+          <div class="w-8 h-8 bg-red-100/50 text-red-600 rounded-lg flex items-center justify-center"><i class="fas fa-sign-out-alt relative right-0.5"></i></div>تسجيل الخروج
+        </button>
+      </div>
+    </div>
+  </div>`;
 function renderAcct() {
-  if (!user) {
-    acctBtn.innerHTML = '<i class="fas fa-bars text-lg"></i>';
-    acctMenu.innerHTML = `<div class="px-4 pt-3 pb-2 text-xs font-bold text-gray-400">أهلاً بيك 👋</div>`
-      + mItem('login', 'fa-right-to-bracket', 'تسجيل الدخول')
-      + mItem('register', 'fa-user-plus', 'إنشاء حساب جديد', 'border-t border-gray-50')
-      + mItem('courses', 'fa-layer-group', 'كل الكورسات', 'border-t border-gray-50')
-      + mItem('/', 'fa-home', 'الرئيسية', 'border-t border-gray-50');
-  } else {
-    const name = user.displayName || (user.email || '').split('@')[0] || 'حسابي';
-    acctBtn.innerHTML = `<span class="font-extrabold text-base leading-none">${esc([...name][0] || '؟').toUpperCase()}</span>`;
-    acctMenu.innerHTML = `<div class="px-4 py-3 border-b border-gray-100"><p class="text-[11px] font-bold text-gray-400">مسجّل دخول باسم</p><p class="font-extrabold text-[#1A3C34] truncate">${esc(name)}</p></div>`
-      + mItem('courses', 'fa-layer-group', 'كل الكورسات')
-      + mItem('/', 'fa-home', 'الرئيسية', 'border-t border-gray-50')
-      + `<button type="button" data-act="out" class="acct-item border-t border-gray-50" style="color:#ef4444"><i class="fas fa-right-from-bracket"></i>تسجيل الخروج</button>`;
-  }
+  const nav = $('userNavUI'); if (!nav) return;
+  const kind = authKnown ? (user ? 'user' : 'guest') : (localStorage.getItem('inr_session') ? 'user' : 'guest');
+  if (nav.dataset.kind === kind && authKnown !== 'force') { if (kind === 'user') { const p = nav.querySelector('#userMenuDropdown p.truncate'); if (p) p.textContent = stuName(); } return; }
+  nav.dataset.kind = kind; nav.innerHTML = kind === 'user' ? userHTML() : GUEST_HTML;
 }
-const toggleAcct = open => { const o = open ?? acctMenu.classList.contains('hidden'); acctMenu.classList.toggle('hidden', !o); acctBtn.setAttribute('aria-expanded', o); };
-acctBtn.onclick = e => { e.stopPropagation(); toggleAcct(); };
-document.addEventListener('click', e => { if (!acctMenu.contains(e.target)) toggleAcct(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleAcct(false); });
-acctMenu.addEventListener('click', e => { if (e.target.closest('[data-act="out"]')) { toggleAcct(false); signOut(auth).catch(console.error); } });
+window.app = {
+  toggleMenu: e => { if (e) e.stopPropagation(); $('authMenuDropdown')?.classList.toggle('hidden'); },
+  toggleUserMenu: e => { if (e) e.stopPropagation(); $('userMenuDropdown')?.classList.toggle('hidden'); },
+  showLogoutModal: () => { $('userMenuDropdown')?.classList.add('hidden'); $('logoutModal').classList.add('active'); },
+  closeLogoutModal: () => $('logoutModal').classList.remove('active'),
+  confirmLogout: async () => {
+    try { await signOut(auth); try { localStorage.removeItem('inr_session'); } catch (e) {} window.app.closeLogoutModal(); }
+    catch (e) { console.error('حدث خطأ أثناء تسجيل الخروج', e); }
+  }
+};
+document.addEventListener('click', e => {
+  [['authMenuDropdown', 'menuBtn'], ['userMenuDropdown', 'userMenuBtn']].forEach(([m, b]) => {
+    const menu = $(m), btn = $(b);
+    if (menu && !menu.classList.contains('hidden') && btn && !btn.contains(e.target) && !menu.contains(e.target)) menu.classList.add('hidden');
+  });
+});
 renderAcct();
 
 async function redeem() {
@@ -361,7 +412,7 @@ async function redeem() {
 })();
 
 onAuthStateChanged(auth, async u => {
-  user = u && !u.isAnonymous ? u : null; enrolled = false; renderAcct();
+  user = u && !u.isAnonymous ? u : null; enrolled = false; authKnown = true; renderAcct();
   if (user) {
     try { const snap = await getDocs(query(collection(db, 'enrollments'), where('uid', '==', user.uid))); enrolled = snap.docs.some(d => d.data().courseId === cid); }
     catch (e) { console.error(e); }

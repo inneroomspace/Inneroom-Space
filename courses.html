@@ -150,10 +150,15 @@
                 <!-- الرئيسية -->
                 <a href="/" class="nav-ic light" title="الرئيسية" aria-label="الرئيسية"><i class="fas fa-home text-lg"></i></a>
                 <!-- الحساب: تسجيل دخول / إنشاء حساب / كورساتي / خروج -->
-                <div class="relative">
-                    <button id="acctBtn" type="button" class="nav-ic dark" aria-label="الحساب" aria-haspopup="true" aria-expanded="false"><i class="fas fa-bars text-lg"></i></button>
-                    <div id="acctMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden"></div>
-                </div>
+                <div id="userNavUI" data-kind="guest" class="flex items-center"><div class="relative inline-block text-right">
+                        <button id="menuBtn" onclick="app.toggleMenu(event)" class="bg-[#1A3C34] text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-[#142E28]" aria-label="القائمة">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <div id="authMenuDropdown" class="hidden absolute left-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden">
+                            <a href="login" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition border-b border-gray-50 flex items-center gap-3"><i class="fas fa-sign-in-alt w-5 text-center text-lg"></i> تسجيل الدخول</a>
+                            <a href="register" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition flex items-center gap-3"><i class="fas fa-user-plus w-5 text-center text-lg"></i> إنشاء حساب</a>
+                        </div>
+                    </div></div>
             </div>
         </div>
     </nav>
@@ -278,6 +283,20 @@
       <a href="register" class="flex-1 bg-gray-100 text-[#1A3C34] py-3 rounded-xl font-bold">حساب جديد</a>
     </div>
   </div>
+</div>
+<!-- Modal for Logout Confirmation (نفس الرئيسية) -->
+<div id="logoutModal" class="modal-overlay" onclick="app.closeLogoutModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-sign-out-alt text-2xl relative right-1"></i>
+        </div>
+        <h3 class="text-xl font-bold text-[#1A3C34] mb-2">تسجيل الخروج</h3>
+        <p class="text-gray-600 mb-6 font-semibold">هل أنت متأكد أنك تريد تسجيل الخروج من حسابك ؟</p>
+        <div class="flex gap-3">
+            <button onclick="app.confirmLogout()" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition">نعم، خروج</button>
+            <button onclick="app.closeLogoutModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-bold transition">تراجع</button>
+        </div>
+    </div>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -415,39 +434,69 @@ async function redeem() {
 $('codeGo').onclick = redeem;
 $('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') redeem(); });
 
-/* ---------- قايمة الحساب (تسجيل دخول / حساب جديد / كورساتي / خروج) ---------- */
-const acctBtn = $('acctBtn'), acctMenu = $('acctMenu');
-const mItem = (href, icon, label, cls = '') => `<a href="${href}" class="acct-item ${cls}"><i class="fas ${icon}"></i>${label}</a>`;
+/* ---------- قايمة الحساب (نفس شكل وسلوك الصفحة الرئيسية بالظبط) ---------- */
+let authKnown = false;
+const stuName = () => (localStorage.getItem('student_name') || (user && user.displayName) || 'طالب بالمنصة').replace(/[<>&"']/g, '');
+const GUEST_HTML = `<div class="relative inline-block text-right">
+                        <button id="menuBtn" onclick="app.toggleMenu(event)" class="bg-[#1A3C34] text-white w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-[#142E28]" aria-label="القائمة">
+                            <i class="fas fa-bars text-lg"></i>
+                        </button>
+                        <div id="authMenuDropdown" class="hidden absolute left-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden">
+                            <a href="login" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition border-b border-gray-50 flex items-center gap-3"><i class="fas fa-sign-in-alt w-5 text-center text-lg"></i> تسجيل الدخول</a>
+                            <a href="register" class="block px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 transition flex items-center gap-3"><i class="fas fa-user-plus w-5 text-center text-lg"></i> إنشاء حساب</a>
+                        </div>
+                    </div>`;
+const userHTML = () => `
+  <div class="relative inline-block text-right">
+    <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
+      <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
+    </button>
+    <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden">
+      <div class="px-5 py-4 bg-green-50/50 border-b border-gray-50 flex items-center gap-3">
+        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#1A3C34] shadow-sm"><i class="fas fa-graduation-cap text-sm"></i></div>
+        <div class="min-w-0"><p class="text-[10px] text-gray-500 font-bold mb-0.5">مرحباً بك في منصتك</p><p class="text-sm text-[#1A3C34] font-extrabold truncate">${stuName()}</p></div>
+      </div>
+      <div class="p-2">
+        <a href="dashboard" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3">
+          <div class="w-8 h-8 bg-green-100/50 text-[#1A3C34] rounded-lg flex items-center justify-center"><i class="fas fa-table-columns"></i></div>حسابي
+        </a>
+        <a href="https://wa.me/201283462502" target="_blank" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3">
+          <div class="w-8 h-8 bg-green-100/50 text-[#25D366] rounded-lg flex items-center justify-center"><i class="fab fa-whatsapp text-lg"></i></div>التواصل مع الدعم
+        </a>
+      </div>
+      <div class="p-2 border-t border-gray-50 bg-gray-50/50">
+        <button onclick="app.showLogoutModal()" class="w-full text-right px-4 py-3 text-sm text-red-600 font-bold hover:bg-red-50 rounded-xl transition flex items-center gap-3">
+          <div class="w-8 h-8 bg-red-100/50 text-red-600 rounded-lg flex items-center justify-center"><i class="fas fa-sign-out-alt relative right-0.5"></i></div>تسجيل الخروج
+        </button>
+      </div>
+    </div>
+  </div>`;
 function renderAcct() {
-  if (!user) {
-    acctBtn.innerHTML = '<i class="fas fa-bars text-lg"></i>';
-    acctMenu.innerHTML = `<div class="px-4 pt-3 pb-2 text-xs font-bold text-gray-400">أهلاً بيك 👋</div>`
-      + mItem('login', 'fa-right-to-bracket', 'تسجيل الدخول')
-      + mItem('register', 'fa-user-plus', 'إنشاء حساب جديد', 'border-t border-gray-50')
-      + mItem('/', 'fa-home', 'الرئيسية', 'border-t border-gray-50');
-  } else {
-    const name = user.displayName || (user.email || '').split('@')[0] || 'حسابي';
-    acctBtn.innerHTML = `<span class="font-extrabold text-base leading-none">${esc([...name][0] || '؟').toUpperCase()}</span>`;
-    acctMenu.innerHTML = `<div class="px-4 py-3 border-b border-gray-100"><p class="text-[11px] font-bold text-gray-400">مسجّل دخول باسم</p><p class="font-extrabold text-[#1A3C34] truncate">${esc(name)}</p></div>`
-      + `<button type="button" data-act="mine" class="acct-item"><i class="fas fa-bookmark"></i>كورساتي</button>`
-      + mItem('/', 'fa-home', 'الرئيسية', 'border-t border-gray-50')
-      + `<button type="button" data-act="out" class="acct-item text-red-500 border-t border-gray-50" style="color:#ef4444"><i class="fas fa-right-from-bracket"></i>تسجيل الخروج</button>`;
-  }
+  const nav = $('userNavUI'); if (!nav) return;
+  const kind = authKnown ? (user ? 'user' : 'guest') : (localStorage.getItem('inr_session') ? 'user' : 'guest');
+  if (nav.dataset.kind === kind && authKnown !== 'force') { if (kind === 'user') { const p = nav.querySelector('#userMenuDropdown p.truncate'); if (p) p.textContent = stuName(); } return; }
+  nav.dataset.kind = kind; nav.innerHTML = kind === 'user' ? userHTML() : GUEST_HTML;
 }
-const toggleAcct = open => { const o = open ?? acctMenu.classList.contains('hidden'); acctMenu.classList.toggle('hidden', !o); acctBtn.setAttribute('aria-expanded', o); };
-acctBtn.onclick = e => { e.stopPropagation(); toggleAcct(); };
-document.addEventListener('click', e => { if (!acctMenu.contains(e.target)) toggleAcct(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleAcct(false); });
-acctMenu.addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b) return;
-  toggleAcct(false);
-  if (b.dataset.act === 'mine') { F.mode = 'mine'; draw(); $('filters').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  else if (b.dataset.act === 'out') signOut(auth).catch(console.error);
+window.app = {
+  toggleMenu: e => { if (e) e.stopPropagation(); $('authMenuDropdown')?.classList.toggle('hidden'); },
+  toggleUserMenu: e => { if (e) e.stopPropagation(); $('userMenuDropdown')?.classList.toggle('hidden'); },
+  showLogoutModal: () => { $('userMenuDropdown')?.classList.add('hidden'); $('logoutModal').classList.add('active'); },
+  closeLogoutModal: () => $('logoutModal').classList.remove('active'),
+  confirmLogout: async () => {
+    try { await signOut(auth); try { localStorage.removeItem('inr_session'); } catch (e) {} window.app.closeLogoutModal(); }
+    catch (e) { console.error('حدث خطأ أثناء تسجيل الخروج', e); }
+  }
+};
+document.addEventListener('click', e => {
+  [['authMenuDropdown', 'menuBtn'], ['userMenuDropdown', 'userMenuBtn']].forEach(([m, b]) => {
+    const menu = $(m), btn = $(b);
+    if (menu && !menu.classList.contains('hidden') && btn && !btn.contains(e.target) && !menu.contains(e.target)) menu.classList.add('hidden');
+  });
 });
 renderAcct();
 
 onAuthStateChanged(auth, u => {
-  user = u && !u.isAnonymous ? u : null;
+  user = u && !u.isAnonymous ? u : null; authKnown = true;
   if (unsubEnr) { unsubEnr(); unsubEnr = null; }
   if (!user && F.mode === 'mine') F.mode = 'all';
   renderAcct();
