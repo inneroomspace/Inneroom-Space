@@ -104,50 +104,88 @@
 
         /* ستايل الأزرار النشطة للفلتر */
         .filter-btn { transition: all 0.3s ease; }
+
+        html, body { overflow-x: hidden; max-width: 100%; }
+        .nav-ic { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: var(--transition); }
+        .nav-ic.light { background: rgba(26,60,52,.08); color: var(--green-brand); }
+        .nav-ic.light:hover { background: var(--green-brand); color: #fff; }
+        .nav-ic.dark { background: var(--green-brand); color: #fff; box-shadow: 0 4px 12px rgba(26,60,52,.25); }
+        .nav-ic.dark:hover { background: var(--green-bg-rich); }
+        .acct-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; padding: 12px 16px; font-weight: 700; font-size: 14px; color: var(--green-brand); transition: background .2s; }
+        .acct-item:hover { background: #ecf6f1; }
+        .acct-item i { width: 20px; text-align: center; font-size: 17px; }
+
+        /* شريط النوع (كل / مجانية / كورساتي) — 3 أعمدة متساوية ومفيش تداخل على الموبايل */
+        .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #fff; border: 1px solid rgba(26,60,52,.1); border-radius: 18px; padding: 4px; box-shadow: 0 4px 18px rgba(26,60,52,.05); }
+        .seg button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 10px 4px; border-radius: 14px; font-weight: 800; font-size: 13px; color: #6b7a75; white-space: nowrap; transition: var(--transition); }
+        .seg button i { font-size: 13px; flex-shrink: 0; }
+        .seg button .n { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: rgba(26,60,52,.08); line-height: 1.5; }
+        .seg button.on { background: var(--green-brand); color: #fff; box-shadow: 0 6px 16px rgba(26,60,52,.28); }
+        .seg button.on .n { background: rgba(255,255,255,.2); }
+        @media (min-width: 640px) { .seg button { font-size: 14px; padding: 12px 8px; } }
+
+        .chip-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+        .chip-row > * { scroll-snap-align: start; flex-shrink: 0; }
+        .chip-label { font-size: 12px; font-weight: 800; color: #8a9a94; margin: 0 4px 6px; }
+
+        .line-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .course-card { -webkit-tap-highlight-color: transparent; }
+        .course-card:active { transform: scale(.985); }
+        .hero-blob { position: absolute; border-radius: 999px; filter: blur(2px); pointer-events: none; }
     </style></head><body class="text-right">
 <nav class="glass-nav fixed w-full z-50 top-0">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center gap-3">
             <!-- اللوجو -->
-            <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
-                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+            <div class="flex items-center gap-3 cursor-pointer group min-w-0" onclick="location.href='/'">
+                <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105 flex-shrink-0">
                     <i class="fas fa-graduation-cap text-xl"></i>
                 </div>
-                <div>
+                <div class="hidden sm:block min-w-0">
                     <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
                     <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
                 </div>
             </div>
-            
-            <!-- زر الرئيسية بشكل البيت -->
-            <a href="/" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm">
-                <span class="hidden sm:inline">الرئيسية</span>
-                <i class="fas fa-home text-lg"></i>
-            </a>
+
+            <div class="flex items-center gap-2">
+                <!-- الرئيسية -->
+                <a href="/" class="nav-ic light" title="الرئيسية" aria-label="الرئيسية"><i class="fas fa-home text-lg"></i></a>
+                <!-- الحساب: تسجيل دخول / إنشاء حساب / كورساتي / خروج -->
+                <div class="relative">
+                    <button id="acctBtn" type="button" class="nav-ic dark" aria-label="الحساب" aria-haspopup="true" aria-expanded="false"><i class="fas fa-bars text-lg"></i></button>
+                    <div id="acctMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden"></div>
+                </div>
+            </div>
         </div>
     </nav>
 <main class="flex-grow pt-28 pb-10">
-  <div class="gradient-hero mx-4 mb-8 p-8 md:p-12 text-white text-center shadow-2xl animate-fade-in max-w-7xl md:mx-auto">
-    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/30"><i class="fas fa-circle-play text-3xl text-[#4ADE80]"></i></div>
-    <h2 class="text-3xl md:text-5xl font-extrabold">الكورسات</h2>
-    <p class="text-sm md:text-base opacity-90 mt-2">اختار كورسك وابدأ</p>
+  <div class="gradient-hero relative mx-4 mb-6 p-6 md:p-10 text-white shadow-2xl animate-fade-in max-w-7xl md:mx-auto">
+    <span class="hero-blob w-44 h-44 bg-white/10 -top-16 -left-10"></span>
+    <span class="hero-blob w-28 h-28 bg-[#4ADE80]/20 -bottom-10 right-1/3"></span>
+    <div class="relative flex items-center gap-4 md:gap-6">
+      <div class="w-14 h-14 md:w-20 md:h-20 bg-white/15 rounded-2xl md:rounded-3xl flex items-center justify-center border border-white/25 flex-shrink-0 backdrop-blur"><i class="fas fa-circle-play text-2xl md:text-4xl text-[#4ADE80]"></i></div>
+      <div class="min-w-0">
+        <h2 class="text-2xl md:text-4xl font-extrabold leading-tight">الكورسات</h2>
+        <p class="text-sm md:text-base opacity-85 mt-1 font-semibold">اختار كورسك وابدأ المذاكرة</p>
+      </div>
+    </div>
   </div>
 
-  <div id="filters" class="container mx-auto px-6 max-w-7xl mb-6 space-y-4">
+  <div id="filters" class="container mx-auto px-4 sm:px-6 max-w-7xl mb-6 space-y-3">
     <div class="relative">
       <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-      <input id="q" type="search" placeholder="ابحث باسم الكورس أو المدرس" class="w-full bg-white border border-gray-200 rounded-2xl pr-11 pl-4 py-3 font-bold outline-none focus:border-[#1A3C34] shadow-sm">
+      <input id="q" type="search" placeholder="ابحث باسم الكورس أو المدرس" class="w-full h-12 bg-white border border-gray-200 rounded-2xl pr-11 pl-4 font-bold text-sm outline-none focus:border-[#1A3C34] shadow-sm">
     </div>
-    <div id="modeTabs" class="grid grid-cols-3 gap-2 bg-white rounded-2xl p-1.5 border border-gray-100 shadow-sm"></div>
-    <div id="gradeWrap"><p class="text-xs font-bold text-gray-400 mb-2">الصف</p><div id="gradeChips" class="flex overflow-x-auto gap-2 pb-1 scrollbar-hide"></div></div>
-    <div id="subjWrap"><p class="text-xs font-bold text-gray-400 mb-2">المادة</p><div id="chips" class="flex overflow-x-auto gap-2 pb-1 scrollbar-hide"></div></div>
-    <div class="flex items-center justify-between text-sm font-bold">
+    <div id="modeTabs" class="seg"></div>
+    <div id="gradeWrap"><p class="chip-label">الصف</p><div id="gradeChips" class="chip-row scrollbar-hide"></div></div>
+    <div id="subjWrap"><p class="chip-label">المادة</p><div id="chips" class="chip-row scrollbar-hide"></div></div>
+    <div class="flex items-center justify-between text-sm font-bold px-1">
       <span id="resCount" class="text-gray-500"></span>
       <button id="clearF" class="hidden text-red-500"><i class="fas fa-xmark ml-1"></i>مسح الفلاتر</button>
     </div>
   </div>
 
-  <section class="container mx-auto px-6 max-w-7xl mb-12">
-    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  <section class="container mx-auto px-4 sm:px-6 max-w-7xl mb-12">
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
     <div id="empty" class="hidden text-center py-16 bg-white rounded-[32px] border-2 border-dashed border-gray-200">
       <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300"><i class="fas fa-circle-play text-3xl"></i></div>
       <h3 class="font-bold text-[#1A3C34] text-xl">أول الكورسات قريبًا</h3>
@@ -243,7 +281,7 @@
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, collection, query, where, onSnapshot, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // مشروع حسابات الطلاب (نفس إعداد index) — لازم يكون الـ default app عشان نقرأ نفس جلسة تسجيل الدخول
@@ -263,21 +301,30 @@ const gOf = d => GNAME[d.grade] ? d.grade : 'any';
 let rows = [], F = { q: '', grade: 'all', subject: 'all', mode: 'all' }, user = null, enrolled = new Set(), unsubEnr = null, pending = null, busy = false;
 const $ = id => document.getElementById(id);
 
-const chip = (k, v, on, attr) => `<button ${attr}="${esc(k)}" class="whitespace-nowrap px-5 py-2 rounded-full font-bold text-sm border transition ${on ? 'bg-[#1A3C34] text-white border-[#1A3C34] shadow-md' : 'bg-white text-gray-500 border-gray-200'}">${esc(v)}</button>`;
+const chip = (k, v, on, attr) => `<button ${attr}="${esc(k)}" class="whitespace-nowrap px-4 py-2 rounded-full font-bold text-[13px] border transition ${on ? 'bg-[#1A3C34] text-white border-[#1A3C34] shadow-md' : 'bg-white text-gray-600 border-gray-200 hover:border-[#1A3C34]/40'}">${esc(v)}</button>`;
 
 function cardHTML(d) {
   const ph = 'https://placehold.co/800x500/e6efec/1A3C34?text=' + encodeURIComponent(d.title || '');
   const free = d.access === 'free', on = free || enrolled.has(d.id);
-  return `<div data-id="${esc(d.id)}" class="course-card cursor-pointer group bg-white rounded-[28px] overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
-      <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden"><img src="${esc(d.image)}" onerror="this.onerror=null;this.src='${ph}'" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${on ? '' : 'brightness-90'}">
-        ${d.price && !free ? `<span class="absolute top-3 left-3 bg-[#1A3C34] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">${esc(d.price)}</span>` : ''}
-        <span class="absolute top-3 right-3 ${on ? 'bg-green-500' : 'bg-black/60'} text-white text-xs font-bold px-3 py-1.5 rounded-full shadow"><i class="fas ${free ? 'fa-gift' : on ? 'fa-circle-check' : 'fa-lock'} ml-1"></i>${free ? 'مجاني' : on ? 'مشترك' : 'مقفول'}</span></div>
-      <div class="p-5 flex flex-col gap-1 text-right flex-grow">
-        <span class="text-[11px] font-bold text-green-700">${esc(SUBJ[d.subject] || '')}${GNAME[d.grade] ? ' • ' + esc(GNAME[d.grade]) : ''}</span>
-        <h3 class="font-extrabold text-lg text-[#1A3C34] leading-snug">${esc(d.title)}</h3>
-        <p class="text-sm text-gray-500 font-semibold"><i class="fas fa-user-tie ml-1 text-[#4ADE80]"></i>${esc(d.teacher || '')}</p>
-        <div class="mt-3 ${on ? 'bg-[#1A3C34] text-white' : 'bg-[#1A3C34]/10 text-[#1A3C34]'} text-center py-2.5 rounded-xl font-bold text-sm"><i class="fas ${on ? 'fa-play' : 'fa-key'} ml-1"></i>${on ? 'ادخل الكورس' : 'اشترك بالكود'}</div>
-      </div></div>`;
+  const teacher = String(d.teacher || '').trim(), initial = esc([...teacher][0] || '؟');
+  const st = free ? ['fa-gift', 'مجاني', 'bg-emerald-500'] : on ? ['fa-circle-check', 'مشترك', 'bg-emerald-500'] : ['fa-lock', 'مقفول', 'bg-black/55'];
+  const meta = [SUBJ[d.subject], GNAME[d.grade]].filter(Boolean).map(esc).join(' • ');
+  return `<article data-id="${esc(d.id)}" tabindex="0" role="button" class="course-card cursor-pointer group bg-white rounded-3xl overflow-hidden shadow-sm card-hover flex flex-col border border-gray-100">
+      <div class="relative aspect-[16/10] bg-[#e6efec] overflow-hidden">
+        <img src="${esc(d.image)}" loading="lazy" onerror="this.onerror=null;this.src='${ph}'" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${on ? '' : 'brightness-90'}">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/10"></div>
+        <span class="absolute top-3 right-3 ${st[2]} backdrop-blur text-white text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow flex items-center gap-1.5"><i class="fas ${st[0]}"></i>${st[1]}</span>
+        ${d.price && !free ? `<span class="absolute top-3 left-3 bg-[#FFB800] text-[#111816] text-xs font-extrabold px-3 py-1.5 rounded-full shadow">${esc(d.price)}</span>` : ''}
+        ${meta ? `<span class="absolute bottom-3 right-3 left-3 text-white text-[11px] font-bold drop-shadow truncate">${meta}</span>` : ''}
+      </div>
+      <div class="p-4 flex flex-col gap-3 flex-grow text-right">
+        <h3 class="font-extrabold text-[17px] text-[#1A3C34] leading-snug line-2">${esc(d.title)}</h3>
+        ${teacher ? `<div class="flex items-center gap-2 min-w-0"><span class="w-8 h-8 rounded-full bg-[#1A3C34]/10 text-[#1A3C34] flex items-center justify-center text-sm font-extrabold flex-shrink-0">${initial}</span><span class="text-sm text-gray-600 font-bold truncate">${esc(teacher)}</span></div>` : ''}
+        <div class="mt-auto pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold ${on ? 'text-emerald-600' : 'text-gray-400'}">${free ? 'متاح للجميع' : on ? 'أنت مشترك' : 'محتاج كود اشتراك'}</span>
+          <span class="${on ? 'bg-[#1A3C34] text-white' : 'bg-[#1A3C34]/10 text-[#1A3C34]'} px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 group-hover:-translate-x-0.5 transition"><i class="fas ${on ? 'fa-play' : 'fa-key'} text-xs"></i>${on ? 'ادخل الكورس' : 'اشترك'}</span>
+        </div>
+      </div></article>`;
 }
 
 function draw() {
@@ -293,8 +340,8 @@ function draw() {
 
   // أزرار النوع
   const nFree = rows.filter(d => d.access === 'free').length, nMine = rows.filter(d => enrolled.has(d.id)).length;
-  $('modeTabs').innerHTML = [['all','كل الكورسات', rows.length],['free','مجانية', nFree],['mine','كورساتي', user ? nMine : '']].map(([k, v, n]) =>
-    `<button data-m="${k}" class="py-2.5 rounded-xl font-bold text-sm transition ${F.mode === k ? 'bg-[#1A3C34] text-white shadow' : 'text-gray-500'}">${v}${n !== '' ? ` <span class="opacity-70 text-xs">(${n})</span>` : ''}</button>`).join('');
+  $('modeTabs').innerHTML = [['all','fa-layer-group','الكل','كل الكورسات', rows.length],['free','fa-gift','مجانية','مجانية', nFree],['mine','fa-bookmark','كورساتي','كورساتي', user ? nMine : '']].map(([k, ic, sh, lg, n]) =>
+    `<button data-m="${k}" class="${F.mode === k ? 'on' : ''}"><i class="fas ${ic}"></i><span class="sm:hidden">${sh}</span><span class="hidden sm:inline">${lg}</span>${n !== '' ? `<span class="n">${n}</span>` : ''}</button>`).join('');
   $('modeTabs').querySelectorAll('button').forEach(b => b.onclick = () => {
     if (b.dataset.m === 'mine' && !user) { $('loginModal').classList.add('active'); return; }
     F.mode = b.dataset.m; draw();
@@ -328,7 +375,7 @@ function draw() {
     }).join('');
   } else html = list.map(cardHTML).join('');
   $('grid').innerHTML = html;
-  $('grid').querySelectorAll('.course-card').forEach(c => c.onclick = () => openCourse(c.dataset.id));
+  $('grid').querySelectorAll('.course-card').forEach(c => { c.onclick = () => openCourse(c.dataset.id); c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCourse(c.dataset.id); } }; });
 }
 $('q').addEventListener('input', e => { F.q = e.target.value; draw(); });
 $('clearF').onclick = () => { F = { q: '', grade: 'all', subject: 'all', mode: 'all' }; $('q').value = ''; draw(); };
@@ -368,9 +415,42 @@ async function redeem() {
 $('codeGo').onclick = redeem;
 $('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') redeem(); });
 
+/* ---------- قايمة الحساب (تسجيل دخول / حساب جديد / كورساتي / خروج) ---------- */
+const acctBtn = $('acctBtn'), acctMenu = $('acctMenu');
+const mItem = (href, icon, label, cls = '') => `<a href="${href}" class="acct-item ${cls}"><i class="fas ${icon}"></i>${label}</a>`;
+function renderAcct() {
+  if (!user) {
+    acctBtn.innerHTML = '<i class="fas fa-bars text-lg"></i>';
+    acctMenu.innerHTML = `<div class="px-4 pt-3 pb-2 text-xs font-bold text-gray-400">أهلاً بيك 👋</div>`
+      + mItem('login', 'fa-right-to-bracket', 'تسجيل الدخول')
+      + mItem('register', 'fa-user-plus', 'إنشاء حساب جديد', 'border-t border-gray-50')
+      + mItem('/', 'fa-home', 'الرئيسية', 'border-t border-gray-50');
+  } else {
+    const name = user.displayName || (user.email || '').split('@')[0] || 'حسابي';
+    acctBtn.innerHTML = `<span class="font-extrabold text-base leading-none">${esc([...name][0] || '؟').toUpperCase()}</span>`;
+    acctMenu.innerHTML = `<div class="px-4 py-3 border-b border-gray-100"><p class="text-[11px] font-bold text-gray-400">مسجّل دخول باسم</p><p class="font-extrabold text-[#1A3C34] truncate">${esc(name)}</p></div>`
+      + `<button type="button" data-act="mine" class="acct-item"><i class="fas fa-bookmark"></i>كورساتي</button>`
+      + mItem('/', 'fa-home', 'الرئيسية', 'border-t border-gray-50')
+      + `<button type="button" data-act="out" class="acct-item text-red-500 border-t border-gray-50" style="color:#ef4444"><i class="fas fa-right-from-bracket"></i>تسجيل الخروج</button>`;
+  }
+}
+const toggleAcct = open => { const o = open ?? acctMenu.classList.contains('hidden'); acctMenu.classList.toggle('hidden', !o); acctBtn.setAttribute('aria-expanded', o); };
+acctBtn.onclick = e => { e.stopPropagation(); toggleAcct(); };
+document.addEventListener('click', e => { if (!acctMenu.contains(e.target)) toggleAcct(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleAcct(false); });
+acctMenu.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  toggleAcct(false);
+  if (b.dataset.act === 'mine') { F.mode = 'mine'; draw(); $('filters').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (b.dataset.act === 'out') signOut(auth).catch(console.error);
+});
+renderAcct();
+
 onAuthStateChanged(auth, u => {
   user = u && !u.isAnonymous ? u : null;
   if (unsubEnr) { unsubEnr(); unsubEnr = null; }
+  if (!user && F.mode === 'mine') F.mode = 'all';
+  renderAcct();
   enrolled = new Set(); draw();
   if (user) unsubEnr = onSnapshot(query(collection(db, 'enrollments'), where('uid', '==', user.uid)),
     snap => { enrolled = new Set(snap.docs.map(d => d.data().courseId)); draw(); }, err => console.error(err));

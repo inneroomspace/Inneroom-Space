@@ -24,22 +24,44 @@
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background: var(--green-brand); border-radius: 10px; }
 
+        html, body { overflow-x: hidden; max-width: 100%; }
+        .nav-ic { height: 40px; min-width: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; transition: all .3s ease; font-weight: 700; font-size: 14px; }
+        .nav-ic.light { background: rgba(26,60,52,.08); color: var(--green-brand); padding: 0 12px; }
+        .nav-ic.light:hover { background: var(--green-brand); color: #fff; }
+        .nav-ic.dark { background: var(--green-brand); color: #fff; width: 40px; box-shadow: 0 4px 12px rgba(26,60,52,.25); }
+        .nav-ic.dark:hover { background: var(--green-bg-rich); }
+        .acct-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; padding: 12px 16px; font-weight: 700; font-size: 14px; color: var(--green-brand); transition: background .2s; }
+        .acct-item:hover { background: #ecf6f1; }
+        .acct-item i { width: 20px; text-align: center; font-size: 17px; }
+
+        /* الفيديو: صندوق 16:9 ثابت، والعمود مسموح له يضيق (min-width:0) عشان الفيديو ميتقصش يمين/شمال */
+        .player-grid > * { min-width: 0; }
+        .vbox { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+        .vbox iframe, .vbox video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: 100%; border: 0; display: block; background: #000; }
+        .vbox video { object-fit: contain; }
+        #vLoad { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(255,255,255,.75); font-weight: 700; font-size: 13px; background: #0b1512; pointer-events: none; transition: opacity .3s; }
+        #vLoad.gone { opacity: 0; }
+
         /* الفيديو يفضل ظاهر فوق وانت بتنزل في قايمة الدروس على الموبايل */
         #stage { background: var(--bg-body); padding-bottom: 12px; }
         @media (max-width: 1023px) { #stage { position: sticky; top: var(--nav-h); z-index: 30; } }
-        #frameBox iframe, #frameBox video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
         @media (min-width: 1024px) { #lessonsBox { max-height: calc(100vh - var(--nav-h) - 40px); overflow-y: auto; position: sticky; top: calc(var(--nav-h) + 16px); } }
     </style></head><body class="text-right">
 
 <nav id="nav" class="glass-nav fixed w-full z-50 top-0">
-  <div class="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center gap-3">
+  <div class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center gap-3">
     <div class="flex items-center gap-3 cursor-pointer group min-w-0" onclick="location.href='/'">
       <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg flex-shrink-0"><i class="fas fa-graduation-cap text-xl"></i></div>
-      <div class="min-w-0"><h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1><p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p></div>
+      <div class="hidden sm:block min-w-0"><h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1><p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p></div>
     </div>
-    <a href="courses" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm flex-shrink-0">
-      <span>كل الكورسات</span><i class="fas fa-arrow-left"></i>
-    </a>
+    <div class="flex items-center gap-2">
+      <a href="courses" class="nav-ic light" title="كل الكورسات"><i class="fas fa-layer-group"></i><span>الكورسات</span></a>
+      <a href="/" class="nav-ic light" style="padding:0;width:40px" title="الرئيسية" aria-label="الرئيسية"><i class="fas fa-home text-lg"></i></a>
+      <div class="relative">
+        <button id="acctBtn" type="button" class="nav-ic dark" aria-label="الحساب" aria-haspopup="true" aria-expanded="false"><i class="fas fa-bars text-lg"></i></button>
+        <div id="acctMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden"></div>
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -50,22 +72,26 @@
   </section>
 
   <!-- مشغّل الكورس -->
-  <section id="player" class="hidden container mx-auto px-4 max-w-7xl">
+  <section id="player" class="hidden container mx-auto px-4 max-w-7xl w-full">
     <div class="mb-4">
       <p id="cMeta" class="text-xs font-bold text-green-700"></p>
       <h2 id="cTitle" class="text-2xl md:text-3xl font-extrabold text-[#1A3C34] leading-snug"></h2>
       <p id="cTeacher" class="text-sm text-gray-500 font-semibold mt-1"></p>
     </div>
 
-    <div class="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
+    <div class="player-grid grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
       <div>
-        <div id="stage">
-          <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-lg" id="frameBox"></div>
+        <div id="stage" class="-mx-4 sm:mx-0">
+          <div class="vbox sm:rounded-2xl shadow-lg" id="frameBox"></div>
         </div>
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
           <p class="text-xs font-bold text-gray-400" id="lessonCount"></p>
           <h3 id="lessonTitle" class="font-extrabold text-lg text-[#1A3C34] leading-snug mt-0.5"></h3>
           <p id="hostHint" class="hidden text-xs text-gray-500 font-semibold mt-2 bg-gray-50 rounded-xl p-2"></p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button id="btnReload" type="button" class="flex-1 min-w-[140px] py-2 rounded-xl text-xs font-bold bg-gray-50 text-[#1A3C34] border border-gray-200"><i class="fas fa-rotate-right ml-1"></i>إعادة تحميل الفيديو</button>
+            <a id="btnSource" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] text-center py-2 rounded-xl text-xs font-bold bg-gray-50 text-[#1A3C34] border border-gray-200"><i class="fas fa-up-right-from-square ml-1"></i>فتح من المصدر</a>
+          </div>
           <div class="grid grid-cols-3 gap-2 mt-4">
             <button id="btnPrev" class="py-2.5 rounded-xl font-bold text-sm bg-gray-100 text-[#1A3C34] disabled:opacity-40"><i class="fas fa-chevron-right ml-1"></i>السابق</button>
             <button id="btnDone" class="py-2.5 rounded-xl font-bold text-sm border border-[#1A3C34]/20 text-[#1A3C34]"></button>
@@ -87,7 +113,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, collection, query, where, getDocs, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // مشروع حسابات الطلاب (نفس إعداد courses/index) — لازم يكون الـ default app عشان نقرأ نفس جلسة تسجيل الدخول
@@ -103,6 +129,7 @@ const GNAME = { primary:'الابتدائي', prep1:'أولى إعدادي', pre
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const cid = new URLSearchParams(location.search).get('id');
+const ORIGIN = /^https:/.test(location.protocol) ? '&origin=' + encodeURIComponent(location.origin) : '';
 
 let course = null, user = null, enrolled = false, courseReady = false, authReady = false, loadErr = '', busy = false;
 let lessons = [], cur = 0, prog = { last: 0, done: [] };
@@ -112,7 +139,7 @@ const setNavH = () => document.documentElement.style.setProperty('--nav-h', $('n
 setNavH(); addEventListener('resize', setNavH); addEventListener('load', setNavH);
 
 /* ---------- تحويل أي رابط لعرض جوه المنصة ---------- */
-function toEmbed(raw) {
+function toEmbed(raw, W = 640, H = 360) {
   let u; try { u = new URL(String(raw || '').trim()); } catch { return null; }
   if (u.protocol !== 'https:') return null;
   const h = u.hostname.toLowerCase().replace(/^(www\.|m\.)/, '');
@@ -125,13 +152,13 @@ function toEmbed(raw) {
     else if (p === '/watch') id = q.get('v');
     else { const m = p.match(/^\/(embed|shorts|live|v)\/([\w-]+)/); if (m) id = m[2]; }
     const base = 'https://www.youtube-nocookie.com/embed/';
-    if (id && /^[\w-]+$/.test(id)) return { kind: 'iframe', host: 'youtube', src: base + id + '?rel=0&playsinline=1' + (list ? '&list=' + encodeURIComponent(list) : '') };
-    if (list) return { kind: 'iframe', host: 'youtube', src: base + 'videoseries?rel=0&playsinline=1&list=' + encodeURIComponent(list) };
+    if (id && /^[\w-]+$/.test(id)) return { kind: 'iframe', host: 'youtube', src: base + id + '?rel=0&playsinline=1&modestbranding=1' + (list ? '&list=' + encodeURIComponent(list) : '') + ORIGIN };
+    if (list) return { kind: 'iframe', host: 'youtube', src: base + 'videoseries?rel=0&playsinline=1&list=' + encodeURIComponent(list) + ORIGIN };
     return null;
   }
   // Facebook (فيديو، watch، reel، fb.watch) — لازم الفيديو يكون Public
   if (h === 'facebook.com' || h === 'fb.watch' || h === 'fb.com')
-    return { kind: 'iframe', host: 'facebook', src: 'https://www.facebook.com/plugins/video.php?show_text=false&t=0&href=' + encodeURIComponent(u.href) };
+    return { kind: 'iframe', host: 'facebook', src: 'https://www.facebook.com/plugins/video.php?show_text=false&t=0&width=' + W + '&height=' + H + '&href=' + encodeURIComponent(u.href) };
   // Vimeo
   if (h === 'vimeo.com' || h === 'player.vimeo.com') {
     const m = p.match(/(\d{5,})(?:\/|$)/); if (m) return { kind: 'iframe', host: 'vimeo', src: 'https://player.vimeo.com/video/' + m[1] + (q.get('h') ? '?h=' + encodeURIComponent(q.get('h')) : '') };
@@ -149,28 +176,45 @@ function toEmbed(raw) {
   return { kind: 'iframe', host: 'other', src: u.href };
 }
 
-function mountLesson(l) {
-  const box = $('frameBox'); box.innerHTML = '';
-  const e = toEmbed(l.url);
+let mountedKey = '';
+function mountLesson(l, force = false) {
+  const box = $('frameBox');
+  const W = Math.max(Math.round(box.clientWidth) || 0, 280), H = Math.round(W * 9 / 16);
+  const e = toEmbed(l.url, W, H);
+  const key = l.url + '|' + (e && e.host === 'facebook' ? W : '');
+  if (!force && key === mountedKey && box.querySelector('iframe,video')) return;   // متعملش إعادة تحميل لنفس الدرس
+  mountedKey = key;
+  box.innerHTML = '';
   $('hostHint').classList.add('hidden');
+  const src = $('btnSource'); src.href = /^https:/i.test(l.url) ? l.url : '#'; src.classList.toggle('hidden', src.href.slice(-1) === '#');
   if (!e) {
     box.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center text-white/80 text-center p-6"><i class="fas fa-triangle-exclamation text-3xl mb-3"></i><p class="font-bold">رابط الدرس ده مش مدعوم للعرض.</p><p class="text-sm opacity-70 mt-1">بلّغ الدعم عشان يتظبط.</p></div>';
     return;
   }
+  const ld = document.createElement('div'); ld.id = 'vLoad';
+  ld.innerHTML = '<i class="fas fa-circle-notch fa-spin text-2xl"></i><span>بنحمّل الفيديو...</span>';
+  const hideLd = () => { ld.classList.add('gone'); setTimeout(() => ld.remove(), 350); };
   if (e.kind === 'video') {
     const v = document.createElement('video');
-    v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.setAttribute('controlsList', 'nodownload');
+    v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.setAttribute('controlsList', 'nodownload'); v.setAttribute('playsinline', '');
     v.src = e.src; v.addEventListener('ended', () => setDone(cur, true));
-    box.appendChild(v);
+    v.addEventListener('loadeddata', hideLd); v.addEventListener('error', hideLd);
+    box.appendChild(v); box.appendChild(ld);
   } else {
     const f = document.createElement('iframe');
-    f.src = e.src; f.title = l.title; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write';
-    if (e.host === 'other') f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms');
-    box.appendChild(f);
+    f.title = l.title; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.loading = 'eager';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write; accelerometer; gyroscope';
+    f.addEventListener('load', hideLd);
+    if (e.host === 'other') f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms allow-popups');
+    f.src = e.src;
+    box.appendChild(f); box.appendChild(ld);
     if (e.host === 'other') { $('hostHint').textContent = 'لو الفيديو مش بيظهر، يبقى الموقع المستضيف بيمنع عرضه جوه مواقع تانية. ابعت للدعم عشان نحوّله لمصدر مدعوم.'; $('hostHint').classList.remove('hidden'); }
   }
+  setTimeout(hideLd, 12000);
 }
+$('btnReload').onclick = () => { if (lessons[cur]) mountLesson(lessons[cur], true); };
+// فيديو فيسبوك بياخد عرض/ارتفاع ثابت — نعيد الضبط لو اتغيّر حجم الشاشة (دوران الموبايل مثلاً)
+let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { const l = lessons[cur]; if (l && /facebook|fb\.watch|fb\.com/i.test(l.url)) mountLesson(l); }, 400); });
 
 /* ---------- الدروس والتقدّم ---------- */
 function getLessons(c) {
@@ -254,6 +298,33 @@ function render() {
   select(Math.min(Math.max(prog.last | 0, 0), lessons.length - 1), false);
 }
 
+/* ---------- قايمة الحساب ---------- */
+const acctBtn = $('acctBtn'), acctMenu = $('acctMenu');
+const mItem = (href, icon, label, cls = '') => `<a href="${href}" class="acct-item ${cls}"><i class="fas ${icon}"></i>${label}</a>`;
+function renderAcct() {
+  if (!user) {
+    acctBtn.innerHTML = '<i class="fas fa-bars text-lg"></i>';
+    acctMenu.innerHTML = `<div class="px-4 pt-3 pb-2 text-xs font-bold text-gray-400">أهلاً بيك 👋</div>`
+      + mItem('login', 'fa-right-to-bracket', 'تسجيل الدخول')
+      + mItem('register', 'fa-user-plus', 'إنشاء حساب جديد', 'border-t border-gray-50')
+      + mItem('courses', 'fa-layer-group', 'كل الكورسات', 'border-t border-gray-50')
+      + mItem('/', 'fa-home', 'الرئيسية', 'border-t border-gray-50');
+  } else {
+    const name = user.displayName || (user.email || '').split('@')[0] || 'حسابي';
+    acctBtn.innerHTML = `<span class="font-extrabold text-base leading-none">${esc([...name][0] || '؟').toUpperCase()}</span>`;
+    acctMenu.innerHTML = `<div class="px-4 py-3 border-b border-gray-100"><p class="text-[11px] font-bold text-gray-400">مسجّل دخول باسم</p><p class="font-extrabold text-[#1A3C34] truncate">${esc(name)}</p></div>`
+      + mItem('courses', 'fa-layer-group', 'كل الكورسات')
+      + mItem('/', 'fa-home', 'الرئيسية', 'border-t border-gray-50')
+      + `<button type="button" data-act="out" class="acct-item border-t border-gray-50" style="color:#ef4444"><i class="fas fa-right-from-bracket"></i>تسجيل الخروج</button>`;
+  }
+}
+const toggleAcct = open => { const o = open ?? acctMenu.classList.contains('hidden'); acctMenu.classList.toggle('hidden', !o); acctBtn.setAttribute('aria-expanded', o); };
+acctBtn.onclick = e => { e.stopPropagation(); toggleAcct(); };
+document.addEventListener('click', e => { if (!acctMenu.contains(e.target)) toggleAcct(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleAcct(false); });
+acctMenu.addEventListener('click', e => { if (e.target.closest('[data-act="out"]')) { toggleAcct(false); signOut(auth).catch(console.error); } });
+renderAcct();
+
 async function redeem() {
   if (busy || !user || !course) return;
   const err = m => { $('codeErr').textContent = m; $('codeErr').classList.remove('hidden'); };
@@ -290,7 +361,7 @@ async function redeem() {
 })();
 
 onAuthStateChanged(auth, async u => {
-  user = u && !u.isAnonymous ? u : null; enrolled = false;
+  user = u && !u.isAnonymous ? u : null; enrolled = false; renderAcct();
   if (user) {
     try { const snap = await getDocs(query(collection(db, 'enrollments'), where('uid', '==', user.uid))); enrolled = snap.docs.some(d => d.data().courseId === cid); }
     catch (e) { console.error(e); }
