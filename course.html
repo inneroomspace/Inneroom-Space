@@ -135,7 +135,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, query, where, getDocs, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // مشروع حسابات الطلاب (نفس إعداد courses/index) — لازم يكون الـ default app عشان نقرأ نفس جلسة تسجيل الدخول
 const authApp = initializeApp({ apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY", authDomain: "inneroom.firebaseapp.com", projectId: "inneroom",
@@ -244,7 +244,26 @@ function getLessons(c) {
 }
 const pkey = () => 'prog_' + (user ? user.uid : 'guest') + '_' + cid;
 function loadProg() { try { const p = JSON.parse(localStorage.getItem(pkey()) || 'null'); if (p && Array.isArray(p.done)) return p; } catch {} return { last: 0, done: [] }; }
-function saveProg() { try { localStorage.setItem(pkey(), JSON.stringify(prog)); } catch {} }
+function saveProg() { try { localStorage.setItem(pkey(), JSON.stringify(prog)); } catch {} pushRemote(); }
+
+/* ---------- مزامنة التقدّم مع الحساب (Firestore: progress) — لو القواعد لسه مش مفعّلة بيكمّل على الجهاز عادي ---------- */
+let pushT, pulled = '';
+const pid = () => user ? user.uid + '_' + cid : null;
+function pushRemote() {
+  if (!user || !cid) return; clearTimeout(pushT);
+  pushT = setTimeout(() => setDoc(doc(db, 'progress', pid()), { uid: user.uid, courseId: cid, last: prog.last | 0, done: prog.done.slice(0, 500), updatedAt: serverTimestamp() })
+    .catch(e => console.warn('progress sync', e)), 1500);
+}
+async function pullRemote() {
+  if (!user || pulled === pid()) return; pulled = pid();
+  try {
+    const sn = await getDoc(doc(db, 'progress', pid()));
+    if (!sn.exists()) { pushRemote(); return; }
+    const r = sn.data(), fresh = !prog.done.length && !prog.last, valid = new Set(lessons.map(l => l.url));
+    prog.done = [...new Set([...prog.done, ...(Array.isArray(r.done) ? r.done : [])])].filter(u => valid.has(u));
+    if (fresh && Number.isInteger(r.last) && r.last > 0 && r.last < lessons.length) select(r.last, false); else { saveProg(); paint(); }
+  } catch (e) { console.warn('progress sync', e); }
+}
 function setDone(i, v) {
   const u = lessons[i]?.url; if (!u) return;
   const has = prog.done.includes(u);
@@ -315,6 +334,7 @@ function render() {
   $('cTeacher').innerHTML = course.teacher ? '<i class="fas fa-user-tie ml-1 text-[#4ADE80]"></i>' + esc(course.teacher) : '';
   prog = loadProg();
   select(Math.min(Math.max(prog.last | 0, 0), lessons.length - 1), false);
+  pullRemote();
 }
 
 /* ---------- قايمة الحساب (نفس شكل وسلوك الصفحة الرئيسية بالظبط) ---------- */
