@@ -54,25 +54,77 @@
         </div>
     </div>
 
-    <!-- Navbar -->
+    <!-- Navbar (نفس نافبار المنصة عشان الطالب يحس إنه لسه جواها) -->
     <nav class="glass-nav sticky top-0 z-50">
         <div class="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index'">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='/'">
                 <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
                     <i class="fas fa-graduation-cap text-xl"></i>
                 </div>
-                <div>
+                <div class="hidden sm:block">
                     <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
                     <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2 md:gap-4">
-                <a href="index" class="bg-[#1A3C34]/10 text-[#1A3C34] hover:bg-[#1A3C34] hover:text-white px-4 py-2 rounded-xl font-bold text-xs md:text-sm transition flex items-center gap-2">
-                    <span class="hidden md:inline">العودة للمنصة</span> <i class="fas fa-home"></i>
-                </a>
+            <div class="flex items-center gap-2 md:gap-3">
+                <!-- تبويب باقات المتابعة -->
+                <a href="packages" class="flex items-center gap-2 bg-[#FFB800] text-[#111816] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:brightness-95 transition" title="باقات المتابعة الدراسية"><i class="fas fa-user-graduate"></i><span class="hidden sm:inline">باقات المتابعة</span><span class="sm:hidden">الباقات</span></a>
+                <!-- الإشعارات -->
+                <button type="button" onclick="window.toggleNotifications()" class="relative bg-white border border-gray-200 text-[#1A3C34] w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-gray-50 group" title="آخر التحديثات">
+                    <i class="fas fa-bell text-lg group-hover:scale-110 transition-transform"></i>
+                    <span id="notificationBadge" class="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full animate-pulse hidden"></span>
+                </button>
+                <!-- قائمة الطالب -->
+                <div class="relative inline-block text-right">
+                    <button id="userMenuBtn" type="button" onclick="dnav.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition group" aria-label="القائمة">
+                        <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden">
+                        <div class="px-5 py-4 bg-green-50/50 border-b border-gray-50 flex items-center gap-3">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#1A3C34] shadow-sm"><i class="fas fa-graduation-cap text-sm"></i></div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] text-gray-500 font-bold mb-0.5">مرحباً بك في منصتك</p>
+                                <p id="menuStudentName" class="text-sm text-[#1A3C34] font-extrabold truncate">طالب بالمنصة</p>
+                            </div>
+                        </div>
+                        <div class="p-2">
+                            <a href="/" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3"><div class="w-8 h-8 bg-green-100/50 text-[#1A3C34] rounded-lg flex items-center justify-center"><i class="fas fa-house"></i></div> الرئيسية</a>
+                            <a href="dashboard" class="px-4 py-3 text-sm text-[#1A3C34] font-bold bg-green-50 rounded-xl transition flex items-center gap-3"><div class="w-8 h-8 bg-green-100/50 text-[#1A3C34] rounded-lg flex items-center justify-center"><i class="fas fa-table-columns"></i></div> حسابي</a>
+                            <a href="https://wa.me/201283462502" target="_blank" rel="noopener" class="px-4 py-3 text-sm text-[#1A3C34] font-bold hover:bg-green-50 rounded-xl transition flex items-center gap-3"><div class="w-8 h-8 bg-green-100/50 text-[#25D366] rounded-lg flex items-center justify-center"><i class="fab fa-whatsapp text-lg"></i></div> التواصل مع الدعم</a>
+                        </div>
+                        <div class="p-2 border-t border-gray-50 bg-gray-50/50">
+                            <button type="button" onclick="dnav.showLogout()" class="w-full text-right px-4 py-3 text-sm text-red-600 font-bold hover:bg-red-50 rounded-xl transition flex items-center gap-3"><div class="w-8 h-8 bg-red-100/50 text-red-600 rounded-lg flex items-center justify-center"><i class="fas fa-sign-out-alt relative right-0.5"></i></div> تسجيل الخروج</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </nav>
+
+    <!-- نافذة الإشعارات -->
+    <div id="notificationsModal" class="fixed inset-0 z-[1100] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity opacity-0">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform" id="notificationsContent">
+            <div class="bg-[#1A3C34] p-5 flex justify-between items-center text-white">
+                <h3 class="font-bold text-lg flex items-center gap-2"><i class="fas fa-bullhorn text-yellow-400"></i> أحدث الإضافات والتنبيهات</h3>
+                <button type="button" onclick="window.toggleNotifications()" class="text-white/70 hover:text-white transition w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-5 max-h-[60vh] overflow-y-auto" id="notificationsList"><p class="text-center text-gray-400 text-xs font-bold py-4">جاري التحميل...</p></div>
+            <div class="p-4 bg-gray-50 border-t border-gray-100 text-center"><p class="text-xs text-gray-400 font-semibold">نعمل دائمًا على تحديث الملفات أولاً بأول.</p></div>
+        </div>
+    </div>
+
+    <!-- تأكيد تسجيل الخروج -->
+    <div id="logoutModal" class="fixed inset-0 z-[1200] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)dnav.closeLogout()">
+        <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full text-center shadow-2xl">
+            <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-sign-out-alt text-2xl relative right-1"></i></div>
+            <h3 class="text-xl font-bold text-[#1A3C34] mb-2">تسجيل الخروج</h3>
+            <p class="text-gray-600 mb-6 font-semibold text-sm">هل أنت متأكد أنك تريد تسجيل الخروج من حسابك ؟</p>
+            <div class="flex gap-3">
+                <button type="button" onclick="dnav.confirmLogout()" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition">نعم، خروج</button>
+                <button type="button" onclick="dnav.closeLogout()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-bold transition">تراجع</button>
+            </div>
+        </div>
+    </div>
 
     <main class="container mx-auto px-4 md:px-6 py-8 md:py-12 max-w-6xl animate-fade-in flex-grow">
         
@@ -90,6 +142,17 @@
                     <p class="text-white/80 font-semibold text-sm md:text-base mt-2">نحن سعداء بوجودك معنا ، استعد لتحقيق أهدافك بذكاء.</p>
                 </div>
             </div>
+        </div>
+
+        <!-- اختصارات داخل المنصة -->
+        <nav aria-label="اختصارات المنصة" class="flex gap-4 mb-8 px-1">
+            <a href="/" class="flex-shrink-0 w-[4.5rem] flex flex-col items-center gap-2 text-[#1A3C34] font-bold text-xs group">
+                <span class="w-14 h-14 rounded-2xl bg-white border border-gray-100 shadow-sm flex items-center justify-center text-xl group-hover:bg-[#1A3C34] group-hover:text-white transition"><i class="fas fa-house"></i></span>الرئيسية
+            </a>
+            <a href="courses" class="flex-shrink-0 w-[4.5rem] flex flex-col items-center gap-2 text-[#1A3C34] font-bold text-xs group">
+                <span class="w-14 h-14 rounded-2xl bg-white border border-gray-100 shadow-sm flex items-center justify-center text-xl group-hover:bg-[#1A3C34] group-hover:text-white transition"><i class="fas fa-circle-play"></i></span>الكورسات
+            </a>
+        </nav>
         </div>
 
         <!-- اشتراكاتي -->
@@ -625,6 +688,59 @@
                 }
             } catch(e) { console.warn("مشكلة في جلب المهام"); }
         });
+    </script>
+    <script type="module">
+        import { getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const fb = getApp(), auth = getAuth(fb), db = getFirestore(fb);
+        const clean = (t) => String(t || '').replace(/[<>&"']/g, '');
+        const setName = (n) => { const el = document.getElementById('menuStudentName'); if (el) el.textContent = clean(n) || 'طالب بالمنصة'; };
+        setName(localStorage.getItem('student_name'));
+        onAuthStateChanged(auth, (u) => { if (u && !u.isAnonymous) setName(u.displayName || localStorage.getItem('student_name')); });
+
+        window.dnav = {
+            toggleUserMenu: (e) => { if (e) e.stopPropagation(); document.getElementById('userMenuDropdown').classList.toggle('hidden'); },
+            showLogout: () => { document.getElementById('userMenuDropdown').classList.add('hidden'); document.getElementById('logoutModal').classList.remove('hidden'); },
+            closeLogout: () => document.getElementById('logoutModal').classList.add('hidden'),
+            confirmLogout: async () => {
+                try { await signOut(auth); localStorage.removeItem('inr_session'); } catch (e) { console.error(e); }
+                location.replace('/');
+            }
+        };
+        document.addEventListener('click', (e) => {
+            const m = document.getElementById('userMenuDropdown'), b = document.getElementById('userMenuBtn');
+            if (m && !m.classList.contains('hidden') && !b.contains(e.target) && !m.contains(e.target)) m.classList.add('hidden');
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.getElementById('userMenuDropdown').classList.add('hidden'); dnav.closeLogout(); } });
+
+        window.toggleNotifications = () => {
+            const modal = document.getElementById('notificationsModal'), content = document.getElementById('notificationsContent'), badge = document.getElementById('notificationBadge');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden'); if (badge) badge.classList.add('hidden');
+                setTimeout(() => { modal.classList.remove('opacity-0'); content.classList.remove('scale-95'); }, 10);
+            } else {
+                modal.classList.add('opacity-0'); content.classList.add('scale-95');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        };
+        document.getElementById('notificationsModal').addEventListener('click', (e) => { if (e.target.id === 'notificationsModal') window.toggleNotifications(); });
+
+        onSnapshot(collection(db, 'notifications'), (snap) => {
+            const list = document.getElementById('notificationsList');
+            const notifs = []; snap.forEach(d => { const x = d.data(); if (x.type === 'global_notification') notifs.push(x); });
+            notifs.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+            const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            list.innerHTML = notifs.length ? notifs.map(n => `
+                <div class="relative pl-4 border-r-2 border-[#1A3C34] mb-6 last:mb-0">
+                    <div class="absolute -right-[9px] top-1 w-4 h-4 rounded-full bg-[#1A3C34] border-4 border-white"></div>
+                    <span class="text-xs font-bold text-[#1A3C34] bg-[#E6EFEC] px-2 py-1 rounded mb-2 inline-block">إشعار جديد</span>
+                    <h4 class="font-bold text-gray-800 text-sm mb-1">${esc(n.title || 'بدون عنوان')}</h4>
+                    <p class="text-xs text-gray-500">${esc(n.message || '')}</p>
+                </div>`).join('') : '<p class="text-center text-gray-400 text-xs font-bold py-4">لا توجد إشعارات جديدة حالياً.</p>';
+            if (notifs.length) document.getElementById('notificationBadge')?.classList.remove('hidden');
+        }, () => { document.getElementById('notificationsList').innerHTML = '<p class="text-center text-gray-400 text-xs font-bold py-4">تعذر تحميل الإشعارات.</p>'; });
     </script>
 </body>
 </html>
