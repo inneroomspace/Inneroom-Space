@@ -172,7 +172,7 @@ function toEmbed(raw, W = 640, H = 360) {
     if (h === 'youtu.be') id = p.slice(1).split('/')[0];
     else if (p === '/watch') id = q.get('v');
     else { const m = p.match(/^\/(embed|shorts|live|v)\/([\w-]+)/); if (m) id = m[2]; }
-    const base = 'https://www.youtube-nocookie.com/embed/';
+    const base = 'https://www.youtube.com/embed/';   // الدومين العادي بيستخدم جلسة المشاهد المسجّلة في يوتيوب (nocookie بيزوّد ظهور فحص "مش روبوت")
     if (id && /^[\w-]+$/.test(id)) return { kind: 'iframe', host: 'youtube', src: base + id + '?rel=0&playsinline=1&modestbranding=1' + (list ? '&list=' + encodeURIComponent(list) : '') + ORIGIN };
     if (list) return { kind: 'iframe', host: 'youtube', src: base + 'videoseries?rel=0&playsinline=1&list=' + encodeURIComponent(list) + ORIGIN };
     return null;
