@@ -197,7 +197,7 @@ function toEmbed(raw, W = 640, H = 360) {
   return { kind: 'iframe', host: 'other', src: u.href };
 }
 
-let mountedKey = '';
+let mountedKey = '', watchT;
 function mountLesson(l, force = false) {
   const box = $('frameBox');
   const W = Math.max(Math.round(box.clientWidth) || 0, 280), H = Math.round(W * 9 / 16);
@@ -254,7 +254,7 @@ function setDone(i, v) {
 
 function paint() {
   const l = lessons[cur], total = lessons.length, nDone = lessons.filter(x => prog.done.includes(x.url)).length;
-  $('lessonCount').textContent = 'الدرس ' + (cur + 1) + ' من ' + total;
+  $('lessonCount').textContent = 'الدرس ' + (cur + 1) + ' من ' + total + (prog.done.includes(l.url) ? ' • تمت المشاهدة ✓' : '');
   $('lessonTitle').textContent = l.title;
   $('btnPrev').disabled = cur === 0; $('btnNext').disabled = cur === total - 1;
   $('progTxt').textContent = nDone + ' / ' + total;
@@ -275,6 +275,8 @@ function paint() {
 function select(i, scroll = true) {
   if (i < 0 || i >= lessons.length) return;
   cur = i; prog.last = i; saveProg(); mountLesson(lessons[i]); paint();
+  // الدرس يتعلّم "تمت المشاهدة" تلقائي بعد ما الطالب يفضل فيه 45 ثانية (يوتيوب وفيسبوك مبيبلغوش إن الفيديو خلص)
+  clearTimeout(watchT); watchT = setTimeout(() => setDone(i, true), 45000);
   if (scroll && innerWidth < 1024) scrollTo({ top: 0, behavior: 'smooth' });
 }
 $('btnPrev').onclick = () => select(cur - 1);
