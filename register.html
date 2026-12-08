@@ -163,7 +163,7 @@
                             </div>
                         </label>
                     </div>
-                    <p id="regParentNote" class="text-[11px] text-slate-400 font-semibold mt-2 mr-1">حساب ولي الأمر متاح للمرحلة الابتدائية والإعدادية بس — اختار المرحلة الأول.</p>
+                    <p id="regParentNote" class="text-[11px] text-slate-400 font-semibold mt-2 mr-1">حساب ولي الأمر متاح للمرحلة الابتدائية والإعدادية بس.</p>
                 </div>
                 <div class="input-group">
                     <label id="regNameLabel" class="block text-sm font-bold text-slate-700 mb-2 ml-1">الاسم الثلاثي</label>
@@ -440,25 +440,19 @@
                 box.innerHTML = html;
             }
             window.updateRegForm = () => {
-                const stage = val('regStage'), grade = val('regGrade'), role = val('regRole') || 'student';
-                const parentAllowed = stage === 'primary' || stage === 'prep';
-                const parentInput = document.getElementById('regParentInput');
-                const parentLabel = document.getElementById('regParentLabel');
-                const parentNote = document.getElementById('regParentNote');
-                if (parentInput) {
-                    parentInput.disabled = !parentAllowed;
-                    if (!parentAllowed && parentInput.checked) {
-                        parentInput.checked = false;
-                        const studentInput = document.querySelector('input[name="regRole"][value="student"]');
-                        if (studentInput) studentInput.checked = true;
-                    }
-                }
-                if (parentLabel) { parentLabel.style.opacity = parentAllowed ? '1' : '0.4'; parentLabel.style.pointerEvents = parentAllowed ? 'auto' : 'none'; }
-                if (parentNote) parentNote.innerText = parentAllowed ? 'حساب ولي الأمر متاح للمرحلة الابتدائية والإعدادية بس.' : 'ولي الأمر متاح لابتدائي وإعدادي بس — اختار المرحلة الأول.';
+                let stage = val('regStage'), grade = val('regGrade'), role = val('regRole') || 'student';
+                // الاختيار الأول هو الدور: ولي الأمر يشوف ابتدائي وإعدادي بس، والطالب يشوف كل المراحل.
+                document.querySelectorAll('input[name="regStage"]').forEach(function (inp) {
+                    const lbl = inp.closest('label');
+                    const show = role !== 'parent' || inp.value === 'primary' || inp.value === 'prep';
+                    if (lbl) lbl.classList.toggle('hidden', !show);
+                    if (!show && inp.checked) inp.checked = false;
+                });
+                stage = val('regStage');
                 const needGrade = stage === 'general' || stage === 'bac' || stage === 'primary' || stage === 'prep';
                 const gTrack = stage === 'general' && grade === '3';
                 const needField = (stage === 'bac' && grade === '3') || stage === 'university';
-                const isParent = parentAllowed && role === 'parent';
+                const isParent = role === 'parent';
                 buildGrades(stage);
                 toggle('regGradeGroup', needGrade); setReq('regGrade', needGrade);
                 toggle('regTrackGroup', gTrack); setReq('regTrack', gTrack);

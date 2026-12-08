@@ -75,10 +75,13 @@
   }
 
   function scheduleCard() {
-    return `<a href="study-schedule" class="mb-5 flex items-center gap-3 bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3 hover:border-[#1A3C34] transition">
-      <div class="w-10 h-10 rounded-xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-lg shrink-0"><i class="fas fa-calendar-alt"></i></div>
-      <p class="flex-1 text-sm font-bold text-gray-600 leading-relaxed">عندك تراكمات ومش عارف تبدأ منين؟ اعمل جدول مذاكرة مخصص لثانوي والكليات ينظم وقتك ويلحق اللي فاتك.</p>
-      <span class="shrink-0 bg-[#1A3C34] text-white text-sm font-bold px-4 py-2 rounded-xl">اعمل جدولك</span>
+    return `<a href="time-access" class="mb-5 flex items-center gap-3 bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3 hover:border-[#1A3C34] transition">
+      <div class="w-10 h-10 rounded-xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-lg shrink-0"><i class="fas fa-clock"></i></div>
+      <div class="flex-1 text-right">
+        <p class="text-sm font-extrabold text-[#1A3C34]">باقات الثانوية والكليات</p>
+        <p class="text-sm font-bold text-gray-600 leading-relaxed">باقات خاصة بطلاب الثانوية والكليات: جدول مذاكرة مخصص ومتابعة أكاديمية تنظم وقتك وتلم التراكمات.</p>
+      </div>
+      <span class="shrink-0 bg-[#1A3C34] text-white text-sm font-bold px-4 py-2 rounded-xl">شوف الباقات</span>
     </a>`;
   }
 

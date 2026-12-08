@@ -31,13 +31,6 @@
             <p class="text-sm text-gray-500 font-semibold">خدمة مخصصة للمشتركين بكود</p>
         </div>
 
-        <!-- جدول مذاكرة مخصص -->
-        <a href="study-schedule" class="mb-6 flex items-center gap-3 bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3 hover:border-[#1A3C34] transition">
-            <div class="w-10 h-10 rounded-xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-lg shrink-0"><i class="fas fa-calendar-alt"></i></div>
-            <p class="flex-1 text-sm font-bold text-gray-600 leading-relaxed text-right">عندك تراكمات ومش عارف تبدأ منين؟ اعمل جدول مذاكرة مخصص ينظم وقتك ويلحق اللي فاتك.</p>
-            <span class="shrink-0 bg-[#1A3C34] text-white text-sm font-bold px-4 py-2 rounded-xl">اعمل جدولك</span>
-        </a>
-
         <!-- تحميل -->
         <div id="stLoading" class="bg-white rounded-3xl border border-[#eee] shadow-sm p-10 text-center"><i class="fas fa-spinner fa-spin text-3xl text-[#1A3C34]"></i></div>
 
@@ -62,6 +55,41 @@
                 <a id="stWa" href="https://wa.me/201283462502" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 w-full bg-[#25D366] text-white py-4 rounded-2xl font-extrabold shadow-lg shadow-[#25D366]/30">
                     <i class="fab fa-whatsapp text-2xl"></i> تواصل مع الدعم على واتساب
                 </a>
+            </div>
+
+            <!-- باقات الثانوية والكليات: جدول مذاكرة ومتابعة أكاديمية -->
+            <div class="mt-7 pt-6 border-t border-gray-100">
+                <h2 class="text-xl font-extrabold text-[#1A3C34] mb-1 text-center">باقات الثانوية والكليات</h2>
+                <p class="text-xs text-gray-400 font-bold mb-4 text-center">للثانوية والكليات بس — مش لابتدائي وإعدادي.</p>
+                <p class="text-sm text-gray-500 font-semibold leading-relaxed mb-5 text-center">عندك تراكمات؟ هننظم وقتك ونلحق اللي فاتك خطوة بخطوة.</p>
+
+                <div class="bg-white rounded-[28px] border border-gray-100 shadow-sm p-6 mb-4 text-right">
+                    <div class="w-14 h-14 rounded-2xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-2xl mb-4"><i class="fas fa-table-list"></i></div>
+                    <h3 class="text-xl font-extrabold text-[#1A3C34] mb-1">جدول مذاكرة مخصص</h3>
+                    <p class="mb-4"><span class="text-3xl font-black text-[#1A3C34]" data-price="schedulePrice">65</span> <span class="text-sm font-bold text-gray-500">جنيه فقط</span></p>
+                    <p class="text-sm text-gray-600 font-semibold leading-relaxed">جدول مخصص لموادك ووقتك، يحدد تبدأ بإيه وأولوياتك.</p>
+                    <button type="button" data-wa="schedule" class="mt-5 w-full bg-[#1A3C34] text-white py-3 rounded-2xl font-bold hover:bg-[#142E28] transition flex items-center justify-center gap-2"><i class="fab fa-whatsapp text-lg"></i> اطلب جدولك</button>
+                </div>
+
+                <div class="bg-white rounded-[28px] border border-[#1A3C34] shadow-md p-6 text-right">
+                    <span class="inline-block bg-[#FFB800] text-[#111816] text-[11px] font-extrabold px-3 py-1 rounded-full mb-3">معاك خطوة بخطوة</span>
+                    <div class="w-14 h-14 rounded-2xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-2xl mb-4"><i class="fas fa-user-check"></i></div>
+                    <h3 class="text-xl font-extrabold text-[#1A3C34] mb-1">المتابعة الأكاديمية</h3>
+                    <p class="mb-4"><span class="text-sm font-bold text-gray-500">بداية من</span> <span class="text-3xl font-black text-[#1A3C34]" data-price="follow1">200</span> <span class="text-sm font-bold text-gray-500">جنيه</span></p>
+                    <p class="text-sm text-gray-600 font-semibold leading-relaxed">جدول مخصص + متابعة يومية لمهامك وإنجازك، وتعديل الجدول حسب تقدمك.</p>
+                    <div class="grid grid-cols-3 gap-2 mt-5 text-center">
+                        <div class="bg-green-50 rounded-xl py-2"><p class="text-[11px] font-bold text-gray-500">شهر</p><p class="font-black text-[#1A3C34]"><span data-price="follow1">200</span> ج</p></div>
+                        <div class="bg-green-50 rounded-xl py-2"><p class="text-[11px] font-bold text-gray-500">شهرين</p><p class="font-black text-[#1A3C34]"><span data-price="follow2">350</span> ج</p></div>
+                        <div class="bg-green-50 rounded-xl py-2"><p class="text-[11px] font-bold text-gray-500">3 شهور</p><p class="font-black text-[#1A3C34]"><span data-price="follow3">500</span> ج</p></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-3">
+                        <button type="button" data-wa="follow1" class="py-2.5 rounded-xl text-sm font-bold bg-[#1A3C34] text-white hover:bg-[#142E28] transition">اشترك شهر</button>
+                        <button type="button" data-wa="follow2" class="py-2.5 rounded-xl text-sm font-bold bg-white text-[#1A3C34] border border-[#1A3C34] hover:bg-green-50 transition">شهرين</button>
+                        <button type="button" data-wa="follow3" class="py-2.5 rounded-xl text-sm font-bold bg-white text-[#1A3C34] border border-[#1A3C34] hover:bg-green-50 transition">3 شهور</button>
+                    </div>
+                </div>
+
+                <p class="text-sm font-bold text-gray-600 bg-[#F8FAFB] border border-gray-100 rounded-2xl px-4 py-3 mt-4 text-center">بعد الدفع هنطلب منك بياناتك على واتساب لعمل الجدول.</p>
             </div>
         </div>
 
@@ -90,6 +118,39 @@
         const fbApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
         const auth = (() => { try { return initializeAuth(fbApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); } catch (e) { return getAuth(fbApp); } })(), db = getFirestore(fbApp);
         const TARGET = 'help';   // صفحة تنظيم الوقت
+
+        // أسعار الجداول والمتابعة — بتتحدث من Firestore (settings/schedulePricing)، والافتراضي 65 / 200 / 350 / 500.
+        window.SS_PRICES = { schedulePrice: 65, follow1: 200, follow2: 350, follow3: 500 };
+        const ssApplyPrices = () => {
+            document.querySelectorAll('[data-price]').forEach((el) => {
+                const v = window.SS_PRICES[el.getAttribute('data-price')];
+                if (typeof v === 'number') el.textContent = v;
+            });
+        };
+        (async () => {
+            try {
+                const s = await getDoc(doc(db, 'settings', 'schedulePricing'));
+                if (s.exists()) {
+                    const d = s.data();
+                    ['schedulePrice', 'follow1', 'follow2', 'follow3'].forEach((k) => {
+                        if (typeof d[k] === 'number' && d[k] >= 0) window.SS_PRICES[k] = d[k];
+                    });
+                    ssApplyPrices();
+                }
+            } catch (e) { console.warn('schedule pricing read failed, using defaults', e); }
+        })();
+        document.querySelectorAll('[data-wa]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-wa');
+                const msgs = {
+                    schedule: 'عايز جدول مذاكرة مخصص (' + window.SS_PRICES.schedulePrice + ' جنيه)',
+                    follow1: 'عايز اشترك في المتابعة الأكاديمية — شهر (' + window.SS_PRICES.follow1 + ' جنيه)',
+                    follow2: 'عايز اشترك في المتابعة الأكاديمية — شهرين (' + window.SS_PRICES.follow2 + ' جنيه)',
+                    follow3: 'عايز اشترك في المتابعة الأكاديمية — 3 شهور (' + window.SS_PRICES.follow3 + ' جنيه)'
+                };
+                window.open('https://wa.me/201283462502?text=' + encodeURIComponent(msgs[key] || 'عايز جدول مذاكرة مخصص'), '_blank');
+            });
+        });
 
         const $ = (id) => document.getElementById(id);
         const show = (id) => { ['stLoading','stLogin','stGate','stOk'].forEach(x => $(x).classList.toggle('hidden', x !== id)); };
