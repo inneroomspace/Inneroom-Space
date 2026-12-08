@@ -75,8 +75,11 @@
   }
 
   function scheduleCard() {
-    return `<a href="time-access" class="mb-5 flex items-center justify-between gap-3 bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3 hover:border-[#1A3C34] transition">
-      <span class="text-sm font-extrabold text-[#1A3C34] whitespace-nowrap">باقات الثانوية والكليات</span>
+    return `<a href="time-access" class="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-[#F5D76E] shadow-md px-4 py-3 hover:shadow-lg transition" style="background: linear-gradient(135deg, #FFF8D6, #FFF3B0);">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-white text-[#1A3C34] flex items-center justify-center text-lg shrink-0 shadow-sm"><i class="fas fa-graduation-cap"></i></span>
+        <span class="text-sm font-extrabold text-[#1A3C34] whitespace-nowrap">باقات الثانوية والكليات</span>
+      </span>
       <span class="shrink-0 bg-[#1A3C34] text-white text-sm font-bold px-5 py-2 rounded-xl">اشتراك</span>
     </a>`;
   }
