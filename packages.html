@@ -531,6 +531,7 @@
                         state.user = user;
                         cacheSession(user);
                         if (user && !user.isAnonymous) ensureProfile(db, user);
+                        if (user && !user.isAnonymous) getDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info')).then((snap) => { if (snap.exists()) { const d = snap.data(); if (d.stage) localStorage.setItem('student_stage', d.stage); if (d.role) localStorage.setItem('account_role', d.role); } }).catch(() => {});
                         const navUI = document.getElementById('userNavUI');
                         
                         if (user && !user.isAnonymous) {

@@ -93,6 +93,7 @@
                 <div class="my-4 border-b border-white/10"></div>
                 <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">المجتمع والتفاعل</div>
                 <a href="#" onclick="app.switchTab('users', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-bell w-5"></i> إرسال إشعارات</a>
+                <a href="#" onclick="app.switchTab('students', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-users w-5"></i> الطلاب المسجلين</a>
 
                 <div class="my-4 border-b border-white/10"></div>
                 <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">الاشتراكات</div>
@@ -222,6 +223,11 @@
                                 <div><label class="block text-sm font-bold mb-2 text-red-500">عنوان الإشعار</label><input type="text" id="nTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-red-200 outline-none"></div>
                                 <div><label class="block text-sm font-bold mb-2 text-red-500">نص الإشعار</label><textarea id="nMessage" required rows="3" class="input-field w-full px-4 py-3 rounded-xl border border-red-200 outline-none"></textarea></div>
                                 <button type="submit" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold shadow-md hover:bg-red-600 transition-all flex justify-center items-center gap-2">إرسال الإشعار للطلاب</button>
+                            </form>
+
+                            <form id="form-students" class="space-y-4 admin-form hidden">
+                                <p class="text-sm font-bold text-gray-600 leading-relaxed">كل الطلاب المسجلين في المنصة ومرحلة كل طالب. البيانات من ملفات الطلاب في Firestore.</p>
+                                <div><label class="block text-sm font-bold mb-2">ابحث عن طالب</label><input type="text" id="stuSearch" oninput="app.loadStudentsTable()" placeholder="اكتب الاسم أو الموبايل أو الإيميل..." class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
                             </form>
 
                             <form id="form-stages" class="space-y-4 admin-form hidden">
@@ -452,6 +458,9 @@
                 } else if (tabId === 'stages') {
                     pageTitle.innerText = "التحكم في المراحل والقوالب"; formTitle.innerHTML = `<i class="fas fa-toggle-on text-[#1A3C34]"></i> حالة القوالب`;
                     th.innerHTML = `<tr><th class="p-4">القالب</th><th class="p-4">الفروع</th><th class="p-4 text-center">الحالة</th></tr>`;
+                } else if (tabId === 'students') {
+                    pageTitle.innerText = "الطلاب المسجلين"; formTitle.innerHTML = `<i class="fas fa-users text-[#1A3C34]"></i> قائمة الطلاب`;
+                    th.innerHTML = `<tr><th class="p-4">الاسم</th><th class="p-4">المرحلة</th><th class="p-4">الصف والشعبة</th><th class="p-4">الموبايل</th><th class="p-4">الإيميل</th><th class="p-4 text-center">تاريخ التسجيل</th><th class="p-4 text-center">الدور</th></tr>`;
                 } else if (tabId === 'packages') {
                     pageTitle.innerText = "طلبات باقات المتابعة"; formTitle.innerHTML = `<i class="fas fa-user-graduate text-[#1A3C34]"></i> متابعة الطلبات`;
                     th.innerHTML = `<tr><th class="p-4">الطلب</th><th class="p-4">ولي الأمر</th><th class="p-4">الطفل / الباقة</th><th class="p-4">الميعاد</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
@@ -474,6 +483,7 @@
                 if (app.unsubscribeDB) app.unsubscribeDB();
                 if (app.currentTab === 'stages') return app.loadStages();
                 if (app.currentTab === 'packages') return app.loadPackages();
+                if (app.currentTab === 'students') return app.loadStudentsTable();
                 
                 let collectionName = app.currentTab === 'users' ? 'notifications' : app.currentTab;
                 const dbCollection = app.currentTab === 'timecodes' ? collection(db, 'artifacts', APP_ID, 'timeCodes') : collection(db, collectionName);
@@ -763,9 +773,10 @@
                         const uid = d.ref.parent.parent?.id;
                         const x = d.data();
                         if (uid) {
-                            const SG = { general: 'ثانوية عامة', bac: 'بكالوريا', university: 'كليات' };
-                            const lbl = [SG[x.stage] || '', x.grade ? 'ص' + x.grade : '', x.field || x.track || ''].filter(Boolean).join(' ');
-                            app.students.push({ uid, name: x.fullName || 'بدون اسم', track: lbl, email: x.email || '' });
+                            const SG = { primary: 'المرحلة الابتدائية', prep: 'المرحلة الإعدادية', general: 'ثانوية عامة', bac: 'بكالوريا', university: 'كليات' };
+                            const gl = x.grade ? (CAT.byKey[x.grade] ? CAT.levelLabel(x.grade) : 'ص' + x.grade) : '';
+                            const lbl = [gl, x.field || x.track || ''].filter(Boolean).join(' ');
+                            app.students.push({ uid, name: x.fullName || 'بدون اسم', stage: SG[x.stage] || (x.stage || ''), stageKey: x.stage || '', track: lbl, email: x.email || '', phone: x.phone || '', joinedAt: x.joinedAt || null, role: x.role || 'student', childName: x.childName || '' });
                         }
                     });
                     app.students.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
@@ -780,14 +791,34 @@
             filterStudents: () => {
                 const q = document.getElementById('tcSearch').value.trim().toLowerCase();
                 const box = document.getElementById('tcList');
-                const list = app.students.filter(s => !q || (s.name + ' ' + s.email + ' ' + s.uid).toLowerCase().includes(q));
+                const list = app.students.filter(s => !q || (s.name + ' ' + s.email + ' ' + s.uid + ' ' + (s.phone || '') + ' ' + (s.stage || '')).toLowerCase().includes(q));
                 document.getElementById('tcCount').innerText = `(${list.length})`;
                 if (!list.length) { box.innerHTML = '<p class="p-4 text-center text-xs text-gray-400 font-bold">مفيش طلاب ظاهرين. استخدم الـ UID اليدوي تحت.</p>'; return; }
                 box.innerHTML = list.map(s => `
                     <button type="button" onclick="app.pickStudent('${s.uid}')" class="w-full text-right px-4 py-3 hover:bg-green-50 transition flex flex-col ${s.uid === app.selectedUid ? 'bg-green-50' : ''}">
                         <span class="font-bold text-sm text-[#1A3C34]">${s.name}</span>
-                        <span class="text-[11px] text-gray-400 font-semibold">${[s.track, s.email || s.uid.slice(0, 6)].filter(Boolean).join(' — ')}</span>
+                        <span class="text-[11px] text-gray-400 font-semibold">${[s.track, s.phone || '', s.email || s.uid.slice(0, 6)].filter(Boolean).join(' — ')}</span>
                     </button>`).join('');
+            },
+
+            loadStudentsTable: async () => {
+                if (!app.students.length) await app.loadStudents();
+                const tbody = document.getElementById('dataTable');
+                const q = (document.getElementById('stuSearch')?.value || '').trim().toLowerCase();
+                const fmtDate = (t) => t?.seconds ? new Date(t.seconds * 1000).toLocaleDateString('ar-EG') : '-';
+                const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                const list = app.students.filter(s => !q || (s.name + ' ' + (s.phone || '') + ' ' + s.email + ' ' + (s.stage || '') + ' ' + s.uid).toLowerCase().includes(q));
+                document.getElementById('statsTotalCount').innerText = list.length;
+                if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" class="text-center p-8 text-gray-400 font-bold">لسه مفيش طلاب مسجلين.</td></tr>`; return; }
+                tbody.innerHTML = list.map(s => `<tr class="border-b hover:bg-gray-50">
+                    <td class="p-4 font-bold text-[#1A3C34]">${esc(s.name)}${s.childName ? `<span class="block text-[11px] text-gray-400 font-semibold">الطفل: ${esc(s.childName)}</span>` : ''}</td>
+                    <td class="p-4 text-xs font-bold text-gray-700">${esc(s.stage || '-')}</td>
+                    <td class="p-4 text-xs font-bold text-gray-500">${esc(s.track || '-')}</td>
+                    <td class="p-4 text-xs font-bold text-gray-700" dir="ltr">${esc(s.phone || '-')}</td>
+                    <td class="p-4 text-xs font-bold text-gray-500">${esc(s.email || '-')}</td>
+                    <td class="p-4 text-center text-xs text-gray-400">${fmtDate(s.joinedAt)}</td>
+                    <td class="p-4 text-center"><span class="px-2 py-1 rounded text-xs font-bold ${s.role === 'parent' ? 'bg-blue-50 text-blue-700' : 'bg-green-50 text-green-700'}">${s.role === 'parent' ? 'ولي أمر' : 'طالب'}</span></td>
+                </tr>`).join('');
             },
 
             pickStudent: (uid) => {

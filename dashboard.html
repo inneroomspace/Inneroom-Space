@@ -130,6 +130,8 @@
         
         <!-- الترحيب بالطالب -->
         <div class="bg-white border border-gray-100 rounded-[2rem] p-8 md:p-12 text-[#1A3C34] shadow-sm relative overflow-hidden mb-8 border border-gray-100">
+            <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#EAF6F0] pointer-events-none"></div>
+            <div class="absolute -bottom-28 -right-16 w-72 h-72 rounded-full bg-[#EAF6F0] opacity-70 pointer-events-none"></div>
             <div class="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none"></div>
             
             
@@ -144,6 +146,19 @@
             </div>
         </div>
 
+        </div>
+
+        <!-- حساب ولي الأمر -->
+        <div id="parentView" class="hidden bg-white border border-gray-100 rounded-[2rem] p-6 md:p-8 shadow-sm relative overflow-hidden mb-8">
+            <div class="flex flex-col md:flex-row items-center gap-5">
+                <div class="w-14 h-14 rounded-2xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-2xl shrink-0"><i class="fas fa-user-tie"></i></div>
+                <div class="flex-1 text-center md:text-right">
+                    <h3 class="font-extrabold text-lg text-[#1A3C34]">حساب ولي أمر</h3>
+                    <p class="text-sm text-gray-500 font-semibold mt-1">الطفل: <b id="parentChildName" class="text-[#1A3C34]"></b> — المرحلة: <b id="parentChildStage" class="text-[#1A3C34]"></b> — الصف: <b id="parentChildGrade" class="text-[#1A3C34]"></b></p>
+                    <p class="text-xs text-gray-400 font-semibold mt-1">الباقات متاحة للمرحلة الابتدائية والإعدادية.</p>
+                </div>
+                <a id="parentPkgLink" href="packages" class="bg-[#1A3C34] text-white px-6 py-3 rounded-2xl font-bold text-sm shrink-0">باقات المتابعة</a>
+            </div>
         </div>
 
         <!-- اشتراكاتي -->
@@ -568,6 +583,10 @@
                     await setDoc(ref, {
                         fullName: user.displayName || localStorage.getItem('student_name') || (user.email || '').split('@')[0],
                         track: localStorage.getItem('student_track') || 'علمي علوم',
+                        stage: localStorage.getItem('student_stage') || '',
+                        phone: localStorage.getItem('student_phone') || '',
+                        role: localStorage.getItem('account_role') || 'student',
+                        childName: localStorage.getItem('child_name') || '',
                         email: user.email || '', uid: user.uid, isPremium: false, joinedAt: new Date()
                     });
                 } else if (!s.data().email) {
@@ -665,6 +684,20 @@
                     if(profile.track) {
                         document.getElementById('studentTrackBadge').innerHTML = `<i class="fas fa-book-open ml-1"></i> مسار: ${profile.track}`;
                         localStorage.setItem('student_track', profile.track);
+                    }
+                    if (profile.stage) localStorage.setItem('student_stage', profile.stage);
+                    if (profile.role) localStorage.setItem('account_role', profile.role);
+                    if (profile.phone) localStorage.setItem('student_phone', profile.phone);
+                    if (profile.role === 'parent') {
+                        const STAGE_LBL = { primary: 'المرحلة الابتدائية', prep: 'المرحلة الإعدادية', general: 'الثانوية العامة', bac: 'البكالوريا المصرية', university: 'الكليات' };
+                        const gradeLabel = (g) => { const W = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس']; const m1 = /^p([1-6])$/.exec(g || ''); if (m1) return 'الصف ' + W[+m1[1] - 1] + ' الابتدائي'; const m2 = /^prep([1-3])$/.exec(g || ''); if (m2) return 'الصف ' + W[+m2[1] - 1] + ' الإعدادي'; if (/^[123]$/.test(g || '')) return 'الصف ' + W[+g - 1]; return g || ''; };
+                        const childStage = profile.childStage || profile.stage || '';
+                        document.getElementById('parentChildName').innerText = profile.childName || profile.fullName || '';
+                        document.getElementById('parentChildStage').innerText = STAGE_LBL[childStage] || childStage || '';
+                        document.getElementById('parentChildGrade').innerText = gradeLabel(profile.childGrade || profile.grade || '');
+                        document.getElementById('parentPkgLink').href = 'packages?stage=' + ((childStage === 'primary' || childStage === 'prep') ? childStage : 'primary');
+                        document.getElementById('parentView').classList.remove('hidden');
+                        document.getElementById('studentTrackBadge').innerHTML = '<i class="fas fa-user-tie ml-1"></i> حساب ولي أمر';
                     }
                 }
             } catch(e) { console.warn("مشكلة في جلب البروفايل"); }

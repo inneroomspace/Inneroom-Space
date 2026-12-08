@@ -54,13 +54,13 @@
   // ---------- شجرة القوالب (key, label, parent, الحالة الافتراضية, ...) ----------
   var nodes = [];
   function add(n) { nodes.push(n); }
-  add({ key: 'primary', label: 'المرحلة الابتدائية', parent: null, def: 'locked', icon: '<i class="fas fa-child"></i>', sub: 'من الصف الأول إلى السادس', href: 'primary', badge: 'متاحة الآن' });
-  add({ key: 'prep', label: 'المرحلة الإعدادية', parent: null, def: 'locked', icon: '<i class="fas fa-school"></i>', sub: 'الأول - الثاني - الثالث الإعدادي', href: 'prep', badge: 'متاحة الآن' });
+  add({ key: 'primary', label: 'المرحلة الابتدائية', parent: null, def: 'open', icon: '<i class="fas fa-child"></i>', sub: 'من الصف الأول إلى السادس', href: 'primary', badge: 'متاحة الآن' });
+  add({ key: 'prep', label: 'المرحلة الإعدادية', parent: null, def: 'open', icon: '<i class="fas fa-school"></i>', sub: 'الأول - الثاني - الثالث الإعدادي', href: 'prep', badge: 'متاحة الآن' });
   add({ key: 'secondary', label: 'المرحلة الثانوية', parent: null, def: 'open', icon: '<i class="fas fa-graduation-cap"></i>', sub: 'الثانوية العامة والبكالوريا المصرية', href: 'secondary', badge: 'متاحة الآن' });
   add({ key: 'university', label: 'الكليات', parent: null, def: 'open', icon: '<i class="fas fa-building-columns"></i>', sub: 'محتوى طلاب الجامعات', href: 'university', badge: 'متاحة الآن' });
 
-  for (var i = 1; i <= 6; i++) add({ key: 'p' + i, label: 'الصف ' + ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'][i - 1] + ' الابتدائي', short: 'الصف ' + ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'][i - 1], parent: 'primary', def: 'soon', icon: '<span>' + AR[i - 1] + '</span>', sub: 'المرحلة الابتدائية', href: 'grade?l=p' + i, badge: 'متاح الآن', subOpen: 'المواد واليوتيوب والمنصات' });
-  for (i = 1; i <= 3; i++) add({ key: 'prep' + i, label: 'الصف ' + ['الأول', 'الثاني', 'الثالث'][i - 1] + ' الإعدادي', short: 'الصف ' + ['الأول', 'الثاني', 'الثالث'][i - 1], parent: 'prep', def: 'soon', icon: '<span>' + AR[i - 1] + '</span>', sub: 'المرحلة الإعدادية', href: 'grade?l=prep' + i, badge: 'متاح الآن', subOpen: 'المواد واليوتيوب والمنصات' });
+  for (var i = 1; i <= 6; i++) add({ key: 'p' + i, label: 'الصف ' + ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'][i - 1] + ' الابتدائي', short: 'الصف ' + ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'][i - 1], parent: 'primary', def: 'open', icon: '<span>' + AR[i - 1] + '</span>', sub: 'المرحلة الابتدائية', href: 'grade?l=p' + i, badge: 'متاح الآن', subOpen: 'المواد واليوتيوب والمنصات' });
+  for (i = 1; i <= 3; i++) add({ key: 'prep' + i, label: 'الصف ' + ['الأول', 'الثاني', 'الثالث'][i - 1] + ' الإعدادي', short: 'الصف ' + ['الأول', 'الثاني', 'الثالث'][i - 1], parent: 'prep', def: 'open', icon: '<span>' + AR[i - 1] + '</span>', sub: 'المرحلة الإعدادية', href: 'grade?l=prep' + i, badge: 'متاح الآن', subOpen: 'المواد واليوتيوب والمنصات' });
 
   add({ key: 'general', label: 'الثانوية العامة', parent: 'secondary', def: 'open', icon: '<i class="fas fa-book-open"></i>', sub: 'الصف الأول - الثاني - الثالث', href: 'general' });
   add({ key: 'bac', label: 'البكالوريا المصرية', parent: 'secondary', def: 'open', icon: '<i class="fas fa-award"></i>', sub: 'الصف الأول - الثاني - الثالث', href: 'bac' });

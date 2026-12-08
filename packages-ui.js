@@ -19,12 +19,53 @@
   };
   const waLink = (text) => 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(text);
 
+  // تأكيد المرحلة: المرحلة المسجلة = localStorage student_stage (بيتحفظ في التسجيل وبيتزامن من ملف الطالب).
+  // الباقات للابتدائي والإعدادي بس. لو الطالب مسجل في ثانوي/كليات فالباقات مش لمرحلته أصلا.
+  const STAGE_LBL = { primary: 'المرحلة الابتدائية', prep: 'المرحلة الإعدادية', general: 'الثانوية العامة', bac: 'البكالوريا المصرية', university: 'الكليات' };
+  const regStage = () => { try { return localStorage.getItem('student_stage') || ''; } catch (e) { return ''; } };
+  let __stageWarned = false, __stageChecked = false, __stagePending = null;
+  function showStageModal(title, text, yesLabel, noLabel, onYes, onNo) {
+    let m = document.getElementById('pkgStageModal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'pkgStageModal';
+      m.className = 'fixed inset-0 bg-black/40 z-[300] hidden flex items-center justify-center px-4';
+      m.innerHTML = `<div class="bg-white rounded-[2rem] p-8 max-w-sm w-full text-center shadow-2xl">
+        <div class="w-16 h-16 bg-[#E6EFEC] text-[#1A3C34] rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-circle-question text-2xl"></i></div>
+        <h3 id="pkgStageModalTitle" class="text-xl font-bold text-[#1A3C34] mb-2"></h3>
+        <p id="pkgStageModalText" class="text-gray-500 font-semibold text-sm mb-6 leading-relaxed"></p>
+        <div class="flex gap-3"><button type="button" id="pkgStageModalYes" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold"></button>
+        <button type="button" id="pkgStageModalNo" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-bold"></button></div></div>`;
+      document.body.appendChild(m);
+    }
+    document.getElementById('pkgStageModalTitle').innerText = title;
+    document.getElementById('pkgStageModalText').innerText = text;
+    document.getElementById('pkgStageModalYes').innerText = yesLabel;
+    document.getElementById('pkgStageModalNo').innerText = noLabel;
+    __stagePending = { onYes, onNo };
+    document.getElementById('pkgStageModalYes').onclick = () => { m.classList.add('hidden'); const cb = __stagePending && __stagePending.onYes; __stagePending = null; if (cb) cb(); };
+    document.getElementById('pkgStageModalNo').onclick = () => { m.classList.add('hidden'); const cb = __stagePending && __stagePending.onNo; __stagePending = null; if (cb) cb(); };
+    m.classList.remove('hidden');
+  }
+  let __stageRetry = false;
+  function checkRegStageOnLoad() {
+    if (__stageChecked) return; __stageChecked = true;
+    const reg = regStage();
+    if (!reg) { if (!__stageRetry) { __stageRetry = true; setTimeout(() => { __stageChecked = false; checkRegStageOnLoad(); }, 2500); } return; }
+    if (reg === 'primary' || reg === 'prep') {
+      if (S.stage !== reg) showStageModal('تأكيد المرحلة', 'انت اخترت ' + STAGE_LBL[S.stage] + '، دي مرحلتك فعلا؟', 'أيوه، دي مرحلتي', 'لأ، غيرها', () => {}, () => { location.href = 'packages?stage=' + reg; });
+    } else if (!__stageWarned) {
+      __stageWarned = true;
+      showStageModal('الباقات للابتدائي والإعدادي', 'انت مسجل في ' + STAGE_LBL[reg] + '، والباقات دي للمرحلة الابتدائية والإعدادية بس. خدمة تنظيم الوقت هي المناسبة لمرحلتك.', 'روح لتنظيم الوقت', 'كمل في الباقات', () => { location.href = 'time-access'; }, () => {});
+    }
+  }
+
   function head() {
     return `<div class="container mx-auto px-5 max-w-3xl mb-4">${window.CAT && CAT.crumbs ? CAT.crumbs([['الرئيسية', '/']], 'باقات المتابعة') : ''}</div>
-    <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-white relative shadow-xl text-center animate-fade-in">
-      <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-2">باقات <span class="text-[#4ADE80]">المتابعة الدراسية</span></h2>
-      <p class="text-sm md:text-base font-semibold text-green-100/90">بنذاكر مع طفلك ونتابع واجبه يوميًا — شات أو مكالمة أو فيديو</p>
-      <div class="inline-flex items-center gap-2 mt-4 bg-white/15 border border-white/20 px-4 py-2 rounded-full text-sm font-bold"><i class="fas fa-gift text-[#4ADE80]"></i> جرّب مجانًا ${C.trialHours} ساعة قبل ما تدفع</div>
+    <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-[#1A3C34] relative shadow-sm text-center animate-fade-in" style="background-image: radial-gradient(rgba(26,60,52,.10) 1.5px, transparent 1.5px); background-size: 22px 22px;">
+      <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-2">باقات <span class="text-[#2C5F52]">المتابعة الدراسية</span></h2>
+      <p class="text-sm md:text-base font-semibold text-gray-500">بنذاكر مع طفلك ونتابع واجبه يوميًا — شات أو مكالمة أو فيديو</p>
+      <div class="inline-flex items-center gap-2 mt-4 bg-[#E6EFEC] border border-[#E6EFEC] px-4 py-2 rounded-full text-sm font-bold text-[#1A3C34]"><i class="fas fa-gift text-[#2C5F52]"></i> جرب مجانًا ${C.trialHours} ساعة قبل ما تدفع</div>
     </div>`;
   }
 
@@ -42,7 +83,7 @@
         <p class="text-sm text-gray-500 font-semibold mb-4">${esc(p.desc)}</p>
         <div class="mb-1"><span class="text-4xl font-black text-[#1A3C34]">${priceOf(p)}</span> <span class="text-sm font-bold text-gray-500">جنيه / شهريًا</span></div>
         <p class="text-xs font-bold text-[#1A3C34] bg-green-50 rounded-xl px-3 py-2 mb-4 leading-relaxed"><i class="far fa-clock ml-1"></i>${esc(p.time)}</p>
-        <ul class="space-y-2 mb-5 flex-1">${p.features.map((f) => `<li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#4ADE80] mt-1"></i><span>${esc(f)}</span></li>`).join('')}</ul>
+        <ul class="space-y-2 mb-5 flex-1">${p.features.map((f) => `<li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>${esc(f)}</span></li>`).join('')}</ul>
         <button type="button" onclick="PKGUI.choose('${p.id}', true)" class="w-full bg-[#1A3C34] text-white py-3 rounded-2xl font-bold hover:bg-[#142E28] transition mb-2"><i class="fas fa-gift ml-1"></i> ابدأ تجربة مجانية</button>
         <p class="text-[11px] text-gray-400 font-semibold text-center mb-2">${esc(p.trial)}</p>
         <button type="button" onclick="PKGUI.choose('${p.id}', false)" class="w-full bg-white text-[#1A3C34] border border-[#1A3C34] py-3 rounded-2xl font-bold hover:bg-green-50 transition">اشترك الآن</button>
@@ -84,7 +125,7 @@
       <div class="w-20 h-20 mx-auto rounded-full bg-green-50 text-[#1A3C34] flex items-center justify-center text-3xl mb-4"><i class="fas fa-check"></i></div>
       <h3 class="text-xl font-extrabold text-[#1A3C34] mb-1">وصلنا طلبك</h3>
       <p class="text-sm text-gray-500 font-semibold mb-4">كود الطلب: <b class="text-[#1A3C34] tracking-widest" dir="ltr">${esc(d.code)}</b></p>
-      ${d.isTrial ? `<p class="text-sm font-bold text-gray-600 leading-relaxed mb-5">هنكلمك على واتساب خلال ساعات نحدد ميعاد بداية التجربة (${C.trialHours} ساعة مجانًا). اضغط الزر عشان تسرّع الرد 👇</p>`
+      ${d.isTrial ? `<p class="text-sm font-bold text-gray-600 leading-relaxed mb-5">هنكلمك على واتساب خلال ساعات نحدد ميعاد بداية التجربة (${C.trialHours} ساعة مجانًا). اضغط الزر عشان تسرع الرد 👇</p>`
       : `<div class="text-right bg-green-50 rounded-2xl p-4 mb-5 text-sm font-bold text-gray-700 leading-loose">
           <p>المبلغ المطلوب: <b class="text-[#1A3C34]">${d.price} جنيه</b></p>
           <p>طرق الدفع: <b class="text-[#1A3C34]">${esc(C.payment.methods)}</b></p>
@@ -101,6 +142,7 @@
   function mount() {
     const root = document.getElementById('pkgRoot'); if (!root) return;
     root.innerHTML = body();
+    checkRegStageOnLoad();
     root.querySelectorAll('[data-k]').forEach((el) => {
       const k = el.dataset.k, ev = el.type === 'checkbox' ? 'change' : 'input';
       el.addEventListener(ev, () => { S.f[k] = el.type === 'checkbox' ? el.checked : el.value; });
@@ -150,7 +192,14 @@
 
   window.PKGUI = {
     render() { queueMicrotask(mount); return '<section class="container mx-auto px-5 max-w-5xl mb-12 animate-fade-in"><div id="pkgRoot"></div></section><div id="dynamicSearchResults"></div><div id="subjectsArea"></div>'; },
-    head, setStage(k) { S.stage = k; S.f.grade = ''; rerender(); },
+    head, setStage(k) {
+      const reg = regStage();
+      if (reg && (reg === 'primary' || reg === 'prep') && k !== reg) {
+        showStageModal('تأكيد المرحلة', 'انت اخترت ' + STAGE_LBL[k] + '، دي مرحلتك فعلا؟', 'أيوه، دي مرحلتي', 'لأ، غيرها', () => { S.stage = k; S.f.grade = ''; rerender(); }, () => { location.href = 'packages?stage=' + reg; });
+        return;
+      }
+      S.stage = k; S.f.grade = ''; rerender();
+    },
     choose(id, trial) { S.pkg = id; S.trial = trial; S.step = 'form'; S.err = ''; rerender(true); },
     back() { S.step = 'list'; S.err = ''; rerender(); },
     setTrial(t) { S.trial = t; S.err = ''; rerender(); },

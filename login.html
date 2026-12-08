@@ -310,10 +310,18 @@
                     await setDoc(ref, {
                         fullName: user.displayName || localStorage.getItem('student_name') || (user.email || '').split('@')[0],
                         track: localStorage.getItem('student_track') || 'علمي علوم',
+                        stage: localStorage.getItem('student_stage') || '',
+                        phone: localStorage.getItem('student_phone') || '',
+                        role: localStorage.getItem('account_role') || 'student',
+                        childName: localStorage.getItem('child_name') || '',
                         email: user.email || '', uid: user.uid, isPremium: false, joinedAt: new Date()
                     });
-                } else if (!s.data().email) {
-                    await updateDoc(ref, { email: user.email || '', uid: user.uid });
+                } else {
+                    const d = s.data();
+                    if (d.stage) localStorage.setItem('student_stage', d.stage);
+                    if (d.role) localStorage.setItem('account_role', d.role);
+                    if (d.phone) localStorage.setItem('student_phone', d.phone);
+                    if (!d.email) await updateDoc(ref, { email: user.email || '', uid: user.uid });
                 }
                 sessionStorage.setItem('pf_' + user.uid, '1');
             } catch (e) { console.warn('profile sync', e); }
