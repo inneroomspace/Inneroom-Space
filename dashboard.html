@@ -130,9 +130,8 @@
         
         <!-- الترحيب بالطالب -->
         <div class="bg-white border border-gray-100 rounded-[2rem] p-8 md:p-12 text-[#1A3C34] shadow-sm relative overflow-hidden mb-8 border border-gray-100">
-            <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#EAF6F0] pointer-events-none"></div>
-            <div class="absolute -bottom-28 -right-16 w-72 h-72 rounded-full bg-[#EAF6F0] opacity-70 pointer-events-none"></div>
-            <div class="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none"></div>
+            <div class="absolute -top-20 -left-20 w-48 h-48 rounded-full bg-[#EAF6F0] opacity-60 pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-20 w-56 h-56 rounded-full bg-[#EAF6F0] opacity-50 pointer-events-none"></div>
             
             
             <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
@@ -140,9 +139,9 @@
                     <div class="inline-block bg-[#E6EFEC] text-[#1A3C34] backdrop-blur-sm px-5 py-2 rounded-full text-xs font-bold mb-4 border border-white/40 shadow-sm" id="studentTrackBadge">
                         <i class="fas fa-book-open ml-1"></i> بالتوفيق يا بطل.
                     </div>
-                    <p id="identityLine" class="hidden text-sm font-extrabold text-[#1A3C34] mt-1 mb-1"></p>
-                    <h2 class="text-3xl md:text-5xl font-extrabold mb-2 text-[#1A3C34]">أهلاً بك، <span id="studentNameDisplay" class="text-[#1A3C34]">...</span> 🤍</h2>
-                    <p class="text-gray-500 font-semibold text-sm md:text-base mt-2">نحن سعداء بوجودك معنا ، استعد لتحقيق أهدافك بذكاء.</p>
+                    <p id="identityLine" class="hidden text-sm font-extrabold text-[#1A3C34] mt-2 mb-3"></p>
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-3 text-[#1A3C34]">أهلاً بك، <span id="studentNameDisplay" class="text-[#1A3C34]">...</span> 🤍</h2>
+                    <p class="text-gray-500 font-semibold text-sm md:text-base mt-3">نحن سعداء بوجودك معنا ، استعد لتحقيق أهدافك بذكاء.</p>
                 </div>
             </div>
         </div>
@@ -319,7 +318,7 @@
             const el = document.getElementById('identityLine'); if (!el || !r) return;
             const L = { primary: 'المرحلة الابتدائية', prep: 'المرحلة الإعدادية', general: 'الثانوية العامة', bac: 'البكالوريا المصرية', university: 'الكليات' };
             if (r === 'parent') el.innerText = 'ولي أمر • ولي أمر الطالب ' + (ch || '');
-            else el.innerText = 'طالب • طالب في ' + (L[st] || st || '');
+            else el.innerText = 'طالب' + ((L[st] || st) ? ' • ' + (L[st] || st) : '');
             el.classList.remove('hidden');
         })();
 
@@ -714,7 +713,7 @@
                     } else {
                         const stageLbl = STAGE_LBL[profile.stage] || profile.stage || '';
                         const gradeLbl = gradeLabel(profile.grade || '');
-                        if (identEl) { identEl.innerText = 'طالب • طالب في ' + stageLbl + (gradeLbl ? ' • ' + gradeLbl : '') + (profile.track ? ' • ' + profile.track : ''); identEl.classList.remove('hidden'); }
+                        if (identEl) { identEl.innerText = ['طالب', stageLbl, gradeLbl].filter(Boolean).join(' • '); identEl.classList.remove('hidden'); }
                     }
                 }
             } catch(e) { console.warn("مشكلة في جلب البروفايل"); }
