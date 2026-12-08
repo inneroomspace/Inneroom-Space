@@ -523,7 +523,7 @@
                     const fbApp = initializeApp(firebaseConfig);
                     const auth = getAuthFast(fbApp);
                     const db = getFirestore(fbApp);
-                    window.__pkg = { db, auth, fs: { doc, collection, writeBatch, serverTimestamp, signInAnonymously } };
+                    window.__pkg = { db, auth, fs: { doc, collection, setDoc, writeBatch, serverTimestamp, signInAnonymously } };
                     onSnapshot(doc(db, 'settings', 'stages'), (s) => { state.stages = s.exists() ? (s.data().statuses || {}) : {}; state.stagesReady = true; app.renderSoon(); }, () => { state.stagesReady = true; app.renderSoon(); });
                     setTimeout(() => { if (!state.stagesReady) { state.stagesReady = true; app.renderSoon(); } }, 4000);
 

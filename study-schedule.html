@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول مذاكرة ومتابعة أكاديمية | inneroom Space</title>
+    <meta name="description" content="جدول مذاكرة مخصص ومتابعة أكاديمية لطلاب الثانوية والكليات — ننظم وقتك ونلحق اللي فاتك خطوة بخطوة.">
+    <link rel="icon" type="image/png" href="3th.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="3thh.png" media="(prefers-color-scheme: light)">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #F8FAFB; color: #0F172A; }
+        .gradient-hero { background: #ffffff; border: 1px solid #EAF0ED; border-radius: 32px; overflow: hidden; box-shadow: 0 10px 40px rgba(26,60,52,0.06); }
+        .inp { width: 100%; padding: 0.8rem 1rem; border-radius: 1rem; border: 1px solid #E2E8F0; outline: none; font-weight: 600; font-size: 0.9rem; background: #fff; }
+        .inp:focus { border-color: #1A3C34; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        .fade-up { animation: fadeUp .5s ease forwards; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="px-5 py-4 flex items-center justify-between max-w-3xl w-full mx-auto">
+        <a href="/" class="w-11 h-11 rounded-xl bg-white border border-[#eee] shadow-sm flex items-center justify-center text-[#1A3C34]" aria-label="الرئيسية"><i class="fas fa-arrow-right"></i></a>
+        <span class="font-extrabold text-[#1A3C34]">inneroom Space</span>
+        <span class="w-11"></span>
+    </header>
+
+    <main class="flex-1 px-5 pb-10 max-w-3xl w-full mx-auto">
+        <!-- ترحيب -->
+        <div class="gradient-hero text-[#1A3C34] rounded-3xl p-7 text-center shadow-sm mb-6 fade-up">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-[#E6EFEC] border border-gray-100 flex items-center justify-center text-3xl mb-4"><i class="fas fa-calendar-alt"></i></div>
+            <h1 class="text-2xl font-extrabold mb-2">أهلا بيك، متقلقش خالص</h1>
+            <p class="text-sm text-gray-500 font-semibold leading-relaxed">لسه نقدر ننظم وقتك ونحط خطة تساعدك تلحق اللي فاتك بإذن الله. هنبدأ معاك من وضعك الحالي ونمشي خطوة بخطوة، من غير ضغط ومن غير ما تبقى لوحدك في رحلة المذاكرة.</p>
+        </div>
+
+        <!-- الخدمتان -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div class="bg-white rounded-[28px] border border-gray-100 shadow-sm p-6 flex flex-col">
+                <div class="w-14 h-14 rounded-2xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-2xl mb-4"><i class="fas fa-table-list"></i></div>
+                <h2 class="text-xl font-extrabold text-[#1A3C34] mb-1">جدول مذاكرة مخصص</h2>
+                <p class="mb-4"><span class="text-3xl font-black text-[#1A3C34]" data-price="schedulePrice">65</span> <span class="text-sm font-bold text-gray-500">جنيه فقط</span></p>
+                <ul class="space-y-2 flex-1">
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>بنراجع معاك المواد والتراكمات الموجودة عندك.</span></li>
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>بنعرف وقتك المتاح وظروفك.</span></li>
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>بنجهزلك جدول مخصص يحدد تبدأ بإيه وإيه أولوياتك.</span></li>
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>توزيع المهام على الأيام بشكل واقعي تقدر تلتزم بيه.</span></li>
+                </ul>
+                <button type="button" data-wa="schedule" class="mt-5 w-full bg-[#1A3C34] text-white py-3 rounded-2xl font-bold hover:bg-[#142E28] transition flex items-center justify-center gap-2"><i class="fab fa-whatsapp text-lg"></i> اطلب جدولك</button>
+            </div>
+
+            <div class="bg-white rounded-[28px] border border-[#1A3C34] shadow-md p-6 flex flex-col">
+                <span class="self-start bg-[#FFB800] text-[#111816] text-[11px] font-extrabold px-3 py-1 rounded-full mb-3">معاك خطوة بخطوة</span>
+                <div class="w-14 h-14 rounded-2xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-2xl mb-4"><i class="fas fa-user-check"></i></div>
+                <h2 class="text-xl font-extrabold text-[#1A3C34] mb-1">المتابعة الأكاديمية</h2>
+                <p class="mb-4"><span class="text-sm font-bold text-gray-500">بداية من</span> <span class="text-3xl font-black text-[#1A3C34]" data-price="follow1">200</span> <span class="text-sm font-bold text-gray-500">جنيه</span></p>
+                <ul class="space-y-2 flex-1">
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>تقييم وضعك الدراسي وحجم التراكمات في كل مادة.</span></li>
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>إعداد جدول مذاكرة مخصص يناسب وقتك وظروفك.</span></li>
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>متابعة يومية للمهام المطلوبة منك ومدى إنجازك.</span></li>
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>ترتيب الأولويات ومساعدتك في التخلص من التراكمات تدريجيا.</span></li>
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>متابعة تقدمك وتعديل الجدول حسب احتياجك.</span></li>
+                    <li class="text-sm font-semibold text-gray-600 flex gap-2"><i class="fas fa-check text-[#2C5F52] mt-1"></i><span>دعم ومساعدة من فريق المنصة خلال فترة اشتراكك.</span></li>
+                </ul>
+                <div class="grid grid-cols-3 gap-2 mt-5 text-center">
+                    <div class="bg-green-50 rounded-xl py-2"><p class="text-[11px] font-bold text-gray-500">شهر</p><p class="font-black text-[#1A3C34]"><span data-price="follow1">200</span> ج</p></div>
+                    <div class="bg-green-50 rounded-xl py-2"><p class="text-[11px] font-bold text-gray-500">شهرين</p><p class="font-black text-[#1A3C34]"><span data-price="follow2">350</span> ج</p></div>
+                    <div class="bg-green-50 rounded-xl py-2"><p class="text-[11px] font-bold text-gray-500">3 شهور</p><p class="font-black text-[#1A3C34]"><span data-price="follow3">500</span> ج</p></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-3">
+                    <button type="button" data-wa="follow1" class="py-2.5 rounded-xl text-sm font-bold bg-[#1A3C34] text-white hover:bg-[#142E28] transition">اشترك شهر</button>
+                    <button type="button" data-wa="follow2" class="py-2.5 rounded-xl text-sm font-bold bg-white text-[#1A3C34] border border-[#1A3C34] hover:bg-green-50 transition">شهرين</button>
+                    <button type="button" data-wa="follow3" class="py-2.5 rounded-xl text-sm font-bold bg-white text-[#1A3C34] border border-[#1A3C34] hover:bg-green-50 transition">3 شهور</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-sm font-bold text-gray-600 bg-white border border-gray-100 rounded-2xl px-4 py-3 mb-6 shadow-sm">لو كل اللي محتاجه حاليا هو جدول مذاكرة مخصص من غير متابعة، تقدر تطلبه لوحده مقابل <span class="text-[#1A3C34]" data-price="schedulePrice">65</span> جنيه فقط.</p>
+
+        <p class="text-center text-sm font-bold text-gray-600 bg-white border border-gray-100 rounded-2xl px-4 py-3 mb-6 shadow-sm">بعد الدفع هنبعتلك على واتساب البيانات المطلوبة لعمل الجدول (المواد، التراكمات، مواعيد الامتحانات، وقت المذاكرة المتاح، ومواعيد دروسك)، فخليك جاهز بيها.</p>
+    </main>
+
+    <footer class="py-8 mt-auto text-center">
+        <p class="text-sm font-bold text-[#1A3C34]">inneroom Space</p>
+        <p class="text-xs text-gray-400 font-semibold mt-1">منصتك التعليمية</p>
+    </footer>
+
+    <script>
+        // الأسعار الافتراضية — بتتحدث من Firestore (settings/schedulePricing) لو الصفحة قدرت تقراها.
+        window.SS_PRICES = { schedulePrice: 65, follow1: 200, follow2: 350, follow3: 500 };
+        function ssApplyPrices() {
+            document.querySelectorAll('[data-price]').forEach(function (el) {
+                var v = window.SS_PRICES[el.getAttribute('data-price')];
+                if (typeof v === 'number') el.textContent = v;
+            });
+        }
+        document.querySelectorAll('[data-wa]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var key = btn.getAttribute('data-wa');
+                var msgs = {
+                    schedule: 'عايز جدول مذاكرة مخصص (' + window.SS_PRICES.schedulePrice + ' جنيه)',
+                    follow1: 'عايز اشترك في المتابعة الأكاديمية — شهر (' + window.SS_PRICES.follow1 + ' جنيه)',
+                    follow2: 'عايز اشترك في المتابعة الأكاديمية — شهرين (' + window.SS_PRICES.follow2 + ' جنيه)',
+                    follow3: 'عايز اشترك في المتابعة الأكاديمية — 3 شهور (' + window.SS_PRICES.follow3 + ' جنيه)'
+                };
+                window.open('https://wa.me/201283462502?text=' + encodeURIComponent(msgs[key] || 'عايز جدول مذاكرة مخصص'), '_blank');
+            });
+        });
+    </script>
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
+            authDomain: "inneroom.firebaseapp.com",
+            projectId: "inneroom",
+            storageBucket: "inneroom.firebasestorage.app",
+            messagingSenderId: "326108755915",
+            appId: "1:326108755915:web:5d42c213643b36fc18284e"
+        };
+        try {
+            const fbApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+            const db = getFirestore(fbApp);
+            const s = await getDoc(doc(db, 'settings', 'schedulePricing'));
+            if (s.exists()) {
+                const d = s.data();
+                ['schedulePrice', 'follow1', 'follow2', 'follow3'].forEach(function (k) {
+                    if (typeof d[k] === 'number' && d[k] >= 0) window.SS_PRICES[k] = d[k];
+                });
+                ssApplyPrices();
+            }
+        } catch (e) { console.warn('schedule pricing read failed, using defaults', e); }
+    </script>
+</body>
+</html>

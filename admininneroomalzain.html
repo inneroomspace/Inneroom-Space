@@ -251,6 +251,17 @@
                                 <p class="text-sm font-bold text-gray-600 leading-relaxed">طلبات باقات المتابعة الدراسية (تجربة مجانية واشتراكات). غير حالة الطلب من الجدول، واضغط أيقونة واتساب للتواصل مع ولي الأمر.</p>
                                 <div id="pkgSummary" class="grid grid-cols-2 gap-2 text-center"></div>
                                 <p class="text-xs text-gray-400 font-semibold leading-relaxed">الأسعار والمواعيد وإعدادات التجربة بتتعدل من ملف <b>packages-config.js</b>. التجربة مرة واحدة لكل رقم موبايل.</p>
+                                <div class="pt-4 border-t border-gray-100">
+                                    <h4 class="text-sm font-extrabold text-[#1A3C34] mb-1">أسعار خدمة الجداول والمتابعة</h4>
+                                    <p class="text-xs text-gray-400 font-semibold leading-relaxed mb-3">الأسعار دي بتظهر في صفحة جدول المذاكرة (لثانوي والكليات). غير أي سعر واضغط حفظ.</p>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div><label class="block text-xs font-bold mb-1">جدول مذاكرة (جنيه)</label><input type="number" min="0" id="spSchedule" value="65" class="input-field w-full px-3 py-2.5 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
+                                        <div><label class="block text-xs font-bold mb-1">متابعة شهر (جنيه)</label><input type="number" min="0" id="spFollow1" value="200" class="input-field w-full px-3 py-2.5 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
+                                        <div><label class="block text-xs font-bold mb-1">متابعة شهرين (جنيه)</label><input type="number" min="0" id="spFollow2" value="350" class="input-field w-full px-3 py-2.5 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
+                                        <div><label class="block text-xs font-bold mb-1">متابعة 3 شهور (جنيه)</label><input type="number" min="0" id="spFollow3" value="500" class="input-field w-full px-3 py-2.5 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
+                                    </div>
+                                    <button type="button" onclick="app.saveSchedulePricing()" class="w-full mt-3 bg-[#1A3C34] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#142E28] transition">حفظ الأسعار</button>
+                                </div>
                             </form>
 
                             <form id="form-timecodes" class="space-y-4 admin-form hidden">
@@ -319,7 +330,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, collectionGroup, addDoc, setDoc, getDocs, onSnapshot, doc, deleteDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, collectionGroup, addDoc, setDoc, getDocs, getDoc, onSnapshot, doc, deleteDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBhm64TexGXq5vTTKIAFI76G55pufebyMY",
@@ -468,7 +479,7 @@
                     th.innerHTML = `<tr><th class="p-4">الاسم</th><th class="p-4">المرحلة</th><th class="p-4">الصف والشعبة</th><th class="p-4">الموبايل</th><th class="p-4">الإيميل</th><th class="p-4 text-center">تاريخ التسجيل</th><th class="p-4 text-center">الدور</th><th class="p-4 text-center">إجراءات</th></tr>`;
                 } else if (tabId === 'packages') {
                     pageTitle.innerText = "طلبات باقات المتابعة"; formTitle.innerHTML = `<i class="fas fa-user-graduate text-[#1A3C34]"></i> متابعة الطلبات`;
-                    th.innerHTML = `<tr><th class="p-4">الطلب</th><th class="p-4">ولي الأمر</th><th class="p-4">الطفل / الباقة</th><th class="p-4">الميعاد</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
+                    th.innerHTML = `<tr><th class="p-4">الطلب</th><th class="p-4">ولي الأمر</th><th class="p-4">الطالب / الباقة</th><th class="p-4">الميعاد</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
                 } else if (tabId === 'timecodes') {
                     pageTitle.innerText = "أكواد تنظيم الوقت"; formTitle.innerHTML = `<i class="fas fa-key text-[#1A3C34]"></i> تفعيل كود لطالب`;
                     th.innerHTML = `<tr><th class="p-4">الكود</th><th class="p-4">الطالب</th><th class="p-4">المدة</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
@@ -487,7 +498,7 @@
             loadData: () => {
                 if (app.unsubscribeDB) app.unsubscribeDB();
                 if (app.currentTab === 'stages') return app.loadStages();
-                if (app.currentTab === 'packages') return app.loadPackages();
+                if (app.currentTab === 'packages') { app.loadSchedulePricing(); return app.loadPackages(); }
                 if (app.currentTab === 'students') return app.loadStudentsTable();
                 
                 let collectionName = app.currentTab === 'users' ? 'notifications' : app.currentTab;
@@ -701,6 +712,32 @@
                     }).join('');
                 }, (err) => showToast('تعذر قراءة الطلبات: ' + (err.code || err.message), 'error'));
             },
+            loadSchedulePricing: async () => {
+                const defaults = { schedulePrice: 65, follow1: 200, follow2: 350, follow3: 500 };
+                const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+                try {
+                    const snap = await getDoc(doc(db, 'settings', 'schedulePricing'));
+                    const d = snap.exists() ? snap.data() : {};
+                    set('spSchedule', (typeof d.schedulePrice === 'number' ? d.schedulePrice : defaults.schedulePrice));
+                    set('spFollow1', (typeof d.follow1 === 'number' ? d.follow1 : defaults.follow1));
+                    set('spFollow2', (typeof d.follow2 === 'number' ? d.follow2 : defaults.follow2));
+                    set('spFollow3', (typeof d.follow3 === 'number' ? d.follow3 : defaults.follow3));
+                } catch (err) {
+                    set('spSchedule', defaults.schedulePrice); set('spFollow1', defaults.follow1);
+                    set('spFollow2', defaults.follow2); set('spFollow3', defaults.follow3);
+                    showToast('تعذر قراءة أسعار الجداول، تم عرض الافتراضي: ' + (err.code || err.message), 'error');
+                }
+            },
+            saveSchedulePricing: async () => {
+                const num = (id) => { const v = parseInt(document.getElementById(id).value, 10); return (Number.isFinite(v) && v >= 0) ? v : null; };
+                const schedulePrice = num('spSchedule'), follow1 = num('spFollow1'), follow2 = num('spFollow2'), follow3 = num('spFollow3');
+                if (schedulePrice === null || follow1 === null || follow2 === null || follow3 === null) { showToast('اكتب الأسعار الأربعة كأرقام صحيحة (0 أو أكثر).', 'error'); return; }
+                try {
+                    await setDoc(doc(db, 'settings', 'schedulePricing'), { schedulePrice, follow1, follow2, follow3, updatedAt: serverTimestamp() }, { merge: true });
+                    showToast('تم حفظ أسعار الجداول والمتابعة ✅');
+                } catch (err) { showToast('فشل الحفظ: ' + (err.code || err.message), 'error'); }
+            },
+
             setPkgStatus: async (id, status) => {
                 const patch = { status };
                 if (status === 'trial') patch.trialEndsAt = new Date(Date.now() + (window.PKG_CONFIG.trialHours || 48) * 3600 * 1000);
@@ -817,7 +854,7 @@
                 document.getElementById('statsTotalCount').innerText = list.length;
                 if (!list.length) { tbody.innerHTML = `<tr><td colspan="8" class="text-center p-8 text-gray-400 font-bold">لسه مفيش طلاب مسجلين.</td></tr>`; return; }
                 tbody.innerHTML = list.map(s => `<tr class="border-b hover:bg-gray-50">
-                    <td class="p-4 font-bold text-[#1A3C34]">${esc(s.name)}${s.childName ? `<span class="block text-[11px] text-gray-400 font-semibold">الطفل: ${esc(s.childName)}</span>` : ''}</td>
+                    <td class="p-4 font-bold text-[#1A3C34]">${esc(s.name)}${s.childName ? `<span class="block text-[11px] text-gray-400 font-semibold">الطالب: ${esc(s.childName)}</span>` : ''}</td>
                     <td class="p-4 text-xs font-bold text-gray-700">${esc(s.stage || '-')}</td>
                     <td class="p-4 text-xs font-bold text-gray-500">${esc(s.track || '-')}</td>
                     <td class="p-4 text-xs font-bold text-gray-700" dir="ltr">${esc(s.phone || '-')}</td>

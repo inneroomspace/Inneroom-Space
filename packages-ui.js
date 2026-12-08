@@ -64,7 +64,7 @@
     return `<div class="container mx-auto px-5 max-w-3xl mb-4">${window.CAT && CAT.crumbs ? CAT.crumbs([['الرئيسية', '/']], 'باقات المتابعة') : ''}</div>
     <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-[#1A3C34] relative shadow-sm text-center animate-fade-in" style="background-image: radial-gradient(rgba(26,60,52,.10) 1.5px, transparent 1.5px); background-size: 22px 22px;">
       <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-2">باقات <span class="text-[#2C5F52]">المتابعة الدراسية</span></h2>
-      <p class="text-sm md:text-base font-semibold text-gray-500">بنذاكر مع طفلك ونتابع واجبه يوميًا — شات أو مكالمة أو فيديو</p>
+      <p class="text-sm md:text-base font-semibold text-gray-500">بنذاكر مع الطالب ونتابع واجبه يوميًا — شات أو مكالمة أو فيديو</p>
       <div class="inline-flex items-center gap-2 mt-4 bg-[#E6EFEC] border border-[#E6EFEC] px-4 py-2 rounded-full text-sm font-bold text-[#1A3C34]"><i class="fas fa-gift text-[#2C5F52]"></i> جرب مجانًا ${C.trialHours} ساعة قبل ما تدفع</div>
     </div>`;
   }
@@ -72,6 +72,14 @@
   function stageTabs() {
     return `<div class="flex justify-center gap-2 mb-6">${Object.entries(C.stages).map(([k, s]) =>
       `<button type="button" onclick="PKGUI.setStage('${k}')" class="px-5 py-3 rounded-2xl font-bold text-sm transition ${S.stage === k ? 'bg-[#1A3C34] text-white shadow-lg' : 'bg-white text-[#1A3C34] border border-gray-200 hover:bg-green-50'}">${s.name}</button>`).join('')}</div>`;
+  }
+
+  function scheduleCard() {
+    return `<a href="study-schedule" class="mb-5 flex items-center gap-3 bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3 hover:border-[#1A3C34] transition">
+      <div class="w-10 h-10 rounded-xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-lg shrink-0"><i class="fas fa-calendar-alt"></i></div>
+      <p class="flex-1 text-sm font-bold text-gray-600 leading-relaxed">عندك تراكمات ومش عارف تبدأ منين؟ اعمل جدول مذاكرة مخصص لثانوي والكليات ينظم وقتك ويلحق اللي فاتك.</p>
+      <span class="shrink-0 bg-[#1A3C34] text-white text-sm font-bold px-4 py-2 rounded-xl">اعمل جدولك</span>
+    </a>`;
   }
 
   function cards() {
@@ -88,7 +96,8 @@
         <p class="text-[11px] text-gray-400 font-semibold text-center mb-2">${esc(p.trial)}</p>
         <button type="button" onclick="PKGUI.choose('${p.id}', false)" class="w-full bg-white text-[#1A3C34] border border-[#1A3C34] py-3 rounded-2xl font-bold hover:bg-green-50 transition">اشترك الآن</button>
       </div>`).join('')}</div>
-    <p class="text-center text-xs text-gray-400 font-semibold mt-6 leading-relaxed"><i class="fas fa-shield-heart ml-1"></i> ${esc(C.safety)}</p>`;
+    <p class="text-center text-xs text-gray-400 font-semibold mt-6 leading-relaxed"><i class="fas fa-shield-heart ml-1"></i> ${esc(C.safety)}</p>
+`;
   }
 
   function form() {
@@ -107,11 +116,11 @@
       <div class="space-y-4">
         <div><label class="block text-sm font-bold mb-1.5">اسم ولي الأمر</label><input data-k="parentName" value="${esc(f.parentName)}" class="${inp}" placeholder="الاسم بالكامل"></div>
         <div><label class="block text-sm font-bold mb-1.5">رقم موبايل ولي الأمر (واتساب)</label><input data-k="phone" value="${esc(f.phone)}" inputmode="tel" dir="ltr" class="${inp} text-right" placeholder="01XXXXXXXXX"></div>
-        <div><label class="block text-sm font-bold mb-1.5">اسم الطفل</label><input data-k="childName" value="${esc(f.childName)}" class="${inp}" placeholder="الاسم الأول"></div>
+        <div><label class="block text-sm font-bold mb-1.5">اسم الطالب</label><input data-k="childName" value="${esc(f.childName)}" class="${inp}" placeholder="الاسم الأول"></div>
         <div><label class="block text-sm font-bold mb-1.5">الصف الدراسي</label><select data-k="grade" class="${inp}"><option value="">اختر الصف</option>${st.grades.map(([k, n]) => `<option value="${k}" ${f.grade === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
         <div><label class="block text-sm font-bold mb-1.5">الأيام المناسبة</label><div class="flex flex-wrap gap-2">${C.days.map(([k, n]) => `<button type="button" onclick="PKGUI.toggleDay('${k}')" class="px-4 py-2 rounded-xl text-sm font-bold border transition ${f.days.includes(k) ? 'bg-[#1A3C34] text-white border-[#1A3C34]' : 'bg-white text-gray-600 border-gray-200'}">${n}</button>`).join('')}</div></div>
         <div><label class="block text-sm font-bold mb-1.5">الفترة المناسبة</label><div class="grid grid-cols-2 gap-2">${C.slots.map(([k, n]) => `<button type="button" onclick="PKGUI.setSlot('${k}')" class="py-3 rounded-xl text-sm font-bold border transition ${f.slot === k ? 'bg-[#1A3C34] text-white border-[#1A3C34]' : 'bg-white text-gray-600 border-gray-200'}">${n}</button>`).join('')}</div><p class="text-[11px] text-gray-400 font-semibold mt-1.5">هنأكد معاك الميعاد النهائي على واتساب.</p></div>
-        <div><label class="block text-sm font-bold mb-1.5">ملاحظات (اختياري)</label><textarea data-k="notes" rows="2" class="${inp}" placeholder="المواد اللي محتاجة تركيز، مستوى الطفل...">${esc(f.notes)}</textarea></div>
+        <div><label class="block text-sm font-bold mb-1.5">ملاحظات (اختياري)</label><textarea data-k="notes" rows="2" class="${inp}" placeholder="المواد اللي محتاجة تركيز، مستوى الطالب...">${esc(f.notes)}</textarea></div>
         ${needSafe ? `<label class="flex gap-3 items-start text-xs font-bold text-gray-600 leading-relaxed bg-green-50 rounded-xl p-3"><input type="checkbox" data-k="safe" ${f.safe ? 'checked' : ''} class="mt-1 accent-[#1A3C34]"> <span>${esc(C.safety)} وأوافق على ذلك.</span></label>` : ''}
         ${S.err ? `<div class="bg-red-50 border border-red-200 text-red-600 text-sm font-bold rounded-xl px-4 py-3 leading-relaxed">${esc(S.err)}${S.errWa ? `<a href="${esc(S.errWa)}" target="_blank" class="block mt-2 text-[#1A3C34] underline">ابعت الطلب على واتساب مباشرة</a>` : ''}</div>` : ''}
         <button type="button" onclick="PKGUI.submit()" ${S.busy ? 'disabled' : ''} class="w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-bold shadow-lg hover:bg-[#142E28] transition disabled:opacity-60">${S.busy ? 'جاري الإرسال...' : (S.trial ? 'ابعت طلب التجربة المجانية' : 'ابعت طلب الاشتراك')}</button>
@@ -120,11 +129,12 @@
 
   function done() {
     const d = S.done, p = pkgOf(d.packageId);
-    const msg = `${d.isTrial ? 'طلب تجربة مجانية' : 'طلب اشتراك — محتاج رقم التحويل'} — ${p.name}\nكود الطلب: ${d.code}\nولي الأمر: ${d.parentName}\nالطفل: ${d.childName}\nالمرحلة: ${C.stages[d.stage].name}`;
+    const msg = `${d.isTrial ? 'طلب تجربة مجانية' : 'طلب اشتراك — محتاج رقم التحويل'} — ${p.name}\nكود الطلب: ${d.code}\nولي الأمر: ${d.parentName}\nالطالب: ${d.childName}\nالمرحلة: ${C.stages[d.stage].name}`;
     return `<div class="max-w-xl mx-auto bg-white rounded-[28px] shadow-xl border border-gray-100 p-6 md:p-8 text-center animate-fade-in">
       <div class="w-20 h-20 mx-auto rounded-full bg-green-50 text-[#1A3C34] flex items-center justify-center text-3xl mb-4"><i class="fas fa-check"></i></div>
       <h3 class="text-xl font-extrabold text-[#1A3C34] mb-1">وصلنا طلبك</h3>
       <p class="text-sm text-gray-500 font-semibold mb-4">كود الطلب: <b class="text-[#1A3C34] tracking-widest" dir="ltr">${esc(d.code)}</b></p>
+      ${d.isTrial && d.trialUsedBefore ? `<p class="text-sm font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 mb-5 leading-relaxed">ملحوظة: الرقم ده استخدم التجربة المجانية قبل كده، فالطلب اتسجل وهنأكد معاك على واتساب إذا كانت التجربة متاحة أو هيكون اشتراك مدفوع.</p>` : ''}
       ${d.isTrial ? `<p class="text-sm font-bold text-gray-600 leading-relaxed mb-5">هنكلمك على واتساب خلال ساعات نحدد ميعاد بداية التجربة (${C.trialHours} ساعة مجانًا). اضغط الزر عشان تسرع الرد 👇</p>`
       : `<div class="text-right bg-green-50 rounded-2xl p-4 mb-5 text-sm font-bold text-gray-700 leading-loose">
           <p>المبلغ المطلوب: <b class="text-[#1A3C34]">${d.price} جنيه</b></p>
@@ -137,7 +147,7 @@
   function body() {
     if (S.step === 'done') return done();
     if (S.step === 'form') return form();
-    return stageTabs() + cards();
+    return scheduleCard() + stageTabs() + cards();
   }
   function mount() {
     const root = document.getElementById('pkgRoot'); if (!root) return;
@@ -151,12 +161,13 @@
   const rerender = (scroll) => { mount(); if (scroll) { const r = document.getElementById('pkgRoot'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
 
   async function submit() {
-    const f = S.f, p = pkgOf(S.pkg), P = window.__pkg;
+    const f = S.f, p = pkgOf(S.pkg);
     const phone = normPhone(f.phone);
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     S.err = ''; S.errWa = '';
     if (f.parentName.trim().length < 2) S.err = 'اكتب اسم ولي الأمر.';
     else if (!/^01[0-9]{9}$/.test(phone)) S.err = 'رقم الموبايل غير صحيح (لازم 11 رقم يبدأ بـ 01).';
-    else if (f.childName.trim().length < 2) S.err = 'اكتب اسم الطفل.';
+    else if (f.childName.trim().length < 2) S.err = 'اكتب اسم الطالب.';
     else if (!f.grade) S.err = 'اختر الصف الدراسي.';
     else if (!f.days.length) S.err = 'اختر يوم واحد على الأقل.';
     else if (!f.slot) S.err = 'اختر الفترة المناسبة.';
@@ -168,23 +179,47 @@
       packageId: p.id, isTrial: S.trial, days: f.days, slot: f.slot, notes: f.notes.trim().slice(0, 500),
       price: S.trial ? 0 : priceOf(p), status: 'new'
     };
-    const fallbackMsg = `${S.trial ? 'طلب تجربة مجانية' : 'طلب اشتراك'} — ${p.name}\nولي الأمر: ${data.parentName}\nالموبايل: ${phone}\nالطفل: ${data.childName}\nالصف: ${f.grade}`;
+    const fallbackMsg = `${S.trial ? 'طلب تجربة مجانية' : 'طلب اشتراك'} — ${p.name}\nولي الأمر: ${data.parentName}\nالموبايل: ${phone}\nالطالب: ${data.childName}\nالصف: ${f.grade}`;
     try {
-      if (!P || !P.db) throw new Error('not-ready');
-      const { doc, collection, writeBatch, serverTimestamp, signInAnonymously } = P.fs;
-      if (!P.auth.currentUser) await signInAnonymously(P.auth);
-      const uid = P.auth.currentUser.uid;
+      // (a) استنى لحد ما window.__pkg يجهز (الصفحة بتحطه بعد ما Firebase يتهيأ) بدل ما نفشل فورا.
+      let P = window.__pkg;
+      const t0 = Date.now();
+      while ((!P || !P.db) && Date.now() - t0 < 5000) { await sleep(250); P = window.__pkg; }
+      if (!P || !P.db) { const e = new Error('not-ready'); e.code = 'not-ready'; throw e; }
+      const { doc, collection, setDoc, serverTimestamp, signInAnonymously } = P.fs;
+      if (typeof setDoc !== 'function') { const e = new Error('setDoc-missing'); e.code = 'setDoc-missing'; throw e; }
+      // (c) الدخول المجهول: لو فشل، كمل لو فيه مستخدم حالي، والكتابة نفسها هي اللي تحكم.
+      if (!P.auth.currentUser) {
+        try { await signInAnonymously(P.auth); }
+        catch (e) { console.warn('packages submit: anonymous sign-in failed', e && e.code, e); }
+      }
+      const uid = P.auth.currentUser ? P.auth.currentUser.uid : null;
       const ref = doc(collection(P.db, 'packageRequests'));
-      const batch = writeBatch(P.db);
-      if (S.trial) batch.set(doc(P.db, 'packageTrials', phone), { phone, uid, createdAt: serverTimestamp() });
-      batch.set(ref, { ...data, uid, createdAt: serverTimestamp() });
-      await batch.commit();
-      S.done = { ...data, code: ref.id.slice(0, 6).toUpperCase() };
+      // (b) اكتب طلب الباقة لوحده أولا، وبعد نجاحه بس جرب حجز التجربة لوحدها.
+      // (d) محاولة تانية مرة واحدة للأخطاء المؤقتة.
+      let lastErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try { await setDoc(ref, { ...data, uid, createdAt: serverTimestamp() }); lastErr = null; break; }
+        catch (e) {
+          lastErr = e;
+          console.warn('packages submit: packageRequests write failed', e && e.code, e);
+          if (e && (e.code === 'unavailable' || e.code === 'deadline-exceeded') && attempt === 0) { await sleep(800); continue; }
+          break;
+        }
+      }
+      if (lastErr) throw lastErr;
+      // حجز التجربة لوحدها: لو فشل (الرقم استخدم التجربة قبل كده) الطلب خلاص اتسجل، فمش بنفشل الطلب.
+      let trialUsedBefore = false;
+      if (S.trial) {
+        try { await setDoc(doc(P.db, 'packageTrials', phone), { phone, uid, createdAt: serverTimestamp() }); }
+        catch (e) { console.warn('packages submit: trial claim failed', e && e.code, e); trialUsedBefore = true; }
+      }
+      S.done = { ...data, code: ref.id.slice(0, 6).toUpperCase(), trialUsedBefore };
       S.step = 'done'; S.busy = false; rerender(true);
     } catch (e) {
       S.busy = false;
-      const denied = e && (e.code === 'permission-denied');
-      S.err = (denied && S.trial) ? 'الرقم ده استخدم التجربة المجانية قبل كده. تقدر تشترك مباشرة، أو كلمنا على واتساب.' : 'حصلت مشكلة في إرسال الطلب. ابعته لنا على واتساب مباشرة.';
+      console.warn('packages submit failed', e && e.code, e);
+      S.err = 'حصلت مشكلة في إرسال الطلب. ابعته لنا على واتساب مباشرة.';
       S.errWa = waLink(fallbackMsg);
       rerender();
     }
