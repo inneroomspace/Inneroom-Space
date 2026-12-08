@@ -12,7 +12,10 @@
     
     <style>
         body { font-family: 'Cairo', sans-serif; background-color: #F8FAFB; color: #1A3C34; }
-        .sidebar-active { background-color: rgba(255, 255, 255, 0.1); border-right: 4px solid #4ADE80; }
+        .sidebar-active { background-color: #ffffff !important; color: #1A3C34 !important; border-right: 4px solid #4ADE80; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+        .sidebar-active i { color: #1A3C34 !important; }
+        .nav-btn { min-height: 44px; }
+        #stuRoleFilter button { min-height: 44px; flex: 1 1 0%; }
         .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(26, 60, 52, 0.05); }
         .input-field { background-color: #F9FAFB; }
         .input-field:focus { border-color: #1A3C34; background-color: #FFFFFF; box-shadow: 0 0 0 4px rgba(26, 60, 52, 0.1); }
@@ -71,7 +74,7 @@
     <div id="dashboardUI" class="hidden flex min-h-screen relative">
         <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm transition-opacity"></div>
 
-        <aside id="adminSidebar" class="w-72 bg-[#1A3C34] text-white flex-shrink-0 flex flex-col fixed inset-y-0 right-0 transform translate-x-full lg:translate-x-0 lg:relative z-50 transition-transform duration-300 ease-in-out h-screen shadow-2xl lg:shadow-none">
+        <aside id="adminSidebar" class="w-72 max-w-[85vw] bg-[#1A3C34] text-white flex-shrink-0 flex flex-col fixed inset-y-0 right-0 transform translate-x-full lg:translate-x-0 lg:relative z-50 transition-transform duration-300 ease-in-out h-screen shadow-2xl lg:shadow-none">
             <div class="p-6 md:p-8 border-b border-white/10 flex justify-between items-center">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-[#1A3C34]"><i class="fas fa-crown text-xl"></i></div>
@@ -85,24 +88,25 @@
             
             <nav class="flex-grow p-4 space-y-2 mt-2 overflow-y-auto">
                 <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">أقسام المحتوى</div>
-                <a href="#" onclick="app.switchTab('materials', this)" class="nav-btn sidebar-active flex items-center gap-4 px-4 py-3 rounded-xl transition font-bold"><i class="fas fa-book w-5"></i> المذكرات والملفات</a>
-                <a href="#" onclick="app.switchTab('stages', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-toggle-on w-5"></i> التحكم في المراحل</a>
-                <a href="admininneroomalzainyoutube.html" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-laptop-code w-5"></i> المنصات والقنوات</a>
-                <a href="#" onclick="app.switchTab('articles', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-newspaper w-5"></i> إدارة المدونة</a>
+                <a href="#" onclick="app.switchTab('materials', this)" class="nav-btn sidebar-active flex items-center gap-4 px-4 py-3.5 rounded-xl transition font-bold"><i class="fas fa-book w-5"></i> المذكرات والملفات</a>
+                <a href="#" onclick="app.switchTab('stages', this)" class="nav-btn flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-toggle-on w-5"></i> التحكم في المراحل</a>
+                <a href="admininneroomalzainyoutube.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-laptop-code w-5"></i> المنصات والقنوات</a>
+                <a href="#" onclick="app.switchTab('articles', this)" class="nav-btn flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-newspaper w-5"></i> إدارة المدونة</a>
                 
                 <div class="my-4 border-b border-white/10"></div>
                 <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">المجتمع والتفاعل</div>
-                <a href="#" onclick="app.switchTab('users', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-bell w-5"></i> إرسال إشعارات</a>
-                <a href="#" onclick="app.switchTab('students', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-users w-5"></i> الطلاب المسجلين</a>
+                <a href="#" onclick="app.switchTab('users', this)" class="nav-btn flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-bell w-5"></i> إرسال إشعارات</a>
+                <a href="#" onclick="app.switchTab('students', this)" class="nav-btn flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-users w-5"></i> الطلاب المسجلين</a>
 
                 <div class="my-4 border-b border-white/10"></div>
                 <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">الاشتراكات</div>
-                <a href="#" onclick="app.switchTab('timecodes', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-key w-5"></i> أكواد تنظيم الوقت</a>
-                <a href="#" onclick="app.switchTab('packages', this)" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-user-graduate w-5"></i> طلبات الباقات</a>
+                <a href="#" onclick="app.switchTab('timecodes', this)" class="nav-btn flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-key w-5"></i> أكواد تنظيم الوقت</a>
+                <a href="#" onclick="app.switchTab('packages', this)" class="nav-btn flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-yellow-300"><i class="fas fa-user-graduate w-5"></i> طلبات الباقات</a>
 
                 <div class="my-4 border-b border-white/10"></div>
-                <a href="blog.html" target="_blank" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-external-link-alt w-5"></i> معاينة المدونة</a>
-                <a href="track.html" target="_blank" class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-external-link-alt w-5"></i> معاينة المذكرات</a>
+                <div class="text-[10px] text-gray-400 font-bold mb-2 px-4 uppercase tracking-wider">معاينة</div>
+                <a href="blog.html" target="_blank" class="flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70"><i class="fas fa-external-link-alt w-5"></i> معاينة المدونة</a>
+                <a href="track.html" target="_blank" class="flex items-center gap-4 px-4 py-3.5 rounded-xl hover:bg-white/5 transition font-bold opacity-70 text-[#4ADE80]"><i class="fas fa-external-link-alt w-5"></i> معاينة المذكرات</a>
             </nav>
 
             <div class="p-6 border-t border-white/10">
@@ -111,17 +115,20 @@
         </aside>
 
         <main class="flex-grow flex flex-col max-h-screen overflow-y-auto w-full overflow-x-hidden relative">
-            <header class="bg-white border-b px-4 md:px-8 py-4 sticky top-0 z-10 flex justify-between items-center shadow-sm">
+            <header class="bg-white border-b px-4 sm:px-6 md:px-8 py-3 sticky top-0 z-10 flex justify-between items-center gap-3 shadow-sm">
                 <div class="flex items-center gap-4">
-                    <button id="mobileMenuBtn" class="lg:hidden text-[#1A3C34] text-2xl hover:bg-gray-50 w-10 h-10 rounded-lg flex items-center justify-center transition"><i class="fas fa-bars"></i></button>
-                    <h2 id="pageTitle" class="text-lg md:text-xl font-extrabold text-[#1A3C34]">إدارة المذكرات والملفات</h2>
+                    <button id="mobileMenuBtn" class="lg:hidden text-[#1A3C34] text-2xl hover:bg-gray-50 w-11 h-11 shrink-0 rounded-lg flex items-center justify-center transition" aria-label="فتح القائمة"><i class="fas fa-bars"></i></button>
+                    <div class="flex flex-col min-w-0 leading-tight">
+                        <span class="text-[10px] text-gray-400 font-bold">لوحة التحكم</span>
+                        <h2 id="pageTitle" class="text-base md:text-xl font-extrabold text-[#1A3C34] truncate">إدارة المذكرات والملفات</h2>
+                    </div>
                 </div>
-                <button id="logoutBtn2" class="bg-red-50 text-red-500 hover:bg-red-500 hover:text-white px-4 h-10 rounded-xl font-bold text-sm transition flex items-center gap-2"><i class="fas fa-sign-out-alt"></i> <span>خروج</span></button>
+                <button id="logoutBtn2" class="bg-red-50 text-red-500 hover:bg-red-500 hover:text-white px-3 md:px-4 h-11 shrink-0 rounded-xl font-bold text-sm transition flex items-center gap-2"><i class="fas fa-sign-out-alt"></i> <span>خروج</span></button>
             </header>
 
-            <div class="p-4 md:p-8">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 border-r-4 border-r-[#1A3C34]">
+            <div class="p-4 sm:p-6 lg:p-8 space-y-6 md:space-y-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    <div class="bg-white p-5 md:p-6 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4 border-r-4 border-r-[#1A3C34]">
                         <div class="w-12 h-12 bg-green-50 text-[#1A3C34] rounded-xl flex items-center justify-center text-xl"><i id="statsIcon" class="fas fa-database"></i></div>
                         <div>
                             <p id="statsLabel" class="text-xs text-gray-400 font-bold">إجمالي العناصر بالقسم</p>
@@ -130,9 +137,9 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8">
                     <section class="xl:col-span-4" id="formSection">
-                        <div class="glass-card p-6 md:p-8 rounded-[2rem] shadow-sm sticky top-24">
+                        <div class="glass-card p-5 sm:p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm lg:sticky lg:top-24">
                             <h3 id="formTitle" class="text-xl font-bold mb-6 flex items-center gap-2">
                                 <i class="fas fa-plus-circle text-[#1A3C34]"></i> إضافة محتوى جديد
                             </h3>
@@ -205,7 +212,7 @@
                             <form id="form-articles" class="space-y-4 admin-form hidden">
                                 <div><label class="block text-sm font-bold mb-2">عنوان المقال</label><input type="text" id="aTitle" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
                                 <div><label class="block text-sm font-bold mb-2">معرف الرابط (ID بالإنجليزي)</label><input type="text" id="aId" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
-                                <div class="grid grid-cols-2 gap-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div><label class="block text-sm font-bold mb-2">اسم الكاتب</label><input type="text" id="aAuthor" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
                                     <div><label class="block text-sm font-bold mb-2">تاريخ النشر</label><input type="text" id="aDate" required class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
                                 </div>
@@ -228,7 +235,7 @@
                             <form id="form-students" class="space-y-4 admin-form hidden">
                                 <p class="text-sm font-bold text-gray-600 leading-relaxed">كل الطلاب المسجلين في المنصة ومرحلة كل طالب. البيانات من ملفات الطلاب في Firestore.</p>
                                 <div><label class="block text-sm font-bold mb-2">ابحث عن طالب</label><input type="text" id="stuSearch" oninput="app.loadStudentsTable()" placeholder="اكتب الاسم أو الموبايل أو الإيميل..." class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
-                                <div class="flex gap-2" id="stuRoleFilter">
+                                <div class="flex flex-wrap gap-2" id="stuRoleFilter">
                                     <button type="button" onclick="app.setStuRoleFilter('all')" data-role="all" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-[#1A3C34] text-white">الكل</button>
                                     <button type="button" onclick="app.setStuRoleFilter('student')" data-role="student" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-gray-100 text-gray-600 hover:bg-gray-200">الطلاب بس</button>
                                     <button type="button" onclick="app.setStuRoleFilter('parent')" data-role="parent" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-gray-100 text-gray-600 hover:bg-gray-200">أولياء الأمور بس</button>
@@ -249,12 +256,12 @@
 
                             <form id="form-packages" class="space-y-4 admin-form hidden">
                                 <p class="text-sm font-bold text-gray-600 leading-relaxed">طلبات باقات المتابعة الدراسية (تجربة مجانية واشتراكات). غير حالة الطلب من الجدول، واضغط أيقونة واتساب للتواصل مع ولي الأمر.</p>
-                                <div id="pkgSummary" class="grid grid-cols-2 gap-2 text-center"></div>
+                                <div id="pkgSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
                                 <p class="text-xs text-gray-400 font-semibold leading-relaxed">الأسعار والمواعيد وإعدادات التجربة بتتعدل من ملف <b>packages-config.js</b>. التجربة مرة واحدة لكل رقم موبايل.</p>
                                 <div class="pt-4 border-t border-gray-100">
                                     <h4 class="text-sm font-extrabold text-[#1A3C34] mb-1">أسعار خدمة الجداول والمتابعة</h4>
                                     <p class="text-xs text-gray-400 font-semibold leading-relaxed mb-3">الأسعار دي بتظهر في صفحة جدول المذاكرة (لثانوي والكليات). غير أي سعر واضغط حفظ.</p>
-                                    <div class="grid grid-cols-2 gap-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div><label class="block text-xs font-bold mb-1">جدول مذاكرة (جنيه)</label><input type="number" min="0" id="spSchedule" value="65" class="input-field w-full px-3 py-2.5 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
                                         <div><label class="block text-xs font-bold mb-1">متابعة شهر (جنيه)</label><input type="number" min="0" id="spFollow1" value="200" class="input-field w-full px-3 py-2.5 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
                                         <div><label class="block text-xs font-bold mb-1">متابعة شهرين (جنيه)</label><input type="number" min="0" id="spFollow2" value="350" class="input-field w-full px-3 py-2.5 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
@@ -279,22 +286,22 @@
                                     <p class="text-[11px] text-gray-400 font-semibold mb-2">من Firebase ← Authentication ← عمود "User UID"</p>
                                     <input type="text" id="tcManualUid" dir="ltr" placeholder="مثال: 8fK3a..." class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-left">
                                 </div>
-                                <div class="grid grid-cols-2 gap-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div><label class="block text-sm font-bold mb-2">من تاريخ</label><input type="date" id="tcStart" class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
                                     <div><label class="block text-sm font-bold mb-2">إلى تاريخ</label><input type="date" id="tcEnd" class="input-field w-full px-3 py-3 rounded-xl border border-gray-200 outline-none"></div>
                                 </div>
                                 <div class="flex flex-wrap gap-2">
-                                    <button type="button" onclick="app.setDuration(30)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">شهر</button>
-                                    <button type="button" onclick="app.setDuration(90)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">3 شهور</button>
-                                    <button type="button" onclick="app.setDuration(180)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">6 شهور</button>
-                                    <button type="button" onclick="app.setDuration(365)" class="px-3 py-2 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">سنة</button>
+                                    <button type="button" onclick="app.setDuration(30)" class="min-h-[44px] px-4 py-2.5 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">شهر</button>
+                                    <button type="button" onclick="app.setDuration(90)" class="min-h-[44px] px-4 py-2.5 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">3 شهور</button>
+                                    <button type="button" onclick="app.setDuration(180)" class="min-h-[44px] px-4 py-2.5 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">6 شهور</button>
+                                    <button type="button" onclick="app.setDuration(365)" class="min-h-[44px] px-4 py-2.5 rounded-lg bg-green-50 text-[#1A3C34] text-xs font-bold hover:bg-[#1A3C34] hover:text-white transition">سنة</button>
                                 </div>
                                 <button type="button" onclick="app.handleTimeCode(event)" id="tcSubmit" class="w-full bg-[#1A3C34] text-white py-3 rounded-xl font-bold shadow-md hover:bg-[#142E28] transition-all flex justify-center items-center gap-2"><i class="fas fa-key"></i> <span>إنشاء الكود وتفعيله</span></button>
                                 <p id="tcMsg" class="hidden text-sm font-bold rounded-xl px-4 py-3 text-center"></p>
                                 <div id="tcResult" class="hidden bg-green-50 border border-green-200 rounded-2xl p-4 text-center">
                                     <p class="text-xs font-bold text-gray-500 mb-1">الكود (ابعته للطالب)</p>
                                     <p id="tcResultCode" class="text-2xl font-black tracking-widest text-[#1A3C34] mb-3" dir="ltr"></p>
-                                    <button type="button" onclick="app.copyCode(document.getElementById('tcResultCode').innerText)" class="bg-[#1A3C34] text-white px-5 py-2 rounded-xl text-sm font-bold"><i class="fas fa-copy ml-1"></i> نسخ الكود</button>
+                                    <button type="button" onclick="app.copyCode(document.getElementById('tcResultCode').innerText)" class="bg-[#1A3C34] text-white px-5 py-3 min-h-[44px] rounded-xl text-sm font-bold"><i class="fas fa-copy ml-1"></i> نسخ الكود</button>
                                 </div>
                             </form>
                         </div>
@@ -302,14 +309,14 @@
                     </section>
 
                     <section class="xl:col-span-8 w-full min-w-0" id="tableSection">
-                        <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden h-full flex flex-col min-h-[500px]">
-                            <div class="p-4 md:p-6 border-b flex justify-between items-center bg-gray-50 flex-shrink-0">
+                        <div class="bg-white rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden h-full flex flex-col min-h-[420px] md:min-h-[500px]">
+                            <div class="p-4 md:p-6 border-b flex flex-wrap gap-3 justify-between items-center bg-gray-50 flex-shrink-0">
                                 <h3 class="font-bold text-base md:text-lg"><i class="fas fa-list-ul text-[#1A3C34] ml-2"></i> البيانات المدرجة بالقسم</h3>
                                 <select id="levelFilter" onchange="app.loadData()" class="hidden input-field px-3 py-2 rounded-xl border border-gray-200 outline-none text-sm font-bold"></select>
                             </div>
                             <div class="overflow-x-auto w-full flex-grow">
-                                <table class="w-full text-right whitespace-nowrap lg:whitespace-normal">
-                                    <thead id="tableHeader" class="text-xs text-gray-400 bg-white border-b"></thead>
+                                <table class="w-full min-w-[720px] text-right whitespace-nowrap lg:whitespace-normal">
+                                    <thead id="tableHeader" class="text-xs text-gray-400 bg-white border-b sticky top-0 z-10"></thead>
                                     <tbody id="dataTable" class="text-sm"></tbody>
                                 </table>
                             </div>
@@ -321,7 +328,7 @@
     </div>
 
     <!-- رسائل التنبيهات Toast -->
-    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-4 rounded-xl shadow-2xl transition-all translate-y-[200%] z-[200] flex items-center gap-4">
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-5 md:px-6 py-4 rounded-xl shadow-2xl transition-all translate-y-[200%] z-[200] flex items-center gap-3 max-w-[92vw]">
         <i id="toastIcon" class="fas fa-info-circle text-xl"></i><span id="toastMsg" class="font-bold text-sm"></span>
     </div>
 
@@ -388,6 +395,10 @@
             document.getElementById('sidebarOverlay').classList.toggle('hidden');
         });
         document.getElementById('sidebarOverlay').addEventListener('click', () => {
+            document.getElementById('adminSidebar').classList.add('translate-x-full');
+            document.getElementById('sidebarOverlay').classList.add('hidden');
+        });
+        document.getElementById('closeSidebarBtn').addEventListener('click', () => {
             document.getElementById('adminSidebar').classList.add('translate-x-full');
             document.getElementById('sidebarOverlay').classList.add('hidden');
         });
@@ -531,8 +542,8 @@
                                 <td class="p-4 text-xs font-bold text-gray-500">${data.type || 'ملف'} <span class="bg-[#E6EFEC] px-2 py-1 rounded mx-1">${data.year || ''}</span></td>
                                 <td class="p-4 text-center">
                                     <div class="flex justify-center gap-2">
-                                        <button onclick="app.editMaterial('${docSnap.id}')" class="w-8 h-8 rounded bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition"><i class="fas fa-edit"></i></button>
-                                        <button onclick="app.deleteItem('${docSnap.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
+                                        <button onclick="app.editMaterial('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition"><i class="fas fa-edit"></i></button>
+                                        <button onclick="app.deleteItem('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
                                     </div>
                                 </td>`;
                         } else if (app.currentTab === 'users') {
@@ -540,7 +551,7 @@
                                 <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[150px]">${data.title || 'إشعار'}</td>
                                 <td class="p-4 text-xs font-bold text-gray-500 truncate max-w-[250px]">${data.message || ''}</td>
                                 <td class="p-4 text-center text-xs text-gray-400">${dateString}</td>
-                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}', 'notifications')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
+                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}', 'notifications')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
                         } else if (app.currentTab === 'timecodes') {
                             const now = Date.now(), st = data.startAt?.seconds * 1000, en = data.endAt?.seconds * 1000;
                             const fmt = (ms) => ms ? new Date(ms).toLocaleDateString('ar-EG') : '-';
@@ -554,21 +565,21 @@
                                 <td class="p-4 text-xs font-bold text-gray-500">${fmt(st)} ← ${fmt(en)}</td>
                                 <td class="p-4 text-center">${badge}${entered}</td>
                                 <td class="p-4 text-center"><div class="flex justify-center gap-2">
-                                    <button onclick="app.copyCode('${docSnap.id}')" class="w-8 h-8 rounded bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition"><i class="fas fa-copy"></i></button>
-                                    <button onclick="app.deleteTimeCode('${docSnap.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
+                                    <button onclick="app.copyCode('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition"><i class="fas fa-copy"></i></button>
+                                    <button onclick="app.deleteTimeCode('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
                                 </div></td>`;
                         } else if (app.currentTab === 'articles') {
                              rowHTML += `
                                 <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'بدون عنوان'}</td>
                                 <td class="p-4 text-xs font-bold text-[#4ADE80]">${data.author || 'المدير'}</td>
                                 <td class="p-4 text-center text-xs text-gray-400">${data.date || dateString}</td>
-                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
+                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
                         } else {
                              rowHTML += `
                                 <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'عنصر'}</td>
                                 <td class="p-4 text-xs font-bold text-gray-500">عام</td>
                                 <td class="p-4 text-center text-xs text-gray-400">${dateString}</td>
-                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
+                                <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
                         }
                         
                         rowHTML += `</tr>`; tbody.innerHTML += rowHTML;
@@ -704,10 +715,10 @@
                             <td class="p-4 text-xs font-bold text-gray-700">${esc(r.parentName)}<span class="block text-[11px] text-gray-400 font-semibold" dir="ltr">${esc(r.phone)}</span></td>
                             <td class="p-4 text-xs font-bold text-gray-700">${esc(r.childName)} <span class="text-gray-400">(${esc(gradeName(r))})</span><span class="block text-[11px] text-[#1A3C34]">${esc(p.name)} • ${r.isTrial ? 'تجربة مجانية' : esc(r.price) + ' ج'}</span>${r.notes ? `<span class="block text-[10px] text-gray-400 font-semibold max-w-[200px] truncate" title="${esc(r.notes)}">${esc(r.notes)}</span>` : ''}</td>
                             <td class="p-4 text-xs font-bold text-gray-500">${(r.days || []).map(dayName).join('، ')}<span class="block text-[11px] text-gray-400">${esc(slotName(r.slot))}</span>${ends}</td>
-                            <td class="p-4 text-center"><select onchange="app.setPkgStatus('${r.id}', this.value)" class="px-2 py-2 rounded-lg border border-gray-200 font-bold text-xs">${opts}</select></td>
+                            <td class="p-4 text-center"><select onchange="app.setPkgStatus('${r.id}', this.value)" class="px-2 py-2.5 min-h-[44px] rounded-lg border border-gray-200 font-bold text-xs">${opts}</select></td>
                             <td class="p-4 text-center"><div class="flex justify-center gap-2">
-                                <a href="${wa}" target="_blank" class="w-8 h-8 rounded bg-green-50 text-[#25D366] hover:bg-[#25D366] hover:text-white transition flex items-center justify-center"><i class="fab fa-whatsapp"></i></a>
-                                <button onclick="app.deleteItem('${r.id}', 'packageRequests')" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
+                                <a href="${wa}" target="_blank" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-green-50 text-[#25D366] hover:bg-[#25D366] hover:text-white transition flex items-center justify-center"><i class="fab fa-whatsapp"></i></a>
+                                <button onclick="app.deleteItem('${r.id}', 'packageRequests')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button>
                             </div></td></tr>`;
                     }).join('');
                 }, (err) => showToast('تعذر قراءة الطلبات: ' + (err.code || err.message), 'error'));
@@ -765,8 +776,8 @@
                     const n = CAT.byKey[k], st = CAT.status(k, ov), eff = CAT.effective(k, ov), ch = kids(k);
                     const options = Object.entries(CAT.STATUS).map(([v, l]) => `<option value="${v}" ${v === st ? 'selected' : ''}>${l}</option>`).join('');
                     rows.push(`<tr class="border-b hover:bg-gray-50"><td class="p-3 font-bold text-[#1A3C34]" style="padding-right:${12 + depth * 22}px">${depth ? '↳ ' : ''}${n.label}${eff !== st ? '<span class="block text-[10px] text-gray-400 font-semibold">مقفول بسبب القالب الأعلى</span>' : ''}</td>
-                        <td class="p-3 text-xs">${ch.length ? `<div class="flex gap-1 flex-wrap"><button onclick="app.setBranch('${k}','open')" class="px-2 py-1 rounded bg-green-50 text-green-700 font-bold">فتح الكل</button><button onclick="app.setBranch('${k}','locked')" class="px-2 py-1 rounded bg-gray-100 text-gray-600 font-bold">قفل الكل</button><button onclick="app.setBranch('${k}','soon')" class="px-2 py-1 rounded bg-yellow-50 text-yellow-700 font-bold">قريبًا للكل</button></div>` : ''}</td>
-                        <td class="p-3 text-center"><select onchange="app.setStageStatus('${k}', this.value)" class="px-3 py-2 rounded-lg border border-gray-200 font-bold text-xs ${cls[st]}">${options}</select></td></tr>`);
+                        <td class="p-3 text-xs">${ch.length ? `<div class="flex gap-1 flex-wrap"><button onclick="app.setBranch('${k}','open')" class="min-h-[44px] px-3 py-2 rounded bg-green-50 text-green-700 font-bold">فتح الكل</button><button onclick="app.setBranch('${k}','locked')" class="min-h-[44px] px-3 py-2 rounded bg-gray-100 text-gray-600 font-bold">قفل الكل</button><button onclick="app.setBranch('${k}','soon')" class="min-h-[44px] px-3 py-2 rounded bg-yellow-50 text-yellow-700 font-bold">قريبًا للكل</button></div>` : ''}</td>
+                        <td class="p-3 text-center"><select onchange="app.setStageStatus('${k}', this.value)" class="px-3 py-2.5 min-h-[44px] rounded-lg border border-gray-200 font-bold text-xs ${cls[st]}">${options}</select></td></tr>`);
                     ch.forEach(c => walk(c.key, depth + 1));
                 };
                 CAT.nodes.filter(n => !n.parent).forEach(n => walk(n.key, 0));
@@ -861,7 +872,7 @@
                     <td class="p-4 text-xs font-bold text-gray-500">${esc(s.email || '-')}</td>
                     <td class="p-4 text-center text-xs text-gray-400">${fmtDate(s.joinedAt)}</td>
                     <td class="p-4 text-center"><span class="px-2 py-1 rounded text-xs font-bold ${s.role === 'parent' ? 'bg-blue-50 text-blue-700' : 'bg-green-50 text-green-700'}">${s.role === 'parent' ? 'ولي أمر' : 'طالب'}</span></td>
-                    <td class="p-4 text-center"><button onclick="app.deleteStudent('${s.uid}', '${esc(s.name)}')" title="حذف الحساب" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>
+                    <td class="p-4 text-center"><button onclick="app.deleteStudent('${s.uid}', '${esc(s.name)}')" title="حذف الحساب" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>
                 </tr>`).join('');
             },
 

@@ -313,14 +313,8 @@
         const cachedTrack = localStorage.getItem('student_track');
         if (cachedName) document.getElementById('studentNameDisplay').innerText = cachedName;
         if (cachedTrack) document.getElementById('studentTrackBadge').innerHTML = `<i class="fas fa-book-open ml-1"></i> مسار: ${cachedTrack}`;
-        (function () {
-            const r = localStorage.getItem('account_role'), st = localStorage.getItem('student_stage'), ch = localStorage.getItem('child_name');
-            const el = document.getElementById('identityLine'); if (!el || !r) return;
-            const L = { primary: 'المرحلة الابتدائية', prep: 'المرحلة الإعدادية', general: 'الثانوية العامة', bac: 'البكالوريا المصرية', university: 'الكليات' };
-            if (r === 'parent') el.innerText = 'ولي أمر • ولي أمر الطالب ' + (ch || '');
-            else el.innerText = 'طالب' + ((L[st] || st) ? ' • ' + (L[st] || st) : '');
-            el.classList.remove('hidden');
-        })();
+        // سطر الهوية (طالب / ولي أمر) مبيظهرش غير بعد ما ملف الطالب يتأكد من Firestore،
+        // عشان القيمة المحفوظة في المتصفح ممكن تكون قديمة وتعمل الجلتش اللي كان بيظهر ولي أمر الأول.
 
         const quotes = [
             "كل جهد تبذله اليوم هو خطوة نحو حلمك غداً. استمر!",
@@ -695,6 +689,7 @@
                     }
                     if (profile.stage) localStorage.setItem('student_stage', profile.stage);
                     if (profile.role) localStorage.setItem('account_role', profile.role);
+                    if (profile.role !== 'parent') { try { localStorage.removeItem('child_name'); } catch (e) {} }
                     if (profile.phone) localStorage.setItem('student_phone', profile.phone);
                     const STAGE_LBL = { primary: 'المرحلة الابتدائية', prep: 'المرحلة الإعدادية', general: 'الثانوية العامة', bac: 'البكالوريا المصرية', university: 'الكليات' };
                     const gradeLabel = (g) => { const W = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس']; const m1 = /^p([1-6])$/.exec(g || ''); if (m1) return 'الصف ' + W[+m1[1] - 1] + ' الابتدائي'; const m2 = /^prep([1-3])$/.exec(g || ''); if (m2) return 'الصف ' + W[+m2[1] - 1] + ' الإعدادي'; if (/^[123]$/.test(g || '')) return 'الصف ' + W[+g - 1]; return g || ''; };
