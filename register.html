@@ -143,8 +143,30 @@
 
             <!-- نموذج إنشاء حساب (مخفي افتراضياً) -->
             <form id="registerForm" class="space-y-5">
+                <div class="input-group" id="regRoleGroup">
+                    <label class="block text-sm font-bold text-slate-700 mb-3 ml-1">مين اللي بيسجل؟</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regRole" value="student" checked class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-user-graduate mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">طالب</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="regRole" value="parent" class="peer sr-only">
+                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
+                                <i class="fas fa-user-tie mb-2 text-xl"></i>
+                                <span class="text-[11px] sm:text-xs leading-snug">ولي أمر</span>
+                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
+                            </div>
+                        </label>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-semibold mt-2 mr-1">حساب ولي الأمر متاح للمرحلة الابتدائية والإعدادية.</p>
+                </div>
                 <div class="input-group">
-                    <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">الاسم الثلاثي</label>
+                    <label id="regNameLabel" class="block text-sm font-bold text-slate-700 mb-2 ml-1">الاسم الثلاثي</label>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="relative">
                             <i class="fas fa-user icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -189,34 +211,13 @@
                     </div>
                 </div>
 
-                <div class="input-group">
-                    <label class="block text-sm font-bold text-slate-700 mb-3 ml-1">مين اللي بيسجل؟</label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <label class="cursor-pointer relative">
-                            <input type="radio" name="regRole" value="student" checked class="peer sr-only">
-                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
-                                <i class="fas fa-user-graduate mb-2 text-xl"></i>
-                                <span class="text-[11px] sm:text-xs leading-snug">طالب</span>
-                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer relative">
-                            <input type="radio" name="regRole" value="parent" class="peer sr-only">
-                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100 text-center min-h-[84px]">
-                                <i class="fas fa-user-tie mb-2 text-xl"></i>
-                                <span class="text-[11px] sm:text-xs leading-snug">ولي أمر</span>
-                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]"><i class="fas fa-check-circle text-xs"></i></div>
-                            </div>
-                        </label>
-                    </div>
-                    <p class="text-[11px] text-slate-400 font-semibold mt-2 mr-1">حساب ولي الأمر متاح للمرحلة الابتدائية والإعدادية.</p>
-                </div>
+
 
                 <div class="input-group hidden" id="regChildGroup">
-                    <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">اسم الطفل</label>
+                    <label id="regChildLabel" class="block text-sm font-bold text-slate-700 mb-2 ml-1">اسم الطفل الثلاثي</label>
                     <div class="relative">
                         <i class="fas fa-child icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input type="text" id="regChildName" minlength="2" maxlength="30" class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none" placeholder="الاسم الأول للطفل">
+                        <input type="text" id="regChildName" minlength="2" maxlength="30" class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none" placeholder="اسم الطفل الثلاثي (3 كلمات)">
                     </div>
                 </div>
 
@@ -409,18 +410,7 @@
 
     </div>
 
-    <!-- نافذة تأكيد المرحلة -->
-    <div id="stageConfirmModal" class="fixed inset-0 bg-black/40 z-[300] hidden flex items-center justify-center px-4">
-        <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full text-center shadow-2xl">
-            <div class="w-16 h-16 bg-[#E6EFEC] text-[#1A3C34] rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-circle-question text-2xl"></i></div>
-            <h3 class="text-xl font-bold text-[#1A3C34] mb-2">تأكيد المرحلة</h3>
-            <p id="stageConfirmText" class="text-gray-500 font-semibold text-sm mb-6 leading-relaxed"></p>
-            <div class="flex gap-3">
-                <button type="button" onclick="confirmStageYes()" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold">أيوه، دي مرحلتي</button>
-                <button type="button" onclick="confirmStageNo()" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-bold">لأ، غيرها</button>
-            </div>
-        </div>
-    </div>
+
 
     <script>
         // إظهار الأسئلة حسب المرحلة المختارة + تأكيد المرحلة
@@ -461,42 +451,20 @@
                 toggle('regFieldGroup', needField); setReq('regField', needField);
                 toggle('regChildGroup', isParent);
                 const childInput = document.getElementById('regChildName'); if (childInput) childInput.required = isParent;
+                const nameLabel = document.getElementById('regNameLabel');
+                if (nameLabel) nameLabel.innerText = isParent ? 'اسم ولي الأمر (ثنائي)' : 'الاسم الثلاثي';
+                const thirdName = document.getElementById('regThirdName');
+                if (thirdName) { thirdName.classList.toggle('hidden', isParent); thirdName.required = !isParent; }
+                const childLabel = document.getElementById('regChildLabel');
+                if (childLabel) childLabel.innerText = 'اسم الطفل الثلاثي';
                 const hint = document.getElementById('regPhoneHint');
                 if (hint) hint.innerText = isParent ? 'رقم موبايل ولي الأمر (واتساب) — هنبعت عليه تقارير المتابعة.' : 'رقم موبايلك (واتساب) — هنبعت عليه التنبيهات والتقارير.';
                 const stageLabel = document.getElementById('regStageLabel');
                 if (stageLabel) stageLabel.innerText = isParent ? 'مرحلة الطفل الدراسية' : 'مرحلتك الدراسية';
                 document.getElementById('regFieldLabel').innerText = stage === 'university' ? 'مجال الكلية' : 'المسار الدراسي';
             };
-            // تأكيد المرحلة: أيوه تكمل، لأ ترجع لاختيار المرحلة
-            window.__stageConfirmed = '';
-            let __stagePending = null;
-            window.showStageConfirm = (stage, onYes) => {
-                document.getElementById('stageConfirmText').innerText = 'انت اخترت ' + (STAGE_LABELS[stage] || stage) + '، دي مرحلتك فعلا؟';
-                __stagePending = onYes || null;
-                document.getElementById('stageConfirmModal').classList.remove('hidden');
-            };
-            window.confirmStageYes = () => {
-                const cb = __stagePending; __stagePending = null;
-                document.getElementById('stageConfirmModal').classList.add('hidden');
-                if (cb) cb();
-            };
-            window.confirmStageNo = () => {
-                __stagePending = null;
-                document.getElementById('stageConfirmModal').classList.add('hidden');
-                document.querySelectorAll('input[name="regStage"]').forEach(r => { r.checked = false; });
-                window.__stageConfirmed = '';
-                updateRegForm();
-            };
             document.addEventListener('change', (e) => {
-                if (/^reg(Stage|Grade|Role)$/.test(e.target.name)) {
-                    if (e.target.name === 'regStage') {
-                        const v = e.target.value;
-                        updateRegForm();
-                        if (v && v !== window.__stageConfirmed) {
-                            showStageConfirm(v, () => { window.__stageConfirmed = v; });
-                        }
-                    } else updateRegForm();
-                }
+                if (/^reg(Stage|Grade|Role)$/.test(e.target.name)) updateRegForm();
             });
             updateRegForm();
         })();
@@ -600,26 +568,32 @@
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('registerBtn');
+            const pick = (n) => document.querySelector('input[name="' + n + '"]:checked')?.value || '';
+            const role = pick('regRole') || 'student';
             const part = (id) => document.getElementById(id).value.trim().replace(/\s+/g, ' ');
-            const parts = [part('regFirstName'), part('regSecondName'), part('regThirdName')];
-            if (parts.some(p => p.length < 2 || /[0-9\u0660-\u0669]/.test(p) || p.includes(' '))) {
-                showError("اكتب اسمك الثلاثي في 3 خانات (كل خانة كلمة واحدة بدون أرقام).");
-                return;
+            const wordOk = (w) => w.length >= 2 && !/[0-9\u0660-\u0669]/.test(w) && !w.includes(' ');
+            let name = '';
+            let childName = '';
+            if (role === 'parent') {
+                const pp = [part('regFirstName'), part('regSecondName')];
+                if (pp.some(p => !wordOk(p))) { showError("اكتب اسم ولي الأمر الثنائي في أول خانتين (كل خانة كلمة واحدة بدون أرقام)."); return; }
+                name = pp.join(' ');
+                childName = (document.getElementById('regChildName').value || '').trim().replace(/\s+/g, ' ');
+                const cw = childName.split(' ').filter(Boolean);
+                if (cw.length !== 3 || cw.some(w => !wordOk(w))) { showError("اكتب اسم الطفل الثلاثي (3 كلمات، كل كلمة بدون أرقام)."); return; }
+            } else {
+                const parts = [part('regFirstName'), part('regSecondName'), part('regThirdName')];
+                if (parts.some(p => !wordOk(p))) { showError("اكتب اسمك الثلاثي في 3 خانات (كل خانة كلمة واحدة بدون أرقام)."); return; }
+                name = parts.join(' ');
             }
-            const name = parts.join(' ');
             const password = document.getElementById('regPassword').value;
             const confirmPassword = document.getElementById('regConfirmPassword').value;
-            const pick = (n) => document.querySelector('input[name="' + n + '"]:checked')?.value || '';
             const stage = pick('regStage'), grade = pick('regGrade'), field = pick('regField');
             const track = pick('regTrack');   // الشعبة (للثانوية العامة - الصف الثالث فقط)
-            const role = pick('regRole') || 'student';
             const normPhone = (v) => { let d = String(v || '').replace(/[٠-٩]/g, (x) => String(x.charCodeAt(0) - 0x660)).replace(/[^0-9]/g, ''); if (d.length === 12 && d.startsWith('20')) d = '0' + d.slice(2); else if (d.length === 10 && d.startsWith('1')) d = '0' + d; return d; };
             const phone = normPhone(document.getElementById('regPhone').value);
             if (!/^01[0-9]{9}$/.test(phone)) { showError("رقم الموبايل غير صحيح (لازم 11 رقم يبدأ بـ 01)."); return; }
             if (role === 'parent' && stage !== 'primary' && stage !== 'prep') { showError("حساب ولي الأمر للمرحلة الابتدائية والإعدادية بس. اختار مرحلة الطفل."); return; }
-            const childName = (document.getElementById('regChildName').value || '').trim();
-            if (role === 'parent' && childName.length < 2) { showError("اكتب اسم الطفل."); return; }
-            if (stage && window.__stageConfirmed !== stage) { window.showStageConfirm(stage, () => { window.__stageConfirmed = stage; document.getElementById('registerForm').requestSubmit(); }); return; }
 
             if (password !== confirmPassword) {
                 showError("كلمتا المرور غير متطابقتين، يرجى التأكد منهما.");

@@ -228,6 +228,11 @@
                             <form id="form-students" class="space-y-4 admin-form hidden">
                                 <p class="text-sm font-bold text-gray-600 leading-relaxed">كل الطلاب المسجلين في المنصة ومرحلة كل طالب. البيانات من ملفات الطلاب في Firestore.</p>
                                 <div><label class="block text-sm font-bold mb-2">ابحث عن طالب</label><input type="text" id="stuSearch" oninput="app.loadStudentsTable()" placeholder="اكتب الاسم أو الموبايل أو الإيميل..." class="input-field w-full px-4 py-3 rounded-xl border border-gray-200 outline-none"></div>
+                                <div class="flex gap-2" id="stuRoleFilter">
+                                    <button type="button" onclick="app.setStuRoleFilter('all')" data-role="all" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-[#1A3C34] text-white">الكل</button>
+                                    <button type="button" onclick="app.setStuRoleFilter('student')" data-role="student" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-gray-100 text-gray-600 hover:bg-gray-200">الطلاب بس</button>
+                                    <button type="button" onclick="app.setStuRoleFilter('parent')" data-role="parent" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-gray-100 text-gray-600 hover:bg-gray-200">أولياء الأمور بس</button>
+                                </div>
                             </form>
 
                             <form id="form-stages" class="space-y-4 admin-form hidden">
@@ -460,7 +465,7 @@
                     th.innerHTML = `<tr><th class="p-4">القالب</th><th class="p-4">الفروع</th><th class="p-4 text-center">الحالة</th></tr>`;
                 } else if (tabId === 'students') {
                     pageTitle.innerText = "الطلاب المسجلين"; formTitle.innerHTML = `<i class="fas fa-users text-[#1A3C34]"></i> قائمة الطلاب`;
-                    th.innerHTML = `<tr><th class="p-4">الاسم</th><th class="p-4">المرحلة</th><th class="p-4">الصف والشعبة</th><th class="p-4">الموبايل</th><th class="p-4">الإيميل</th><th class="p-4 text-center">تاريخ التسجيل</th><th class="p-4 text-center">الدور</th></tr>`;
+                    th.innerHTML = `<tr><th class="p-4">الاسم</th><th class="p-4">المرحلة</th><th class="p-4">الصف والشعبة</th><th class="p-4">الموبايل</th><th class="p-4">الإيميل</th><th class="p-4 text-center">تاريخ التسجيل</th><th class="p-4 text-center">الدور</th><th class="p-4 text-center">إجراءات</th></tr>`;
                 } else if (tabId === 'packages') {
                     pageTitle.innerText = "طلبات باقات المتابعة"; formTitle.innerHTML = `<i class="fas fa-user-graduate text-[#1A3C34]"></i> متابعة الطلبات`;
                     th.innerHTML = `<tr><th class="p-4">الطلب</th><th class="p-4">ولي الأمر</th><th class="p-4">الطفل / الباقة</th><th class="p-4">الميعاد</th><th class="p-4 text-center">الحالة</th><th class="p-4 text-center">إجراءات</th></tr>`;
@@ -807,9 +812,10 @@
                 const q = (document.getElementById('stuSearch')?.value || '').trim().toLowerCase();
                 const fmtDate = (t) => t?.seconds ? new Date(t.seconds * 1000).toLocaleDateString('ar-EG') : '-';
                 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-                const list = app.students.filter(s => !q || (s.name + ' ' + (s.phone || '') + ' ' + s.email + ' ' + (s.stage || '') + ' ' + s.uid).toLowerCase().includes(q));
+                const roleF = app.stuRoleFilter || 'all';
+                const list = app.students.filter(s => (roleF === 'all' || s.role === roleF) && (!q || (s.name + ' ' + (s.phone || '') + ' ' + s.email + ' ' + (s.stage || '') + ' ' + s.uid).toLowerCase().includes(q)));
                 document.getElementById('statsTotalCount').innerText = list.length;
-                if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" class="text-center p-8 text-gray-400 font-bold">لسه مفيش طلاب مسجلين.</td></tr>`; return; }
+                if (!list.length) { tbody.innerHTML = `<tr><td colspan="8" class="text-center p-8 text-gray-400 font-bold">لسه مفيش طلاب مسجلين.</td></tr>`; return; }
                 tbody.innerHTML = list.map(s => `<tr class="border-b hover:bg-gray-50">
                     <td class="p-4 font-bold text-[#1A3C34]">${esc(s.name)}${s.childName ? `<span class="block text-[11px] text-gray-400 font-semibold">الطفل: ${esc(s.childName)}</span>` : ''}</td>
                     <td class="p-4 text-xs font-bold text-gray-700">${esc(s.stage || '-')}</td>
@@ -818,7 +824,28 @@
                     <td class="p-4 text-xs font-bold text-gray-500">${esc(s.email || '-')}</td>
                     <td class="p-4 text-center text-xs text-gray-400">${fmtDate(s.joinedAt)}</td>
                     <td class="p-4 text-center"><span class="px-2 py-1 rounded text-xs font-bold ${s.role === 'parent' ? 'bg-blue-50 text-blue-700' : 'bg-green-50 text-green-700'}">${s.role === 'parent' ? 'ولي أمر' : 'طالب'}</span></td>
+                    <td class="p-4 text-center"><button onclick="app.deleteStudent('${s.uid}', '${esc(s.name)}')" title="حذف الحساب" class="w-8 h-8 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>
                 </tr>`).join('');
+            },
+
+            setStuRoleFilter: (r) => {
+                app.stuRoleFilter = r;
+                document.querySelectorAll('#stuRoleFilter button').forEach(b => {
+                    const on = b.dataset.role === r;
+                    b.className = 'px-4 py-2 rounded-xl text-xs font-bold transition ' + (on ? 'bg-[#1A3C34] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200');
+                });
+                app.loadStudentsTable();
+            },
+
+            deleteStudent: async (uid, name) => {
+                if (!confirm('حذف حساب ' + (name || '') + ' نهائيا من المنصة؟ سيتم حذف ملف الطالب من Firestore. ملاحظة: حساب الدخول نفسه لا يمكن حذفه من المتصفح، وحذفه يحتاج Cloud Function.')) return;
+                try {
+                    await deleteDoc(doc(db, 'artifacts', APP_ID, 'users', uid, 'profile', 'info'));
+                    app.students = app.students.filter(x => x.uid !== uid);
+                    app.loadStudentsTable();
+                    app.filterStudents();
+                    showToast('تم حذف ملف الطالب');
+                } catch (err) { showToast('حدث خطأ أثناء الحذف', 'error'); }
             },
 
             pickStudent: (uid) => {
