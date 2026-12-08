@@ -54,14 +54,14 @@
                     </form>
                     <div id="loginError" class="mt-4 text-red-500 text-sm font-bold hidden text-center bg-red-50 py-3 rounded-xl">البيانات غير صحيحة.</div>
                 </div>
-                <div class="flex w-full md:w-1/2 bg-gradient-to-br from-[#1A3C34] to-[#2C5F52] p-8 md:p-12 text-white flex-col justify-between relative overflow-hidden text-right">
-                    <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                <div class="flex w-full md:w-1/2 bg-white border border-gray-100 p-8 md:p-12 text-[#1A3C34] flex-col justify-between relative overflow-hidden text-right">
+                    
                     <div class="relative z-10 mb-4 md:mb-0">
-                        <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 mb-4 shadow-xl">
+                        <div class="w-12 h-12 bg-[#E6EFEC] rounded-2xl flex items-center justify-center backdrop-blur-md border border-gray-100 mb-4 shadow-sm">
                             <i class="fas fa-crown text-2xl"></i>
                         </div>
-                        <h2 class="text-2xl md:text-4xl font-extrabold mb-3 leading-tight">مركز تحكم<br><span class="text-[#4ADE80]">منصة الثانوية</span></h2>
-                        <p class="text-white/80 text-sm font-semibold leading-relaxed max-w-sm">إدارة المحتوى، المنصات، التفاعل، وأدوات الطلاب بسهولة.</p>
+                        <h2 class="text-2xl md:text-4xl font-extrabold mb-3 leading-tight">مركز تحكم<br><span class="text-[#2C5F52]">منصة الثانوية</span></h2>
+                        <p class="text-gray-500 text-sm font-semibold leading-relaxed max-w-sm">إدارة المحتوى، المنصات، التفاعل، وأدوات الطلاب بسهولة.</p>
                     </div>
                 </div>
             </div>
@@ -237,7 +237,7 @@
                             </form>
 
                             <form id="form-packages" class="space-y-4 admin-form hidden">
-                                <p class="text-sm font-bold text-gray-600 leading-relaxed">طلبات باقات المتابعة الدراسية (تجربة مجانية واشتراكات). غيّر حالة الطلب من الجدول، واضغط أيقونة واتساب للتواصل مع ولي الأمر.</p>
+                                <p class="text-sm font-bold text-gray-600 leading-relaxed">طلبات باقات المتابعة الدراسية (تجربة مجانية واشتراكات). غير حالة الطلب من الجدول، واضغط أيقونة واتساب للتواصل مع ولي الأمر.</p>
                                 <div id="pkgSummary" class="grid grid-cols-2 gap-2 text-center"></div>
                                 <p class="text-xs text-gray-400 font-semibold leading-relaxed">الأسعار والمواعيد وإعدادات التجربة بتتعدل من ملف <b>packages-config.js</b>. التجربة مرة واحدة لكل رقم موبايل.</p>
                             </form>
@@ -334,7 +334,7 @@
         };
 
         onAuthStateChanged(auth, (user) => {
-            // حساب طالب مسجّل في نفس المتصفح؟ مينفعش يدخل الداشبورد
+            // حساب طالب مسجل في نفس المتصفح؟ مينفعش يدخل الداشبورد
             if (user && user.email !== ADMIN_EMAIL) { signOut(auth); return; }
             if (user) {
                 document.getElementById('authOverlay').classList.add('hidden');
@@ -518,7 +518,7 @@
                         } else if (app.currentTab === 'timecodes') {
                             const now = Date.now(), st = data.startAt?.seconds * 1000, en = data.endAt?.seconds * 1000;
                             const fmt = (ms) => ms ? new Date(ms).toLocaleDateString('ar-EG') : '-';
-                            let badge = '<span class="px-2 py-1 rounded bg-green-100 text-green-700 text-xs font-bold">مفعّل</span>';
+                            let badge = '<span class="px-2 py-1 rounded bg-green-100 text-green-700 text-xs font-bold">مفعل</span>';
                             if (now < st) badge = '<span class="px-2 py-1 rounded bg-blue-100 text-blue-700 text-xs font-bold">لم يبدأ</span>';
                             else if (now > en) badge = '<span class="px-2 py-1 rounded bg-gray-200 text-gray-600 text-xs font-bold">منتهي</span>';
                             const entered = data.redeemedAt ? '<span class="block text-[10px] text-green-600 font-bold mt-1">الطالب أدخل الكود ✓</span>' : '<span class="block text-[10px] text-gray-400 font-bold mt-1">لم يُدخل بعد</span>';
@@ -738,7 +738,7 @@
             },
 
             resetStages: async () => {
-                if (!confirm('هترجّع كل القوالب للوضع الافتراضي. متأكد؟')) return;
+                if (!confirm('هترجع كل القوالب للوضع الافتراضي. متأكد؟')) return;
                 try { await setDoc(doc(db, 'settings', 'stages'), { statuses: {}, updatedAt: serverTimestamp() }); showToast('تم الإرجاع للوضع الافتراضي'); }
                 catch (err) { showToast('فشل: ' + (err.code || err.message), 'error'); }
             },

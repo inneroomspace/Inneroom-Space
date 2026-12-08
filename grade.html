@@ -78,11 +78,7 @@
             border-bottom: 1px solid rgba(26, 60, 52, 0.1);
         }
 
-        .gradient-hero {
-            background: linear-gradient(135deg, var(--green-brand) 0%, var(--green-light) 100%);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-        }
+        .gradient-hero { background: #ffffff; border: 1px solid #EAF0ED; border-radius: 32px; overflow: hidden; box-shadow: 0 10px 40px rgba(26,60,52,0.06); }
 
         .status-banner {
             background: white;
@@ -331,7 +327,7 @@
         </div>
 
         <!-- الزر العائم (الذي يظهر دائماً) -->
-        <button id="supportWidgetBtn" onclick="app.toggleSupportChat(event)" class="w-16 h-16 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] text-white rounded-full shadow-[0_10px_30px_rgba(26,60,52,0.3)] flex items-center justify-center hover:scale-110 transition-transform relative group">
+        <button id="supportWidgetBtn" onclick="app.toggleSupportChat(event)" class="w-16 h-16 bg-[#1A3C34] text-white rounded-full shadow-[0_10px_30px_rgba(26,60,52,0.3)] flex items-center justify-center hover:scale-110 transition-transform relative group">
             <span class="absolute inset-0 rounded-full border-2 border-[#4ADE80] animate-ping opacity-20 group-hover:opacity-40 duration-1000"></span>
             <i class="fas fa-headset text-2xl group-hover:animate-bounce"></i>
         </button>
@@ -357,7 +353,7 @@
         // عرض حالة الدخول فورًا من الكاش، من غير ما نستنى Firebase (بيمنع الوميض)
         window.__userNavHTML = function (name) { return `
                                     <div class="relative inline-block text-right">
-                                        <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
+                                        <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-[#1A3C34] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
                                             <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
                                         </button>
                                         <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden transform transition-all duration-200">
@@ -487,7 +483,7 @@
                 <div class="text-right">
                     <h4 class="font-bold text-[#1A3C34] text-lg mb-1">نحرص على أن يكون "طريقكم حلالاً"..</h4>
                     <p class="text-gray-600 text-sm leading-relaxed font-semibold">
-                        نحن حالياً في مرحلة <span class="text-[#1A3C34] font-extrabold underline decoration-[#4ADE80]">التواصل مع المعلمين ومُلّاك النسخ</span>، لنستأذنهم في عرض محتواهم تقديراً لمجهودهم وتجنباً لأي ذنب علمي. هدفنا أن نضع بين أيديكم محتوىً مباركاً فيه.
+                        نحن حالياً في مرحلة <span class="text-[#1A3C34] font-extrabold underline decoration-[#4ADE80]">التواصل مع المعلمين ومُلاك النسخ</span>، لنستأذنهم في عرض محتواهم تقديراً لمجهودهم وتجنباً لأي ذنب علمي. هدفنا أن نضع بين أيديكم محتوىً مباركاً فيه.
                     </p>
                 </div>
             </div>
@@ -539,7 +535,7 @@
                                 navUI.dataset.kind = 'user';
                                 navUI.innerHTML = `
                                     <div class="relative inline-block text-right">
-                                        <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
+                                        <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-[#1A3C34] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
                                             <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
                                         </button>
                                         <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden transform transition-all duration-200">
@@ -859,7 +855,7 @@
                     document.title = CAT.levelLabel(L) + ' | inneroom Space';
                     const __e = CAT.effective(L, state.stages);
                     const __top = `<div class="container mx-auto px-5 max-w-3xl mb-4">${CAT.crumbs(CAT.trail(L), nd.short || nd.label)}</div>
-                    <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-white relative shadow-xl text-center animate-fade-in"><h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-1">${CAT.levelLabel(L)}</h2><p class="text-sm md:text-base font-semibold text-green-100/90">كل اللي محتاجه لصفك في مكان واحد</p></div>`;
+                    <div class="gradient-hero rounded-3xl mx-4 mb-6 p-6 md:p-10 text-[#1A3C34] relative shadow-sm text-center animate-fade-in"><h2 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-1">${CAT.levelLabel(L)}</h2><p class="text-sm md:text-base font-semibold text-gray-500">كل اللي محتاجه لصفك في مكان واحد</p></div>`;
                     const __back = CAT.trail(L).slice(-1)[0];
                     if (state.stagesReady && __e !== 'open') return __top + CAT.closedNotice(__e, __back[1], __back[0]);
                     return __top + `<section class="container mx-auto px-5 max-w-xl mb-12 animate-fade-in">

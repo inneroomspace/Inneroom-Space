@@ -77,10 +77,10 @@
 <main class="flex-grow pt-28 pb-10">
   <!-- حالات الصفحة: تحميل / مش موجود / تسجيل دخول / تفعيل بالكود -->
   <section id="state" class="container mx-auto px-4 max-w-xl">
-    <div class="text-center py-16 text-gray-400 font-bold"><i class="fas fa-circle-notch fa-spin text-2xl mb-3"></i><p>بنحمّل الكورس...</p></div>
+    <div class="text-center py-16 text-gray-400 font-bold"><i class="fas fa-circle-notch fa-spin text-2xl mb-3"></i><p>بنحمل الكورس...</p></div>
   </section>
 
-  <!-- مشغّل الكورس -->
+  <!-- مشغل الكورس -->
   <section id="player" class="hidden container mx-auto px-4 max-w-7xl w-full">
     <div class="mb-4">
       <p id="cMeta" class="text-xs font-bold text-green-700"></p>
@@ -172,7 +172,7 @@ function toEmbed(raw, W = 640, H = 360) {
     if (h === 'youtu.be') id = p.slice(1).split('/')[0];
     else if (p === '/watch') id = q.get('v');
     else { const m = p.match(/^\/(embed|shorts|live|v)\/([\w-]+)/); if (m) id = m[2]; }
-    const base = 'https://www.youtube.com/embed/';   // الدومين العادي بيستخدم جلسة المشاهد المسجّلة في يوتيوب (nocookie بيزوّد ظهور فحص "مش روبوت")
+    const base = 'https://www.youtube.com/embed/';   // الدومين العادي بيستخدم جلسة المشاهد المسجلة في يوتيوب (nocookie بيزود ظهور فحص "مش روبوت")
     if (id && /^[\w-]+$/.test(id)) return { kind: 'iframe', host: 'youtube', src: base + id + '?rel=0&playsinline=1&modestbranding=1' + (list ? '&list=' + encodeURIComponent(list) : '') + ORIGIN };
     if (list) return { kind: 'iframe', host: 'youtube', src: base + 'videoseries?rel=0&playsinline=1&list=' + encodeURIComponent(list) + ORIGIN };
     return null;
@@ -193,7 +193,7 @@ function toEmbed(raw, W = 640, H = 360) {
   }
   // ملف فيديو مباشر
   if (/\.(mp4|webm|ogg|m4v)$/i.test(p)) return { kind: 'video', host: 'file', src: u.href };
-  // أي موقع تاني: نحاول نعرضه جوه إطار معزول (مينفعش يحوّل الصفحة الأساسية)
+  // أي موقع تاني: نحاول نعرضه جوه إطار معزول (مينفعش يحول الصفحة الأساسية)
   return { kind: 'iframe', host: 'other', src: u.href };
 }
 
@@ -208,11 +208,11 @@ function mountLesson(l, force = false) {
   box.innerHTML = '';
   $('hostHint').classList.add('hidden');
   if (!e) {
-    box.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center text-white/80 text-center p-6"><i class="fas fa-triangle-exclamation text-3xl mb-3"></i><p class="font-bold">رابط الدرس ده مش مدعوم للعرض.</p><p class="text-sm opacity-70 mt-1">بلّغ الدعم عشان يتظبط.</p></div>';
+    box.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center text-white/80 text-center p-6"><i class="fas fa-triangle-exclamation text-3xl mb-3"></i><p class="font-bold">رابط الدرس ده مش مدعوم للعرض.</p><p class="text-sm opacity-70 mt-1">بلغ الدعم عشان يتظبط.</p></div>';
     return;
   }
   const ld = document.createElement('div'); ld.id = 'vLoad';
-  ld.innerHTML = '<i class="fas fa-circle-notch fa-spin text-2xl"></i><span>بنحمّل الفيديو...</span>';
+  ld.innerHTML = '<i class="fas fa-circle-notch fa-spin text-2xl"></i><span>بنحمل الفيديو...</span>';
   const hideLd = () => { ld.classList.add('gone'); setTimeout(() => ld.remove(), 350); };
   if (e.kind === 'video') {
     const v = document.createElement('video');
@@ -228,15 +228,15 @@ function mountLesson(l, force = false) {
     if (e.host === 'other') f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms allow-popups');
     f.src = e.src;
     box.appendChild(f); box.appendChild(ld);
-    if (e.host === 'other') { $('hostHint').textContent = 'لو الفيديو مش بيظهر، يبقى الموقع المستضيف بيمنع عرضه جوه مواقع تانية. ابعت للدعم عشان نحوّله لمصدر مدعوم.'; $('hostHint').classList.remove('hidden'); }
+    if (e.host === 'other') { $('hostHint').textContent = 'لو الفيديو مش بيظهر، يبقى الموقع المستضيف بيمنع عرضه جوه مواقع تانية. ابعت للدعم عشان نحوله لمصدر مدعوم.'; $('hostHint').classList.remove('hidden'); }
   }
   setTimeout(hideLd, 12000);
 }
 $('btnReload').onclick = () => { if (lessons[cur]) mountLesson(lessons[cur], true); };
-// فيديو فيسبوك بياخد عرض/ارتفاع ثابت — نعيد الضبط لو اتغيّر حجم الشاشة (دوران الموبايل مثلاً)
+// فيديو فيسبوك بياخد عرض/ارتفاع ثابت — نعيد الضبط لو اتغير حجم الشاشة (دوران الموبايل مثلاً)
 let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { const l = lessons[cur]; if (l && /facebook|fb\.watch|fb\.com/i.test(l.url)) mountLesson(l); }, 400); });
 
-/* ---------- الدروس والتقدّم ---------- */
+/* ---------- الدروس والتقدم ---------- */
 function getLessons(c) {
   let L = Array.isArray(c.lessons) ? c.lessons.filter(l => l && l.url).map((l, i) => ({ title: l.title || 'الدرس ' + (i + 1), url: String(l.url), section: l.section || '', duration: l.duration || '' })) : [];
   if (!L.length && c.url) L = [{ title: c.title || 'الكورس', url: String(c.url), section: '', duration: '' }];
@@ -246,7 +246,7 @@ const pkey = () => 'prog_' + (user ? user.uid : 'guest') + '_' + cid;
 function loadProg() { try { const p = JSON.parse(localStorage.getItem(pkey()) || 'null'); if (p && Array.isArray(p.done)) return p; } catch {} return { last: 0, done: [] }; }
 function saveProg() { try { localStorage.setItem(pkey(), JSON.stringify(prog)); } catch {} pushRemote(); }
 
-/* ---------- مزامنة التقدّم مع الحساب (Firestore: progress) — لو القواعد لسه مش مفعّلة بيكمّل على الجهاز عادي ---------- */
+/* ---------- مزامنة التقدم مع الحساب (Firestore: progress) — لو القواعد لسه مش مفعلة بيكمل على الجهاز عادي ---------- */
 let pushT, pulled = '';
 const pid = () => user ? user.uid + '_' + cid : null;
 function pushRemote() {
@@ -294,7 +294,7 @@ function paint() {
 function select(i, scroll = true) {
   if (i < 0 || i >= lessons.length) return;
   cur = i; prog.last = i; saveProg(); mountLesson(lessons[i]); paint();
-  // الدرس يتعلّم "تمت المشاهدة" تلقائي بعد ما الطالب يفضل فيه 45 ثانية (يوتيوب وفيسبوك مبيبلغوش إن الفيديو خلص)
+  // الدرس يتعلم "تمت المشاهدة" تلقائي بعد ما الطالب يفضل فيه 45 ثانية (يوتيوب وفيسبوك مبيبلغوش إن الفيديو خلص)
   clearTimeout(watchT); watchT = setTimeout(() => setDone(i, true), 45000);
   if (scroll && innerWidth < 1024) scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -314,7 +314,7 @@ function render() {
   if (!courseReady || !authReady) return;
   if (loadErr) return card('fa-circle-exclamation', loadErr, 'ارجع لصفحة الكورسات واختار كورس تاني.', '<a href="courses" class="inline-block bg-[#1A3C34] text-white px-6 py-3 rounded-xl font-bold">كل الكورسات</a>');
   const free = course.access === 'free';
-  if (!free && !user) return card('fa-user-lock', 'سجّل دخولك الأول', 'لازم يكون عندك حساب على المنصة عشان تشترك في الكورس وتفضل مشترك.',
+  if (!free && !user) return card('fa-user-lock', 'سجل دخولك الأول', 'لازم يكون عندك حساب على المنصة عشان تشترك في الكورس وتفضل مشترك.',
     '<div class="flex gap-2"><a href="login" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold">تسجيل الدخول</a><a href="register" class="flex-1 bg-gray-100 text-[#1A3C34] py-3 rounded-xl font-bold">حساب جديد</a></div>');
   if (!free && !enrolled) {
     card('fa-key', 'اشترك في الكورس', course.title || '',
@@ -325,7 +325,7 @@ function render() {
     return;
   }
   lessons = getLessons(course);
-  if (!lessons.length) return card('fa-hourglass-half', 'الدروس قريبًا', 'الكورس ده لسه محدّش رفع فيه دروس.', '<a href="courses" class="inline-block bg-[#1A3C34] text-white px-6 py-3 rounded-xl font-bold">كل الكورسات</a>');
+  if (!lessons.length) return card('fa-hourglass-half', 'الدروس قريبًا', 'الكورس ده لسه محدش رفع فيه دروس.', '<a href="courses" class="inline-block bg-[#1A3C34] text-white px-6 py-3 rounded-xl font-bold">كل الكورسات</a>');
 
   $('state').classList.add('hidden'); $('player').classList.remove('hidden');
   document.title = (course.title || 'الكورس') + ' | inneroom Space';
@@ -351,7 +351,7 @@ const GUEST_HTML = `<div class="relative inline-block text-right">
                     </div>`;
 const userHTML = () => `
   <div class="relative inline-block text-right">
-    <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
+    <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-[#1A3C34] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
       <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
     </button>
     <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden">
@@ -417,7 +417,7 @@ async function redeem() {
     await batch.commit();
     enrolled = true; busy = false; render(); return;
   } catch (e) {
-    err(e.message && !/permission|insufficient/i.test(e.message) ? e.message : 'تعذر تفعيل الكود، جرّب تاني أو كلّم الدعم.');
+    err(e.message && !/permission|insufficient/i.test(e.message) ? e.message : 'تعذر تفعيل الكود، جرب تاني أو كلم الدعم.');
   }
   busy = false; if ($('codeGo')) $('codeGo').disabled = false;
 }

@@ -42,11 +42,7 @@
             border-bottom: 1px solid rgba(26, 60, 52, 0.1);
         }
 
-        .gradient-hero {
-            background: linear-gradient(135deg, var(--green-brand) 0%, var(--green-light) 100%);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-        }
+        .gradient-hero { background: #ffffff; border: 1px solid #EAF0ED; border-radius: 32px; overflow: hidden; box-shadow: 0 10px 40px rgba(26,60,52,0.06); }
 
         /* إخفاء شريط التمرير للفلاتر مع الحفاظ على القدرة على التمرير */
         .scrollbar-hide::-webkit-scrollbar { display: none; }
@@ -163,11 +159,11 @@
         </div>
     </nav>
 <main class="flex-grow pt-28 pb-10">
-  <div class="gradient-hero relative mx-4 mb-6 p-6 md:p-10 text-white shadow-2xl animate-fade-in max-w-7xl md:mx-auto">
-    <span class="hero-blob w-44 h-44 bg-white/10 -top-16 -left-10"></span>
+  <div class="gradient-hero relative mx-4 mb-6 p-6 md:p-10 text-[#1A3C34] shadow-sm animate-fade-in max-w-7xl md:mx-auto">
+    <span class="hero-blob w-44 h-44 bg-[#E6EFEC] -top-16 -left-10"></span>
     <span class="hero-blob w-28 h-28 bg-[#4ADE80]/20 -bottom-10 right-1/3"></span>
     <div class="relative flex items-center gap-4 md:gap-6">
-      <div class="w-14 h-14 md:w-20 md:h-20 bg-white/15 rounded-2xl md:rounded-3xl flex items-center justify-center border border-white/25 flex-shrink-0 backdrop-blur"><i class="fas fa-circle-play text-2xl md:text-4xl text-[#4ADE80]"></i></div>
+      <div class="w-14 h-14 md:w-20 md:h-20 bg-[#E6EFEC] rounded-2xl md:rounded-3xl flex items-center justify-center border border-gray-100 flex-shrink-0 backdrop-blur"><i class="fas fa-circle-play text-2xl md:text-4xl text-[#2C5F52]"></i></div>
       <div class="min-w-0">
         <h2 class="text-2xl md:text-4xl font-extrabold leading-tight">الكورسات</h2>
         <p class="text-sm md:text-base opacity-85 mt-1 font-semibold">اختار كورسك وابدأ المذاكرة</p>
@@ -276,7 +272,7 @@
 <div id="loginModal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('active')">
   <div class="modal-content">
     <div class="w-14 h-14 bg-[#1A3C34]/10 text-[#1A3C34] rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fas fa-user-lock"></i></div>
-    <h3 class="font-extrabold text-lg text-[#1A3C34] mb-1">سجّل دخولك الأول</h3>
+    <h3 class="font-extrabold text-lg text-[#1A3C34] mb-1">سجل دخولك الأول</h3>
     <p class="text-sm text-gray-500 font-semibold mb-4">لازم يكون عندك حساب على المنصة عشان تشترك في الكورس وتفضل مشترك.</p>
     <div class="flex gap-2">
       <a href="login" class="flex-1 bg-[#1A3C34] text-white py-3 rounded-xl font-bold">تسجيل الدخول</a>
@@ -386,7 +382,7 @@ function draw() {
   // العرض: لو مفيش فلاتر -> أقسام حسب الصف، غير كده -> شبكة واحدة
   let html = '';
   if (!list.length && rows.length) {
-    html = `<div class="col-span-full text-center py-14 bg-white rounded-[28px] border-2 border-dashed border-gray-200"><i class="fas fa-magnifying-glass text-3xl text-gray-300 mb-3"></i><h3 class="font-bold text-[#1A3C34]">مفيش كورسات بالاختيارات دي</h3><p class="text-sm text-gray-400 font-semibold mt-1">جرّب تغيّر الفلاتر أو امسحها</p></div>`;
+    html = `<div class="col-span-full text-center py-14 bg-white rounded-[28px] border-2 border-dashed border-gray-200"><i class="fas fa-magnifying-glass text-3xl text-gray-300 mb-3"></i><h3 class="font-bold text-[#1A3C34]">مفيش كورسات بالاختيارات دي</h3><p class="text-sm text-gray-400 font-semibold mt-1">جرب تغير الفلاتر أو امسحها</p></div>`;
   } else if (!active) {
     html = GRADES.map(([g, name]) => {
       const items = list.filter(d => gOf(d) === g); if (!items.length) return '';
@@ -427,7 +423,7 @@ async function redeem() {
     $('codeModal').classList.remove('active');
     const c2 = pending; pending = null; location.href = 'course?id=' + encodeURIComponent(c2.id);
   } catch (e) {
-    showErr(e.message && !/permission|insufficient/i.test(e.message) ? e.message : 'تعذر تفعيل الكود، جرّب تاني أو كلّم الدعم.');
+    showErr(e.message && !/permission|insufficient/i.test(e.message) ? e.message : 'تعذر تفعيل الكود، جرب تاني أو كلم الدعم.');
   }
   busy = false; $('codeGo').disabled = false;
 }
@@ -448,7 +444,7 @@ const GUEST_HTML = `<div class="relative inline-block text-right">
                     </div>`;
 const userHTML = () => `
   <div class="relative inline-block text-right">
-    <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
+    <button id="userMenuBtn" onclick="app.toggleUserMenu(event)" class="w-10 h-10 bg-[#1A3C34] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all border border-[#1A3C34]/20 group">
       <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
     </button>
     <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden">

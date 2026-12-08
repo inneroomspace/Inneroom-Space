@@ -76,7 +76,7 @@
                 </button>
                 <!-- قائمة الطالب -->
                 <div class="relative inline-block text-right">
-                    <button id="userMenuBtn" type="button" onclick="dnav.toggleUserMenu(event)" class="w-10 h-10 bg-gradient-to-tr from-[#1A3C34] to-[#2C5F52] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition group" aria-label="القائمة">
+                    <button id="userMenuBtn" type="button" onclick="dnav.toggleUserMenu(event)" class="w-10 h-10 bg-[#1A3C34] rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition group" aria-label="القائمة">
                         <i class="fas fa-user text-sm group-hover:scale-110 transition-transform"></i>
                     </button>
                     <div id="userMenuDropdown" class="hidden absolute left-0 mt-3 w-64 bg-white rounded-[24px] shadow-2xl border border-gray-100 z-50 overflow-hidden">
@@ -129,17 +129,17 @@
     <main class="container mx-auto px-4 md:px-6 py-8 md:py-12 max-w-6xl animate-fade-in flex-grow">
         
         <!-- الترحيب بالطالب -->
-        <div class="bg-gradient-to-l from-[#1A3C34] to-[#2C5F52] rounded-[2rem] p-8 md:p-12 text-white shadow-2xl relative overflow-hidden mb-8 border border-white/10">
+        <div class="bg-white border border-gray-100 rounded-[2rem] p-8 md:p-12 text-[#1A3C34] shadow-sm relative overflow-hidden mb-8 border border-gray-100">
             <div class="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none"></div>
-            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+            
             
             <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
                 <div>
-                    <div class="inline-block bg-white/20 text-white backdrop-blur-sm px-5 py-2 rounded-full text-xs font-bold mb-4 border border-white/40 shadow-sm" id="studentTrackBadge">
+                    <div class="inline-block bg-[#E6EFEC] text-[#1A3C34] backdrop-blur-sm px-5 py-2 rounded-full text-xs font-bold mb-4 border border-white/40 shadow-sm" id="studentTrackBadge">
                         <i class="fas fa-book-open ml-1"></i> بالتوفيق يا بطل.
                     </div>
-                    <h2 class="text-3xl md:text-5xl font-extrabold mb-2 text-white">أهلاً بك، <span id="studentNameDisplay" class="text-white">...</span> 🤍</h2>
-                    <p class="text-white/80 font-semibold text-sm md:text-base mt-2">نحن سعداء بوجودك معنا ، استعد لتحقيق أهدافك بذكاء.</p>
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-2 text-[#1A3C34]">أهلاً بك، <span id="studentNameDisplay" class="text-[#1A3C34]">...</span> 🤍</h2>
+                    <p class="text-gray-500 font-semibold text-sm md:text-base mt-2">نحن سعداء بوجودك معنا ، استعد لتحقيق أهدافك بذكاء.</p>
                 </div>
             </div>
         </div>
@@ -158,9 +158,9 @@
         </section>
 
         <!-- رسالة تحفيزية -->
-        <div class="bg-[#1A3C34] text-white p-6 rounded-2xl shadow-sm text-center mb-8 relative overflow-hidden group hover:shadow-lg transition-all border border-white/10">
-            <i class="fas fa-quote-right absolute top-2 right-4 text-3xl opacity-20 group-hover:scale-110 transition-transform text-white"></i>
-            <p id="motivationalQuote" class="font-bold text-lg md:text-xl leading-relaxed relative z-10 text-white">أنت قادر على تحقيق المستحيل، ثق بنفسك وابدأ.</p>
+        <div class="bg-white border border-gray-100 text-[#1A3C34] p-6 rounded-2xl shadow-sm text-center mb-8 relative overflow-hidden group hover:shadow-lg transition-all border border-gray-100">
+            <i class="fas fa-quote-right absolute top-2 right-4 text-3xl opacity-20 group-hover:scale-110 transition-transform text-[#1A3C34]"></i>
+            <p id="motivationalQuote" class="font-bold text-lg md:text-xl leading-relaxed relative z-10 text-[#1A3C34]">أنت قادر على تحقيق المستحيل، ثق بنفسك وابدأ.</p>
         </div>
 
         <!-- مركز التركيز والمذاكرة -->
@@ -169,7 +169,7 @@
             <!-- 1. مؤقت بومودورو -->
             <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100 flex flex-col items-center text-center">
                 <h3 class="font-extrabold text-xl text-[#1A3C34] mb-2" dir="ltr"><i class="fas fa-stopwatch text-[#4ADE80] mr-2"></i>Pomodoro Timer</h3>
-                <p id="timerSubtitle" class="text-xs text-gray-500 font-bold mb-6">قسّم وقتك: 25 دقيقة تركيز و 5 دقائق راحة.</p>
+                <p id="timerSubtitle" class="text-xs text-gray-500 font-bold mb-6">قسم وقتك: 25 دقيقة تركيز و 5 دقائق راحة.</p>
                 
                 <!-- أزرار تبديل الوضع -->
                 <div class="flex gap-1 sm:gap-2 bg-gray-100 p-1 rounded-full mb-6">
@@ -418,7 +418,7 @@
             
             const subtitle = document.getElementById('timerSubtitle');
             if (mode === 'focus') {
-                subtitle.innerText = 'قسّم وقتك: 25 دقيقة تركيز و 5 دقائق راحة.';
+                subtitle.innerText = 'قسم وقتك: 25 دقيقة تركيز و 5 دقائق راحة.';
             } else if (mode === 'break') {
                 subtitle.innerText = 'وقت الراحة: افصل شوية لمدة 5 دقائق.';
             } else {
@@ -603,7 +603,7 @@
             const a = active.find(c => c.redeemedAt) || active[0];
             if (a && a.redeemedAt) {
                 const left = Math.max(0, Math.ceil((a.en - now) / DAY)), total = Math.max(1, Math.round((a.en - a.st) / DAY)), used = Math.min(100, Math.round(((now - a.st) / (a.en - a.st)) * 100));
-                return subCard({ ...base, badge: 'مفعّل', badgeCls: 'bg-green-50 text-green-700',
+                return subCard({ ...base, badge: 'مفعل', badgeCls: 'bg-green-50 text-green-700',
                     lines: [`<i class="far fa-calendar ml-2 text-gray-400"></i>من ${fmtDate(a.st)} إلى ${fmtDate(a.en)}`, `<i class="fas fa-hourglass-half ml-2 text-gray-400"></i>متبقي <b class="text-[#1A3C34]">${left}</b> يوم من ${total}`],
                     bar: used, btnHref: 'help', btnText: 'فتح الخدمة', btnCls: 'bg-[#1A3C34] text-white hover:bg-[#142E28]' });
             }
@@ -625,7 +625,7 @@
                     btnHref: 'time-access', btnText: 'تجديد الاشتراك', btnCls: 'bg-[#1A3C34] text-white hover:bg-[#142E28]' });
             }
             return subCard({ ...base, tone: 'bg-gray-100 text-gray-400', badge: 'غير مشترك', badgeCls: 'bg-gray-100 text-gray-600',
-                lines: ['نظّم وقتك وجدول مذاكرتك وأنقذ المتراكم.', 'الاشتراك بكود من الدعم.'],
+                lines: ['نظم وقتك وجدول مذاكرتك وأنقذ المتراكم.', 'الاشتراك بكود من الدعم.'],
                 btnHref: 'time-access', btnText: 'اشترك الآن', btnCls: 'bg-[#1A3C34] text-white hover:bg-[#142E28]' });
         }
 
@@ -643,7 +643,7 @@
 
         onAuthStateChanged(auth, async (user) => {
             if (!user || user.isAnonymous) {
-                // مفيش جلسة حقيقية: نمسح الكاش ونرجّعه لصفحة الدخول
+                // مفيش جلسة حقيقية: نمسح الكاش ونرجعه لصفحة الدخول
                 try { localStorage.removeItem('inr_session'); } catch (e) {}
                 window.location.replace('login');
                 return;

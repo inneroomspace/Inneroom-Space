@@ -81,7 +81,7 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
 <script>
-    // طالب مسجل بالفعل؟ حوّله للداشبورد فورًا بدون ما الصفحة تترسم
+    // طالب مسجل بالفعل؟ حوله للداشبورد فورًا بدون ما الصفحة تترسم
     try { if (localStorage.getItem('inr_session')) location.replace('dashboard'); } catch (e) {}
     </script>
 </head>
@@ -103,7 +103,7 @@
             </a>
 
             <div class="mt-12 md:mt-4 mb-10 text-center md:text-right">
-                <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1A3C34] to-[#2C5F52] text-white rounded-[20px] mb-6 shadow-xl shadow-[#1A3C34]/20 transform rotate-3 hover:rotate-0 transition-transform">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-[#1A3C34] text-white rounded-[20px] mb-6 shadow-xl shadow-[#1A3C34]/20 transform rotate-3 hover:rotate-0 transition-transform">
                     <i class="fas fa-user-graduate text-3xl"></i>
                 </div>
                 <h2 id="authTitle" class="text-3xl md:text-4xl font-black text-[#1A3C34] mb-3 tracking-tight">مرحباً بك في منصتك</h2>
@@ -235,23 +235,23 @@
         </div>
 
         <!-- القسم الأيسر: الهوية البصرية (Glassmorphism + Premium look) -->
-        <div class="hidden md:flex w-full md:w-[45%] relative overflow-hidden bg-[#0F241F]">
+        <div class="hidden md:flex w-full md:w-[45%] relative overflow-hidden bg-[#EAF6F0]">
             <!-- طبقة الجراديانت الأساسية -->
-            <div class="absolute inset-0 bg-gradient-to-br from-[#1A3C34] via-[#1A3C34] to-[#0A1814]"></div>
+            <div class="absolute inset-0 bg-transparent"></div>
             
             <!-- شبكة الخلفية -->
             <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
             
             <!-- أضواء (Orbs) -->
-            <div class="absolute top-[-10%] left-[-20%] w-[350px] h-[350px] bg-[#4ADE80] rounded-full blur-[120px] mix-blend-screen opacity-40 animate-pulse-slow"></div>
-            <div class="absolute bottom-[-10%] right-[-10%] w-[300px] h-[300px] bg-[#2C5F52] rounded-full blur-[100px] mix-blend-screen opacity-60"></div>
+            
+            
             
             <!-- المحتوى -->
-            <div class="relative z-10 flex flex-col items-center justify-center w-full h-full p-12 text-center text-white">
+            <div class="relative z-10 flex flex-col items-center justify-center w-full h-full p-12 text-center text-[#1A3C34]">
                 
                 <!-- أيقونة عائمة -->
-                <div class="w-24 h-24 bg-white/10 backdrop-blur-xl rounded-full border border-white/20 flex items-center justify-center mb-8 shadow-2xl animate-float">
-                    <i class="fas fa-rocket text-4xl text-[#4ADE80] transform -rotate-12"></i>
+                <div class="w-24 h-24 bg-[#E6EFEC] backdrop-blur-xl rounded-full border border-gray-100 flex items-center justify-center mb-8 shadow-sm animate-float">
+                    <i class="fas fa-rocket text-4xl text-[#2C5F52] transform -rotate-12"></i>
                 </div>
                 
                 <h2 class="text-4xl font-black mb-6 leading-tight tracking-tight">
@@ -259,7 +259,7 @@
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#4ADE80] to-emerald-200">يبدأ من هنا</span>
                 </h2>
                 
-                <p class="text-white/70 text-base font-semibold leading-loose max-w-sm mx-auto backdrop-blur-sm bg-white/5 p-6 rounded-3xl border border-white/10">
+                <p class="text-gray-500 text-base font-semibold leading-loose max-w-sm mx-auto backdrop-blur-sm bg-white/5 p-6 rounded-3xl border border-gray-100">
                     انضم للمنصة، احفظ مذكراتك، نظم وقتك، وتابع أفضل المدرسين خطوة بخطوة للوصول للقمة بذكاء.
                 </p>
 

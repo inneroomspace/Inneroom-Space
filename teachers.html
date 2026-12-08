@@ -42,11 +42,7 @@
             border-bottom: 1px solid rgba(26, 60, 52, 0.1);
         }
 
-        .gradient-hero {
-            background: linear-gradient(135deg, var(--green-brand) 0%, var(--green-light) 100%);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-        }
+        .gradient-hero { background: #ffffff; border: 1px solid #EAF0ED; border-radius: 32px; overflow: hidden; box-shadow: 0 10px 40px rgba(26,60,52,0.06); }
 
         /* إخفاء شريط التمرير للفلاتر مع الحفاظ على القدرة على التمرير */
         .scrollbar-hide::-webkit-scrollbar { display: none; }
@@ -126,14 +122,14 @@
         </div>
     </nav>
 <main class="flex-grow pt-28 pb-10">
-  <div class="gradient-hero mx-4 mb-8 p-8 md:p-12 text-white text-center shadow-2xl animate-fade-in max-w-7xl md:mx-auto">
-    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/30"><i class="fas fa-chalkboard-user text-3xl text-[#4ADE80]"></i></div>
-    <h2 class="text-3xl md:text-5xl font-extrabold">انشر <span class="text-[#4ADE80]">كورساتك</span> معانا</h2>
+  <div class="gradient-hero mx-4 mb-8 p-8 md:p-12 text-[#1A3C34] text-center shadow-sm animate-fade-in max-w-7xl md:mx-auto">
+    <div class="w-16 h-16 bg-[#E6EFEC] rounded-full flex items-center justify-center mx-auto mb-4 border border-gray-100"><i class="fas fa-chalkboard-user text-3xl text-[#2C5F52]"></i></div>
+    <h2 class="text-3xl md:text-5xl font-extrabold">انشر <span class="text-[#2C5F52]">كورساتك</span> معانا</h2>
     <p class="text-sm md:text-base opacity-90 mt-2">باشتراك • بدون تعقيد</p>
   </div>
 
   <section class="container mx-auto px-6 max-w-3xl mb-10">
-    <div class="flex flex-col gap-3"><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">1</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-paper-plane"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">قدّم</h3></div><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">2</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-comments"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">نكلمك</h3></div><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">3</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-rocket"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">انشر</h3></div></div>
+    <div class="flex flex-col gap-3"><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">1</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-paper-plane"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">قدم</h3></div><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">2</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-comments"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">نكلمك</h3></div><div class="flex items-center gap-4 bg-white rounded-3xl border border-gray-100 shadow-sm p-4 md:p-5 card-hover"><div class="w-9 h-9 flex-shrink-0 rounded-full bg-[#1A3C34] text-white font-extrabold text-sm flex items-center justify-center shadow-md">3</div><div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-green-50 text-[#1A3C34] flex items-center justify-center text-xl"><i class="fas fa-rocket"></i></div><h3 class="font-extrabold text-lg text-[#1A3C34] flex-grow text-right">انشر</h3></div></div>
   </section>
 
   <section id="apply" class="container mx-auto px-6 max-w-xl mb-10">
@@ -143,7 +139,7 @@
       <input id="aPhone" type="tel" dir="ltr" required maxlength="20" placeholder="رقم واتساب" style="text-align:right" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-[#1A3C34] focus:bg-white">
       <input id="aSubject" required maxlength="60" placeholder="المادة اللي بتدرسها" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-[#1A3C34] focus:bg-white">
       <input id="aLink" type="url" dir="ltr" maxlength="300" placeholder="رابط قناتك أو صفحتك (اختياري)" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 outline-none focus:border-[#1A3C34] focus:bg-white">
-      <button id="aBtn" class="w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-extrabold text-lg hover:bg-[#142E28] transition shadow-lg">قدّم الآن</button>
+      <button id="aBtn" class="w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-extrabold text-lg hover:bg-[#142E28] transition shadow-lg">قدم الآن</button>
       <div id="aMsg" class="hidden text-center text-sm font-bold p-3 rounded-xl"></div>
     </form>
   </section>

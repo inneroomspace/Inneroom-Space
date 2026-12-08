@@ -165,7 +165,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app), db = getFirestore(app);
 const COL = 'siteContent';
-const ADMIN_EMAIL = 'al-zain@admin.site'; // غيّره لإيميل الأدمن في المشروع الجديد
+const ADMIN_EMAIL = 'al-zain@admin.site'; // غيره لإيميل الأدمن في المشروع الجديد
 
 const $ = id => document.getElementById(id);
 
@@ -265,7 +265,7 @@ function parseLessons(txt) {
   }
   return { lessons: out };
 }
-// ===== منظّم دروس الكورس =====
+// ===== منظم دروس الكورس =====
 let lsSections = [];
 const lsNew = () => ({ title: '', url: '', duration: '' });
 function platOf(u) {
@@ -499,7 +499,7 @@ function filteredCodes() {
 }
 async function runDel(ids, msg) {
   if (!ids.length) return toast('مفيش أكواد للحذف', true);
-  if (!confirm(msg.replace('{n}', ids.length) + '\n(اشتراك الطالب اللي فعّل الكود مش هيتأثر)')) return;
+  if (!confirm(msg.replace('{n}', ids.length) + '\n(اشتراك الطالب اللي فعل الكود مش هيتأثر)')) return;
   try { await delCodes(ids); ids.forEach(id => selCodes.delete(id)); toast('تم حذف ' + ids.length + ' كود ✅'); } catch (err) { toast(err.message, true); }
 }
 function updateSel(list) {
