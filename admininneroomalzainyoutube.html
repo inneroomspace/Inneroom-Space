@@ -446,7 +446,7 @@ function load() {
           <button class="del flex-1 py-2 rounded-lg bg-red-50 text-red-500 font-bold text-sm">حذف</button>
         </div>`;
       el.querySelector('.font-bold').textContent = d.title; el.querySelector('.subj').textContent = (d.teacher ? d.teacher + ' • ' : '') + (SUBJ[d.subject] || '') + (page === 'courses' ? (d.access === 'free' ? ' • 🎁 مجاني' : ' • 🔒 بكود') + ' • ' + ({primary:'الابتدائي',prep1:'1 إعدادي',prep2:'2 إعدادي',prep3:'3 إعدادي',sec1:'1 ثانوي',sec2:'2 ثانوي',sec3:'3 ثانوي'}[d.grade] || 'كل الصفوف') : '') + (d.recommended ? ' ⭐' : '');
-      el.querySelector('.lv').textContent = '📍 ' + levelsText(d); const a = el.querySelector('a'); a.textContent = d.url; a.href = d.url;
+      el.querySelector('.lv').textContent = '📍 ' + levelsText(d); const a = el.querySelector('a'); a.textContent = d.url; a.href = /^https?:/i.test(d.url || '') ? d.url : '#';
       el.querySelector('.edit').onclick = () => {
         editingId = id; imageData = '';
         $('fTitle').value = d.title; $('fTeacher').value = d.teacher || ''; $('fPrice').value = d.price || ''; $('fAccess').value = d.access === 'free' ? 'free' : 'code'; $('fGrade').value = d.grade || 'any'; $('fSubject').value = d.subject || 'general'; $('fRec').checked = !!d.recommended; $('fUrl').value = d.url || ''; setLessonsFromArray(d.lessons); $('fDesc').value = d.description || '';

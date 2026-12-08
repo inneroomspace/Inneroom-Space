@@ -141,92 +141,6 @@
                 </div>
             </form>
 
-            <!-- نموذج إنشاء حساب (مخفي افتراضياً) -->
-            <form id="registerForm" class="space-y-5 hidden">
-                <div class="input-group">
-                    <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">الاسم</label>
-                    <div class="relative">
-                        <i class="fas fa-user icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input type="text" id="regName" required class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none" placeholder="مثال: أحمد خالد عربي">
-                    </div>
-                </div>
-                
-                <div class="input-group">
-                    <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">البريد الإلكتروني</label>
-                    <div class="relative">
-                        <i class="fas fa-envelope icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input type="email" id="regEmail" required class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none text-left" placeholder="student@inneroom.space" dir="ltr">
-                    </div>
-                </div>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div class="input-group">
-                        <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">كلمة المرور</label>
-                        <div class="relative">
-                            <i class="fas fa-lock icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                            <input type="password" id="regPassword" required minlength="6" class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none text-left" placeholder="••••••••" dir="ltr">
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label class="block text-sm font-bold text-slate-700 mb-2 ml-1">تأكيد كلمة المرور</label>
-                        <div class="relative">
-                            <i class="fas fa-lock icon-inner absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                            <input type="password" id="regConfirmPassword" required minlength="6" class="input-field pr-12 w-full px-5 py-3.5 rounded-2xl outline-none text-left" placeholder="••••••••" dir="ltr">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <label class="block text-sm font-bold text-slate-700 mb-3 ml-1">الشعبة الدراسية</label>
-                    <div class="grid grid-cols-3 gap-3">
-                        <!-- علمي علوم -->
-                        <label class="cursor-pointer relative">
-                            <input type="radio" name="regTrack" value="علمي علوم" required class="peer sr-only">
-                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100">
-                                <i class="fas fa-dna mb-2 text-xl"></i>
-                                <span class="text-[11px] sm:text-xs">علمي علوم</span>
-                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]">
-                                    <i class="fas fa-check-circle text-xs"></i>
-                                </div>
-                            </div>
-                        </label>
-                        <!-- علمي رياضة -->
-                        <label class="cursor-pointer relative">
-                            <input type="radio" name="regTrack" value="علمي رياضة" class="peer sr-only">
-                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100">
-                                <i class="fas fa-square-root-variable mb-2 text-xl"></i>
-                                <span class="text-[11px] sm:text-xs">علمي رياضة</span>
-                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]">
-                                    <i class="fas fa-check-circle text-xs"></i>
-                                </div>
-                            </div>
-                        </label>
-                        <!-- أدبي -->
-                        <label class="cursor-pointer relative">
-                            <input type="radio" name="regTrack" value="أدبي" class="peer sr-only">
-                            <div class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 font-bold transition-all duration-300 peer-checked:border-[#1A3C34] peer-checked:bg-[#1A3C34]/5 peer-checked:text-[#1A3C34] hover:bg-slate-100">
-                                <i class="fas fa-book-open-reader mb-2 text-xl"></i>
-                                <span class="text-[11px] sm:text-xs">أدبي</span>
-                                <div class="absolute top-2 left-2 opacity-0 peer-checked:opacity-100 transition-opacity text-[#1A3C34]">
-                                    <i class="fas fa-check-circle text-xs"></i>
-                                </div>
-                            </div>
-                        </label>
-                    </div>
-                </div>
-
-                <button type="submit" id="registerBtn" class="w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-black text-base hover:bg-[#112923] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#1A3C34]/25 mt-6 flex items-center justify-center gap-3 group">
-                    <span>إنشاء الحساب</span> 
-                    <i class="fas fa-user-plus group-hover:scale-110 transition-transform"></i>
-                </button>
-                
-                <div class="text-center mt-6">
-                    <p class="text-sm font-bold text-slate-500">
-                        لديك حساب بالفعل؟ 
-                        <a href="login" class="text-[#1A3C34] hover:text-[#4ADE80] underline decoration-2 underline-offset-4 transition-colors">تسجيل الدخول</a>
-                    </p>
-                </div>
-            </form>
 
             <div id="authError" class="mt-6 text-red-600 text-sm font-bold hidden text-center bg-red-50 border border-red-100 py-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2">
                 <i class="fas fa-exclamation-circle"></i>
@@ -278,7 +192,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         // دخول أسرع: بدون iframe الـ popup، والجلسة محفوظة بشكل دائم في المتصفح
         const getAuthFast = (a) => { try { return initializeAuth(a, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); } catch (e) { return getAuth(a); } };
@@ -307,13 +221,16 @@
                 const ref = doc(db, 'artifacts', __PF_APP, 'users', user.uid, 'profile', 'info');
                 const s = await getDoc(ref);
                 if (!s.exists()) {
+                    // لو الحساب محذوف من الأدمن، لا نعيد إنشاء ملفه
+                    const del = await getDoc(doc(db, 'deletedUsers', user.uid));
+                    if (del.exists()) { sessionStorage.setItem('pf_' + user.uid, '1'); return; }
+                    const st = localStorage.getItem('student_stage') || '';
                     await setDoc(ref, {
                         fullName: user.displayName || localStorage.getItem('student_name') || (user.email || '').split('@')[0],
                         track: localStorage.getItem('student_track') || 'علمي علوم',
-                        stage: localStorage.getItem('student_stage') || '',
+                        stage: ['primary', 'prep', 'general', 'bac', 'university'].includes(st) ? st : '',
                         phone: localStorage.getItem('student_phone') || '',
-                        role: localStorage.getItem('account_role') || 'student',
-                        childName: localStorage.getItem('child_name') || '',
+                        role: 'student',
                         email: user.email || '', uid: user.uid, isPremium: false, joinedAt: new Date()
                     });
                 } else {
@@ -333,26 +250,6 @@
             errDiv.classList.remove('hidden');
         };
 
-        // التبديل بين الدخول والتسجيل
-        window.toggleMode = (mode) => {
-            const loginForm = document.getElementById('loginForm');
-            const regForm = document.getElementById('registerForm');
-            const title = document.getElementById('authTitle');
-            const subtitle = document.getElementById('authSubtitle');
-            document.getElementById('authError').classList.add('hidden');
-            
-            if(mode === 'register') {
-                loginForm.classList.add('hidden');
-                regForm.classList.remove('hidden');
-                title.innerText = "إنشاء حساب جديد";
-                subtitle.innerText = "أدخل بياناتك للبدء في رحلتك الممتعة معنا.";
-            } else {
-                regForm.classList.add('hidden');
-                loginForm.classList.remove('hidden');
-                title.innerText = "مرحباً بك في منصتك";
-                subtitle.innerText = "أدخل بياناتك للمتابعة واستكمال مسيرتك التعليمية.";
-            }
-        };
 
         // دالة المراقبة: ستقوم بتوجيه الطالب تلقائياً إذا كان مسجلاً بالفعل
         onAuthStateChanged(auth, (user) => {
@@ -397,64 +294,6 @@
         });
 
         // -----------------------------------------------------
-        // إنشاء حساب جديد 
-        // -----------------------------------------------------
-        document.getElementById('registerForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('registerBtn');
-            const name = document.getElementById('regName').value;
-            const password = document.getElementById('regPassword').value;
-            const confirmPassword = document.getElementById('regConfirmPassword').value;
-            const track = document.querySelector('input[name="regTrack"]:checked')?.value || "علمي علوم";
-            
-            if (password !== confirmPassword) {
-                showError("كلمتا المرور غير متطابقتين، يرجى التأكد منهما.");
-                return;
-            }
-
-            try {
-                btn.disabled = true; 
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>جاري إنشاء الحساب...</span>';
-                document.getElementById('authError').classList.add('hidden');
-                
-                // تخزين البيانات فوراً في المتصفح 
-                localStorage.setItem('student_name', name);
-                localStorage.setItem('student_track', track);
-
-                // إنشاء الحساب (الخطوة الوحيدة التي ننتظرها)
-                const userCredential = await createUserWithEmailAndPassword(auth, document.getElementById('regEmail').value, document.getElementById('regPassword').value);
-                const user = userCredential.user;
-
-                // إعطاء الطالب إحساس بأن العملية انتهت بنجاح
-                btn.innerHTML = '<i class="fas fa-check-circle"></i> <span>جاري توجيهك للمنصة</span>';
-                btn.classList.replace('bg-[#1A3C34]', 'bg-[#4ADE80]');
-                btn.classList.replace('text-white', 'text-[#1A3C34]');
-
-                // تحديث البيانات في الخلفية (بدون await) لكي لا ننتظرها ولا تعطل الانتقال أبداً!
-                updateProfile(user, { displayName: name }).catch(e => console.log(e));
-                setDoc(doc(db, 'artifacts', appIdString, 'users', user.uid, 'profile', 'info'), {
-                    fullName: name,
-                    email: user.email,
-                    uid: user.uid,
-                    track: track,
-                    isPremium: false,
-                    joinedAt: new Date()
-                }).catch(e => console.log(e));
-
-                // انتقال إجباري مباشر وفوري دون أي انتظار!
-                window.location.href = 'dashboard';
-
-            } catch (error) {
-                if(error.code === 'auth/email-already-in-use') showError("هذا البريد مسجل مسبقاً، يرجى تسجيل الدخول.");
-                else if(error.code === 'auth/weak-password') showError("كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل.");
-                else showError("حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى.");
-                
-                btn.disabled = false; 
-                btn.innerHTML = '<span>إنشاء الحساب</span> <i class="fas fa-user-plus"></i>';
-                btn.classList.replace('bg-[#4ADE80]', 'bg-[#1A3C34]');
-                btn.classList.replace('text-[#1A3C34]', 'text-white');
-            }
-        });
     </script>
 </body>
 </html>

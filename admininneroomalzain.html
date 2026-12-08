@@ -353,6 +353,8 @@
         const db = getFirestore(firebaseApp);
         const ADMIN_EMAIL = 'al-zain@admin.site';
         const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        // تهيئة: أي نص جاي من قاعدة البيانات لازم يمر من esc قبل ما يتحط في innerHTML
+        const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
         const showToast = (msg, type = 'success') => {
             const toast = document.getElementById('toast');
@@ -537,9 +539,9 @@
                         
                         if (app.currentTab === 'materials') {
                             rowHTML += `
-                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'بدون اسم'}</td>
-                                <td class="p-4 text-xs font-bold text-gray-500">${data.subjectName || (CAT.SUBJ[data.subject] ? CAT.SUBJ[data.subject][0] : (data.subject || 'عام'))}<span class="block text-[10px] text-[#1A3C34] font-semibold mt-0.5">${CAT.levelLabel(CAT.matLevel(data))}${data.fac ? ' • ' + (CAT.FACS.find(f => f[0] === data.fac)?.[1] || data.fac) : ''}</span></td>
-                                <td class="p-4 text-xs font-bold text-gray-500">${data.type || 'ملف'} <span class="bg-[#E6EFEC] px-2 py-1 rounded mx-1">${data.year || ''}</span></td>
+                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${esc(data.title || 'بدون اسم')}</td>
+                                <td class="p-4 text-xs font-bold text-gray-500">${esc(data.subjectName || (CAT.SUBJ[data.subject] ? CAT.SUBJ[data.subject][0] : (data.subject || 'عام')))}<span class="block text-[10px] text-[#1A3C34] font-semibold mt-0.5">${esc(CAT.levelLabel(CAT.matLevel(data)))}${data.fac ? ' • ' + esc(CAT.FACS.find(f => f[0] === data.fac)?.[1] || data.fac) : ''}</span></td>
+                                <td class="p-4 text-xs font-bold text-gray-500">${esc(data.type || 'ملف')} <span class="bg-[#E6EFEC] px-2 py-1 rounded mx-1">${esc(data.year || '')}</span></td>
                                 <td class="p-4 text-center">
                                     <div class="flex justify-center gap-2">
                                         <button onclick="app.editMaterial('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition"><i class="fas fa-edit"></i></button>
@@ -548,8 +550,8 @@
                                 </td>`;
                         } else if (app.currentTab === 'users') {
                              rowHTML += `
-                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[150px]">${data.title || 'إشعار'}</td>
-                                <td class="p-4 text-xs font-bold text-gray-500 truncate max-w-[250px]">${data.message || ''}</td>
+                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[150px]">${esc(data.title || 'إشعار')}</td>
+                                <td class="p-4 text-xs font-bold text-gray-500 truncate max-w-[250px]">${esc(data.message || '')}</td>
                                 <td class="p-4 text-center text-xs text-gray-400">${dateString}</td>
                                 <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}', 'notifications')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
                         } else if (app.currentTab === 'timecodes') {
@@ -561,7 +563,7 @@
                             const entered = data.redeemedAt ? '<span class="block text-[10px] text-green-600 font-bold mt-1">الطالب أدخل الكود ✓</span>' : '<span class="block text-[10px] text-gray-400 font-bold mt-1">لم يُدخل بعد</span>';
                             rowHTML += `
                                 <td class="p-4 font-black text-[#1A3C34] tracking-wider" dir="ltr">${docSnap.id}</td>
-                                <td class="p-4 text-xs font-bold text-gray-600">${data.studentName || 'طالب'}<span class="block text-[10px] text-gray-400 font-semibold">${data.studentEmail || ''}</span></td>
+                                <td class="p-4 text-xs font-bold text-gray-600">${esc(data.studentName || 'طالب')}<span class="block text-[10px] text-gray-400 font-semibold">${esc(data.studentEmail || '')}</span></td>
                                 <td class="p-4 text-xs font-bold text-gray-500">${fmt(st)} ← ${fmt(en)}</td>
                                 <td class="p-4 text-center">${badge}${entered}</td>
                                 <td class="p-4 text-center"><div class="flex justify-center gap-2">
@@ -570,13 +572,13 @@
                                 </div></td>`;
                         } else if (app.currentTab === 'articles') {
                              rowHTML += `
-                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'بدون عنوان'}</td>
-                                <td class="p-4 text-xs font-bold text-[#4ADE80]">${data.author || 'المدير'}</td>
-                                <td class="p-4 text-center text-xs text-gray-400">${data.date || dateString}</td>
+                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${esc(data.title || 'بدون عنوان')}</td>
+                                <td class="p-4 text-xs font-bold text-[#4ADE80]">${esc(data.author || 'المدير')}</td>
+                                <td class="p-4 text-center text-xs text-gray-400">${esc(data.date || dateString)}</td>
                                 <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
                         } else {
                              rowHTML += `
-                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${data.title || 'عنصر'}</td>
+                                <td class="p-4 font-bold text-[#1A3C34] truncate max-w-[200px]">${esc(data.title || 'عنصر')}</td>
                                 <td class="p-4 text-xs font-bold text-gray-500">عام</td>
                                 <td class="p-4 text-center text-xs text-gray-400">${dateString}</td>
                                 <td class="p-4 text-center"><button onclick="app.deleteItem('${docSnap.id}')" class="w-11 h-11 sm:w-10 sm:h-10 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash"></i></button></td>`;
@@ -849,8 +851,8 @@
                 if (!list.length) { box.innerHTML = '<p class="p-4 text-center text-xs text-gray-400 font-bold">مفيش طلاب ظاهرين. استخدم الـ UID اليدوي تحت.</p>'; return; }
                 box.innerHTML = list.map(s => `
                     <button type="button" onclick="app.pickStudent('${s.uid}')" class="w-full text-right px-4 py-3 hover:bg-green-50 transition flex flex-col ${s.uid === app.selectedUid ? 'bg-green-50' : ''}">
-                        <span class="font-bold text-sm text-[#1A3C34]">${s.name}</span>
-                        <span class="text-[11px] text-gray-400 font-semibold">${[s.track, s.phone || '', s.email || s.uid.slice(0, 6)].filter(Boolean).join(' — ')}</span>
+                        <span class="font-bold text-sm text-[#1A3C34]">${esc(s.name)}</span>
+                        <span class="text-[11px] text-gray-400 font-semibold">${[s.track, s.phone || '', s.email || s.uid.slice(0, 6)].filter(Boolean).map(esc).join(' — ')}</span>
                     </button>`).join('');
             },
 
@@ -886,9 +888,11 @@
             },
 
             deleteStudent: async (uid, name) => {
-                if (!confirm('حذف حساب ' + (name || '') + ' نهائيا من المنصة؟ سيتم حذف ملف الطالب من Firestore. ملاحظة: حساب الدخول نفسه لا يمكن حذفه من المتصفح، وحذفه يحتاج Cloud Function.')) return;
+                if (!confirm('حذف حساب ' + (name || '') + ' نهائيا من المنصة؟ سيتم حذف ملف الطالب من Firestore، ولن يعاد إنشاء ملفه لو دخل مرة أخرى. ملاحظة: حساب الدخول نفسه لا يمكن حذفه من المتصفح، وحذفه الكامل يحتاج Cloud Function في فايربيس لاحقا.')) return;
                 try {
                     await deleteDoc(doc(db, 'artifacts', APP_ID, 'users', uid, 'profile', 'info'));
+                    // قائمة الحظر: تمنع إعادة إنشاء الملف تلقائيا لو الطالب دخل تاني بحسابه
+                    await setDoc(doc(db, 'deletedUsers', uid), { uid, name: name || '', deletedAt: serverTimestamp() });
                     app.students = app.students.filter(x => x.uid !== uid);
                     app.loadStudentsTable();
                     app.filterStudents();
@@ -900,7 +904,7 @@
                 app.selectedUid = uid;
                 const s = app.students.find(x => x.uid === uid);
                 const chip = document.getElementById('tcPicked');
-                chip.innerHTML = `<span><i class="fas fa-user-check ml-1"></i> ${s ? s.name : uid}</span><button type="button" onclick="app.pickStudent('')" class="text-red-500 text-xs"><i class="fas fa-times"></i></button>`;
+                chip.innerHTML = `<span><i class="fas fa-user-check ml-1"></i> ${s ? esc(s.name) : esc(uid)}</span><button type="button" onclick="app.pickStudent('')" class="text-red-500 text-xs"><i class="fas fa-times"></i></button>`;
                 chip.classList.toggle('hidden', !uid);
                 app.tcMsg('');
                 app.filterStudents();

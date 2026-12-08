@@ -124,7 +124,7 @@
         <div><label class="block text-sm font-bold mb-1.5">الفترة المناسبة</label><div class="grid grid-cols-2 gap-2">${C.slots.map(([k, n]) => `<button type="button" onclick="PKGUI.setSlot('${k}')" class="py-3 rounded-xl text-sm font-bold border transition ${f.slot === k ? 'bg-[#1A3C34] text-white border-[#1A3C34]' : 'bg-white text-gray-600 border-gray-200'}">${n}</button>`).join('')}</div><p class="text-[11px] text-gray-400 font-semibold mt-1.5">هنأكد معاك الميعاد النهائي على واتساب.</p></div>
         <div><label class="block text-sm font-bold mb-1.5">ملاحظات (اختياري)</label><textarea data-k="notes" rows="2" class="${inp}" placeholder="المواد اللي محتاجة تركيز، مستوى الطالب...">${esc(f.notes)}</textarea></div>
         ${needSafe ? `<label class="flex gap-3 items-start text-xs font-bold text-gray-600 leading-relaxed bg-green-50 rounded-xl p-3"><input type="checkbox" data-k="safe" ${f.safe ? 'checked' : ''} class="mt-1 accent-[#1A3C34]"> <span>${esc(C.safety)} وأوافق على ذلك.</span></label>` : ''}
-        ${S.err ? `<div class="bg-red-50 border border-red-200 text-red-600 text-sm font-bold rounded-xl px-4 py-3 leading-relaxed">${esc(S.err)}${S.errWa ? `<a href="${esc(S.errWa)}" target="_blank" class="block mt-2 text-[#1A3C34] underline">ابعت الطلب على واتساب مباشرة</a>` : ''}</div>` : ''}
+        ${S.err ? `<div class="bg-red-50 border border-red-200 text-red-600 text-sm font-bold rounded-xl px-4 py-3 leading-relaxed">${esc(S.err)}${S.errWa ? `<a href="${esc(S.errWa)}" target="_blank" rel="noopener" class="block mt-2 text-[#1A3C34] underline">ابعت الطلب على واتساب مباشرة</a>` : ''}</div>` : ''}
         <button type="button" onclick="PKGUI.submit()" ${S.busy ? 'disabled' : ''} class="w-full bg-[#1A3C34] text-white py-4 rounded-2xl font-bold shadow-lg hover:bg-[#142E28] transition disabled:opacity-60">${S.busy ? 'جاري الإرسال...' : (S.trial ? 'ابعت طلب التجربة المجانية' : 'ابعت طلب الاشتراك')}</button>
       </div></div>`;
   }
@@ -142,7 +142,7 @@
           <p>المبلغ المطلوب: <b class="text-[#1A3C34]">${d.price} جنيه</b></p>
           <p>طرق الدفع: <b class="text-[#1A3C34]">${esc(C.payment.methods)}</b></p>
           <p class="text-xs text-gray-500 font-semibold mt-1">${esc(C.payment.note)}</p></div>`}
-      <a href="${esc(waLink(msg))}" target="_blank" class="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-4 rounded-2xl font-bold shadow-lg"><i class="fab fa-whatsapp text-xl"></i> ${d.isTrial ? 'كلمنا على واتساب' : 'تواصل مع الدعم لاستلام رقم التحويل'}</a>
+      <a href="${esc(waLink(msg))}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-4 rounded-2xl font-bold shadow-lg"><i class="fab fa-whatsapp text-xl"></i> ${d.isTrial ? 'كلمنا على واتساب' : 'تواصل مع الدعم لاستلام رقم التحويل'}</a>
       <button type="button" onclick="PKGUI.reset()" class="mt-4 text-sm font-bold text-gray-400 hover:text-[#1A3C34]">طلب جديد</button></div>`;
   }
 
@@ -197,7 +197,22 @@
       }
       const uid = P.auth.currentUser ? P.auth.currentUser.uid : null;
       const ref = doc(collection(P.db, 'packageRequests'));
-      // (b) اكتب طلب الباقة لوحده أولا، وبعد نجاحه بس جرب حجز التجربة لوحدها.
+      // (b) قاعدة الباقة للتجربة بتشترط وجود مستند التجربة قبل كتابة الطلب
+      // (existsAfter على packageTrials)، فحجز التجربة لازم ييجي الأول.
+      // لو الحجز فشل لأن الرقم استخدم التجربة قبل كده، الطلب بيكمل عادي
+      // (المستند موجود أصلا فالشرط متحقق) وبنعلم المستخدم بالملحوظة.
+      let trialUsedBefore = false;
+      if (S.trial) {
+        for (let t = 0; t < 2; t++) {
+          try { await setDoc(doc(P.db, 'packageTrials', phone), { phone, uid, createdAt: serverTimestamp() }); break; }
+          catch (e) {
+            console.warn('packages submit: trial claim failed', e && e.code, e);
+            trialUsedBefore = true;
+            if (e && (e.code === 'unavailable' || e.code === 'deadline-exceeded') && t === 0) { await sleep(800); continue; }
+            break;
+          }
+        }
+      }
       // (d) محاولة تانية مرة واحدة للأخطاء المؤقتة.
       let lastErr = null;
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -210,12 +225,6 @@
         }
       }
       if (lastErr) throw lastErr;
-      // حجز التجربة لوحدها: لو فشل (الرقم استخدم التجربة قبل كده) الطلب خلاص اتسجل، فمش بنفشل الطلب.
-      let trialUsedBefore = false;
-      if (S.trial) {
-        try { await setDoc(doc(P.db, 'packageTrials', phone), { phone, uid, createdAt: serverTimestamp() }); }
-        catch (e) { console.warn('packages submit: trial claim failed', e && e.code, e); trialUsedBefore = true; }
-      }
       S.done = { ...data, code: ref.id.slice(0, 6).toUpperCase(), trialUsedBefore };
       S.step = 'done'; S.busy = false; rerender(true);
     } catch (e) {

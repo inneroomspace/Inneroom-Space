@@ -1,0 +1,146 @@
+rules_version = '2';
+
+// ============================================================================
+//  قواعد Firestore — مشروع المنصة: inneroom
+//  الملف ده للمشروع ده بس. ملف مشروع الكورسات واليوتيوب منفصل:
+//  firestore-youtube.rules (مشروع inneroom-7d0cf).
+// ----------------------------------------------------------------------------
+//  النشر: Firebase Console ← اختار مشروع inneroom ← Firestore Database ←
+//  Rules ← الصق الملف ده كله ← Publish.
+//  أو من سطر الأوامر (بعد ما تختار المشروع): firebase deploy --only firestore:rules
+// ----------------------------------------------------------------------------
+//  القواعد تحت دي هي قواعدك الحالية زي ما هي بالظبط، ما عدا إضافة واحدة
+//  قبل قاعدة المنع في الآخر: مجموعة deletedUsers (قائمة حظر الطلاب
+//  المحذوفين)، عشان الحساب المحذوف ميرجعش تاني لما يدخل.
+//  الأدمن هنا بالإيميل: al-zain@admin.site
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+             request.auth.token.email == "al-zain@admin.site";
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // ---------- المحتوى العام (زي ما كان) ----------
+    match /materials/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /articles/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /platforms/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /tools/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /notifications/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /interactions/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- حالة القوالب: مفتوح / قريبًا / مغلق / مخفي ----------
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- (جديد) باقات متابعة الأطفال ----------
+    match /packageRequests/{reqId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['parentName','phone','childName','grade','stage','packageId','isTrial','days','slot','notes','price','status','createdAt','uid'])
+        && request.resource.data.parentName is string
+        && request.resource.data.parentName.size() >= 2 && request.resource.data.parentName.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^01[0-9]{9}$')
+        && request.resource.data.childName is string
+        && request.resource.data.childName.size() >= 2 && request.resource.data.childName.size() <= 60
+        && request.resource.data.grade is string && request.resource.data.grade.size() <= 10
+        && request.resource.data.stage in ['primary', 'prep']
+        && request.resource.data.packageId in ['chat', 'call', 'video']
+        && request.resource.data.isTrial is bool
+        && request.resource.data.days is list && request.resource.data.days.size() <= 7
+        && request.resource.data.slot is string && request.resource.data.slot.size() <= 20
+        && request.resource.data.notes is string && request.resource.data.notes.size() <= 500
+        && request.resource.data.price is number && request.resource.data.price >= 0 && request.resource.data.price <= 5000
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.uid == request.auth.uid
+        && (request.resource.data.isTrial == false
+            || existsAfter(/databases/$(database)/documents/packageTrials/$(request.resource.data.phone)));
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /packageTrials/{phone} {
+      allow create: if request.auth != null
+        && phone.matches('^01[0-9]{9}$')
+        && request.resource.data.keys().hasOnly(['phone','uid','createdAt'])
+        && request.resource.data.phone == phone
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ---------- بيانات الطالب ----------
+    match /artifacts/{appId}/users/{uid}/profile/{docId} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && request.resource.data.isPremium != true;
+      allow update: if isOwner(uid)
+                    && request.resource.data.isPremium == resource.data.isPremium;
+      allow write: if isAdmin();
+    }
+
+    match /artifacts/{appId}/users/{uid}/{sub}/{rest=**} {
+      allow read, write: if isOwner(uid) && sub != 'profile';
+    }
+
+    // الداشبورد تقرا قايمة الطلاب (للأدمن بس)
+    match /{path=**}/profile/{docId} {
+      allow read: if isAdmin();
+    }
+
+    // ---------- أكواد تنظيم الوقت ----------
+    match /artifacts/{appId}/timeCodes/{code} {
+      allow read, write: if isAdmin();
+
+      allow get, list: if request.auth != null
+                       && resource.data.uid == request.auth.uid;
+
+      allow update: if request.auth != null
+                    && resource.data.uid == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['redeemedAt']);
+    }
+
+    // ---------- قائمة حظر الطلاب المحذوفين (إضافة جديدة) ----------
+    // الأدمن بيكتب فيها لما يحذف طالب، وdashboard.html بيعمل getDoc عليها
+    // قبل ما يعيد إنشاء ملف طالب محذوف، فالحساب المحذوف ميرجعش تاني.
+    match /deletedUsers/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // أي كولكشن تاني مش متوقع، يترفض تلقائيًا
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

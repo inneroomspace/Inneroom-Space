@@ -1097,7 +1097,7 @@
                         <button onclick="app.navigate('subject', {id: '${m.subject}'})" class="bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg font-bold text-xs transition">إغلاق</button>
                     </div>
                     <div class="flex-grow bg-white rounded-3xl overflow-hidden shadow-2xl relative border border-[#eee]">
-                        ${m.fileType === 'pdf' ? `<iframe src="${m.fileUrl}#toolbar=0" class="w-full h-full"></iframe>` : `<img src="${m.fileUrl}" class="w-full h-full object-contain p-4">`}
+                        ${m.fileType === 'pdf' ? `<iframe src="${m.fileUrl}#toolbar=0" class="w-full h-full"></iframe>` : `<img src="${m.fileUrl}" alt="معاينة الملف" class="w-full h-full object-contain p-4">`}
                     </div>
                 </div>`
             }

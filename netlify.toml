@@ -1,0 +1,11 @@
+# Netlify headers — حماية أساسية للموقع.
+# ملاحظة: مفيش Content-Security-Policy هنا عمدا، لأن الموقع بيستخدم سكربتات
+# داخلية كتير (inline scripts) وسياسة CSP هتكسره من غير إعادة هيكلة.
+# الهيدرات دي آمنة ومش بتأثر على شغل الموقع.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

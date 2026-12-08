@@ -115,7 +115,7 @@
     o = o || {};
     var st = status(key, ov);
     if (st === 'hidden') return '';
-    var title = o.title || n.short || n.label, sub = o.sub || ((st === 'open' && n.subOpen) ? n.subOpen : n.sub), icon = o.icon || n.icon, href = o.href || n.href, badge = o.badge != null ? o.badge : n.badge;
+    var title = esc(o.title || n.short || n.label), sub = esc(o.sub || ((st === 'open' && n.subOpen) ? n.subOpen : n.sub)), icon = o.icon || n.icon, href = esc(o.href || n.href), badge = o.badge != null ? esc(o.badge) : esc(n.badge);
     var tone, box, end, bcls;
     if (st === 'locked') { tone = 'bg-gray-50 border-gray-200 opacity-80'; box = 'bg-gray-200 text-gray-400'; end = '<i class="fas fa-lock text-gray-400 text-lg"></i>'; badge = 'مغلقة مؤقتًا'; bcls = 'bg-gray-200 text-gray-500'; }
     else if (st === 'soon') { tone = 'bg-white border-[#eee]'; box = 'bg-yellow-50 text-yellow-500'; end = '<i class="fas fa-hourglass-half text-yellow-400 text-lg"></i>'; badge = 'قريبًا'; bcls = 'bg-yellow-50 text-yellow-600'; }
@@ -130,11 +130,11 @@
   }
 
   function crumbs(trail, current) {
-    var parts = trail.map(function (t) { return '<a href="' + t[1] + '" class="hover:text-[#1A3C34] shrink-0">' + t[0] + '</a><i class="fas fa-chevron-left text-[10px] opacity-60 shrink-0"></i>'; }).join('');
+    var parts = trail.map(function (t) { return '<a href="' + esc(t[1]) + '" class="hover:text-[#1A3C34] shrink-0">' + esc(t[0]) + '</a><i class="fas fa-chevron-left text-[10px] opacity-60 shrink-0"></i>'; }).join('');
     var back = trail.length ? trail[trail.length - 1][1] : '/';
     return '<div role="navigation" aria-label="مسار التنقل" class="flex items-center gap-3 text-sm font-bold text-gray-500 overflow-x-auto whitespace-nowrap">' +
       '<a href="' + back + '" aria-label="رجوع" class="w-11 h-11 rounded-xl bg-white border border-[#eee] shadow-sm flex items-center justify-center text-[#1A3C34] shrink-0 active:scale-95 transition"><i class="fas fa-arrow-right"></i></a>' +
-      parts + '<span class="text-[#1A3C34] shrink-0">' + current + '</span></div>';
+      parts + '<span class="text-[#1A3C34] shrink-0">' + esc(current) + '</span></div>';
   }
 
   function spinner() { return '<div class="flex justify-center py-16"><div class="w-10 h-10 border-4 border-[#1A3C34] border-t-transparent rounded-full animate-spin"></div></div>'; }
@@ -145,9 +145,9 @@
               red: ['bg-red-50 text-red-500 group-hover:bg-red-500 group-hover:text-white', 'hover:border-red-400'],
               blue: ['bg-blue-50 text-blue-500 group-hover:bg-blue-500 group-hover:text-white', 'hover:border-blue-400'],
               dark: ['bg-[#1A3C34] text-white', 'hover:border-[#1A3C34]'] }[tone || 'green'];
-    return '<a href="' + href + '" class="group w-full flex items-center gap-4 rounded-3xl border-2 border-[#eee] bg-white p-4 md:p-5 min-h-[96px] shadow-sm hover:shadow-lg transition-all duration-200 active:scale-[0.98] ' + t[1] + '">' +
+    return '<a href="' + esc(href) + '" class="group w-full flex items-center gap-4 rounded-3xl border-2 border-[#eee] bg-white p-4 md:p-5 min-h-[96px] shadow-sm hover:shadow-lg transition-all duration-200 active:scale-[0.98] ' + t[1] + '">' +
       '<div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-2xl transition-colors ' + t[0] + '"><i class="' + iconCls + '"></i></div>' +
-      '<div class="flex-1 text-right min-w-0"><h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">' + title + '</h3><p class="text-sm text-gray-500 font-semibold mt-0.5">' + sub + '</p></div>' +
+      '<div class="flex-1 text-right min-w-0"><h3 class="font-extrabold text-lg md:text-xl text-[#111816] leading-snug">' + esc(title) + '</h3><p class="text-sm text-gray-500 font-semibold mt-0.5">' + esc(sub) + '</p></div>' +
       '<i class="fas fa-chevron-left text-gray-300 text-lg group-hover:text-[#1A3C34] group-hover:-translate-x-1 transition"></i></a>';
   }
   // كروت الخدمات الإضافية لأي مستوى
@@ -205,6 +205,14 @@
     for (var k in LEG) { if (lv.every(function (x) { return LEG[k].test(x); })) { found = k; break; } }
     return found || 'any';
   }
+
+  // لو شاشة التحميل فضلت ظاهرة أكتر من 10 ثواني (مثلا فايربيس أو catalog نفسه اتعطل)،
+  // نعرض رسالة واضحة وزرار تحديث بدل ما المستخدم يفضل شايف "جاري التحميل" للأبد.
+  // لو التحميل نجح، app.render بيمسح #initialLoader قبل الـ 10 ثواني فالكود ده مش بيشتغل أصلا.
+  setTimeout(function () {
+    var l = document.getElementById('initialLoader');
+    if (l) l.innerHTML = '<p class="text-gray-500 font-bold text-sm px-6 text-center">تعذر تحميل المنصة — حدث الصفحة وحاول مرة أخرى.</p><button type="button" onclick="location.reload()" class="mt-4 bg-[#1A3C34] text-white px-6 py-3 rounded-2xl font-bold">تحديث الصفحة</button>';
+  }, 10000);
 
   window.CAT = {
     STATUS: STATUS, SUBJ: SUBJ, SETS: SETS, BAC3: BAC3, FACS: FACS, B3F: B3F, nodes: nodes, byKey: byKey,

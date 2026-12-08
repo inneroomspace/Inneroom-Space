@@ -1,0 +1,100 @@
+rules_version = '2';
+
+// ============================================================================
+//  قواعد Firestore — مشروع الكورسات واليوتيوب: inneroom-7d0cf
+//  الملف ده للمشروع ده بس. ملف مشروع المنصة منفصل:
+//  firestore.rules (مشروع inneroom).
+// ----------------------------------------------------------------------------
+//  النشر: Firebase Console ← اختار مشروع inneroom-7d0cf ← Firestore Database
+//  ← Rules ← الصق الملف ده كله ← Publish.
+//  أو من سطر الأوامر (بعد ما تختار المشروع): firebase deploy --only firestore:rules
+// ----------------------------------------------------------------------------
+//  الأدمن هنا بالإيميل (زي قواعدك الحالية): al-zain@admin.site
+//  وده شغال في المشروعين من غير ما تحتاج UID.
+// ----------------------------------------------------------------------------
+//  الملف ده هو قواعدك الحالية زي ما بعتها بالظبط، من غير أي تغيير في الشروط.
+//  تحت في الآخر ملاحظات عن نقطتين متسابين مفتوحين عمدا عشان صفحات الكورسات
+//  بتشتغل من غير تسجيل دخول في المشروع ده.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // الأدمن
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.token.email == 'al-zain@admin.site';
+    }
+
+    // YouTube + More + الكورسات
+    match /siteContent/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // طلبات المدرسين
+    match /teacherApplications/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['name','phone','email','subject','stage','link','about','status','createdAt'])
+                    && request.resource.data.status == 'new'
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() < 100
+                    && request.resource.data.about is string
+                    && request.resource.data.about.size() < 1000;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // أكواد اشتراك الكورسات
+    match /codes/{code} {
+      allow get: if true;
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        resource.data.used == false &&
+        request.resource.data.used == true &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedBy', 'usedAt'])
+      );
+    }
+
+    // اشتراكات الطلاب في الكورسات
+    match /enrollments/{enrollId} {
+      allow read: if true;
+      allow create: if
+        enrollId == request.resource.data.uid + '_' + request.resource.data.courseId &&
+        get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.used == false &&
+        get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.courseId == request.resource.data.courseId &&
+        getAfter(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.used == true &&
+        getAfter(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.usedBy == request.resource.data.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // تقدم الطلاب في الكورسات (جديد)
+    match /progress/{pid} {
+      allow get: if true;
+      allow create, update: if
+        pid == request.resource.data.uid + '_' + request.resource.data.courseId &&
+        request.resource.data.keys().hasOnly(['uid','courseId','last','done','updatedAt']) &&
+        request.resource.data.last is int &&
+        request.resource.data.done is list &&
+        request.resource.data.done.size() <= 500;
+      allow list, delete: if isAdmin();
+    }
+  }
+}
+
+// ============================================================================
+//  ملاحظات — نقطتين متسابين مفتوحين عمدا (مش أخطاء في النقل):
+//  1) progress — القراءة مفتوحة للكل (allow get: if true):
+//     أي حد يعرف الـ pid (وهو uid_courseId) يقدر يقرأ تقدم الطالب (آخر درس
+//     وصل له وقايمة الدروس اللي خلصها). متسابة كده عشان صفحات الكورسات
+//     بتقرأ التقدم من غير تسجيل دخول في المشروع ده. البيانات دي مش حساسة
+//     أوي (مفيهاش اسم ولا موبايل ولا إيميل)، بس لو حبيت تقفلها لازم الأول
+//     تفعل الدخول المجهول في مشروع inneroom-7d0cf وتخلي courses.html و
+//     course.html يسجلوا دخول مجهول فيه، وبعدين تغير القاعدة لـ
+//     allow get: if request.auth != null.
+//  2) enrollments — القراءة مفتوحة للكل (allow read: if true):
+//     أي حد يقدر يشوف قايمة الاشتراكات (uid + courseId + الكود المستخدم).
+//     نفس الحل: الدخول المجهول في المشروع ده، وبعدين القراءة تبقى لصاحب
+//     الاشتراك أو الأدمن بس.
+//  3) codes — القراءة مفتوحة للي معاه الكود (allow get: if true):
+//     دي مقصودة، الكود نفسه هو السر، والتفعيل مسموح مرة واحدة بس.
+// ============================================================================

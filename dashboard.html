@@ -309,10 +309,11 @@
     <!-- سكربت واجهة المستخدم (التايمر والمهام): يعمل فوراً وبدون الحاجة لإنترنت -->
     <script>
         // تهيئة الواجهة بالبيانات المحفوظة
+        const escHtml = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const cachedName = localStorage.getItem('student_name');
         const cachedTrack = localStorage.getItem('student_track');
         if (cachedName) document.getElementById('studentNameDisplay').innerText = cachedName;
-        if (cachedTrack) document.getElementById('studentTrackBadge').innerHTML = `<i class="fas fa-book-open ml-1"></i> مسار: ${cachedTrack}`;
+        if (cachedTrack) document.getElementById('studentTrackBadge').innerHTML = `<i class="fas fa-book-open ml-1"></i> مسار: ${escHtml(cachedTrack)}`;
         // سطر الهوية (طالب / ولي أمر) مبيظهرش غير بعد ما ملف الطالب يتأكد من Firestore،
         // عشان القيمة المحفوظة في المتصفح ممكن تكون قديمة وتعمل الجلتش اللي كان بيظهر ولي أمر الأول.
 
@@ -468,7 +469,7 @@
             }
 
             window.todos.forEach((t, i) => {
-                const dateDisplay = t.date ? `<div class="text-[10px] text-gray-400 mt-1"><i class="fas fa-calendar-alt ml-1"></i> ${t.date}</div>` : '';
+                const dateDisplay = t.date ? `<div class="text-[10px] text-gray-400 mt-1"><i class="fas fa-calendar-alt ml-1"></i> ${escHtml(t.date)}</div>` : '';
                 
                 list.innerHTML += `
                     <div class="flex items-start justify-between p-3 bg-gray-50 rounded-xl border ${t.done ? 'border-green-200 bg-green-50/50' : 'border-gray-100'} transition-all">
@@ -477,7 +478,7 @@
                                 <i class="fas fa-check text-[10px]"></i>
                             </div>
                             <div class="flex flex-col">
-                                <span class="font-bold text-sm ${t.done ? 'line-through text-gray-400' : 'text-gray-700'}">${t.text}</span>
+                                <span class="font-bold text-sm ${t.done ? 'line-through text-gray-400' : 'text-gray-700'}">${escHtml(t.text)}</span>
                                 ${dateDisplay}
                             </div>
                         </div>
@@ -549,6 +550,7 @@
     <!-- سكربت قاعدة البيانات (فايربيس): يعمل كإضافة في الخلفية -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -582,13 +584,16 @@
                 const ref = doc(db, 'artifacts', appIdString, 'users', user.uid, 'profile', 'info');
                 const s = await getDoc(ref);
                 if (!s.exists()) {
+                    // لو الحساب محذوف من الأدمن، لا نعيد إنشاء ملفه
+                    const del = await getDoc(doc(db, 'deletedUsers', user.uid));
+                    if (del.exists()) return;
+                    const st = localStorage.getItem('student_stage') || '';
                     await setDoc(ref, {
                         fullName: user.displayName || localStorage.getItem('student_name') || (user.email || '').split('@')[0],
                         track: localStorage.getItem('student_track') || 'علمي علوم',
-                        stage: localStorage.getItem('student_stage') || '',
+                        stage: ['primary', 'prep', 'general', 'bac', 'university'].includes(st) ? st : '',
                         phone: localStorage.getItem('student_phone') || '',
-                        role: localStorage.getItem('account_role') || 'student',
-                        childName: localStorage.getItem('child_name') || '',
+                        role: 'student',
                         email: user.email || '', uid: user.uid, isPremium: false, joinedAt: new Date()
                     });
                 } else if (!s.data().email) {
@@ -684,7 +689,7 @@
                         localStorage.setItem('student_name', profile.fullName);
                     }
                     if(profile.track) {
-                        document.getElementById('studentTrackBadge').innerHTML = `<i class="fas fa-book-open ml-1"></i> مسار: ${profile.track}`;
+                        document.getElementById('studentTrackBadge').innerHTML = `<i class="fas fa-book-open ml-1"></i> مسار: ${esc(profile.track)}`;
                         localStorage.setItem('student_track', profile.track);
                     }
                     if (profile.stage) localStorage.setItem('student_stage', profile.stage);

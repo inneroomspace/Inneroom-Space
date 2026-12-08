@@ -147,6 +147,8 @@
             appId: "1:326108755915:web:5d42c213643b36fc18284e"
         };
         
+        const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const safeUrl = (u) => /^(https?:|mailto:)/i.test(String(u || '')) ? u : '#';
         const urlParams = new URLSearchParams(window.location.search);
         const currentTrack = urlParams.get('t') || 'all';
         const LEVEL = urlParams.get('l') || 'gen3';      // المرحلة/الصف (الافتراضي: الثانوية العامة - تالتة)
@@ -584,18 +586,18 @@
                             <div class="flex items-center justify-between mb-4">
                                 <div class="flex items-center gap-2">
                                     <i class="fas ${m.isExternalLink ? 'fa-link text-blue-500' : 'fa-file-pdf text-red-500'}"></i>
-                                    <span class="text-[10px] font-bold text-gray-400 uppercase">${m.type || 'ملف'}</span>
+                                    <span class="text-[10px] font-bold text-gray-400 uppercase">${esc(m.type || 'ملف')}</span>
                                 </div>
-                                ${m.year ? `<span class="bg-[#E6EFEC] text-[#1A3C34] px-3 py-1 rounded-lg text-xs font-extrabold tracking-wider border border-[#1A3C34]/10 shadow-sm transition-colors group-hover:bg-[#1A3C34] group-hover:text-white"><i class="far fa-calendar-alt ml-1"></i>${m.year}</span>` : ''}
+                                ${m.year ? `<span class="bg-[#E6EFEC] text-[#1A3C34] px-3 py-1 rounded-lg text-xs font-extrabold tracking-wider border border-[#1A3C34]/10 shadow-sm transition-colors group-hover:bg-[#1A3C34] group-hover:text-white"><i class="far fa-calendar-alt ml-1"></i>${esc(m.year)}</span>` : ''}
                             </div>
-                            <h3 class="font-bold text-lg mb-6 line-clamp-2 leading-snug">${m.title}</h3>
+                            <h3 class="font-bold text-lg mb-6 line-clamp-2 leading-snug">${esc(m.title)}</h3>
                             <div class="flex gap-3 mt-auto pt-4 border-t border-gray-50">
                                 ${(m.answerUrl && m.answerUrl.trim() !== "") ? `
-                                    <a href="${m.fileUrl}" target="_blank" class="flex-1 bg-white border-2 border-[#1A3C34] text-center text-[#1A3C34] py-2.5 rounded-xl font-bold text-sm hover:bg-[#F3F5F4] transition flex items-center justify-center gap-2"><span>النماذج</span><i class="fas fa-file-alt"></i></a>
-                                    <a href="${m.answerUrl}" target="_blank" class="flex-1 bg-[#1A3C34] text-center text-white py-2.5 rounded-xl font-bold text-sm shadow-md hover:bg-[#142E28] transition flex items-center justify-center gap-2"><span>الإجابات</span><i class="fas fa-check-circle"></i></a>
+                                    <a href="${safeUrl(m.fileUrl)}" target="_blank" rel="noopener" class="flex-1 bg-white border-2 border-[#1A3C34] text-center text-[#1A3C34] py-2.5 rounded-xl font-bold text-sm hover:bg-[#F3F5F4] transition flex items-center justify-center gap-2"><span>النماذج</span><i class="fas fa-file-alt"></i></a>
+                                    <a href="${safeUrl(m.answerUrl)}" target="_blank" rel="noopener" class="flex-1 bg-[#1A3C34] text-center text-white py-2.5 rounded-xl font-bold text-sm shadow-md hover:bg-[#142E28] transition flex items-center justify-center gap-2"><span>الإجابات</span><i class="fas fa-check-circle"></i></a>
                                 ` : `
                                     <a href="${m.fileUrl}" target="_blank" class="flex-1 bg-white border-2 border-[#1A3C34] text-center text-[#1A3C34] py-2.5 rounded-xl font-bold text-sm hover:bg-[#F3F5F4] transition flex items-center justify-center gap-2"><span>فتح</span><i class="fas fa-external-link-alt"></i></a>
-                                    <a href="${getDownloadUrl(m.fileUrl)}" target="_blank" class="flex-1 bg-[#1A3C34] text-center text-white py-2.5 rounded-xl font-bold text-sm shadow-md hover:bg-[#142E28] transition flex items-center justify-center gap-2"><span>تحميل</span><i class="fas fa-download"></i></a>
+                                    <a href="${safeUrl(getDownloadUrl(m.fileUrl))}" target="_blank" rel="noopener" class="flex-1 bg-[#1A3C34] text-center text-white py-2.5 rounded-xl font-bold text-sm shadow-md hover:bg-[#142E28] transition flex items-center justify-center gap-2"><span>تحميل</span><i class="fas fa-download"></i></a>
                                 `}
                             </div>
                         </div>
