@@ -163,7 +163,9 @@
             content:""; position:absolute; width:420px; height:420px; border-radius:9999px;
             background:#EAF6F0; top:-180px; left:-120px; pointer-events:none;
         }
-        .hero-img-clean { position:relative; border-radius:24px; overflow:hidden; box-shadow: 0 16px 40px rgba(26,60,52,.10); border:1px solid #EEF2F0; }
+        .hero-img-wrap { position:relative; }
+        .hero-img-wrap::before { content:""; position:absolute; width:110px; height:110px; bottom:-28px; left:-28px; background-image: radial-gradient(#BFDCCB 2.2px, transparent 2.4px); background-size: 16px 16px; border-radius: 24px; pointer-events:none; }
+        .hero-img-clean { position:relative; border-radius:48px 20px 48px 20px; overflow:hidden; border:1px solid #E7EEEA; box-shadow: 0 0 0 9px #ffffff, 0 0 0 10.5px #CFE3D8, 0 24px 48px rgba(26,60,52,.12); }
         .hero-img-clean img { width:100%; display:block; object-fit:cover; aspect-ratio: 16/10; object-position: center 35%; }
         .step-num-light {
             width:42px; height:42px; border-radius:9999px; background:#E6EFEC; color:#1A3C34;
@@ -901,7 +903,7 @@
                                     <button onclick="document.getElementById('choose-stage')?.scrollIntoView({behavior:'smooth'})" class="bg-white border border-gray-200 text-[#1A3C34] px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-gray-50 transition inline-flex items-center gap-2"><i class="fas fa-compass"></i> ابدأ من مرحلتك</button>
                                 </div>
                             </div>
-                            <div class="relative">
+                            <div class="relative hero-img-wrap">
                                 <div class="hero-img-clean">
                                     <img src="pro.jpg" alt="Inneroom Space" loading="lazy">
                                 </div>
