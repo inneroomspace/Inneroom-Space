@@ -480,7 +480,7 @@
     </script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { initializeAuth, getAuth, indexedDBLocalPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         // دخول أسرع: بدون iframe الـ popup، والجلسة محفوظة بشكل دائم في المتصفح
         const getAuthFast = (a) => { try { return initializeAuth(a, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] }); } catch (e) { return getAuth(a); } };
@@ -655,9 +655,7 @@
                     Promise.allSettled([updateProfile(user, { displayName: name }), __saveProfile]),
                     new Promise(r => setTimeout(r, 4000))
                 ]);
-                // إيميل تأكيد: بيتبعت في الخلفية، ولو فشل التسجيل بيكمل عادي
-                try { await Promise.race([sendEmailVerification(user), new Promise(r => setTimeout(r, 4000))]); } catch (e) { console.warn('verify email', e); }
-                btn.innerHTML = '<i class="fas fa-check-circle"></i> <span>تم إنشاء الحساب — بعتنا لك إيميل تأكيد، افتحه عشان تأكد حسابك</span>';
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> <span>تم إنشاء الحساب بنجاح</span>';
                 await new Promise(r => setTimeout(r, 1800));
                 cacheSession(user);
                 window.location.replace('dashboard');
