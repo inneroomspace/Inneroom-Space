@@ -149,6 +149,30 @@
         }
         .modal-overlay.active { display: flex; }
         .modal-overlay.active .modal-content { transform: scale(1); }
+    
+        /* ===== Inneroom — أبيض نضيف وبسيط (تعديل شكل فقط) ===== */
+        .hero-light {
+            background: #ffffff;
+            border: 1px solid #EAF0ED;
+            border-radius: 36px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(26,60,52,.06);
+        }
+        .hero-light::before {
+            content:""; position:absolute; width:420px; height:420px; border-radius:9999px;
+            background:#EAF6F0; top:-180px; left:-120px; pointer-events:none;
+        }
+        .hero-img-clean { position:relative; border-radius:24px; overflow:hidden; box-shadow: 0 16px 40px rgba(26,60,52,.10); border:1px solid #EEF2F0; }
+        .hero-img-clean img { width:100%; display:block; object-fit:cover; aspect-ratio: 4/3.2; }
+        .step-num-light {
+            width:42px; height:42px; border-radius:9999px; background:#E6EFEC; color:#1A3C34;
+            font-weight:800; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;
+        }
+        .step-card-light { transition: all .25s ease; }
+        .step-card-light:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.06); border-color:#1A3C34 !important; }
+        @media (max-width: 768px) { .hero-img-clean img { aspect-ratio: 16/10; } }
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col text-right">
@@ -489,7 +513,7 @@
                 <div class="text-right">
                     <h4 class="font-bold text-[#1A3C34] text-lg mb-1">نحرص على أن يكون "طريقكم حلالاً"..</h4>
                     <p class="text-gray-600 text-sm leading-relaxed font-semibold">
-                        نحن حالياً في مرحلة <span class="text-[#1A3C34] font-extrabold underline decoration-[#4ADE80]">التواصل مع المعلمين ومُلّاك النسخ</span>، لنستأذنهم في عرض محتواهم تقديراً لمجهودهم وتجنباً لأي ذنب علمي. هدفنا أن نضع بين أيديكم محتوىً مباركاً فيه.
+                        نحن حالياً في مرحلة <span class="text-[#1A3C34] font-extrabold underline decoration-[#4ADE80]">التواصل مع المعلمين ومُلاك النسخ</span>، لنستأذنهم في عرض محتواهم تقديراً لمجهودهم وتجنباً لأي ذنب علمي. هدفنا أن نضع بين أيديكم محتوىً مباركاً فيه.
                     </p>
                 </div>
             </div>
@@ -861,17 +885,47 @@
                             <i class="fas fa-chevron-left text-gray-400 group-hover:text-[#1A3C34] group-hover:-translate-x-2 transition-transform"></i>
                         </a>`;
                     return `
-                    <div class="gradient-hero rounded-3xl mx-4 mb-6 p-8 md:p-14 text-white relative shadow-xl text-center animate-fade-in">
-                        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-1">مستقبلك يبدأ <span class="text-[#4ADE80]">من هنا</span></h2>
-                        <div class="max-w-xl mx-auto relative mt-5">
-                            <input type="text" oninput="app.handleSearch(event)" value="${state.searchQuery}" placeholder="ابحث عن مادة، مذكرة، أو ملف..." class="w-full bg-white text-gray-800 rounded-full py-4 px-12 text-base focus:outline-none shadow-lg text-right" dir="rtl">
-                            <i class="fas fa-search absolute right-5 top-1/2 -translate-y-1/2 text-[#1A3C34]"></i>
+                    <div class="mx-4 mb-6">
+                    <div class="hero-light p-6 md:p-10 animate-fade-in">
+                        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                            <div class="text-right">
+                                <h2 class="text-4xl md:text-5xl font-extrabold leading-[1.3] text-[#1A3C34] mb-4">مستقبلك يبدأ<br>من هنا</h2>
+                                <p class="text-gray-500 font-semibold leading-relaxed mb-6 max-w-lg">مذكرات وملخصات وامتحانات موثوقة، في مكان واحد. اختر مرحلتك، اختر مادتك، وابدأ المذاكرة على طول.</p>
+                                <div class="relative max-w-xl mb-4">
+                                    <input type="text" oninput="app.handleSearch(event)" value="${state.searchQuery}" placeholder="ابحث عن مادة، مذكرة، أو ملف..." class="w-full bg-[#F8FAF9] border border-gray-200 text-gray-800 rounded-full py-4 px-12 text-base focus:outline-none focus:border-[#1A3C34] focus:bg-white text-right" dir="rtl">
+                                    <i class="fas fa-search absolute right-5 top-1/2 -translate-y-1/2 text-[#1A3C34]"></i>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <a href="packages" class="bg-[#1A3C34] text-white px-6 py-3.5 rounded-2xl font-bold text-sm shadow-md hover:bg-[#142E28] transition inline-flex items-center gap-2"><i class="fas fa-user-graduate"></i> جرب المتابعة مجانًا 48 ساعة</a>
+                                    <button onclick="document.getElementById('choose-stage')?.scrollIntoView({behavior:'smooth'})" class="bg-white border border-gray-200 text-[#1A3C34] px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-gray-50 transition inline-flex items-center gap-2"><i class="fas fa-compass"></i> ابدأ من مرحلتك</button>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="hero-img-clean">
+                                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="طلاب يذاكرون معًا" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop'">
+                                </div>
+                            </div>
                         </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                        <div onclick="document.getElementById('choose-stage')?.scrollIntoView({behavior:'smooth'})" class="step-card-light bg-white rounded-3xl border border-gray-100 p-5 flex items-start gap-4 cursor-pointer">
+                            <div class="step-num-light">1</div>
+                            <div class="text-right"><h3 class="font-extrabold text-[#1A3C34]">اختر مرحلتك</h3><p class="text-xs text-gray-500 font-semibold mt-1 leading-relaxed">ابتدائي، إعدادي، ثانوي أو كليات — هنوصلك لمحتواك على طول.</p></div>
+                        </div>
+                        <div onclick="document.getElementById('subjectsArea')?.scrollIntoView({behavior:'smooth'})" class="step-card-light bg-white rounded-3xl border border-gray-100 p-5 flex items-start gap-4 cursor-pointer">
+                            <div class="step-num-light">2</div>
+                            <div class="text-right"><h3 class="font-extrabold text-[#1A3C34]">اختر مادتك</h3><p class="text-xs text-gray-500 font-semibold mt-1 leading-relaxed">دوس على المادة اللي عايزها، وهتلاقي مذكراتها وامتحاناتها.</p></div>
+                        </div>
+                        <div class="step-card-light bg-white rounded-3xl border border-gray-100 p-5 flex items-start gap-4">
+                            <div class="step-num-light">3</div>
+                            <div class="text-right"><h3 class="font-extrabold text-[#1A3C34]">افتح الملف وذاكر</h3><p class="text-xs text-gray-500 font-semibold mt-1 leading-relaxed">الملف بيتفتح قدامك على طول، ولو احتجت مساعدة احنا معاك.</p></div>
+                        </div>
+                    </div>
                     </div>
                     <div class="container mx-auto px-4 max-w-7xl">${halalBannerHTML}</div>
                     <div id="dynamicSearchResults"></div>
                     <div id="subjectsArea" class="container mx-auto px-4 max-w-7xl mb-8"></div>
-                    <section class="container mx-auto px-5 max-w-4xl mb-12 animate-fade-in">
+                    <section id="choose-stage" class="container mx-auto px-5 max-w-4xl mb-12 animate-fade-in scroll-mt-28">
                         <div class="mb-5 text-center">
                             <h3 class="text-xl md:text-2xl font-extrabold text-[#1A3C34]">اختر مرحلتك الدراسية</h3>
                             <p class="text-sm text-gray-500 font-semibold mt-1">اضغط على مرحلتك وهنوصلك لمحتواك خطوة بخطوة</p>
@@ -880,105 +934,62 @@
                     
                     </section>
                     <section class="container mx-auto px-5 max-w-4xl mb-12 animate-fade-in">
-                        <a href="packages?stage=primary" class="block bg-gradient-to-l from-[#1A3C34] to-[#2C5F52] text-white rounded-3xl p-6 shadow-xl hover:scale-[1.01] transition">
-                            <div class="flex items-center gap-4">
-                                <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center text-2xl flex-shrink-0"><i class="fas fa-user-graduate"></i></div>
-                                <div class="flex-1">
-                                    <h3 class="text-lg font-extrabold mb-1">باقات المتابعة الدراسية</h3>
-                                    <p class="text-sm font-semibold text-green-100/90 leading-relaxed">بنذاكر مع طفلك ونحل الواجب معاه — شات أو مكالمة أو فيديو. <span class="text-[#FFB800] font-bold">جرّب مجانًا 48 ساعة</span></p>
+                        <a href="packages?stage=primary" class="block relative overflow-hidden rounded-[32px] p-6 md:p-8 border border-amber-200 shadow-sm hover:shadow-md transition" style="background: linear-gradient(to left, #FFF6C9, #FFFDF0 55%, #ffffff);">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="w-16 h-16 rounded-3xl bg-[#1A3C34] text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-md"><i class="fas fa-user-graduate"></i></div>
+                                <div class="flex-1 text-right">
+                                    <h3 class="text-xl md:text-2xl font-extrabold mb-1 text-[#1A3C34]">باقات المتابعة الدراسية</h3>
+                                    <p class="text-sm font-semibold text-gray-500 leading-relaxed">بنذاكر مع طفلك ونحل الواجب معاه — شات أو مكالمة أو فيديو. <span class="text-amber-600 font-bold">جرب مجانًا 48 ساعة</span></p>
                                 </div>
-                                <i class="fas fa-chevron-left opacity-70"></i>
+                                <span class="bg-[#1A3C34] text-white px-6 py-3.5 rounded-2xl font-bold text-sm shadow-md flex-shrink-0 inline-flex items-center gap-2 self-start md:self-center">شوف الباقات <i class="fas fa-chevron-left text-xs"></i></span>
                             </div>
                         </a>
                     </section>
                     <section class="container mx-auto px-6 mb-16 animate-fade-in">
                         <div class="text-center mb-10">
-                            <h2 class="text-2xl font-bold text-[#1A3C34] mb-2 italic">جدد طاقتك واستعد للنجاح</h2>
+                            <h2 class="text-2xl font-bold text-[#1A3C34] mb-2">جدد طاقتك واستعد للنجاح</h2>
                             <p class="text-sm text-gray-500 font-semibold">أدوات تساعدك على توازن حياتك الدراسية</p>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                            <!-- البطاقة الثانية: تنظيم الوقت والامتحانات (مفتوحة) -->
-                            <a href="time-access" class="bg-gradient-to-br from-[#1A3C34] to-[#2C5F52] p-8 rounded-[32px] shadow-lg card-hover cursor-pointer text-center group relative overflow-hidden flex flex-col items-center justify-center">
-                                <!-- دوائر زخرفية في الخلفية -->
-                                <div class="absolute -top-10 -right-10 w-32 h-32 bg-white opacity-5 rounded-full blur-2xl"></div>
-                                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-[#4ADE80] opacity-10 rounded-full blur-2xl"></div>
-                                
-                                <div class="w-16 h-16 bg-white/10 text-white rounded-2xl flex items-center justify-center mx-auto mb-5 backdrop-blur-sm group-hover:scale-110 transition-transform duration-300 border border-white/20">
+                            <a href="time-access" class="bg-white border border-gray-100 p-8 rounded-[32px] shadow-sm card-hover cursor-pointer text-center flex flex-col items-center justify-center">
+                                <div class="w-16 h-16 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-5">
                                     <i class="fas fa-clock text-2xl"></i>
                                 </div>
-                                <h4 class="font-extrabold text-white text-xl mb-2 z-10">تنظيم الوقت والامتحانات</h4>
-                                <p class="text-sm text-green-100/80 z-10 font-medium">استغل كل دقيقة بذكاء</p>
-                                <div class="mt-5 bg-white/20 text-white text-[10px] font-bold px-4 py-1.5 rounded-full z-10 flex items-center gap-2 backdrop-blur-sm">
-                                    <i class="fas fa-key text-[10px]"></i><span>باشتراك بكود</span>
-                                    <span class="relative flex h-2 w-2">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75"></span>
-                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#4ADE80]"></span>
-                                    </span>
-                                </div>
+                                <h4 class="font-extrabold text-[#1A3C34] text-xl mb-2">تنظيم الوقت والامتحانات</h4>
+                                <p class="text-sm text-gray-500 font-medium">استغل كل دقيقة بذكاء</p>
+                                <p class="mt-5 text-xs font-bold text-gray-400"><i class="fas fa-key ml-1"></i>باشتراك بكود</p>
                             </a>
-
-                            <!-- البطاقة الثالثة: المدونة والمقالات (تم فتحها) -->
-                            <a href="blog" class="bg-gradient-to-br from-[#1A3C34] to-[#2C5F52] p-8 rounded-[32px] shadow-lg card-hover cursor-pointer text-center group relative overflow-hidden flex flex-col items-center justify-center">
-                                <!-- دوائر زخرفية في الخلفية -->
-                                <div class="absolute -top-10 -right-10 w-32 h-32 bg-white opacity-5 rounded-full blur-2xl"></div>
-                                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-[#4ADE80] opacity-10 rounded-full blur-2xl"></div>
-                                
-                                <div class="w-16 h-16 bg-white/10 text-white rounded-2xl flex items-center justify-center mx-auto mb-5 backdrop-blur-sm group-hover:scale-110 transition-transform duration-300 border border-white/20">
+                            <a href="blog" class="bg-white border border-gray-100 p-8 rounded-[32px] shadow-sm card-hover cursor-pointer text-center flex flex-col items-center justify-center">
+                                <div class="w-16 h-16 bg-[#E6EFEC] text-[#1A3C34] rounded-2xl flex items-center justify-center mx-auto mb-5">
                                     <i class="fas fa-newspaper text-2xl"></i>
                                 </div>
-                                <h4 class="font-extrabold text-white text-xl mb-2 z-10">مدونة التفوق</h4>
-                                <p class="text-sm text-green-100/80 z-10 font-medium">مقالات ونصائح تهمك</p>
-                                <div class="mt-5 bg-white/20 text-white text-[10px] font-bold px-4 py-1.5 rounded-full z-10 flex items-center gap-2 backdrop-blur-sm">
-                                    <span>متاح الآن</span>
-                                    <span class="relative flex h-2 w-2">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75"></span>
-                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#4ADE80]"></span>
-                                    </span>
-                                </div>
+                                <h4 class="font-extrabold text-[#1A3C34] text-xl mb-2">مدونة التفوق</h4>
+                                <p class="text-sm text-gray-500 font-medium">مقالات ونصائح تهمك</p>
+                                <p class="mt-5 text-xs font-bold text-[#1A3C34]">متاح الآن</p>
                             </a>
-
-                            <!-- كورسات المدرسين -->
-                            <a href="courses" class="bg-gradient-to-br from-[#1A3C34] to-[#2C5F52] p-8 rounded-[32px] shadow-lg card-hover cursor-pointer text-center group relative overflow-hidden flex flex-col items-center justify-center">
-                                <!-- دوائر زخرفية في الخلفية -->
-                                <div class="absolute -top-10 -right-10 w-32 h-32 bg-white opacity-5 rounded-full blur-2xl"></div>
-                                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-[#4ADE80] opacity-10 rounded-full blur-2xl"></div>
-                                
-                                <div class="w-16 h-16 bg-white/10 text-white rounded-2xl flex items-center justify-center mx-auto mb-5 backdrop-blur-sm group-hover:scale-110 transition-transform duration-300 border border-white/20">
+                            <a href="courses" class="bg-white border border-gray-100 p-8 rounded-[32px] shadow-sm card-hover cursor-pointer text-center flex flex-col items-center justify-center">
+                                <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-5">
                                     <i class="fas fa-circle-play text-2xl"></i>
                                 </div>
-                                <h4 class="font-extrabold text-white text-xl mb-2 z-10">كورسات المدرسين</h4>
-                                <p class="text-sm text-green-100/80 z-10 font-medium">تعلّم مع أفضل المدرسين</p>
-                                <div class="mt-5 bg-white/20 text-white text-[10px] font-bold px-4 py-1.5 rounded-full z-10 flex items-center gap-2 backdrop-blur-sm">
-                                    <span>جديد</span>
-                                    <span class="relative flex h-2 w-2">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75"></span>
-                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#4ADE80]"></span>
-                                    </span>
-                                </div>
+                                <h4 class="font-extrabold text-[#1A3C34] text-xl mb-2">كورسات المدرسين</h4>
+                                <p class="text-sm text-gray-500 font-medium">تعلم مع أفضل المدرسين</p>
+                                <p class="mt-5 text-xs font-bold text-amber-600">جديد</p>
                             </a>
-                        
-                        </div>
-
-                        <!-- صورة قسم: جدد طاقتك واستعد للنجاح (ضع الصورة باسم inneroom.jpg بجانب الملف) -->
-                        <div class="max-w-6xl mx-auto mt-8">
-                            <img src="inneroom.jpg" alt="جدد طاقتك واستعد للنجاح" loading="lazy" class="w-full h-56 md:h-80 object-cover rounded-[32px] shadow-lg bg-gray-100">
                         </div>
                     </section>
 <!-- قسم المساهمة وإضافة ملفات -->
                     <section class="container mx-auto px-6 mb-16 animate-fade-in">
-                        <div class="bg-gradient-to-l from-[#1A3C34] to-[#2C5F52] p-10 rounded-[40px] shadow-2xl text-white text-center">
-                            <div class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                                <i class="fas fa-file-circle-plus text-3xl text-[#4ADE80]"></i>
+                        <div class="bg-white border border-gray-100 rounded-[32px] p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center gap-6">
+                            <div class="w-20 h-20 rounded-3xl bg-[#E6EFEC] text-[#1A3C34] flex items-center justify-center text-3xl flex-shrink-0"><i class="fas fa-file-circle-plus"></i></div>
+                            <div class="flex-1 text-center md:text-right">
+                                <h2 class="text-xl md:text-2xl font-extrabold text-[#1A3C34] mb-2">هل تملك ملخصات أو ملفات مفيدة ؟</h2>
+                                <p class="text-sm text-gray-500 font-semibold leading-relaxed">نؤمن بأن العلم زكاته نشره إذا كنت ترغب في مساعدة زملائك ومشاركتنا بمحتوى تعليمي مفيد ، يسعدنا تواصلك معنا لإضافته.</p>
+                                <p class="mt-3 text-xs text-gray-400 font-semibold">سيتم مراجعة كافة الملفات قبل نشرها لضمان الجودة والأمانة العلمية</p>
                             </div>
-                            <h2 class="text-2xl md:text-3xl font-bold mb-4">هل تملك ملخصات أو ملفات مفيدة ؟</h2>
-                            <p class="text-sm md:text-base opacity-80 mb-8 max-w-2xl mx-auto leading-relaxed">
-                                نؤمن بأن العلم زكاته نشره إذا كنت ترغب في مساعدة زملائك ومشاركتنا بمحتوى تعليمي مفيد ، يسعدنا تواصلك معنا لإضافته.
-                            </p>
-                            <a href="Files" class="inline-flex items-center gap-3 bg-white text-[#1A3C34] px-10 py-4 rounded-2xl font-extrabold text-lg hover:bg-[#4ADE80] hover:scale-105 transition-all shadow-xl">
+                            <a href="Files" class="bg-[#1A3C34] text-white px-8 py-4 rounded-2xl font-extrabold hover:bg-[#142E28] transition shadow-md inline-flex items-center gap-3 flex-shrink-0">
                                 <i class="fas fa-upload"></i>
                                 <span>ساهم معنا وأضف ملفك</span>
                             </a>
-                            <p class="mt-6 text-xs opacity-50 italic">سيتم مراجعة كافة الملفات قبل نشرها لضمان الجودة والأمانة العلمية</p>
                         </div>
                     </section>
                     
