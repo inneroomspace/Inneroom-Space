@@ -17,7 +17,7 @@
     else if (d.length === 10 && d.startsWith('1')) d = '0' + d;
     return d;
   };
-  const waLink = (text) => 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(text);
+  const waLink = (text) => 'https://wa.me/' + ((window.SITE && window.SITE.number) || C.whatsapp) + '?text=' + encodeURIComponent(text);
 
   // تأكيد المرحلة: المرحلة المسجلة = localStorage student_stage (بيتحفظ في التسجيل وبيتزامن من ملف الطالب).
   // الباقات للابتدائي والإعدادي بس. لو الطالب مسجل في ثانوي/كليات فالباقات مش لمرحلته أصلا.

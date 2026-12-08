@@ -269,6 +269,12 @@
                                     </div>
                                     <button type="button" onclick="app.saveSchedulePricing()" class="w-full mt-3 bg-[#1A3C34] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#142E28] transition">حفظ الأسعار</button>
                                 </div>
+                                <div class="pt-4 border-t border-gray-100">
+                                    <h4 class="text-sm font-extrabold text-[#1A3C34] mb-1">رقم واتساب الدعم</h4>
+                                    <p class="text-xs text-gray-400 font-semibold leading-relaxed mb-3">غير الرقم هنا مرة واحدة، وكل أزرار واتساب في الموقع هتتحدث تلقائيًا.</p>
+                                    <div><label class="block text-xs font-bold mb-1">رقم الواتساب</label><input type="tel" id="siteWa" placeholder="01XXXXXXXXX" class="input-field w-full px-3 py-2.5 rounded-xl border border-gray-200 outline-none text-left" dir="ltr"></div>
+                                    <button type="button" onclick="app.saveSiteWhatsapp()" class="w-full mt-3 bg-[#1A3C34] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#142E28] transition">حفظ رقم الواتساب</button>
+                                </div>
                             </form>
 
                             <form id="form-timecodes" class="space-y-4 admin-form hidden">
@@ -355,6 +361,15 @@
         const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         // تهيئة: أي نص جاي من قاعدة البيانات لازم يمر من esc قبل ما يتحط في innerHTML
         const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        // تطبيع رقم واتساب مصري لأي صيغة (01... أو 20... أو +20... أو أرقام عربية) -> 20...
+        const normWaNum = (v) => {
+            const d = String(v || '').replace(/[٠-٩]/g, (x) => String(x.charCodeAt(0) - 0x660)).replace(/[^0-9]/g, '');
+            if (d.length === 12 && d.startsWith('20')) return d;
+            if (d.length === 11 && d.startsWith('01')) return '20' + d.slice(1);
+            if (d.length === 10 && d.startsWith('1')) return '20' + d;
+            return null;
+        };
 
         const showToast = (msg, type = 'success') => {
             const toast = document.getElementById('toast');
@@ -511,7 +526,7 @@
             loadData: () => {
                 if (app.unsubscribeDB) app.unsubscribeDB();
                 if (app.currentTab === 'stages') return app.loadStages();
-                if (app.currentTab === 'packages') { app.loadSchedulePricing(); return app.loadPackages(); }
+                if (app.currentTab === 'packages') { app.loadSchedulePricing(); app.loadSiteWhatsapp(); return app.loadPackages(); }
                 if (app.currentTab === 'students') return app.loadStudentsTable();
                 
                 let collectionName = app.currentTab === 'users' ? 'notifications' : app.currentTab;
@@ -748,6 +763,30 @@
                 try {
                     await setDoc(doc(db, 'settings', 'schedulePricing'), { schedulePrice, follow1, follow2, follow3, updatedAt: serverTimestamp() }, { merge: true });
                     showToast('تم حفظ أسعار الجداول والمتابعة ✅');
+                } catch (err) { showToast('فشل الحفظ: ' + (err.code || err.message), 'error'); }
+            },
+            loadSiteWhatsapp: async () => {
+                const el = document.getElementById('siteWa'); if (!el) return;
+                const fallback = (window.SITE && window.SITE.number) || '';
+                try {
+                    const snap = await getDoc(doc(db, 'settings', 'site'));
+                    const d = snap.exists() ? snap.data() : {};
+                    const n = normWaNum(d.whatsapp) || normWaNum(fallback);
+                    el.value = n ? ('0' + n.slice(2)) : '';
+                } catch (err) {
+                    const n = normWaNum(fallback);
+                    el.value = n ? ('0' + n.slice(2)) : '';
+                    showToast('تعذر قراءة رقم الواتساب، تم عرض الحالي: ' + (err.code || err.message), 'error');
+                }
+            },
+            saveSiteWhatsapp: async () => {
+                const el = document.getElementById('siteWa');
+                const n = normWaNum(el ? el.value : '');
+                if (!n) { showToast('اكتب رقم واتساب مصري صحيح (مثال: 01283462502).', 'error'); return; }
+                try {
+                    await setDoc(doc(db, 'settings', 'site'), { whatsapp: n, updatedAt: serverTimestamp() }, { merge: true });
+                    if (window.SITE) { window.SITE.number = n; window.SITE.display = '0' + n.slice(2); window.SITE.apply(); }
+                    showToast('تم حفظ رقم الواتساب ✅');
                 } catch (err) { showToast('فشل الحفظ: ' + (err.code || err.message), 'error'); }
             },
 

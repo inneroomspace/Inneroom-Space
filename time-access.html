@@ -16,6 +16,7 @@
         @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
         .fade-up { animation: fadeUp .5s ease forwards; }
     </style>
+    <script src="site-config.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
     <header class="px-5 py-4 flex items-center justify-between max-w-xl w-full mx-auto">
@@ -148,7 +149,7 @@
                     follow2: 'عايز اشترك في المتابعة الأكاديمية — شهرين (' + window.SS_PRICES.follow2 + ' جنيه)',
                     follow3: 'عايز اشترك في المتابعة الأكاديمية — 3 شهور (' + window.SS_PRICES.follow3 + ' جنيه)'
                 };
-                window.open('https://wa.me/201283462502?text=' + encodeURIComponent(msgs[key] || 'عايز جدول مذاكرة مخصص'), '_blank');
+                window.open('https://wa.me/' + ((window.SITE && window.SITE.number) || '201283462502') + '?text=' + encodeURIComponent(msgs[key] || 'عايز جدول مذاكرة مخصص'), '_blank');
             });
         });
 
@@ -168,7 +169,7 @@
                     $('stGateNote').innerText = 'اشتراكك السابق انتهى. للتجديد تواصل مع الدعم أو اكتب كود جديد.';
                 }
             } catch (e) { console.warn(e); }
-            $('stWa').href = 'https://wa.me/201283462502?text=' + encodeURIComponent('عايز أشترك في خدمة تنظيم الوقت والامتحانات على المنصة. اسمي: ' + (user.displayName || ''));
+            $('stWa').href = 'https://wa.me/' + ((window.SITE && window.SITE.number) || '201283462502') + '?text=' + encodeURIComponent('عايز أشترك في خدمة تنظيم الوقت والامتحانات على المنصة. اسمي: ' + (user.displayName || ''));
             show('stGate');
         });
 
