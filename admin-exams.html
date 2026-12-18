@@ -341,10 +341,16 @@
       </div>
       <!-- سجل النشاط -->
       <div class="mt-12 mb-6">
-        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">سجل النشاط</h2>
-        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">مين عمل ايه وامتى في الامتحانات والإشعارات والحسابات.</p>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">سجل النشاط</h2>
+            <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">مين عمل ايه وامتى في الامتحانات والإشعارات والحسابات.</p>
+          </div>
+          <button type="button" id="clearActivityBtn" class="hidden px-4 h-11 rounded-2xl border border-red-200 bg-red-50 text-red-700 font-extrabold text-sm hover:bg-red-100 transition"><i class="fas fa-trash-alt"></i> حذف السجل كله</button>
+        </div>
       </div>
       <div class="card rounded-3xl p-6 sm:p-8">
+        <p id="activityStatus" class="hidden rounded-2xl p-4 font-bold mb-4"></p>
         <div id="activityList"><p class="font-bold text-gray-500 text-center py-4">جاري تحميل سجل النشاط...</p></div>
       </div>
 
@@ -1444,8 +1450,32 @@ async function logActivity(action, details, target) {
   }
 }
 
+let activityItems = [];
+
+function isActivityOwner() {
+  return !!(currentAdmin && currentAdmin.role === 'owner' && currentAdmin.active !== false);
+}
+
+function setActivityStatus(text, isError) {
+  const el = document.getElementById('activityStatus');
+  if (!el) return;
+  if (!text) { el.className = 'hidden rounded-2xl p-4 font-bold mb-4'; el.textContent = ''; return; }
+  el.className = 'rounded-2xl p-4 font-bold mb-4 ' + (isError ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700');
+  el.textContent = text;
+}
+
 function renderActivity(items) {
+  activityItems = items;
   const box = document.getElementById('activityList');
+  const clearBtn = document.getElementById('clearActivityBtn');
+  const owner = isActivityOwner();
+  if (clearBtn) {
+    clearBtn.classList.toggle('hidden', !owner || !items.length);
+    if (!clearBtn.dataset.bound) {
+      clearBtn.dataset.bound = '1';
+      clearBtn.addEventListener('click', clearActivityLog);
+    }
+  }
   if (!box) return;
   if (!items.length) {
     box.innerHTML = '<p class="font-bold text-gray-500 text-center py-4">لسه مفيش نشاط متسجل.</p>';
@@ -1453,11 +1483,58 @@ function renderActivity(items) {
   }
   box.innerHTML = items.slice(0, 60).map((item) =>
     '<div class="flex flex-wrap items-start justify-between gap-2 border-b border-gray-100 py-3 last:border-0">'
-    + '<p class="font-bold text-sm leading-relaxed"><span class="text-[#1A3C34]">' + esc(item.actorName || 'حساب') + '</span> '
+    + '<p class="font-bold text-sm leading-relaxed flex-1 min-w-[200px]"><span class="text-[#1A3C34]">' + esc(item.actorName || 'حساب') + '</span> '
     + esc(item.action || '') + (item.details ? ' - ' + esc(item.details) : '') + '</p>'
+    + '<div class="flex items-center gap-2">'
     + '<p class="text-xs font-bold text-gray-400">' + esc(item.createdMs ? fmtDate(item.createdMs) : '') + '</p>'
-    + '</div>'
+    + (owner && item.id ? '<button type="button" data-activity-delete="' + esc(item.id) + '" class="w-9 h-9 rounded-xl border border-red-200 bg-red-50 text-red-700 flex items-center justify-center hover:bg-red-100 transition" title="حذف السجل ده"><i class="fas fa-trash-alt text-sm"></i></button>' : '')
+    + '</div></div>'
   ).join('');
+  box.querySelectorAll('[data-activity-delete]').forEach((btn) => {
+    btn.addEventListener('click', () => deleteActivityItem(btn.getAttribute('data-activity-delete')));
+  });
+}
+
+// حذف سجل النشاط للمالك بس، ومش بيتسجل هو نفسه في السجل عشان ما يلفش
+async function deleteActivityItem(id) {
+  if (!isActivityOwner() || !id) return;
+  const item = activityItems.find((x) => x.id === id);
+  const label = item ? ((item.actorName || 'حساب') + ' ' + (item.action || '')) : 'السجل ده';
+  if (!window.confirm('متأكد إنك عايز تحذف سجل النشاط ده نهائيا؟\n' + label)) return;
+  try {
+    await deleteDoc(doc(db, 'examActivity', id));
+    activityItems = activityItems.filter((x) => x.id !== id);
+    renderActivity(activityItems);
+    setActivityStatus('اتحذف سجل النشاط.', false);
+  } catch (e) {
+    setActivityStatus('ما قدرتش أحذف السجل. اتأكد إن قواعد Firestore الجديدة اتنشرت في مشروع inneroom-space.', true);
+  }
+}
+
+async function clearActivityLog() {
+  if (!isActivityOwner()) return;
+  if (!window.confirm('متأكد إنك عايز تحذف سجل النشاط كله نهائيا؟ كل السجلات هتتمسح ومش هتقدر ترجعها.')) return;
+  const btn = document.getElementById('clearActivityBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'جاري حذف السجل...'; }
+  let deleted = 0;
+  try {
+    while (true) {
+      const snap = await getDocs(query(collection(db, 'examActivity'), limit(400)));
+      if (snap.empty) break;
+      const batch = writeBatch(db);
+      snap.docs.forEach((d) => batch.delete(d.ref));
+      await batch.commit();
+      deleted += snap.size;
+      if (snap.size < 400) break;
+    }
+    activityItems = [];
+    renderActivity(activityItems);
+    setActivityStatus('اتحذف سجل النشاط كله (' + deleted + ' سجل).', false);
+  } catch (e) {
+    setActivityStatus('ما قدرتش أحذف السجل كله. اتأكد إن قواعد Firestore الجديدة اتنشرت في مشروع inneroom-space.', true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-trash-alt"></i> حذف السجل كله'; }
+  }
 }
 
 function startActivityListening() {
@@ -1465,7 +1542,7 @@ function startActivityListening() {
   unsubscribeActivity = onSnapshot(query(collection(db, 'examActivity'), orderBy('createdAt', 'desc'), limit(60)), (snap) => {
     const items = snap.docs.map((d) => {
       const data = d.data();
-      return { ...data, createdMs: toMs(data.createdAt) };
+      return { ...data, id: d.id, createdMs: toMs(data.createdAt) };
     }).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0));
     renderActivity(items);
   }, () => {
