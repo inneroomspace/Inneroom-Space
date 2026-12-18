@@ -1,7 +1,8 @@
 # Netlify headers — حماية أساسية للموقع.
-# ملاحظة: مفيش Content-Security-Policy هنا عمدا، لأن الموقع بيستخدم سكربتات
-# داخلية كتير (inline scripts) وسياسة CSP هتكسره من غير إعادة هيكلة.
-# الهيدرات دي آمنة ومش بتأثر على شغل الموقع.
+# الهيدرات الأصلية زي ما هي، وضفنا عليها Content-Security-Policy مبنية على
+# السياسة اللي شغالة فعليا على الموقع الحي، مع إضافة media-src عشان أصوات
+# الامتحانات المدمجة جوه ملف الامتحان (data:audio) تشتغل، وframe-src عشان
+# صفحة الامتحان تقدر تعرض ملف الامتحان جواها.
 
 [[headers]]
   for = "/*"
@@ -9,3 +10,14 @@
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; media-src 'self' data: https:; frame-src 'self'"
+
+# نظام الامتحانات: أي لينك مش ملف موجود فعلا في الموقع (زي inneroom.space/algorithm)
+# بيروح لصفحة exam.html وهي اللي بتعرض الامتحان صاحب الاسم ده.
+# مفيش force، فالملفات والصفحات الموجودة فعلا بتفضل تشتغل زي ما هي بالظبط.
+# ملحوظة مهمة: ده معناه إن أي لينك مكتوب غلط مش هيعرض صفحة 404 بتاعة Netlify،
+# هيعرض صفحة "الصفحة دي مش موجودة" بهوية المنصة من exam.html نفسها.
+[[redirects]]
+  from = "/*"
+  to = "/exam.html"
+  status = 200

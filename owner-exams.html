@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F3F5F4">
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('inneroom-exams-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.setAttribute('aria-pressed', document.documentElement.classList.contains('dark') ? 'true' : 'false');
+  });
+  window.toggleTheme = function () {
+    var dark = document.documentElement.classList.toggle('dark');
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('inneroom-exams-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#1C1C1E' : '#F3F5F4');
+  };
+})();
+</script>
+<title>داشبورد المالك | inneroom.space</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+  :root {
+    --bg-body: #F3F5F4;
+    --text-main: #111816;
+    --green-brand: #1A3C34;
+    --green-bg-rich: #142E28;
+    --green-light: #2C5F52;
+    --yellow-accent: #FFB800;
+  }
+  body { font-family: 'Cairo', sans-serif; background-color: var(--bg-body); color: var(--text-main); scroll-behavior: smooth; }
+  .glass-nav { background: rgba(255,255,255,.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(26,60,52,.1); }
+  .hero-light { background:#ffffff; border:1px solid #EAF0ED; border-radius:36px; overflow:hidden; position:relative; box-shadow:0 10px 40px rgba(26,60,52,.06); }
+  .hero-light::before { content:""; position:absolute; width:420px; height:420px; border-radius:9999px; background:#EAF6F0; top:-180px; left:-120px; pointer-events:none; }
+  .hero-img-wrap { position:relative; }
+  .hero-img-wrap::before { content:""; position:absolute; width:110px; height:110px; bottom:-28px; left:-28px; background-image:radial-gradient(#BFDCCB 2.2px, transparent 2.4px); background-size:16px 16px; border-radius:24px; pointer-events:none; }
+  .hero-img-clean { position:relative; border-radius:48px 20px 48px 20px; overflow:hidden; border:1px solid #E7EEEA; box-shadow:0 0 0 9px #ffffff, 0 0 0 10.5px #CFE3D8, 0 24px 48px rgba(26,60,52,.12); }
+  .hero-img-clean img { width:100%; display:block; object-fit:cover; aspect-ratio:16/10; object-position:center 35%; }
+  .card { background:#fff; border:1px solid rgba(26,60,52,.09); box-shadow:0 8px 28px rgba(26,60,52,.06); }
+  .filter-btn { border:1px solid rgba(26,60,52,.16); background:#fff; color:#1A3C34; white-space:nowrap; }
+  .filter-btn.active { background:#1A3C34; color:#fff; border-color:#1A3C34; }
+  .input-field { background-color:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px 16px; width:100%; outline:none; transition:border-color .15s, box-shadow .15s, background-color .15s; font-weight:600; }
+  .input-field:focus { border-color:#1A3C34; background-color:#fff; box-shadow:0 0 0 4px rgba(26,60,52,.1); }
+  .input-field:disabled { opacity:.55; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+  .fade-in { animation:fadeIn .6s ease-out both; }
+  #runner:fullscreen { background:#fff; }
+  #runner:fullscreen #examFrame { height:calc(100dvh - 56px); }
+
+  /* الوضع الليلي: رمادي محايد هادي، والأخضر لمسة صغيرة بس */
+  .theme-toggle { background:#fff; border:1px solid #E5E7EB; color:#1A3C34; }
+  .theme-toggle:hover { background:#F6F9F8; }
+  .theme-toggle .icon-sun { display:none; }
+  html.dark .theme-toggle .icon-sun { display:inline-block; }
+  html.dark .theme-toggle .icon-moon { display:none; }
+  html.dark { color-scheme:dark; --bg-body:#1C1C1E; --text-main:#F2F2F2; --green-bg-rich:#262626; }
+  html.dark body { background-color:#1C1C1E; color:#F2F2F2; }
+  html.dark .glass-nav { background:rgba(28,28,30,.92); border-bottom:1px solid #383838; }
+  html.dark .card, html.dark .hero-light { background:#262626; border-color:#383838; box-shadow:0 10px 36px rgba(0,0,0,.32); }
+  html.dark .hero-light::before { background:#2C2C2C; }
+  html.dark .hero-img-wrap::before { background-image:radial-gradient(#484848 2.2px, transparent 2.4px); }
+  html.dark .hero-img-clean { border-color:#383838; box-shadow:0 0 0 9px #262626, 0 0 0 10.5px #383838, 0 24px 48px rgba(0,0,0,.4); }
+  html.dark .filter-btn { background:#262626; color:#F2F2F2; border-color:#383838; }
+  html.dark .filter-btn.active { background:#2E7D5B; color:#fff; border-color:#2E7D5B; }
+  html.dark .input-field { background-color:#2C2C2C; border-color:#383838; color:#F2F2F2; }
+  html.dark .input-field:focus { border-color:#2E7D5B; background-color:#2C2C2C; box-shadow:0 0 0 4px rgba(46,125,91,.28); }
+  html.dark .input-field::placeholder { color:#8E8E93; }
+  html.dark select.input-field option { background:#2C2C2C; color:#F2F2F2; }
+  html.dark input[type="checkbox"], html.dark input[type="radio"] { accent-color:#2E7D5B; }
+  html.dark .theme-toggle { background:#262626; border-color:#383838; color:#F2F2F2; }
+  html.dark .theme-toggle:hover { background:#2C2C2C; }
+  html.dark .bg-white { background-color:#262626 !important; }
+  html.dark .bg-gray-50, html.dark .bg-gray-100, html.dark .bg-\[\#F6F9F8\], html.dark .bg-\[\#E6EFEC\] { background-color:#2C2C2C !important; }
+  html.dark .bg-red-50 { background-color:#3B2727 !important; }
+  html.dark .bg-amber-50, html.dark .bg-\[\#FFF3D6\] { background-color:#38301F !important; }
+  html.dark .bg-emerald-50 { background-color:#26362D !important; }
+  html.dark .bg-\[\#1A3C34\] { background-color:#2E7D5B !important; }
+  html.dark .glass-nav .w-10.h-10.bg-\[\#1A3C34\] { background-color:#1A3C34 !important; }
+  html.dark #notificationsModal .bg-\[\#1A3C34\] { background-color:#2C2C2C !important; border-bottom:1px solid #383838; }
+  html.dark .hover\:bg-\[\#142E28\]:hover { background-color:#359668 !important; }
+  html.dark .hover\:bg-\[\#E6EFEC\]:hover, html.dark .hover\:bg-\[\#F6F9F8\]:hover, html.dark .hover\:bg-gray-50:hover { background-color:#333333 !important; }
+  html.dark .hover\:bg-red-50:hover { background-color:#463030 !important; }
+  html.dark .hover\:bg-amber-50:hover { background-color:#403824 !important; }
+  html.dark .text-gray-400, html.dark .text-gray-500, html.dark .text-gray-600 { color:#A8A8A8 !important; }
+  html.dark .text-\[\#111816\] { color:#F2F2F2 !important; }
+  html.dark .text-\[\#1A3C34\] { color:#93C5A8 !important; }
+  html.dark .text-\[\#2E7D5B\], html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-\[\#4ADE80\] { color:#8FD0AE !important; }
+  html.dark .hover\:text-\[\#4ADE80\]:hover { color:#8FD0AE !important; }
+  html.dark .text-red-500, html.dark .text-red-600, html.dark .text-red-700 { color:#F08A80 !important; }
+  html.dark .text-amber-600, html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-\[\#8A5A00\] { color:#E8C476 !important; }
+  html.dark a[href="packages"].bg-\[\#FFB800\], html.dark .bg-\[\#FFB800\].text-\[\#111816\] { color:#111816 !important; }
+  html.dark .border-gray-50, html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-\[\#CFE3D8\],
+  html.dark .border-\[\#1A3C34\]\/10, html.dark .border-\[\#1A3C34\]\/20, html.dark .border-\[\#1A3C34\]\/25 { border-color:#383838 !important; }
+  html.dark .border-red-100, html.dark .border-red-200 { border-color:#5A3838 !important; }
+  html.dark .border-amber-100, html.dark .border-amber-200, html.dark .border-amber-300 { border-color:#5A4D2E !important; }
+  html.dark .border-emerald-100, html.dark .border-emerald-200 { border-color:#385244 !important; }
+  html.dark #siteFooter { border-top:1px solid #383838; }
+  html.dark #runner { background:#1C1C1E !important; }
+  html.dark #runner:fullscreen { background:#1C1C1E; }
+  html.dark #examFrame { background:#fff !important; }
+  html.dark ::selection { background:#2E7D5B; color:#fff; }
+  html.dark :focus-visible { outline-color:#2E7D5B; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<nav class="glass-nav fixed w-full z-50 top-0">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
+      <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+        <i class="fas fa-graduation-cap text-xl"></i>
+      </div>
+      <div class="hidden sm:block">
+        <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
+        <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/" class="flex items-center gap-2 bg-white border border-gray-200 text-[#1A3C34] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:bg-gray-50 transition" title="الرجوع للصفحة الرئيسية"><i class="fas fa-home"></i><span class="hidden sm:inline">الرئيسية</span></a><a href="packages" class="flex items-center gap-2 bg-[#FFB800] text-[#111816] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:brightness-95 transition" title="باقات المتابعة الدراسية"><i class="fas fa-user-graduate"></i><span class="hidden sm:inline">باقات المتابعة</span><span class="sm:hidden">الباقات</span></a><button type="button" id="themeToggle" onclick="window.toggleTheme()" aria-pressed="false" class="theme-toggle relative w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm" title="الوضع الليلي"><i class="fas fa-moon icon-moon text-lg"></i><i class="fas fa-sun icon-sun text-lg"></i></button><a href="/exams" class="hidden sm:flex items-center px-3 h-10 rounded-xl border border-gray-200 bg-white font-bold text-xs sm:text-sm hover:bg-gray-50 transition">صفحة الامتحانات</a>
+      <span id="currentUserChip" style="line-height:2.5rem" class="hidden px-3 h-10 rounded-xl bg-[#E6EFEC] text-[#1A3C34] font-extrabold text-xs sm:text-sm items-center"></span>
+      <a href="/admin-exams" id="ownerDashboardBtn" style="line-height:2.5rem" class="hidden px-3 h-10 rounded-xl bg-[#1A3C34] text-white font-bold text-xs sm:text-sm items-center hover:bg-[#142E28] transition">داشبورد الامتحانات</a>
+      <button type="button" id="changeLockBtn" class="hidden px-3 h-10 rounded-xl border border-[#1A3C34]/20 bg-white font-bold text-xs sm:text-sm hover:bg-[#E6EFEC] transition">قفل الحماية</button>
+      <button type="button" id="logoutBtn" class="hidden px-3 h-10 rounded-xl border border-[#1A3C34]/20 bg-white font-bold text-xs sm:text-sm hover:bg-[#E6EFEC] transition">تسجيل الخروج</button>
+    </div>
+  </div>
+</nav>
+
+<main class="flex-grow pt-24 pb-6">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+
+    <section id="loginSection" class="card rounded-3xl p-8 sm:p-10 max-w-md mx-auto fade-in">
+      <div class="relative hero-img-wrap max-w-sm mx-auto mb-8"><div class="hero-img-clean"><img src="/pro.jpg" alt="Inneroom Space" loading="lazy"></div></div>
+      <div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-user-shield text-3xl"></i></div>
+      <h1 class="text-2xl font-extrabold text-center mb-2">داشبورد المالك</h1>
+      <p class="text-gray-500 font-semibold text-center mb-6">الداشبورد دي للمالك بس، ومنها بتفعل حسابات الأدمن والمالكين وبتتحكم فيها.</p>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="adminEmail" class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+          <input type="email" id="adminEmail" required class="input-field" placeholder="بريد حسابك" dir="ltr">
+        </div>
+        <div>
+          <label for="adminPassword" class="block text-sm font-bold mb-2">كلمة المرور</label>
+          <input type="password" id="adminPassword" required class="input-field" placeholder="كلمة المرور" dir="ltr">
+        </div>
+        <button type="submit" id="loginBtn" class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition">دخول</button>
+        <p id="loginError" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 py-3 rounded-2xl"></p>
+      </form>
+    </section>
+
+    <section id="lockSection" class="hidden card rounded-3xl p-8 sm:p-10 max-w-md mx-auto fade-in"></section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="mb-8">
+        <h1 class="text-3xl font-extrabold mb-2">داشبورد المالك</h1>
+        <p id="whoAmI" class="font-extrabold text-[#1A3C34] mb-2"></p>
+        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">فعل حسابات جديدة من هنا من غير ما تروح Firebase كل مرة. الأدمن له كل صلاحيات الامتحانات والإشعارات، والمالك له كل الصلاحيات وكمان يقدر يدخل الداشبورد دي ويدير الحسابات.</p>
+        <p class="text-sm font-bold text-amber-700 bg-amber-50 border border-amber-100 rounded-2xl p-4 mt-4 leading-relaxed">ملحوظة: إيقاف حساب بيمنعه من الداشبورد والصلاحيات على طول، لكن حذف مستخدم Firebase نفسه نهائيا بيحتاج Firebase Console. ولو صاحب حساب غير تليفونه أو نسي قفله، صفر قفله من هنا وهيعمل قفل جديد أول دخول.</p>
+      </div>
+
+      <div id="messageBox" class="hidden rounded-2xl p-4 font-bold mb-6"></div>
+
+      <div class="grid gap-6 lg:grid-cols-5 items-start">
+        <form id="accountForm" class="card rounded-3xl p-6 sm:p-8 lg:col-span-2 space-y-4">
+          <h2 class="text-xl font-extrabold">تفعيل حساب جديد</h2>
+          <div>
+            <label for="aName" class="block text-sm font-bold mb-2">اسم صاحب الحساب</label>
+            <input type="text" id="aName" required class="input-field" placeholder="مثال: عمر">
+            <p class="text-xs font-bold text-gray-400 mt-2">الاسم ده هيظهر في الداشبورد وفي سجل النشاط ومين نزل كل ملف.</p>
+          </div>
+          <div>
+            <label for="aEmail" class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+            <input type="email" id="aEmail" required class="input-field" placeholder="name@example.com" dir="ltr">
+          </div>
+          <div>
+            <label for="aPassword" class="block text-sm font-bold mb-2">كلمة مرور مؤقتة</label>
+            <input type="text" id="aPassword" required minlength="6" class="input-field" placeholder="6 حروف أو أرقام على الأقل" dir="ltr" autocomplete="off">
+            <p class="text-xs font-bold text-gray-400 mt-2">اديها لصاحب الحساب، وهو يقدر يغيرها بعدين من إيميل إعادة التعيين.</p>
+          </div>
+          <div>
+            <label for="aRole" class="block text-sm font-bold mb-2">الدور</label>
+            <select id="aRole" class="input-field">
+              <option value="admin">أدمن - كل صلاحيات الامتحانات والإشعارات</option>
+              <option value="owner">مالك - كل الصلاحيات وإدارة الحسابات</option>
+            </select>
+          </div>
+          <button type="submit" id="createAccountBtn" class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition">تفعيل الحساب</button>
+        </form>
+
+        <div class="lg:col-span-3 space-y-4">
+          <h2 class="text-xl font-extrabold">الحسابات المفعلة</h2>
+          <div id="accountsBox" class="card rounded-3xl p-8 text-center">
+            <p class="font-bold text-gray-500">جاري تحميل الحسابات...</p>
+          </div>
+          <div id="accountsList" class="hidden space-y-4"></div>
+        </div>
+      </div>
+
+      <div class="mt-12 mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">النسخة الاحتياطية</h2>
+        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">نزل نسخة من بيانات الامتحانات والإشعارات والحسابات في ملف عندك، أو ارجع بنسخة قديمة. التصدير والاستيراد بيحصلوا وقت ما تدوس بس.</p>
+      </div>
+      <div class="card rounded-3xl p-6 sm:p-8 space-y-5">
+        <p class="text-sm font-bold text-amber-700 bg-amber-50 border border-amber-100 rounded-2xl p-4 leading-relaxed">ملحوظة مهمة: حسابات الدخول نفسها ما بتتنقلش بالنسخة الاحتياطية، ولا أقفال الحماية ولا أي أسرار بتتصدر. النسخة فيها بيانات الحسابات للمراجعة بس، وكل حساب لازم يتعمل من داشبورد المالك عشان يقدر يدخل.</p>
+        <div class="grid gap-5 lg:grid-cols-2 items-start">
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold">تصدير نسخة احتياطية</h3>
+            <label class="flex items-center gap-3 bg-[#F6F9F8] rounded-2xl px-4 py-3.5 cursor-pointer">
+              <input type="checkbox" id="backupIncludeFiles" checked class="w-5 h-5 accent-[#1A3C34]">
+              <span class="font-extrabold text-sm">تضمين ملفات الامتحانات نفسها</span>
+            </label>
+            <p class="text-xs font-bold text-gray-400 leading-relaxed">من غير ملفات الامتحانات الملف هيبقى أصغر، بس الاستيراد مش هيقدر يرجع امتحان جديد من غير ملفه.</p>
+            <button type="button" id="exportBackupBtn" class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition">تنزيل النسخة الاحتياطية</button>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold">استيراد نسخة احتياطية</h3>
+            <input type="file" id="backupFile" accept=".json,application/json" class="input-field">
+            <select id="backupImportMode" class="input-field">
+              <option value="skip">تخطي اسم اللينك الموجود</option>
+              <option value="replace">استبدال اسم اللينك الموجود</option>
+            </select>
+            <button type="button" id="importBackupBtn" class="w-full border border-[#1A3C34]/25 font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#E6EFEC] transition">استيراد النسخة</button>
+          </div>
+        </div>
+        <p id="backupStatus" class="hidden rounded-2xl p-4 font-bold"></p>
+      </div>
+
+      <div class="mt-12 mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">سجل النشاط</h2>
+        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">مين عمل ايه وامتى في الامتحانات والإشعارات والحسابات.</p>
+      </div>
+      <div class="card rounded-3xl p-6 sm:p-8">
+        <div id="activityList"><p class="font-bold text-gray-500 text-center py-4">جاري تحميل سجل النشاط...</p></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer id="siteFooter" style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+  <div class="container mx-auto px-6 text-center">
+    <div class="flex justify-center items-center gap-2 mb-4">
+      <i class="fas fa-book-reader text-white opacity-70"></i>
+      <span class="font-bold text-lg">inneroom Space</span>
+    </div>
+    <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
+    <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
+      <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300"><i class="fab fa-facebook-f text-lg"></i></a>
+      <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300"><i class="fab fa-twitter text-lg"></i></a>
+      <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300"><i class="fab fa-instagram text-lg"></i></a>
+      <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300"><i class="fab fa-whatsapp text-xl"></i></a>
+      <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300"><i class="fas fa-envelope text-lg"></i></a>
+    </div>
+    <div class="mb-8 flex justify-center items-center gap-6">
+      <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">سياسة الخصوصية</a>
+      <span class="text-white opacity-20 text-sm">|</span>
+      <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">من نحن</a>
+    </div>
+    <div class="mb-6">
+      <p class="text-sm font-bold tracking-wide">Developed by <a href="http://al-zain.site" target="_blank" rel="noopener noreferrer" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a></p>
+    </div>
+    <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, createUserWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, writeBatch, Timestamp, serverTimestamp, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBQfano8CHM3munbNmwEd1NltX4_IF4H_w",
+  authDomain: "inneroom-space.firebaseapp.com",
+  projectId: "inneroom-space",
+  storageBucket: "inneroom-space.firebasestorage.app",
+  messagingSenderId: "964751205287",
+  appId: "1:964751205287:web:03df611082791c990a0c82"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toMs = (t) => (t && typeof t.toMillis === 'function') ? t.toMillis() : (t ? new Date(t).getTime() : NaN);
+const fmtDate = (ms) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
+
+const messageBox = document.getElementById('messageBox');
+function showMessage(text, isError) {
+  messageBox.textContent = text;
+  messageBox.className = 'rounded-2xl p-4 font-bold mb-6 ' + (isError
+    ? 'bg-red-50 text-red-700 border border-red-100'
+    : 'bg-emerald-50 text-emerald-800 border border-emerald-100');
+  messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function friendlyError(err) {
+  if (err && err.code === 'permission-denied') {
+    return 'قاعدة البيانات رفضت العملية. ده معناه غالبا إن قواعد Firestore الجديدة لسه ما اتنشرتش. انشر ملف قواعد مشروع الامتحانات في مشروع inneroom-space من Firebase Console، وبعدين جرب تاني.';
+  }
+  if (err && err.code === 'auth/email-already-in-use') return 'الإيميل ده له حساب موجود أصلا. لو الحساب ده لصاحبه، ابعت له إعادة تعيين كلمة مرور من قايمة الحسابات أو فعله لو موقوف.';
+  if (err && err.code === 'auth/weak-password') return 'كلمة المرور المؤقتة ضعيفة. خليها 6 حروف أو أرقام على الأقل.';
+  if (err && err.code === 'auth/invalid-email') return 'الإيميل مش مظبوط. اتأكد منه وجرب تاني.';
+  return 'حصلت مشكلة: ' + ((err && err.message) ? err.message : 'خطأ مش معروف') + '. جرب تاني، ولو فضلت موجودة ابعت صورة للرسالة دي.';
+}
+
+let accounts = [];
+let unsubscribeAccounts = null;
+
+function activeOwners() {
+  return accounts.filter((a) => a.role === 'owner' && a.active);
+}
+
+function renderAccounts() {
+  const box = document.getElementById('accountsBox');
+  const list = document.getElementById('accountsList');
+  if (!accounts.length) {
+    list.classList.add('hidden');
+    box.classList.remove('hidden');
+    box.innerHTML = '<p class="font-bold text-gray-500">لسه مفيش حسابات متسجلة.</p>';
+    return;
+  }
+  box.classList.add('hidden');
+  list.classList.remove('hidden');
+  const ownersCount = activeOwners().length;
+  list.innerHTML = accounts.map((account) => {
+    const isSelf = currentUser && account.uid === currentUser.uid;
+    const isLastOwner = account.role === 'owner' && account.active && ownersCount <= 1;
+    const status = account.active
+      ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">مفعل</span>'
+      : '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-50 text-red-600 border border-red-200">موقوف</span>';
+    const roleBadge = account.role === 'owner'
+      ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#FFF3D6] text-[#8A5A00] border border-amber-200">مالك</span>'
+      : '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#E6EFEC] text-[#1A3C34] border border-[#CFE3D8]">أدمن</span>';
+    const lockText = account.lock && account.lock.pin
+      ? (account.lock.passkey ? 'بصمة ورقم سري' : 'رقم سري')
+      : 'لسه ما عملش قفل';
+    return '<article class="card rounded-3xl p-6 fade-in">'
+      + '<div class="flex flex-wrap items-start justify-between gap-3 mb-3">'
+      +   '<div><h3 class="text-lg font-extrabold leading-snug">' + esc(account.name) + (isSelf ? ' <span class="text-sm text-gray-400">(انت)</span>' : '') + '</h3>'
+      +   '<p class="text-sm font-bold text-gray-500 mt-1" dir="ltr">' + esc(account.email) + '</p></div>'
+      +   '<div class="flex gap-2">' + roleBadge + status + '</div>'
+      + '</div>'
+      + '<dl class="text-sm font-semibold text-gray-600 space-y-1.5 mb-4">'
+      +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">فعله</dt><dd class="text-left">' + esc(account.createdByName || 'غير مسجل') + (account.createdMs ? ' - ' + esc(fmtDate(account.createdMs)) : '') + '</dd></div>'
+      +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">قفل الحماية</dt><dd class="text-left">' + esc(lockText) + '</dd></div>'
+      + '</dl>'
+      + '<div class="flex flex-wrap gap-2 items-center">'
+      +   '<select data-role-select="' + esc(account.uid) + '" class="input-field" style="width:auto;padding:10px 14px" ' + (isLastOwner ? 'disabled title="ده آخر مالك مفعل"' : '') + '>'
+      +     '<option value="admin"' + (account.role === 'admin' ? ' selected' : '') + '>أدمن</option>'
+      +     '<option value="owner"' + (account.role === 'owner' ? ' selected' : '') + '>مالك</option>'
+      +   '</select>'
+      +   '<button type="button" data-action="role" data-uid="' + esc(account.uid) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition" ' + (isLastOwner ? 'disabled style="opacity:.45"' : '') + '>تغيير الدور</button>'
+      +   '<button type="button" data-action="toggle" data-uid="' + esc(account.uid) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition" ' + ((isSelf && account.active) || (isLastOwner && account.active) ? 'disabled style="opacity:.45"' : '') + '>' + (account.active ? 'إيقاف الحساب' : 'تفعيل الحساب') + '</button>'
+      +   '<button type="button" data-action="reset-password" data-uid="' + esc(account.uid) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">إرسال إعادة تعيين كلمة المرور</button>'
+      +   '<button type="button" data-action="reset-lock" data-uid="' + esc(account.uid) + '" class="px-4 py-2.5 rounded-xl border border-amber-300 text-amber-700 font-bold text-sm hover:bg-amber-50 transition">تصفير قفل الحماية</button>'
+      + '</div>'
+      + (isSelf && account.active ? '<p class="text-xs font-bold text-gray-400 mt-3">مش تقدر توقف حسابك بنفسك.</p>' : '')
+      + (isLastOwner ? '<p class="text-xs font-bold text-gray-400 mt-3">ده آخر مالك مفعل، فمش هيتوقف ولا دوره هينزل.</p>' : '')
+      + '</article>';
+  }).join('');
+}
+
+function startAccountsListening() {
+  if (unsubscribeAccounts) return;
+  unsubscribeAccounts = onSnapshot(collection(db, 'examAdmins'), (snap) => {
+    accounts = snap.docs.map((d) => {
+      const data = d.data();
+      return {
+        uid: d.id,
+        name: data.name || data.email || 'حساب',
+        email: data.email || '',
+        role: data.role === 'owner' ? 'owner' : 'admin',
+        active: data.active === true,
+        createdByName: data.createdByName || '',
+        createdMs: toMs(data.createdAt),
+        lock: data.lock || null
+      };
+    }).sort((a, b) => (a.createdMs || 0) - (b.createdMs || 0));
+    renderAccounts();
+  }, (err) => {
+    document.getElementById('accountsBox').innerHTML = '<p class="font-bold text-red-600">' + esc(friendlyError(err)) + '</p>';
+  });
+}
+
+document.getElementById('accountForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const btn = document.getElementById('createAccountBtn');
+  const name = document.getElementById('aName').value.trim();
+  const email = document.getElementById('aEmail').value.trim().toLowerCase();
+  const password = document.getElementById('aPassword').value;
+  const role = document.getElementById('aRole').value === 'owner' ? 'owner' : 'admin';
+  if (name.length < 2) { showMessage('اكتب اسم صاحب الحساب.', true); return; }
+  if (password.length < 6) { showMessage('كلمة المرور المؤقتة لازم تكون 6 حروف أو أرقام على الأقل.', true); return; }
+  btn.disabled = true;
+  btn.textContent = 'جاري تفعيل الحساب...';
+  let secondaryApp = null;
+  try {
+    secondaryApp = initializeApp(firebaseConfig, 'account-creator-' + Date.now());
+    const secondaryAuth = getAuth(secondaryApp);
+    const credential = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+    const newUid = credential.user.uid;
+    await signOut(secondaryAuth);
+    await setDoc(doc(db, 'examAdmins', newUid), {
+      name,
+      email,
+      role,
+      active: true,
+      createdByUid: currentUser.uid,
+      createdByName: currentAdmin.name,
+      createdAt: serverTimestamp(),
+      lock: null
+    });
+    await logActivity('فعل حساب جديد', name + ' (' + roleLabel(role) + ')', email);
+    document.getElementById('accountForm').reset();
+    showMessage('اتفعل حساب ' + name + ' كـ' + roleLabel(role) + '. اديله الإيميل وكلمة المرور المؤقتة، وأول ما يدخل هيعمل قفل حمايته بنفسه.', false);
+  } catch (err) {
+    showMessage(friendlyError(err), true);
+  } finally {
+    if (secondaryApp) { try { await deleteApp(secondaryApp); } catch (e) {} }
+    btn.disabled = false;
+    btn.textContent = 'تفعيل الحساب';
+  }
+});
+
+document.getElementById('accountsList').addEventListener('click', async (ev) => {
+  const btn = ev.target.closest('[data-action]');
+  if (!btn || btn.disabled) return;
+  const account = accounts.find((a) => a.uid === btn.dataset.uid);
+  if (!account) return;
+  const action = btn.dataset.action;
+  const isSelf = account.uid === currentUser.uid;
+  const isLastOwner = account.role === 'owner' && account.active && activeOwners().length <= 1;
+  btn.disabled = true;
+  try {
+    if (action === 'toggle') {
+      if (account.active && isSelf) { showMessage('مش تقدر توقف حسابك بنفسك.', true); return; }
+      if (account.active && isLastOwner) { showMessage('ده آخر مالك مفعل، فمش هيتوقف.', true); return; }
+      await updateDoc(doc(db, 'examAdmins', account.uid), { active: !account.active });
+      await logActivity(account.active ? 'وقف حساب' : 'فعل حساب', account.name, account.email);
+      showMessage(account.active
+        ? 'اتوقف حساب ' + account.name + ' ومش هيقدر يدخل الداشبورد ولا يستخدم صلاحياته.'
+        : 'اتفعل حساب ' + account.name + ' وبقى يقدر يدخل تاني.', false);
+    } else if (action === 'role') {
+      const select = document.querySelector('[data-role-select="' + account.uid + '"]');
+      const newRole = select && select.value === 'owner' ? 'owner' : 'admin';
+      if (newRole === account.role) { showMessage('الدور هو هو، مفيش تغيير.', false); return; }
+      if (account.role === 'owner' && newRole === 'admin' && isLastOwner) {
+        showMessage('ده آخر مالك مفعل، فدوره مش هينزل لأدمن.', true);
+        return;
+      }
+      await updateDoc(doc(db, 'examAdmins', account.uid), { role: newRole });
+      await logActivity('غير دور حساب', account.name + ' بقى ' + roleLabel(newRole), account.email);
+      if (isSelf && currentAdmin) currentAdmin.role = newRole;
+      showMessage('بقى دور ' + account.name + ' هو ' + roleLabel(newRole) + '.', false);
+    } else if (action === 'reset-password') {
+      await sendPasswordResetEmail(auth, account.email);
+      await logActivity('بعت إعادة تعيين كلمة مرور', account.name, account.email);
+      showMessage('اتبعت إيميل إعادة تعيين كلمة المرور لـ ' + account.name + ' على ' + account.email + '.', false);
+    } else if (action === 'reset-lock') {
+      const sure = window.confirm('متأكد إنك عايز تصفر قفل حماية حساب ' + account.name + '؟ أول دخول جاي هيعمل قفل جديد ببصمته أو برقم سري جديد.');
+      if (!sure) return;
+      await updateDoc(doc(db, 'examAdmins', account.uid), { lock: null });
+      sessionStorage.removeItem(lockSessionKey(account.uid));
+      await logActivity('صفر قفل حماية حساب', account.name, account.email);
+      showMessage('اتصفر قفل حماية حساب ' + account.name + '. أول دخول جاي هيعمل قفل جديد.', false);
+    }
+  } catch (err) {
+    showMessage(friendlyError(err), true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+
+// ---------- النسخة الاحتياطية ----------
+// التصدير والاستيراد بيحصلوا عند الدوس بس، فقراءاتهم مرة واحدة وقتها.
+// مفيش أقفال حماية ولا أسرار في النسخة، وحسابات الدخول ما بتتنقلش بيها.
+const BACKUP_CHUNK_SIZE = 200000;
+const RESERVED_BACKUP_SLUGS = new Set([
+  'index', 'exams', 'exam', 'admin-exams', 'owner-exams', 'login', 'register', 'dashboard',
+  'packages', 'courses', 'course', 'secondary', 'primary', 'prep', 'bac', 'bac3', 'sec3',
+  'university', 'general', 'grade', 'teachers', 'files', 'blog', 'about', 'help', 'more',
+  'privacy', 'schedule', 'track', 'youtube', 'time-access', 'suspended', 'catalog', 'site-config'
+]);
+
+const isSafeExamImage = (value) => typeof value === 'string' && value.length <= 170000 && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
+function backupStatus(text, isError) {
+  const box = document.getElementById('backupStatus');
+  box.textContent = text;
+  box.className = 'rounded-2xl p-4 font-bold ' + (isError
+    ? 'bg-red-50 text-red-700 border border-red-100'
+    : 'bg-emerald-50 text-emerald-800 border border-emerald-100');
+}
+
+function backupChunkId(index) { return String(index).padStart(4, '0'); }
+function backupChunkText(text) {
+  const chunks = [];
+  for (let i = 0; i < text.length; i += BACKUP_CHUNK_SIZE) chunks.push(text.slice(i, i + BACKUP_CHUNK_SIZE));
+  return chunks.length ? chunks : [''];
+}
+function backupChunkMeta(opensDate, closesDate, published) {
+  return { opensAt: Timestamp.fromDate(opensDate), closesAt: Timestamp.fromDate(closesDate), published: published === true };
+}
+async function backupWriteChunks(slug, chunks, meta) {
+  for (let start = 0; start < chunks.length; start += 400) {
+    const batch = writeBatch(db);
+    chunks.slice(start, start + 400).forEach((data, i) => {
+      batch.set(doc(db, 'examFiles', slug, 'chunks', backupChunkId(start + i)), { data, ...meta });
+    });
+    await batch.commit();
+  }
+}
+async function backupDeleteChunksFrom(slug, fromIndex) {
+  const snap = await getDocs(collection(db, 'examFiles', slug, 'chunks'));
+  const targets = snap.docs.filter((d) => Number(d.id) >= fromIndex);
+  for (let start = 0; start < targets.length; start += 400) {
+    const batch = writeBatch(db);
+    targets.slice(start, start + 400).forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  }
+  return snap.docs.length;
+}
+async function backupUpdateChunksMeta(slug, meta) {
+  const snap = await getDocs(collection(db, 'examFiles', slug, 'chunks'));
+  for (let start = 0; start < snap.docs.length; start += 400) {
+    const batch = writeBatch(db);
+    snap.docs.slice(start, start + 400).forEach((d) => batch.update(d.ref, meta));
+    await batch.commit();
+  }
+  return snap.docs.length;
+}
+
+document.getElementById('exportBackupBtn').addEventListener('click', async (ev) => {
+  const btn = ev.currentTarget;
+  const includeFiles = document.getElementById('backupIncludeFiles').checked;
+  btn.disabled = true;
+  btn.textContent = 'جاري تجهيز النسخة...';
+  try {
+    const [examsSnap, notificationsSnap, accountsSnap] = await Promise.all([
+      getDocs(collection(db, 'exams')),
+      getDocs(collection(db, 'examNotifications')),
+      getDocs(collection(db, 'examAdmins'))
+    ]);
+    const examItems = [];
+    for (const d of examsSnap.docs) {
+      const data = d.data();
+      const item = {
+        slug: d.id,
+        title: data.title || '',
+        subject: data.subject || '',
+        stageLabel: data.stageLabel || '',
+        description: data.description || '',
+        opensAt: Number.isFinite(toMs(data.opensAt)) ? new Date(toMs(data.opensAt)).toISOString() : null,
+        closesAt: Number.isFinite(toMs(data.closesAt)) ? new Date(toMs(data.closesAt)).toISOString() : null,
+        durationMin: Number(data.durationMin) || 0,
+        published: data.published === true,
+        chunkCount: Number(data.chunkCount) || 0,
+        fileName: data.fileName || '',
+        fileSize: Number(data.fileSize) || 0,
+        imageData: isSafeExamImage(data.imageData) ? data.imageData : '',
+        viewCount: Number(data.viewCount) || 0,
+        startCount: Number(data.startCount) || 0,
+        createdByName: data.createdByName || '',
+        createdAt: Number.isFinite(toMs(data.createdAt)) ? new Date(toMs(data.createdAt)).toISOString() : null,
+        updatedByName: data.updatedByName || ''
+      };
+      if (includeFiles) {
+        const chunksSnap = await getDocs(collection(db, 'examFiles', d.id, 'chunks'));
+        item.html = chunksSnap.docs
+          .map((c) => ({ id: c.id, data: c.data().data }))
+          .sort((a, b) => a.id.localeCompare(b.id))
+          .map((c) => c.data)
+          .join('');
+      }
+      examItems.push(item);
+    }
+    const backup = {
+      kind: 'inneroom-exams-backup',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      exportedBy: currentAdmin ? currentAdmin.name : '',
+      includesExamFiles: includeFiles,
+      exams: examItems,
+      notifications: notificationsSnap.docs.map((d) => {
+        const data = d.data();
+        return {
+          id: d.id,
+          title: data.title || '',
+          body: data.body || '',
+          link: data.link || '',
+          published: data.published === true,
+          pinned: data.pinned === true,
+          publishAt: Number.isFinite(toMs(data.publishAt)) ? new Date(toMs(data.publishAt)).toISOString() : null,
+          createdByName: data.createdByName || '',
+          createdAt: Number.isFinite(toMs(data.createdAt)) ? new Date(toMs(data.createdAt)).toISOString() : null
+        };
+      }),
+      // بيانات الحسابات للمراجعة بس، من غير أقفال حماية ولا أي أسرار
+      accounts: accountsSnap.docs.map((d) => {
+        const data = d.data();
+        return {
+          uid: d.id,
+          name: data.name || '',
+          email: data.email || '',
+          role: data.role === 'owner' ? 'owner' : 'admin',
+          active: data.active === true,
+          createdByName: data.createdByName || '',
+          createdAt: Number.isFinite(toMs(data.createdAt)) ? new Date(toMs(data.createdAt)).toISOString() : null
+        };
+      })
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'inneroom-exams-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    await logActivity('صدر نسخة احتياطية', examItems.length + ' امتحان و' + backup.notifications.length + ' إشعار' + (includeFiles ? ' مع ملفات الامتحانات' : ' من غير ملفات الامتحانات'), '');
+    backupStatus('نزلت النسخة الاحتياطية: ' + examItems.length + ' امتحان و' + backup.notifications.length + ' إشعار و' + backup.accounts.length + ' حساب للمراجعة. حسابات الدخول نفسها ما بتتنقلش بالنسخة دي.', false);
+  } catch (err) {
+    backupStatus(friendlyError(err), true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'تنزيل النسخة الاحتياطية';
+  }
+});
+
+document.getElementById('importBackupBtn').addEventListener('click', async (ev) => {
+  const btn = ev.currentTarget;
+  const file = document.getElementById('backupFile').files[0] || null;
+  const mode = document.getElementById('backupImportMode').value === 'replace' ? 'replace' : 'skip';
+  if (!file) { backupStatus('اختار ملف النسخة الاحتياطية الأول.', true); return; }
+  const sure = window.confirm(mode === 'replace'
+    ? 'متأكد إنك عايز تستورد النسخة دي مع استبدال اسم اللينك الموجود؟ الامتحانات والإشعارات الموجودة بنفس اللينك أو نفس المعرف هتتستبدل ببيانات النسخة.'
+    : 'متأكد إنك عايز تستورد النسخة دي مع تخطي اسم اللينك الموجود؟ اللي موجود دلوقتي مش هيتلمس.');
+  if (!sure) return;
+  btn.disabled = true;
+  btn.textContent = 'جاري الاستيراد...';
+  try {
+    const backup = JSON.parse(await file.text());
+    if (!backup || backup.kind !== 'inneroom-exams-backup' || !Array.isArray(backup.exams)) {
+      backupStatus('الملف ده مش نسخة احتياطية من نظام الامتحانات.', true);
+      return;
+    }
+    // قراءة واحدة للموجود عشان نعرف نتخطى ايه ونستبدل ايه
+    const [existingExamsSnap, existingNotificationsSnap] = await Promise.all([
+      getDocs(collection(db, 'exams')),
+      getDocs(collection(db, 'examNotifications'))
+    ]);
+    const existingExams = new Map(existingExamsSnap.docs.map((d) => [d.id, d.data()]));
+    const existingNotificationIds = new Set(existingNotificationsSnap.docs.map((d) => d.id));
+    let importedExams = 0;
+    let skippedExams = 0;
+    let importedNotifications = 0;
+    let skippedNotifications = 0;
+
+    for (const item of backup.exams) {
+      const slug = String(item && item.slug || '').trim().toLowerCase();
+      const opensDate = new Date(item && item.opensAt);
+      const closesDate = new Date(item && item.closesAt);
+      const valid = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+        && !RESERVED_BACKUP_SLUGS.has(slug)
+        && item.title && item.subject
+        && Number.isFinite(opensDate.getTime()) && Number.isFinite(closesDate.getTime())
+        && closesDate.getTime() > opensDate.getTime();
+      if (!valid) { skippedExams += 1; continue; }
+      const exists = existingExams.has(slug);
+      if (exists && mode === 'skip') { skippedExams += 1; continue; }
+      const hasHtml = typeof item.html === 'string' && item.html.length > 0;
+      if (!exists && !hasHtml) { skippedExams += 1; continue; }
+      const published = item.published === true;
+      const existingData = exists ? existingExams.get(slug) : null;
+      let chunkCount = hasHtml || !exists
+        ? (Number(item.chunkCount) || 0)
+        : (Number(existingData.chunkCount) || 0);
+      if (hasHtml) {
+        const chunks = backupChunkText(item.html);
+        await backupWriteChunks(slug, chunks, backupChunkMeta(opensDate, closesDate, false));
+        const oldCount = exists ? (Number(existingExams.get(slug).chunkCount) || 0) : 0;
+        if (oldCount > chunks.length) await backupDeleteChunksFrom(slug, chunks.length);
+        chunkCount = chunks.length;
+      }
+      await setDoc(doc(db, 'exams', slug), {
+        title: String(item.title),
+        subject: String(item.subject),
+        stageLabel: String(item.stageLabel || ''),
+        description: String(item.description || ''),
+        opensAt: Timestamp.fromDate(opensDate),
+        closesAt: Timestamp.fromDate(closesDate),
+        durationMin: Math.max(0, Math.floor(Number(item.durationMin) || 0)),
+        published,
+        chunkCount,
+        fileName: hasHtml || !exists ? String(item.fileName || '') : String(existingData.fileName || ''),
+        fileSize: hasHtml ? new Blob([item.html]).size : (exists ? (Number(existingData.fileSize) || 0) : (Number(item.fileSize) || 0)),
+        imageData: Object.prototype.hasOwnProperty.call(item, 'imageData') ? (isSafeExamImage(item.imageData) ? item.imageData : '') : (exists && isSafeExamImage(existingData.imageData) ? existingData.imageData : ''),
+        viewCount: Math.max(0, Math.floor(Number(item.viewCount) || 0)),
+        startCount: Math.max(0, Math.floor(Number(item.startCount) || 0)),
+        createdByName: String(item.createdByName || currentAdmin.name),
+        updatedByUid: currentUser.uid,
+        updatedByName: currentAdmin.name,
+        updatedAt: serverTimestamp(),
+        ...(exists ? {} : { createdByUid: currentUser.uid, createdAt: serverTimestamp() })
+      }, { merge: true });
+      await backupUpdateChunksMeta(slug, backupChunkMeta(opensDate, closesDate, published));
+      importedExams += 1;
+    }
+
+    for (const item of (Array.isArray(backup.notifications) ? backup.notifications : [])) {
+      if (!item || !item.title || !item.body) { skippedNotifications += 1; continue; }
+      const id = String(item.id || '').trim();
+      if (id && existingNotificationIds.has(id) && mode === 'skip') { skippedNotifications += 1; continue; }
+      const publishAtDate = item.publishAt ? new Date(item.publishAt) : null;
+      const data = {
+        title: String(item.title),
+        body: String(item.body),
+        link: String(item.link || ''),
+        published: item.published === true,
+        pinned: item.pinned === true,
+        publishAt: publishAtDate && Number.isFinite(publishAtDate.getTime()) ? Timestamp.fromDate(publishAtDate) : null,
+        createdByName: String(item.createdByName || currentAdmin.name),
+        updatedByUid: currentUser.uid,
+        updatedByName: currentAdmin.name,
+        updatedAt: serverTimestamp()
+      };
+      if (id && /^[A-Za-z0-9_-]+$/.test(id)) {
+        await setDoc(doc(db, 'examNotifications', id), {
+          ...data,
+          ...(existingNotificationIds.has(id) ? {} : { createdByUid: currentUser.uid, createdAt: serverTimestamp() })
+        }, { merge: true });
+      } else {
+        await addDoc(collection(db, 'examNotifications'), {
+          ...data,
+          createdByUid: currentUser.uid,
+          createdAt: serverTimestamp()
+        });
+      }
+      importedNotifications += 1;
+    }
+
+    await logActivity('استورد نسخة احتياطية',
+      'امتحانات رجعت ' + importedExams + ' واتخطت ' + skippedExams + '، إشعارات رجعت ' + importedNotifications + ' واتخطت ' + skippedNotifications
+      + (mode === 'replace' ? ' مع الاستبدال' : ' مع التخطي'), '');
+    backupStatus('خلص الاستيراد. امتحانات رجعت: ' + importedExams + '، واتخطت: ' + skippedExams
+      + '. إشعارات رجعت: ' + importedNotifications + '، واتخطت: ' + skippedNotifications
+      + '. حسابات الدخول ما اتنقلتش، دي بتتعمل من داشبورد المالك.', false);
+  } catch (err) {
+    backupStatus(err && err.name === 'SyntaxError'
+      ? 'ملف النسخة الاحتياطية مش سليم. اتأكد إنك اخترت الملف الصح.'
+      : friendlyError(err), true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'استيراد النسخة';
+  }
+});
+
+// ---------- الحسابات والصلاحيات وقفل الحماية ----------
+const BOOTSTRAP_OWNER_EMAIL = 'al-zain@admin.site';
+let currentUser = null;
+let currentAdmin = null;
+let gateMode = 'none';
+let unsubscribeActivity = null;
+
+const roleLabel = (role) => role === 'owner' ? 'مالك' : 'أدمن';
+const lockSessionKey = (uid) => 'inneroom-exam-lock-open-' + uid;
+const isSessionUnlocked = (uid) => sessionStorage.getItem(lockSessionKey(uid)) === '1';
+const markSessionUnlocked = (uid) => sessionStorage.setItem(lockSessionKey(uid), '1');
+
+function bytesToB64(bytes) {
+  let binary = '';
+  new Uint8Array(bytes).forEach((b) => { binary += String.fromCharCode(b); });
+  return btoa(binary);
+}
+function b64ToBytes(value) {
+  const binary = atob(String(value || ''));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+function bytesToB64Url(bytes) {
+  return bytesToB64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+function b64UrlToBytes(value) {
+  let text = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (text.length % 4) text += '=';
+  return b64ToBytes(text);
+}
+function randomBytes(length) {
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  return bytes;
+}
+function timingSafeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+async function hashPin(pin, saltBytes, iterations) {
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(String(pin)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' }, keyMaterial, 256);
+  return new Uint8Array(bits);
+}
+
+async function makePinLock(pin) {
+  const salt = randomBytes(16);
+  const iterations = 150000;
+  const hash = await hashPin(pin, salt, iterations);
+  return { salt: bytesToB64(salt), hash: bytesToB64(hash), iterations };
+}
+
+async function verifyPin(pin, pinLock) {
+  if (!pinLock || !pinLock.salt || !pinLock.hash) return false;
+  const hash = await hashPin(pin, b64ToBytes(pinLock.salt), Number(pinLock.iterations) || 150000);
+  return timingSafeEqual(hash, b64ToBytes(pinLock.hash));
+}
+
+function passkeySupported() {
+  return Boolean(window.PublicKeyCredential && navigator.credentials
+    && typeof navigator.credentials.create === 'function'
+    && typeof navigator.credentials.get === 'function');
+}
+
+async function registerPasskey() {
+  if (!passkeySupported()) throw new Error('الجهاز أو المتصفح ده مش داعم بصمة الجهاز هنا.');
+  const credential = await navigator.credentials.create({
+    publicKey: {
+      challenge: randomBytes(32),
+      rp: { name: 'inneroom.space' },
+      user: {
+        id: new TextEncoder().encode(currentUser.uid),
+        name: currentAdmin.email,
+        displayName: currentAdmin.name
+      },
+      pubKeyCredParams: [
+        { type: 'public-key', alg: -7 },
+        { type: 'public-key', alg: -257 }
+      ],
+      authenticatorSelection: {
+        authenticatorAttachment: 'platform',
+        residentKey: 'preferred',
+        userVerification: 'required'
+      },
+      timeout: 120000,
+      attestation: 'none'
+    }
+  });
+  if (!credential || !credential.response || typeof credential.response.getPublicKey !== 'function') {
+    throw new Error('المتصفح ما قدرش يطلع مفتاح البصمة العام، فمش هنقدر نتحقق منها بعد كده.');
+  }
+  const publicKey = credential.response.getPublicKey();
+  const alg = typeof credential.response.getPublicKeyAlgorithm === 'function'
+    ? credential.response.getPublicKeyAlgorithm() : -7;
+  if (!publicKey) throw new Error('المتصفح ما رجعش مفتاح البصمة العام.');
+  return {
+    credentialId: bytesToB64Url(credential.rawId),
+    publicKey: bytesToB64(publicKey),
+    alg,
+    createdAtMs: Date.now()
+  };
+}
+
+function derSignatureToRaw(der) {
+  const bytes = new Uint8Array(der);
+  if (bytes[0] !== 0x30) throw new Error('صيغة توقيع البصمة مش مفهومة.');
+  let offset = 2;
+  if (bytes[1] & 0x80) offset = 2 + (bytes[1] & 0x7f);
+  const readInt = () => {
+    if (bytes[offset] !== 0x02) throw new Error('صيغة توقيع البصمة مش مفهومة.');
+    const length = bytes[offset + 1];
+    let value = bytes.slice(offset + 2, offset + 2 + length);
+    offset += 2 + length;
+    while (value.length > 32 && value[0] === 0) value = value.slice(1);
+    if (value.length > 32) throw new Error('صيغة توقيع البصمة مش مفهومة.');
+    const padded = new Uint8Array(32);
+    padded.set(value, 32 - value.length);
+    return padded;
+  };
+  const r = readInt();
+  const s = readInt();
+  const raw = new Uint8Array(64);
+  raw.set(r, 0);
+  raw.set(s, 32);
+  return raw;
+}
+
+async function verifyPasskey(passkey) {
+  if (!passkeySupported()) throw new Error('الجهاز أو المتصفح ده مش داعم بصمة الجهاز هنا. افتح برقمك السري.');
+  if (!passkey || !passkey.credentialId || !passkey.publicKey) {
+    throw new Error('بيانات البصمة مش كاملة. افتح برقمك السري.');
+  }
+  const challenge = randomBytes(32);
+  const assertion = await navigator.credentials.get({
+    publicKey: {
+      challenge,
+      allowCredentials: [{ type: 'public-key', id: b64UrlToBytes(passkey.credentialId) }],
+      userVerification: 'required',
+      timeout: 120000
+    }
+  });
+  if (!assertion || !assertion.response) throw new Error('البصمة ما اتأكدتش.');
+  const clientData = JSON.parse(new TextDecoder().decode(assertion.response.clientDataJSON));
+  if (clientData.type !== 'webauthn.get'
+      || clientData.challenge !== bytesToB64Url(challenge)) {
+    throw new Error('رد البصمة مش مطابق لطلب الفتح.');
+  }
+  const clientHash = await crypto.subtle.digest('SHA-256', assertion.response.clientDataJSON);
+  const signed = new Uint8Array(assertion.response.authenticatorData.byteLength + clientHash.byteLength);
+  signed.set(new Uint8Array(assertion.response.authenticatorData), 0);
+  signed.set(new Uint8Array(clientHash), assertion.response.authenticatorData.byteLength);
+  const alg = Number(passkey.alg);
+  let key;
+  let signature = assertion.response.signature;
+  let algorithm;
+  if (alg === -7) {
+    key = await crypto.subtle.importKey('spki', b64ToBytes(passkey.publicKey),
+      { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    algorithm = { name: 'ECDSA', hash: 'SHA-256' };
+    signature = derSignatureToRaw(signature);
+  } else if (alg === -257) {
+    key = await crypto.subtle.importKey('spki', b64ToBytes(passkey.publicKey),
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    algorithm = { name: 'RSASSA-PKCS1-v1_5' };
+  } else {
+    throw new Error('خوارزمية البصمة دي مش مدعومة للتحقق هنا. افتح برقمك السري.');
+  }
+  const ok = await crypto.subtle.verify(algorithm, key, signature, signed);
+  if (!ok) throw new Error('توقيع البصمة ما اتأكدش.');
+  return true;
+}
+
+async function logActivity(action, details, target) {
+  if (!currentUser || !currentAdmin) return;
+  try {
+    await addDoc(collection(db, 'examActivity'), {
+      actorUid: currentUser.uid,
+      actorName: currentAdmin.name,
+      actorRole: currentAdmin.role,
+      action,
+      details: details || '',
+      target: target || '',
+      createdAt: serverTimestamp()
+    });
+  } catch (e) {
+    // سجل النشاط ما يوقفش العملية الأساسية لو فشل
+  }
+}
+
+function renderActivity(items) {
+  const box = document.getElementById('activityList');
+  if (!box) return;
+  if (!items.length) {
+    box.innerHTML = '<p class="font-bold text-gray-500 text-center py-4">لسه مفيش نشاط متسجل.</p>';
+    return;
+  }
+  box.innerHTML = items.slice(0, 60).map((item) =>
+    '<div class="flex flex-wrap items-start justify-between gap-2 border-b border-gray-100 py-3 last:border-0">'
+    + '<p class="font-bold text-sm leading-relaxed"><span class="text-[#1A3C34]">' + esc(item.actorName || 'حساب') + '</span> '
+    + esc(item.action || '') + (item.details ? ' - ' + esc(item.details) : '') + '</p>'
+    + '<p class="text-xs font-bold text-gray-400">' + esc(item.createdMs ? fmtDate(item.createdMs) : '') + '</p>'
+    + '</div>'
+  ).join('');
+}
+
+function startActivityListening() {
+  if (unsubscribeActivity || !document.getElementById('activityList')) return;
+  unsubscribeActivity = onSnapshot(query(collection(db, 'examActivity'), orderBy('createdAt', 'desc'), limit(60)), (snap) => {
+    const items = snap.docs.map((d) => {
+      const data = d.data();
+      return { ...data, createdMs: toMs(data.createdAt) };
+    }).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0));
+    renderActivity(items);
+  }, () => {
+    const box = document.getElementById('activityList');
+    if (box) box.innerHTML = '<p class="font-bold text-red-600 text-center py-4">مش قادر أقرا سجل النشاط. اتأكد إن قواعد Firestore الجديدة اتنشرت.</p>';
+  });
+}
+
+function gateShell(title, bodyHtml) {
+  const section = document.getElementById('lockSection');
+  section.innerHTML = '<div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-shield-alt text-3xl"></i></div>'
+    + '<h1 class="text-2xl font-extrabold text-center mb-2">' + esc(title) + '</h1>'
+    + bodyHtml;
+  section.classList.remove('hidden');
+  document.getElementById('loginSection').classList.add('hidden');
+  document.getElementById('dashboardSection').classList.add('hidden');
+}
+
+function gateError(text) {
+  const box = document.getElementById('gateError');
+  if (!box) return;
+  box.textContent = text;
+  box.classList.remove('hidden');
+}
+
+function showBootstrap() {
+  gateMode = 'bootstrap';
+  gateShell('إعداد أول مالك',
+    '<p class="text-gray-500 font-semibold text-center leading-relaxed mb-6">دي أول مرة تدخل بحساب المالك الأساسي. اكتب اسمك اللي هيظهر في الداشبورد وفي سجل النشاط، وبعدها هتعمل قفل حماية لحسابك. دي المرة الوحيدة اللي احتجت فيها تعمل حساب من Firebase، وبعد كده كل الحسابات هتتعمل من داشبورد المالك.</p>'
+    + '<form id="bootstrapForm" class="space-y-4">'
+    + '<div><label class="block text-sm font-bold mb-2" for="bootstrapName">اسمك</label>'
+    + '<input id="bootstrapName" required class="input-field" placeholder="مثال: محمد خالد"></div>'
+    + '<button class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition">حفظ وكمل</button>'
+    + '<p id="gateError" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 py-3 rounded-2xl"></p></form>');
+  document.getElementById('bootstrapForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const name = document.getElementById('bootstrapName').value.trim();
+    if (name.length < 2) { gateError('اكتب اسمك كامل.'); return; }
+    try {
+      await setDoc(doc(db, 'examAdmins', currentUser.uid), {
+        name,
+        email: currentUser.email,
+        role: 'owner',
+        active: true,
+        createdByUid: currentUser.uid,
+        createdByName: name,
+        createdAt: serverTimestamp(),
+        lock: null
+      });
+      currentAdmin = { uid: currentUser.uid, name, email: currentUser.email, role: 'owner', active: true, lock: null };
+      await logActivity('فعل حساب المالك الأساسي', name, currentUser.email);
+      showLockSetup(false);
+    } catch (err) {
+      gateError(friendlyError(err));
+    }
+  });
+}
+
+function showLockSetup(isChange) {
+  gateMode = isChange ? 'change-lock' : 'setup-lock';
+  const canPasskey = passkeySupported();
+  gateShell(isChange ? 'تغيير قفل الحماية' : 'احمي حسابك',
+    '<p class="text-gray-500 font-semibold text-center leading-relaxed mb-2">أهلا ' + esc(currentAdmin.name) + '. قبل ما الداشبورد تفتح، اعمل قفل حماية لحسابك.</p>'
+    + '<p class="text-sm font-bold text-gray-500 text-center leading-relaxed mb-6">تقدر تعمل بصمة جهازك أو بصمة وشك لو متاحة، ومعاها رقم سري احتياطي من 4 لـ 6 أرقام انت بس اللي تعرفه. الرقم السري مهم لو البصمة ما اشتغلتش أو غيرت تليفونك. القفل ده بيحمي فتح الداشبورد على الجهاز، ومش بديل عن كلمة مرور الحساب.</p>'
+    + '<form id="lockSetupForm" class="space-y-4">'
+    + '<div><label class="block text-sm font-bold mb-2" for="newPin">الرقم السري الاحتياطي</label>'
+    + '<input id="newPin" required inputmode="numeric" autocomplete="new-password" type="password" maxlength="6" class="input-field text-center text-2xl tracking-[.4em]" dir="ltr" placeholder="••••"></div>'
+    + '<div><label class="block text-sm font-bold mb-2" for="newPinConfirm">اكتب الرقم السري تاني</label>'
+    + '<input id="newPinConfirm" required inputmode="numeric" autocomplete="new-password" type="password" maxlength="6" class="input-field text-center text-2xl tracking-[.4em]" dir="ltr" placeholder="••••"></div>'
+    + (canPasskey
+      ? '<button type="submit" data-lock-mode="passkey" class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition"><i class="fas fa-fingerprint ml-2"></i>تفعيل البصمة والرقم السري</button>'
+      : '<p class="text-sm font-bold text-amber-700 bg-amber-50 rounded-2xl p-3 text-center">بصمة الجهاز مش متاحة في المتصفح أو الجهاز ده، فهنفعل الرقم السري بس.</p>')
+    + '<button type="submit" data-lock-mode="pin" class="w-full border border-[#1A3C34]/25 font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#E6EFEC] transition">رقم سري بس</button>'
+    + (isChange ? '<button type="button" id="cancelLockChange" class="w-full font-bold text-gray-500 py-2">إلغاء</button>' : '')
+    + '<p id="gateError" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 py-3 rounded-2xl"></p></form>');
+  if (isChange) {
+    document.getElementById('cancelLockChange').addEventListener('click', () => enterDashboard());
+  }
+  document.getElementById('lockSetupForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const mode = ev.submitter && ev.submitter.dataset ? ev.submitter.dataset.lockMode : 'pin';
+    const pin = document.getElementById('newPin').value.trim();
+    const confirmPin = document.getElementById('newPinConfirm').value.trim();
+    if (!/^\d{4,6}$/.test(pin)) { gateError('الرقم السري لازم يكون من 4 لـ 6 أرقام بس.'); return; }
+    if (pin !== confirmPin) { gateError('الرقم السري مش زي بعضه في الخانتين.'); return; }
+    const buttons = document.querySelectorAll('#lockSetupForm button[type="submit"]');
+    buttons.forEach((b) => { b.disabled = true; });
+    try {
+      let passkey = null;
+      if (mode === 'passkey') {
+        try {
+          passkey = await registerPasskey();
+        } catch (err) {
+          gateError('البصمة ما اتفعلتش: ' + (err.message || 'حصلت مشكلة') + ' تقدر تدوس رقم سري بس وتكمل، أو تجرب البصمة تاني.');
+          buttons.forEach((b) => { b.disabled = false; });
+          return;
+        }
+      }
+      const lock = { pin: await makePinLock(pin), passkey, updatedAtMs: Date.now() };
+      await updateDoc(doc(db, 'examAdmins', currentUser.uid), { lock });
+      currentAdmin.lock = lock;
+      markSessionUnlocked(currentUser.uid);
+      await logActivity(isChange ? 'غير قفل حماية حسابه' : 'فعل قفل حماية حسابه', passkey ? 'بصمة ورقم سري' : 'رقم سري', currentAdmin.email);
+      enterDashboard();
+    } catch (err) {
+      gateError(friendlyError(err));
+      buttons.forEach((b) => { b.disabled = false; });
+    }
+  });
+}
+
+function pinFailState(uid) {
+  try { return JSON.parse(localStorage.getItem('inneroom-pin-fail-' + uid) || '{"count":0,"until":0}'); }
+  catch (e) { return { count: 0, until: 0 }; }
+}
+function recordPinFail(uid) {
+  const state = pinFailState(uid);
+  state.count += 1;
+  if (state.count >= 3) {
+    const seconds = Math.min(300, 5 * Math.pow(2, state.count - 3));
+    state.until = Date.now() + seconds * 1000;
+  }
+  localStorage.setItem('inneroom-pin-fail-' + uid, JSON.stringify(state));
+  return state;
+}
+function clearPinFail(uid) {
+  localStorage.removeItem('inneroom-pin-fail-' + uid);
+}
+
+function showUnlock(forChange) {
+  gateMode = forChange ? 'verify-for-change' : 'unlock';
+  const lock = currentAdmin.lock || {};
+  const hasPasskey = Boolean(lock.passkey && lock.passkey.credentialId);
+  gateShell(forChange ? 'أكد قفلك الحالي' : 'افتح قفل حسابك',
+    '<p class="text-gray-500 font-semibold text-center leading-relaxed mb-6">أهلا ' + esc(currentAdmin.name) + '. '
+    + (forChange ? 'أكد بصمتك أو رقمك السري الحالي قبل ما تغير القفل.' : 'أكد بصمتك أو رقمك السري عشان الداشبورد تفتح. القفل بيطلب في كل جلسة متصفح جديدة، والريفريش في نفس الجلسة مش هيطلبه تاني.')
+    + '</p>'
+    + '<div class="space-y-4">'
+    + (hasPasskey ? '<button type="button" id="passkeyUnlockBtn" class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition"><i class="fas fa-fingerprint ml-2"></i>افتح بالبصمة</button>' : '')
+    + '<form id="pinUnlockForm" class="space-y-4">'
+    + '<div><label class="block text-sm font-bold mb-2" for="unlockPin">الرقم السري</label>'
+    + '<input id="unlockPin" required inputmode="numeric" autocomplete="current-password" type="password" maxlength="6" class="input-field text-center text-2xl tracking-[.4em]" dir="ltr" placeholder="••••"></div>'
+    + '<button class="w-full border border-[#1A3C34]/25 font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#E6EFEC] transition">افتح بالرقم السري</button></form>'
+    + (forChange ? '<button type="button" id="cancelVerifyChange" class="w-full font-bold text-gray-500 py-2">إلغاء</button>' : '')
+    + '<p id="gateError" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 py-3 rounded-2xl"></p>'
+    + '<p class="text-xs font-bold text-gray-400 text-center leading-relaxed">لو غيرت تليفونك أو نسيت رقمك السري، المالك يقدر يصفر قفل حسابك من داشبورد المالك.</p>'
+    + '</div>');
+  const done = () => {
+    clearPinFail(currentUser.uid);
+    markSessionUnlocked(currentUser.uid);
+    if (forChange) showLockSetup(true);
+    else enterDashboard();
+  };
+  if (hasPasskey) {
+    document.getElementById('passkeyUnlockBtn').addEventListener('click', async (ev) => {
+      ev.currentTarget.disabled = true;
+      try {
+        await verifyPasskey(lock.passkey);
+        done();
+      } catch (err) {
+        gateError((err.message || 'البصمة ما اشتغلتش.') + ' جرب رقمك السري.');
+        ev.currentTarget.disabled = false;
+      }
+    });
+  }
+  if (forChange) {
+    document.getElementById('cancelVerifyChange').addEventListener('click', () => enterDashboard());
+  }
+  document.getElementById('pinUnlockForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const state = pinFailState(currentUser.uid);
+    if (state.until > Date.now()) {
+      gateError('محاولات غلط كتير. استنى ' + Math.ceil((state.until - Date.now()) / 1000) + ' ثانية وجرب تاني.');
+      return;
+    }
+    const pin = document.getElementById('unlockPin').value.trim();
+    const ok = await verifyPin(pin, lock.pin);
+    if (!ok) {
+      const next = recordPinFail(currentUser.uid);
+      gateError(next.until > Date.now()
+        ? 'الرقم السري غلط. استنى ' + Math.ceil((next.until - Date.now()) / 1000) + ' ثانية قبل المحاولة الجاية.'
+        : 'الرقم السري غلط. جرب تاني.');
+      return;
+    }
+    done();
+  });
+}
+
+function updateCurrentUserChip() {
+  const chip = document.getElementById('currentUserChip');
+  if (chip && currentAdmin) {
+    chip.innerHTML = '<i class="fas fa-user-check ml-1"></i>' + esc(currentAdmin.name)
+      + ' <span class="opacity-60">(' + esc(roleLabel(currentAdmin.role)) + ')</span>';
+    chip.classList.remove('hidden');
+  }
+  const ownerBtn = document.getElementById('ownerDashboardBtn');
+  if (ownerBtn) ownerBtn.classList.toggle('hidden', !(currentAdmin && currentAdmin.role === 'owner'));
+  const changeLockBtn = document.getElementById('changeLockBtn');
+  if (changeLockBtn) changeLockBtn.classList.toggle('hidden', !currentAdmin);
+}
+
+function enterDashboard() {
+  gateMode = 'open';
+  document.getElementById('lockSection').classList.add('hidden');
+  document.getElementById('loginSection').classList.add('hidden');
+  document.getElementById('dashboardSection').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  updateCurrentUserChip();
+  startAccountWatcher();
+  if (typeof window.__onStaffReady === 'function') window.__onStaffReady(currentAdmin);
+  startActivityListening();
+}
+
+function showLogin(message) {
+  gateMode = 'none';
+  document.getElementById('lockSection').classList.add('hidden');
+  document.getElementById('dashboardSection').classList.add('hidden');
+  document.getElementById('loginSection').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.add('hidden');
+  const chip = document.getElementById('currentUserChip');
+  if (chip) chip.classList.add('hidden');
+  const ownerBtn = document.getElementById('ownerDashboardBtn');
+  if (ownerBtn) ownerBtn.classList.add('hidden');
+  const changeLockBtn = document.getElementById('changeLockBtn');
+  if (changeLockBtn) changeLockBtn.classList.add('hidden');
+  if (message) {
+    const errBox = document.getElementById('loginError');
+    errBox.textContent = message;
+    errBox.classList.remove('hidden');
+  }
+  if (typeof window.__onStaffLogout === 'function') window.__onStaffLogout();
+  if (unsubscribeActivity) { unsubscribeActivity(); unsubscribeActivity = null; }
+  if (unsubscribeAccount) { unsubscribeAccount(); unsubscribeAccount = null; }
+}
+
+async function handleAuthUser(user) {
+  currentUser = user;
+  currentAdmin = null;
+  if (!user) { showLogin(''); return; }
+  document.getElementById('loginSection').classList.add('hidden');
+  try {
+    const snap = await getDoc(doc(db, 'examAdmins', user.uid));
+    if (!snap.exists()) {
+      if (user.email === BOOTSTRAP_OWNER_EMAIL) {
+        currentAdmin = { uid: user.uid, name: '', email: user.email, role: 'owner', active: true, lock: null };
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        showBootstrap();
+        return;
+      }
+      await signOut(auth);
+      showLogin('الحساب ده مش مفعل في داشبورد الامتحانات. المالك لازم يفعله الأول من داشبورد المالك.');
+      return;
+    }
+    const data = snap.data();
+    currentAdmin = {
+      uid: user.uid,
+      name: data.name || user.email,
+      email: data.email || user.email,
+      role: data.role === 'owner' ? 'owner' : 'admin',
+      active: data.active === true,
+      lock: data.lock || null
+    };
+    if (!currentAdmin.active) {
+      await signOut(auth);
+      showLogin('حسابك موقوف دلوقتي. كلم المالك عشان يفعله تاني من داشبورد المالك.');
+      return;
+    }
+    if (window.__PAGE_REQUIRES_OWNER && currentAdmin.role !== 'owner') {
+      await signOut(auth);
+      showLogin('داشبورد المالك للمالك بس. حسابك أدمن، فاستخدم داشبورد الامتحانات.');
+      return;
+    }
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    updateCurrentUserChip();
+    if (!currentAdmin.lock || !currentAdmin.lock.pin) {
+      showLockSetup(false);
+      return;
+    }
+    if (!isSessionUnlocked(user.uid)) {
+      showUnlock(false);
+      return;
+    }
+    enterDashboard();
+  } catch (err) {
+    showLogin(friendlyError(err));
+  }
+}
+
+
+let unsubscribeAccount = null;
+function startAccountWatcher() {
+  if (unsubscribeAccount || !currentUser) return;
+  unsubscribeAccount = onSnapshot(doc(db, 'examAdmins', currentUser.uid), async (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    if (data.active !== true) {
+      if (unsubscribeAccount) { unsubscribeAccount(); unsubscribeAccount = null; }
+      sessionStorage.removeItem(lockSessionKey(currentUser.uid));
+      await signOut(auth);
+      showLogin('حسابك اتوقف من المالك، فخرجت من الداشبورد. كلم المالك عشان يفعله تاني.');
+      return;
+    }
+    if (window.__PAGE_REQUIRES_OWNER && data.role !== 'owner') {
+      if (unsubscribeAccount) { unsubscribeAccount(); unsubscribeAccount = null; }
+      sessionStorage.removeItem(lockSessionKey(currentUser.uid));
+      await signOut(auth);
+      showLogin('دور حسابك اتغير وبقى أدمن، فداشبورد المالك قفلت. استخدم داشبورد الامتحانات.');
+      return;
+    }
+    if (currentAdmin) {
+      currentAdmin.name = data.name || currentAdmin.name;
+      currentAdmin.role = data.role === 'owner' ? 'owner' : 'admin';
+      if (gateMode === 'open') currentAdmin.lock = data.lock || null;
+      updateCurrentUserChip();
+    }
+  }, () => {});
+}
+
+function startAccountGate() {
+  onAuthStateChanged(auth, (user) => { handleAuthUser(user); });
+  const changeLockBtn = document.getElementById('changeLockBtn');
+  if (changeLockBtn) {
+    changeLockBtn.addEventListener('click', () => {
+      if (currentAdmin && currentAdmin.lock && currentAdmin.lock.pin) showUnlock(true);
+      else showLockSetup(true);
+    });
+  }
+}
+
+window.__PAGE_REQUIRES_OWNER = true;
+window.__onStaffReady = (admin) => {
+  document.getElementById('whoAmI').textContent = 'اللي داخل دلوقتي: ' + admin.name + ' (' + roleLabel(admin.role) + ')';
+  startAccountsListening();
+};
+window.__onStaffLogout = () => {
+  if (unsubscribeAccounts) { unsubscribeAccounts(); unsubscribeAccounts = null; }
+};
+startAccountGate();
+
+document.getElementById('loginForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const errBox = document.getElementById('loginError');
+  btn.disabled = true;
+  btn.textContent = 'جاري الدخول...';
+  errBox.classList.add('hidden');
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById('adminEmail').value.trim(),
+      document.getElementById('adminPassword').value
+    );
+  } catch (err) {
+    errBox.textContent = 'بيانات الدخول مش صحيحة. اتأكد من الإيميل وكلمة المرور وجرب تاني.';
+    errBox.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'دخول';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  if (currentUser) sessionStorage.removeItem(lockSessionKey(currentUser.uid));
+  await signOut(auth);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F3F5F4">
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('inneroom-exams-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.setAttribute('aria-pressed', document.documentElement.classList.contains('dark') ? 'true' : 'false');
+  });
+  window.toggleTheme = function () {
+    var dark = document.documentElement.classList.toggle('dark');
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('inneroom-exams-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#1C1C1E' : '#F3F5F4');
+  };
+})();
+</script>
+<title>داشبورد الامتحانات | inneroom.space</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+  :root {
+    --bg-body: #F3F5F4;
+    --text-main: #111816;
+    --green-brand: #1A3C34;
+    --green-bg-rich: #142E28;
+    --green-light: #2C5F52;
+    --yellow-accent: #FFB800;
+  }
+  body { font-family: 'Cairo', sans-serif; background-color: var(--bg-body); color: var(--text-main); scroll-behavior: smooth; }
+  .glass-nav { background: rgba(255,255,255,.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(26,60,52,.1); }
+  .hero-light { background:#ffffff; border:1px solid #EAF0ED; border-radius:36px; overflow:hidden; position:relative; box-shadow:0 10px 40px rgba(26,60,52,.06); }
+  .hero-light::before { content:""; position:absolute; width:420px; height:420px; border-radius:9999px; background:#EAF6F0; top:-180px; left:-120px; pointer-events:none; }
+  .hero-img-wrap { position:relative; }
+  .hero-img-wrap::before { content:""; position:absolute; width:110px; height:110px; bottom:-28px; left:-28px; background-image:radial-gradient(#BFDCCB 2.2px, transparent 2.4px); background-size:16px 16px; border-radius:24px; pointer-events:none; }
+  .hero-img-clean { position:relative; border-radius:48px 20px 48px 20px; overflow:hidden; border:1px solid #E7EEEA; box-shadow:0 0 0 9px #ffffff, 0 0 0 10.5px #CFE3D8, 0 24px 48px rgba(26,60,52,.12); }
+  .hero-img-clean img { width:100%; display:block; object-fit:cover; aspect-ratio:16/10; object-position:center 35%; }
+  .card { background:#fff; border:1px solid rgba(26,60,52,.09); box-shadow:0 8px 28px rgba(26,60,52,.06); }
+  .filter-btn { border:1px solid rgba(26,60,52,.16); background:#fff; color:#1A3C34; white-space:nowrap; }
+  .filter-btn.active { background:#1A3C34; color:#fff; border-color:#1A3C34; }
+  .input-field { background-color:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px 16px; width:100%; outline:none; transition:border-color .15s, box-shadow .15s, background-color .15s; font-weight:600; }
+  .input-field:focus { border-color:#1A3C34; background-color:#fff; box-shadow:0 0 0 4px rgba(26,60,52,.1); }
+  .input-field:disabled { opacity:.55; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+  .fade-in { animation:fadeIn .6s ease-out both; }
+  #runner:fullscreen { background:#fff; }
+  #runner:fullscreen #examFrame { height:calc(100dvh - 56px); }
+
+  /* الوضع الليلي: رمادي محايد هادي، والأخضر لمسة صغيرة بس */
+  .theme-toggle { background:#fff; border:1px solid #E5E7EB; color:#1A3C34; }
+  .theme-toggle:hover { background:#F6F9F8; }
+  .theme-toggle .icon-sun { display:none; }
+  html.dark .theme-toggle .icon-sun { display:inline-block; }
+  html.dark .theme-toggle .icon-moon { display:none; }
+  html.dark { color-scheme:dark; --bg-body:#1C1C1E; --text-main:#F2F2F2; --green-bg-rich:#262626; }
+  html.dark body { background-color:#1C1C1E; color:#F2F2F2; }
+  html.dark .glass-nav { background:rgba(28,28,30,.92); border-bottom:1px solid #383838; }
+  html.dark .card, html.dark .hero-light { background:#262626; border-color:#383838; box-shadow:0 10px 36px rgba(0,0,0,.32); }
+  html.dark .hero-light::before { background:#2C2C2C; }
+  html.dark .hero-img-wrap::before { background-image:radial-gradient(#484848 2.2px, transparent 2.4px); }
+  html.dark .hero-img-clean { border-color:#383838; box-shadow:0 0 0 9px #262626, 0 0 0 10.5px #383838, 0 24px 48px rgba(0,0,0,.4); }
+  html.dark .filter-btn { background:#262626; color:#F2F2F2; border-color:#383838; }
+  html.dark .filter-btn.active { background:#2E7D5B; color:#fff; border-color:#2E7D5B; }
+  html.dark .input-field { background-color:#2C2C2C; border-color:#383838; color:#F2F2F2; }
+  html.dark .input-field:focus { border-color:#2E7D5B; background-color:#2C2C2C; box-shadow:0 0 0 4px rgba(46,125,91,.28); }
+  html.dark .input-field::placeholder { color:#8E8E93; }
+  html.dark select.input-field option { background:#2C2C2C; color:#F2F2F2; }
+  html.dark input[type="checkbox"], html.dark input[type="radio"] { accent-color:#2E7D5B; }
+  html.dark .theme-toggle { background:#262626; border-color:#383838; color:#F2F2F2; }
+  html.dark .theme-toggle:hover { background:#2C2C2C; }
+  html.dark .bg-white { background-color:#262626 !important; }
+  html.dark .bg-gray-50, html.dark .bg-gray-100, html.dark .bg-\[\#F6F9F8\], html.dark .bg-\[\#E6EFEC\] { background-color:#2C2C2C !important; }
+  html.dark .bg-red-50 { background-color:#3B2727 !important; }
+  html.dark .bg-amber-50, html.dark .bg-\[\#FFF3D6\] { background-color:#38301F !important; }
+  html.dark .bg-emerald-50 { background-color:#26362D !important; }
+  html.dark .bg-\[\#1A3C34\] { background-color:#2E7D5B !important; }
+  html.dark .glass-nav .w-10.h-10.bg-\[\#1A3C34\] { background-color:#1A3C34 !important; }
+  html.dark #notificationsModal .bg-\[\#1A3C34\] { background-color:#2C2C2C !important; border-bottom:1px solid #383838; }
+  html.dark .hover\:bg-\[\#142E28\]:hover { background-color:#359668 !important; }
+  html.dark .hover\:bg-\[\#E6EFEC\]:hover, html.dark .hover\:bg-\[\#F6F9F8\]:hover, html.dark .hover\:bg-gray-50:hover { background-color:#333333 !important; }
+  html.dark .hover\:bg-red-50:hover { background-color:#463030 !important; }
+  html.dark .hover\:bg-amber-50:hover { background-color:#403824 !important; }
+  html.dark .text-gray-400, html.dark .text-gray-500, html.dark .text-gray-600 { color:#A8A8A8 !important; }
+  html.dark .text-\[\#111816\] { color:#F2F2F2 !important; }
+  html.dark .text-\[\#1A3C34\] { color:#93C5A8 !important; }
+  html.dark .text-\[\#2E7D5B\], html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-\[\#4ADE80\] { color:#8FD0AE !important; }
+  html.dark .hover\:text-\[\#4ADE80\]:hover { color:#8FD0AE !important; }
+  html.dark .text-red-500, html.dark .text-red-600, html.dark .text-red-700 { color:#F08A80 !important; }
+  html.dark .text-amber-600, html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-\[\#8A5A00\] { color:#E8C476 !important; }
+  html.dark a[href="packages"].bg-\[\#FFB800\], html.dark .bg-\[\#FFB800\].text-\[\#111816\] { color:#111816 !important; }
+  html.dark .border-gray-50, html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-\[\#CFE3D8\],
+  html.dark .border-\[\#1A3C34\]\/10, html.dark .border-\[\#1A3C34\]\/20, html.dark .border-\[\#1A3C34\]\/25 { border-color:#383838 !important; }
+  html.dark .border-red-100, html.dark .border-red-200 { border-color:#5A3838 !important; }
+  html.dark .border-amber-100, html.dark .border-amber-200, html.dark .border-amber-300 { border-color:#5A4D2E !important; }
+  html.dark .border-emerald-100, html.dark .border-emerald-200 { border-color:#385244 !important; }
+  html.dark #siteFooter { border-top:1px solid #383838; }
+  html.dark #runner { background:#1C1C1E !important; }
+  html.dark #runner:fullscreen { background:#1C1C1E; }
+  html.dark #examFrame { background:#fff !important; }
+  html.dark ::selection { background:#2E7D5B; color:#fff; }
+  html.dark :focus-visible { outline-color:#2E7D5B; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<nav class="glass-nav fixed w-full z-50 top-0">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
+      <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+        <i class="fas fa-graduation-cap text-xl"></i>
+      </div>
+      <div class="hidden sm:block">
+        <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
+        <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/" class="flex items-center gap-2 bg-white border border-gray-200 text-[#1A3C34] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:bg-gray-50 transition" title="الرجوع للصفحة الرئيسية"><i class="fas fa-home"></i><span class="hidden sm:inline">الرئيسية</span></a><a href="packages" class="flex items-center gap-2 bg-[#FFB800] text-[#111816] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:brightness-95 transition" title="باقات المتابعة الدراسية"><i class="fas fa-user-graduate"></i><span class="hidden sm:inline">باقات المتابعة</span><span class="sm:hidden">الباقات</span></a><button type="button" id="themeToggle" onclick="window.toggleTheme()" aria-pressed="false" class="theme-toggle relative w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm" title="الوضع الليلي"><i class="fas fa-moon icon-moon text-lg"></i><i class="fas fa-sun icon-sun text-lg"></i></button><a href="/exams" class="hidden sm:flex items-center px-3 h-10 rounded-xl border border-gray-200 bg-white font-bold text-xs sm:text-sm hover:bg-gray-50 transition">صفحة الامتحانات</a>
+      <span id="currentUserChip" style="line-height:2.5rem" class="hidden px-3 h-10 rounded-xl bg-[#E6EFEC] text-[#1A3C34] font-extrabold text-xs sm:text-sm items-center"></span>
+      <a href="/owner-exams" id="ownerDashboardBtn" style="line-height:2.5rem" class="hidden px-3 h-10 rounded-xl bg-[#1A3C34] text-white font-bold text-xs sm:text-sm items-center hover:bg-[#142E28] transition">داشبورد المالك</a>
+      <button type="button" id="changeLockBtn" class="hidden px-3 h-10 rounded-xl border border-[#1A3C34]/20 bg-white font-bold text-xs sm:text-sm hover:bg-[#E6EFEC] transition">قفل الحماية</button>
+      <button type="button" id="logoutBtn" class="hidden px-3 h-10 rounded-xl border border-[#1A3C34]/20 bg-white font-bold text-xs sm:text-sm hover:bg-[#E6EFEC] transition">تسجيل الخروج</button>
+    </div>
+  </div>
+</nav>
+
+<main class="flex-grow pt-24 pb-6">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+
+    <!-- دخول الأدمن -->
+    <section id="loginSection" class="card rounded-3xl p-8 sm:p-10 max-w-md mx-auto fade-in">
+      <div class="relative hero-img-wrap max-w-sm mx-auto mb-8"><div class="hero-img-clean"><img src="/pro.jpg" alt="Inneroom Space" loading="lazy"></div></div>
+      <div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-graduation-cap text-3xl"></i></div>
+      <h1 class="text-2xl font-extrabold text-center mb-2">داشبورد الامتحانات</h1>
+      <p class="text-gray-500 font-semibold text-center mb-6">الداشبورد دي للحسابات المفعلة من المالك بس. سجل دخولك بحسابك، وبعدها أكد قفل حمايتك.</p>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="adminEmail" class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+          <input type="email" id="adminEmail" required class="input-field" placeholder="بريد حسابك" dir="ltr">
+        </div>
+        <div>
+          <label for="adminPassword" class="block text-sm font-bold mb-2">كلمة المرور</label>
+          <input type="password" id="adminPassword" required class="input-field" placeholder="كلمة المرور" dir="ltr">
+        </div>
+        <button type="submit" id="loginBtn" class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition">دخول</button>
+        <p id="loginError" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 py-3 rounded-2xl"></p>
+      </form>
+    </section>
+
+    <section id="lockSection" class="hidden card rounded-3xl p-8 sm:p-10 max-w-md mx-auto fade-in"></section>
+
+    <!-- الداشبورد -->
+    <section id="dashboardSection" class="hidden">
+      <div class="mb-8">
+        <h1 class="text-3xl font-extrabold mb-2">داشبورد الامتحانات</h1>
+        <p id="whoAmI" class="font-extrabold text-[#1A3C34] mb-2"></p>
+        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">ارفع ملف الامتحان HTML من هنا, وحدد ميعاد فتحه وميعاد انتهائه ومدته، وهيظهر على طول في صفحة الامتحانات عند الطلاب، وكل امتحان ليه لينك خاص بيه على الدومين.</p>
+      </div>
+
+      <div id="messageBox" class="hidden rounded-2xl p-4 font-bold mb-6"></div>
+
+      <div class="grid gap-6 lg:grid-cols-5 items-start">
+        <!-- فورم الإضافة والتعديل -->
+        <form id="examForm" class="card rounded-3xl p-6 sm:p-8 lg:col-span-2 space-y-4">
+          <h2 id="formTitle" class="text-xl font-extrabold">إضافة امتحان جديد</h2>
+
+          <div>
+            <label for="fTitle" class="block text-sm font-bold mb-2">اسم الامتحان</label>
+            <input type="text" id="fTitle" required class="input-field" placeholder="مثال: فاينل Data Structure">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="fSubject" class="block text-sm font-bold mb-2">المادة</label>
+              <input type="text" id="fSubject" required class="input-field" placeholder="مثال: Data Structure">
+            </div>
+            <div>
+              <label for="fStage" class="block text-sm font-bold mb-2">المرحلة</label>
+              <input type="text" id="fStage" class="input-field" placeholder="مثال: كليات" list="stageOptions">
+              <datalist id="stageOptions">
+                <option value="ابتدائي"></option>
+                <option value="إعدادي"></option>
+                <option value="أولى ثانوي"></option>
+                <option value="تانية ثانوي"></option>
+                <option value="تالتة ثانوي"></option>
+                <option value="بكالوريا"></option>
+                <option value="كليات"></option>
+                <option value="كل المراحل"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div>
+            <label for="fDescription" class="block text-sm font-bold mb-2">وصف اختياري</label>
+            <textarea id="fDescription" rows="2" class="input-field" placeholder="كلمتين عن الامتحان يظهروا للطالب"></textarea>
+          </div>
+
+          <div>
+            <label for="fSlug" class="block text-sm font-bold mb-2">اسم اللينك بالإنجليزي</label>
+            <input type="text" id="fSlug" required class="input-field" placeholder="algorithm" dir="ltr" autocomplete="off">
+            <p class="text-xs font-bold text-gray-400 mt-2">حروف إنجليزي صغيرة وأرقام وشرطة بس، من غير مسافات. لو سيبته فاضي واخترت الملف، هيتملى لوحده من اسم الملف وتقدر تعدله قبل الحفظ.</p>
+            <p class="text-sm font-bold mt-2 bg-[#F6F9F8] rounded-xl px-3 py-2" dir="ltr">inneroom.space/<span id="slugPreview" class="text-[#2E7D5B]">...</span></p>
+            <p id="slugHint" class="hidden text-xs font-bold text-gray-400 mt-2">اسم اللينك ثابت بعد إنشاء الامتحان عشان اللينك اللي اتبعت للطلاب ميبوظش.</p>
+          </div>
+
+          <div>
+            <label for="fImage" class="block text-sm font-bold mb-2">صورة الامتحان (اختياري)</label>
+            <input type="file" id="fImage" accept="image/*" class="input-field">
+            <p class="text-xs font-bold text-gray-400 mt-2">الصورة هتتصغر وتتضغط لوحدها قبل الحفظ عشان ما تزودش قراءات ولا تبطأ الصفحة. لو ما اخترتش صورة، الامتحان هيظهر بصورة المنصة.</p>
+            <div id="imagePreviewBox" class="hidden mt-3 rounded-2xl border border-[#1A3C34]/15 bg-[#F6F9F8] p-3">
+              <img id="imagePreview" alt="معاينة صورة الامتحان" class="w-full rounded-xl object-cover" style="aspect-ratio:16/9">
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+                <p id="imagePreviewText" class="text-xs font-bold text-gray-500"></p>
+                <button type="button" id="removeImageBtn" class="px-3 py-2 rounded-xl border border-red-200 text-red-600 font-bold text-xs hover:bg-red-50 transition">حذف الصورة</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="fFile" class="block text-sm font-bold mb-2">ملف الامتحان HTML</label>
+            <input type="file" id="fFile" accept=".html,.htm,text/html" class="input-field">
+            <p id="fileHint" class="text-xs font-bold text-gray-400 mt-2">الملف لازم يكون صفحة HTML كاملة. الحجم العملي لحد حوالي 5 ميجا.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="fOpens" class="block text-sm font-bold mb-2">يفتح امتى</label>
+              <input type="datetime-local" id="fOpens" required class="input-field">
+            </div>
+            <div>
+              <label for="fCloses" class="block text-sm font-bold mb-2">ينتهي امتى</label>
+              <input type="datetime-local" id="fCloses" required class="input-field">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 items-end">
+            <div>
+              <label for="fDuration" class="block text-sm font-bold mb-2">المدة بالدقايق (اختياري)</label>
+              <input type="number" id="fDuration" min="0" step="1" class="input-field" placeholder="0">
+              <p class="text-xs font-bold text-gray-400 mt-2">صفر أو فاضي يعني من غير مدة لكل طالب.</p>
+            </div>
+            <label class="flex items-center gap-3 bg-[#F6F9F8] rounded-2xl px-4 py-3.5 cursor-pointer">
+              <input type="checkbox" id="fPublished" checked class="w-5 h-5 accent-[#1A3C34]">
+              <span class="font-extrabold text-sm">منشور للطلاب</span>
+            </label>
+          </div>
+
+          <div class="flex gap-3 pt-1">
+            <button type="submit" id="saveBtn" class="flex-grow bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition">حفظ الامتحان</button>
+            <button type="button" id="cancelEditBtn" class="hidden px-5 py-3.5 rounded-2xl border border-[#1A3C34]/20 font-extrabold hover:bg-[#E6EFEC] transition">إلغاء التعديل</button>
+          </div>
+        </form>
+
+        <!-- قايمة الامتحانات -->
+        <div class="lg:col-span-3 space-y-4">
+          <h2 class="text-xl font-extrabold">الامتحانات الموجودة</h2>
+          <div id="listBox" class="card rounded-3xl p-8 text-center">
+            <p class="font-bold text-gray-500">جاري تحميل الامتحانات...</p>
+          </div>
+          <div id="examsList" class="hidden space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- إشعارات الامتحانات اليدوية -->
+      <div class="mt-12 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">إشعارات الامتحانات</h2>
+        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">نزل إشعار بنفسك من هنا، وهيظهر على طول في جرس الإشعارات عند الطلاب في صفحة الامتحانات ووجهة دخول كل امتحان، جنب الإشعارات التلقائية بتاعة الامتحانات.</p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-5 items-start">
+        <form id="notificationForm" class="card rounded-3xl p-6 sm:p-8 lg:col-span-2 space-y-4">
+          <h3 id="notificationFormTitle" class="text-xl font-extrabold">إضافة إشعار جديد</h3>
+
+          <div>
+            <label for="nTitle" class="block text-sm font-bold mb-2">عنوان الإشعار</label>
+            <input type="text" id="nTitle" required class="input-field" placeholder="مثال: امتحان جديد نزل">
+          </div>
+
+          <div>
+            <label for="nBody" class="block text-sm font-bold mb-2">نص الإشعار</label>
+            <textarea id="nBody" rows="3" required class="input-field" placeholder="اكتب اللي عايز توصله للطلاب"></textarea>
+          </div>
+
+          <div>
+            <label for="nExamSelect" class="block text-sm font-bold mb-2">اربطه بامتحان موجود (اختياري)</label>
+            <select id="nExamSelect" class="input-field">
+              <option value="">من غير امتحان</option>
+            </select>
+            <p class="text-xs font-bold text-gray-400 mt-2">لو اخترت امتحان، الدوس على الإشعار هيودي الطالب للينك الامتحان على طول.</p>
+          </div>
+
+          <div>
+            <label for="nLink" class="block text-sm font-bold mb-2">أو اكتب لينك بنفسك (اختياري)</label>
+            <input type="text" id="nLink" class="input-field" placeholder="algorithm أو https://..." dir="ltr" autocomplete="off">
+            <p class="text-xs font-bold text-gray-400 mt-2">سيبه فاضي لو الإشعار نص بس من غير لينك.</p>
+          </div>
+
+          <div>
+            <label for="nPublishAt" class="block text-sm font-bold mb-2">ميعاد الظهور (اختياري)</label>
+            <input type="datetime-local" id="nPublishAt" class="input-field">
+            <p class="text-xs font-bold text-gray-400 mt-2">سيبه فاضي لو عايز الإشعار يظهر على طول. لو اخترت ميعاد جاي، الإشعار هيتجدول ومش هيظهر للطلاب قبل ميعاده.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 bg-[#F6F9F8] rounded-2xl px-4 py-3.5 cursor-pointer">
+              <input type="checkbox" id="nPinned" class="w-5 h-5 accent-[#1A3C34]">
+              <span class="font-extrabold text-sm">مثبت فوق</span>
+            </label>
+            <label class="flex items-center gap-3 bg-[#F6F9F8] rounded-2xl px-4 py-3.5 cursor-pointer">
+              <input type="checkbox" id="nPublished" checked class="w-5 h-5 accent-[#1A3C34]">
+              <span class="font-extrabold text-sm">منشور للطلاب</span>
+            </label>
+          </div>
+
+          <div class="flex gap-3 pt-1">
+            <button type="submit" id="saveNotificationBtn" class="flex-grow bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition">نشر الإشعار</button>
+            <button type="button" id="cancelNotificationEditBtn" class="hidden px-5 py-3.5 rounded-2xl border border-[#1A3C34]/20 font-extrabold hover:bg-[#E6EFEC] transition">إلغاء التعديل</button>
+          </div>
+        </form>
+
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="text-xl font-extrabold">الإشعارات اللي نزلتها</h3>
+          <div id="notificationsListBox" class="card rounded-3xl p-8 text-center">
+            <p class="font-bold text-gray-500">جاري تحميل الإشعارات...</p>
+          </div>
+          <div id="notificationsAdminList" class="hidden space-y-4"></div>
+        </div>
+      </div>
+      <!-- سجل النشاط -->
+      <div class="mt-12 mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">سجل النشاط</h2>
+        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">مين عمل ايه وامتى في الامتحانات والإشعارات والحسابات.</p>
+      </div>
+      <div class="card rounded-3xl p-6 sm:p-8">
+        <div id="activityList"><p class="font-bold text-gray-500 text-center py-4">جاري تحميل سجل النشاط...</p></div>
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<footer id="siteFooter" style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+  <div class="container mx-auto px-6 text-center">
+    <div class="flex justify-center items-center gap-2 mb-4">
+      <i class="fas fa-book-reader text-white opacity-70"></i>
+      <span class="font-bold text-lg">inneroom Space</span>
+    </div>
+    <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
+    <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
+      <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300"><i class="fab fa-facebook-f text-lg"></i></a>
+      <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300"><i class="fab fa-twitter text-lg"></i></a>
+      <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300"><i class="fab fa-instagram text-lg"></i></a>
+      <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300"><i class="fab fa-whatsapp text-xl"></i></a>
+      <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300"><i class="fas fa-envelope text-lg"></i></a>
+    </div>
+    <div class="mb-8 flex justify-center items-center gap-6">
+      <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">سياسة الخصوصية</a>
+      <span class="text-white opacity-20 text-sm">|</span>
+      <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">من نحن</a>
+    </div>
+    <div class="mb-6">
+      <p class="text-sm font-bold tracking-wide">Developed by <a href="http://al-zain.site" target="_blank" rel="noopener noreferrer" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a></p>
+    </div>
+    <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, writeBatch, Timestamp, serverTimestamp, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBQfano8CHM3munbNmwEd1NltX4_IF4H_w",
+  authDomain: "inneroom-space.firebaseapp.com",
+  projectId: "inneroom-space",
+  storageBucket: "inneroom-space.firebasestorage.app",
+  messagingSenderId: "964751205287",
+  appId: "1:964751205287:web:03df611082791c990a0c82"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const ADMIN_EMAIL = 'al-zain@admin.site';
+const CHUNK_SIZE = 200000;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+// أسماء محجوزة: صفحات وملفات المنصة الحالية، عشان لينك امتحان ميغطيش على صفحة موجودة
+const RESERVED_SLUGS = new Set([
+  'index', 'exams', 'exam', 'admin-exams', 'owner-exams', 'login', 'register', 'dashboard',
+  'packages', 'packages-config', 'packages-ui', 'courses', 'course', 'secondary',
+  'primary', 'prep', 'bac', 'bac3', 'sec3', 'university', 'general', 'grade',
+  'teachers', 'files', 'blog', 'about', 'help', 'more', 'privacy', 'schedule',
+  'track', 'youtube', 'time-access', 'time-guard', 'suspended', 'catalog',
+  'site-config', 'admininneroomalzain', 'admininneroomalzainyoutube',
+  'firestore', 'firestore-youtube', 'inneroom', 'pro', 'netlify',
+  'robots', 'sitemap', 'favicon', 'api', 'assets', 'static', '404'
+]);
+
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toMs = (t) => (t && typeof t.toMillis === 'function') ? t.toMillis() : (t ? new Date(t).getTime() : NaN);
+const fmtDate = (ms) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
+
+function examStatus(exam, now) {
+  if (!exam.published) return 'hidden';
+  if (now < exam.opensMs) return 'upcoming';
+  if (now > exam.closesMs) return 'ended';
+  return 'open';
+}
+
+function statusLabel(status) {
+  if (status === 'open') return '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">مفتوح الآن</span>';
+  if (status === 'upcoming') return '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">لسه هيفتح</span>';
+  if (status === 'ended') return '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gray-100 text-gray-500 border border-gray-200">انتهى</span>';
+  return '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-50 text-red-600 border border-red-200">مخفي</span>';
+}
+
+function chunkText(text) {
+  const chunks = [];
+  for (let i = 0; i < text.length; i += CHUNK_SIZE) {
+    chunks.push(text.slice(i, i + CHUNK_SIZE));
+  }
+  return chunks.length ? chunks : [''];
+}
+
+function chunkId(index) {
+  return String(index).padStart(4, '0');
+}
+
+function validateSlug(slug) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    return 'اسم اللينك لازم يكون حروف إنجليزي صغيرة وأرقام وشرطة بين الكلمات بس، زي algorithm أو data-structure.';
+  }
+  if (RESERVED_SLUGS.has(slug)) {
+    return 'اسم اللينك ده محجوز لصفحة أو ملف موجود في المنصة. اختار اسم تاني.';
+  }
+  return '';
+}
+
+function slugFromFileName(fileName) {
+  const base = String(fileName || '').replace(/\.html?$/i, '');
+  return base.toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-{2,}/g, '-');
+}
+
+const messageBox = document.getElementById('messageBox');
+function showMessage(text, isError) {
+  messageBox.textContent = text;
+  messageBox.className = 'rounded-2xl p-4 font-bold mb-6 ' + (isError
+    ? 'bg-red-50 text-red-700 border border-red-100'
+    : 'bg-emerald-50 text-emerald-800 border border-emerald-100');
+  messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function friendlyError(err) {
+  if (err && err.code === 'permission-denied') {
+    return 'قاعدة البيانات رفضت العملية. ده معناه غالبا إن قواعد Firestore الجديدة لسه ما اتنشرتش. انشر ملف قواعد مشروع الامتحانات في مشروع inneroom-space من Firebase Console، وبعدين جرب تاني.';
+  }
+  return 'حصلت مشكلة: ' + ((err && err.message) ? err.message : 'خطأ مش معروف') + '. جرب تاني، ولو فضلت موجودة ابعت صورة للرسالة دي.';
+}
+
+
+// صورة الامتحان: تتضغط في المتصفح وتتخزن على مستند الامتحان نفسه،
+// فعدد قراءات المستندات ما يزيدش لأن المستند بيتقرا أصلا.
+const MAX_EXAM_IMAGE_BYTES = 120 * 1024;
+const MAX_EXAM_IMAGE_DATA_CHARS = 170000;
+function isSafeExamImage(value) {
+  return typeof value === 'string'
+    && value.length <= MAX_EXAM_IMAGE_DATA_CHARS
+    && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
+}
+function dataUrlBytes(dataUrl) {
+  const comma = String(dataUrl || '').indexOf(',');
+  if (comma < 0) return Infinity;
+  const base64 = String(dataUrl).slice(comma + 1);
+  const padding = base64.endsWith('==') ? 2 : (base64.endsWith('=') ? 1 : 0);
+  return Math.max(0, Math.floor(base64.length * 3 / 4) - padding);
+}
+function scaledImageSize(width, height, maxWidth) {
+  const scale = Math.min(1, maxWidth / Math.max(1, width));
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale))
+  };
+}
+async function compressExamImage(file) {
+  if (!file || !/^image\//.test(file.type || '')) {
+    throw new Error('الملف اللي اخترته مش صورة. اختار صورة بصيغة JPG أو PNG أو WebP.');
+  }
+  let bitmap = null;
+  let objectUrl = '';
+  try {
+    if (window.createImageBitmap) {
+      bitmap = await createImageBitmap(file);
+    } else {
+      objectUrl = URL.createObjectURL(file);
+      bitmap = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('مش قادر أقرا الصورة دي. جرب صورة تانية.'));
+        img.src = objectUrl;
+      });
+    }
+    const sourceWidth = bitmap.width || bitmap.naturalWidth;
+    const sourceHeight = bitmap.height || bitmap.naturalHeight;
+    if (!sourceWidth || !sourceHeight) throw new Error('مش قادر أقرا أبعاد الصورة دي. جرب صورة تانية.');
+    const attempts = [
+      [1000, 0.82], [1000, 0.72], [850, 0.72], [850, 0.62],
+      [700, 0.62], [700, 0.52], [550, 0.52], [450, 0.45]
+    ];
+    for (const [maxWidth, quality] of attempts) {
+      const size = scaledImageSize(sourceWidth, sourceHeight, maxWidth);
+      const canvas = document.createElement('canvas');
+      canvas.width = size.width;
+      canvas.height = size.height;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size.width, size.height);
+      ctx.drawImage(bitmap, 0, 0, size.width, size.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const bytes = dataUrlBytes(dataUrl);
+      if (bytes <= MAX_EXAM_IMAGE_BYTES && isSafeExamImage(dataUrl)) {
+        return { dataUrl, bytes, width: size.width, height: size.height };
+      }
+    }
+    throw new Error('الصورة لسه كبيرة بعد الضغط. اختار صورة أبسط أو أصغر وجرب تاني.');
+  } finally {
+    if (bitmap && typeof bitmap.close === 'function') bitmap.close();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+  }
+}
+let pendingImageData = null;
+function showImagePreview(dataUrl, note) {
+  const box = document.getElementById('imagePreviewBox');
+  const img = document.getElementById('imagePreview');
+  const text = document.getElementById('imagePreviewText');
+  if (isSafeExamImage(dataUrl)) {
+    img.src = dataUrl;
+    text.textContent = note || ('حجم الصورة بعد الضغط حوالي ' + Math.max(1, Math.round(dataUrlBytes(dataUrl) / 1024)) + ' كيلوبايت.');
+    box.classList.remove('hidden');
+  } else {
+    img.removeAttribute('src');
+    text.textContent = '';
+    box.classList.add('hidden');
+  }
+}
+
+let exams = [];
+let editingSlug = null;
+let duplicatingFromSlug = null;
+let unsubscribe = null;
+
+function renderList() {
+  populateNotificationExamOptions();
+  const listBox = document.getElementById('listBox');
+  const examsList = document.getElementById('examsList');
+  const now = Date.now();
+  if (!exams.length) {
+    examsList.classList.add('hidden');
+    listBox.classList.remove('hidden');
+    listBox.innerHTML = '<p class="font-extrabold text-lg mb-1">لسه مفيش امتحانات</p>'
+      + '<p class="font-semibold text-gray-500">املا الفورم وارفع أول ملف امتحان، وهيظهر هنا وفي صفحة الطلاب على طول لو منشور.</p>';
+    return;
+  }
+  listBox.classList.add('hidden');
+  examsList.classList.remove('hidden');
+  examsList.innerHTML = exams.map((exam) => {
+    const status = examStatus(exam, now);
+    const link = 'inneroom.space/' + exam.slug;
+    const duration = exam.durationMin > 0 ? exam.durationMin + ' دقيقة' : 'من غير مدة لكل طالب';
+    return '<article class="card rounded-3xl p-6 fade-in">'
+      + '<div class="flex flex-wrap items-start justify-between gap-3 mb-3">'
+      +   '<div class="flex items-start gap-3 min-w-0"><img src="' + esc(isSafeExamImage(exam.imageData) ? exam.imageData : '/pro.jpg') + '" alt="' + esc(exam.title) + '" loading="lazy" class="w-20 h-20 rounded-2xl object-cover border border-[#1A3C34]/10 flex-shrink-0"><div class="min-w-0"><h3 class="text-lg font-extrabold leading-snug">' + esc(exam.title) + '</h3>'
+      +   '<p class="text-sm font-bold text-[#2E7D5B] mt-1">' + esc(exam.subject) + (exam.stageLabel ? ' - ' + esc(exam.stageLabel) : '') + '</p></div></div>'
+      +   statusLabel(status)
+      + '</div>'
+      + '<p class="text-sm font-bold bg-[#F6F9F8] rounded-xl px-3 py-2 mb-3" dir="ltr">' + esc(link) + '</p>'
+      + '<dl class="text-sm font-semibold text-gray-600 space-y-1.5 mb-4">'
+      +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">يفتح</dt><dd class="text-left">' + esc(fmtDate(exam.opensMs)) + '</dd></div>'
+      +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">ينتهي</dt><dd class="text-left">' + esc(fmtDate(exam.closesMs)) + '</dd></div>'
+      +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">المدة</dt><dd class="text-left">' + esc(duration) + '</dd></div>'
+      +   (exam.fileName ? '<div class="flex justify-between gap-3"><dt class="text-gray-400">الملف</dt><dd class="text-left" dir="ltr">' + esc(exam.fileName) + '</dd></div>' : '')
+      + '<div class="flex justify-between gap-3"><dt class="text-gray-400">نزله</dt><dd class="text-left">' + esc(exam.createdByName || 'غير مسجل') + (exam.createdMs ? ' - ' + esc(fmtDate(exam.createdMs)) : '') + '</dd></div>'
+      + '<div class="flex justify-between gap-3"><dt class="text-gray-400">آخر تعديل</dt><dd class="text-left">' + esc(exam.updatedByName || 'غير مسجل') + (exam.updatedMs ? ' - ' + esc(fmtDate(exam.updatedMs)) : '') + '</dd></div>'
+      + '<div class="flex justify-between gap-3"><dt class="text-gray-400">فتح وجهة الدخول</dt><dd class="text-left">' + esc(exam.viewCount || 0) + ' مرة</dd></div>'
+      + '<div class="flex justify-between gap-3"><dt class="text-gray-400">بدأ الامتحان</dt><dd class="text-left">' + esc(exam.startCount || 0) + ' مرة</dd></div>'
+      + '</dl>'
+      + '<div class="flex flex-wrap gap-2">'
+      +   '<button type="button" data-action="copy" data-slug="' + esc(exam.slug) + '" class="px-4 py-2.5 rounded-xl bg-[#1A3C34] text-white font-bold text-sm hover:bg-[#142E28] transition">نسخ اللينك</button>'
+      +   '<a href="/' + esc(exam.slug) + '" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">فتح اللينك</a>'
+      +   '<a href="/' + esc(exam.slug) + '?preview=1" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">معاينة</a>'
+      +   '<button type="button" data-action="edit" data-slug="' + esc(exam.slug) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">تعديل</button>'
+      +   '<button type="button" data-action="duplicate" data-slug="' + esc(exam.slug) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">تكرار</button>'
+      +   '<button type="button" data-action="toggle" data-slug="' + esc(exam.slug) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">' + (exam.published ? 'إخفاء' : 'نشر') + '</button>'
+      +   (status === 'open' ? '<button type="button" data-action="close-now" data-slug="' + esc(exam.slug) + '" class="px-4 py-2.5 rounded-xl border border-amber-300 text-amber-700 font-bold text-sm hover:bg-amber-50 transition">اقفل الامتحان دلوقتي</button>' : '')
+      +   '<button type="button" data-action="delete" data-slug="' + esc(exam.slug) + '" class="px-4 py-2.5 rounded-xl border border-red-200 text-red-600 font-bold text-sm hover:bg-red-50 transition">حذف</button>'
+      + '</div>'
+      + '</article>';
+  }).join('');
+}
+
+function startListening() {
+  if (unsubscribe) return;
+  unsubscribe = onSnapshot(collection(db, 'exams'), (snap) => {
+    exams = snap.docs.map((d) => {
+      const data = d.data();
+      return {
+        slug: d.id,
+        title: data.title || 'امتحان من غير اسم',
+        subject: data.subject || '',
+        stageLabel: data.stageLabel || '',
+        description: data.description || '',
+        opensMs: toMs(data.opensAt),
+        closesMs: toMs(data.closesAt),
+        durationMin: Number(data.durationMin) || 0,
+        published: data.published === true,
+        chunkCount: Number(data.chunkCount) || 0,
+        fileName: data.fileName || '',
+        fileSize: Number(data.fileSize) || 0,
+        imageData: isSafeExamImage(data.imageData) ? data.imageData : '',
+        createdByName: data.createdByName || '',
+        createdMs: toMs(data.createdAt),
+        updatedByName: data.updatedByName || '',
+        updatedMs: toMs(data.updatedAt),
+        viewCount: Number(data.viewCount) || 0,
+        startCount: Number(data.startCount) || 0
+      };
+    }).sort((a, b) => a.opensMs - b.opensMs);
+    renderList();
+  }, (err) => {
+    document.getElementById('listBox').innerHTML = '<p class="font-bold text-red-600">' + esc(friendlyError(err)) + '</p>';
+  });
+}
+
+function toLocalInputValue(ms) {
+  const d = new Date(ms);
+  const pad = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
+function resetForm() {
+  editingSlug = null;
+  duplicatingFromSlug = null;
+  document.getElementById('examForm').reset();
+  document.getElementById('fPublished').checked = true;
+  document.getElementById('fSlug').disabled = false;
+  document.getElementById('slugHint').classList.add('hidden');
+  document.getElementById('slugPreview').textContent = '...';
+  document.getElementById('formTitle').textContent = 'إضافة امتحان جديد';
+  document.getElementById('saveBtn').textContent = 'حفظ الامتحان';
+  document.getElementById('cancelEditBtn').classList.add('hidden');
+  document.getElementById('fileHint').textContent = 'الملف لازم يكون صفحة HTML كاملة. الحجم العملي لحد حوالي 5 ميجا.';
+  pendingImageData = null;
+  document.getElementById('fImage').value = '';
+  showImagePreview('', '');
+}
+
+function fillFormForEdit(exam) {
+  editingSlug = exam.slug;
+  document.getElementById('fTitle').value = exam.title;
+  document.getElementById('fSubject').value = exam.subject;
+  document.getElementById('fStage').value = exam.stageLabel;
+  document.getElementById('fDescription').value = exam.description;
+  document.getElementById('fSlug').value = exam.slug;
+  document.getElementById('fSlug').disabled = true;
+  document.getElementById('slugHint').classList.remove('hidden');
+  document.getElementById('slugPreview').textContent = exam.slug;
+  document.getElementById('fFile').value = '';
+  document.getElementById('fileHint').textContent = exam.fileName
+    ? 'الملف الحالي: ' + exam.fileName + '. سيب الخانة فاضية لو مش عايز تغيره، أو اختار ملف جديد عشان يستبدله.'
+    : 'اختار ملف الامتحان HTML.';
+  document.getElementById('fOpens').value = toLocalInputValue(exam.opensMs);
+  document.getElementById('fCloses').value = toLocalInputValue(exam.closesMs);
+  document.getElementById('fDuration').value = exam.durationMin > 0 ? exam.durationMin : '';
+  document.getElementById('fPublished').checked = exam.published;
+  pendingImageData = null;
+  document.getElementById('fImage').value = '';
+  showImagePreview(exam.imageData, exam.imageData ? 'دي صورة الامتحان الحالية. اختار صورة جديدة عشان تغيرها، أو احذفها من الزرار.' : '');
+  document.getElementById('formTitle').textContent = 'تعديل امتحان: ' + exam.title;
+  document.getElementById('saveBtn').textContent = 'حفظ التعديل';
+  document.getElementById('cancelEditBtn').classList.remove('hidden');
+  document.getElementById('examForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function suggestedDuplicateSlug(slug) {
+  let candidate = slug + '-copy';
+  let n = 2;
+  while (exams.some((e) => e.slug === candidate) || RESERVED_SLUGS.has(candidate)) {
+    candidate = slug + '-copy-' + n;
+    n += 1;
+  }
+  return candidate;
+}
+
+function fillFormForDuplicate(exam) {
+  editingSlug = null;
+  duplicatingFromSlug = exam.slug;
+  document.getElementById('fTitle').value = exam.title + ' (نسخة)';
+  document.getElementById('fSubject').value = exam.subject;
+  document.getElementById('fStage').value = exam.stageLabel;
+  document.getElementById('fDescription').value = exam.description;
+  const newSlug = suggestedDuplicateSlug(exam.slug);
+  document.getElementById('fSlug').value = newSlug;
+  document.getElementById('fSlug').disabled = false;
+  document.getElementById('slugHint').classList.add('hidden');
+  document.getElementById('slugPreview').textContent = newSlug;
+  document.getElementById('fFile').value = '';
+  document.getElementById('fileHint').textContent = 'ملف الامتحان الأصلي هيتنسخ زي ما هو. سيب الخانة فاضية لنسخ الملف، أو اختار ملف تاني للنسخة الجديدة.';
+  document.getElementById('fOpens').value = toLocalInputValue(exam.opensMs);
+  document.getElementById('fCloses').value = toLocalInputValue(exam.closesMs);
+  document.getElementById('fDuration').value = exam.durationMin > 0 ? exam.durationMin : '';
+  document.getElementById('fPublished').checked = false;
+  pendingImageData = isSafeExamImage(exam.imageData) ? exam.imageData : '';
+  document.getElementById('fImage').value = '';
+  showImagePreview(pendingImageData, pendingImageData ? 'صورة الامتحان الأصلي هتتنسخ للنسخة الجديدة. تقدر تغيرها أو تحذفها قبل الحفظ.' : '');
+  document.getElementById('formTitle').textContent = 'تكرار امتحان: ' + exam.title;
+  document.getElementById('saveBtn').textContent = 'حفظ النسخة';
+  document.getElementById('cancelEditBtn').classList.remove('hidden');
+  document.getElementById('examForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showMessage('دي نسخة جديدة مخفية من الامتحان. عدل الاسم والمواعيد واسم اللينك لو عايز، وبعدين احفظ وانشرها وقت ما تحب.', false);
+}
+
+// المواعيد وحالة النشر بتتخزن على كل جزء نفسه، عشان قواعد Firestore
+// تقرر قراءة الملف من الجزء مباشرة من غير get على مستند الامتحان لكل جزء.
+function chunkMeta(opensDate, closesDate, published) {
+  return {
+    opensAt: Timestamp.fromDate(opensDate),
+    closesAt: Timestamp.fromDate(closesDate),
+    published: published === true
+  };
+}
+
+async function writeChunks(slug, chunks, meta) {
+  for (let start = 0; start < chunks.length; start += 400) {
+    const batch = writeBatch(db);
+    chunks.slice(start, start + 400).forEach((data, i) => {
+      batch.set(doc(db, 'examFiles', slug, 'chunks', chunkId(start + i)), { data, ...meta });
+    });
+    await batch.commit();
+  }
+}
+
+async function updateChunksMeta(slug, meta) {
+  const snap = await getDocs(collection(db, 'examFiles', slug, 'chunks'));
+  for (let start = 0; start < snap.docs.length; start += 400) {
+    const batch = writeBatch(db);
+    snap.docs.slice(start, start + 400).forEach((d) => batch.update(d.ref, meta));
+    await batch.commit();
+  }
+}
+
+async function deleteChunks(slug, fromIndex) {
+  const snap = await getDocs(collection(db, 'examFiles', slug, 'chunks'));
+  const targets = snap.docs.filter((d) => fromIndex == null || Number(d.id) >= fromIndex);
+  for (let start = 0; start < targets.length; start += 400) {
+    const batch = writeBatch(db);
+    targets.slice(start, start + 400).forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  }
+}
+
+document.getElementById('fSlug').addEventListener('input', (ev) => {
+  const value = ev.target.value.trim().toLowerCase();
+  document.getElementById('slugPreview').textContent = value || '...';
+});
+
+document.getElementById('fFile').addEventListener('change', (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  const slugInput = document.getElementById('fSlug');
+  if (!file || editingSlug || slugInput.value.trim()) return;
+  const autoSlug = slugFromFileName(file.name);
+  if (!autoSlug) return;
+  slugInput.value = autoSlug;
+  document.getElementById('slugPreview').textContent = autoSlug;
+});
+
+document.getElementById('fImage').addEventListener('change', async (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  try {
+    const result = await compressExamImage(file);
+    pendingImageData = result.dataUrl;
+    showImagePreview(result.dataUrl, 'الصورة جاهزة بعد الضغط: ' + result.width + 'x' + result.height + ' وحوالي ' + Math.max(1, Math.round(result.bytes / 1024)) + ' كيلوبايت.');
+  } catch (err) {
+    ev.target.value = '';
+    showMessage(err && err.message ? err.message : 'مش قادر أجهز الصورة دي. جرب صورة تانية.', true);
+  }
+});
+document.getElementById('removeImageBtn').addEventListener('click', () => {
+  pendingImageData = '';
+  document.getElementById('fImage').value = '';
+  showImagePreview('', '');
+  showMessage('اتشالت صورة الامتحان من الفورم. احفظ عشان الحذف يتطبق، والامتحان هيظهر بصورة المنصة.', false);
+});
+document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+document.getElementById('examForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const saveBtn = document.getElementById('saveBtn');
+  const title = document.getElementById('fTitle').value.trim();
+  const subject = document.getElementById('fSubject').value.trim();
+  const stageLabel = document.getElementById('fStage').value.trim();
+  const description = document.getElementById('fDescription').value.trim();
+  const slug = editingSlug || document.getElementById('fSlug').value.trim().toLowerCase();
+  const opensValue = document.getElementById('fOpens').value;
+  const closesValue = document.getElementById('fCloses').value;
+  const durationMin = Math.max(0, Math.floor(Number(document.getElementById('fDuration').value) || 0));
+  const published = document.getElementById('fPublished').checked;
+  const file = document.getElementById('fFile').files[0] || null;
+
+  const slugError = validateSlug(slug);
+  if (slugError) { showMessage(slugError, true); return; }
+  if (!title || !subject) { showMessage('اكتب اسم الامتحان والمادة.', true); return; }
+  const opensDate = new Date(opensValue);
+  const closesDate = new Date(closesValue);
+  if (!opensValue || !closesValue || Number.isNaN(opensDate.getTime()) || Number.isNaN(closesDate.getTime())) {
+    showMessage('حدد ميعاد الفتح وميعاد الانتهاء.', true);
+    return;
+  }
+  if (closesDate.getTime() <= opensDate.getTime()) {
+    showMessage('ميعاد الانتهاء لازم يكون بعد ميعاد الفتح.', true);
+    return;
+  }
+  if (!editingSlug && !file && !duplicatingFromSlug) {
+    showMessage('اختار ملف الامتحان HTML.', true);
+    return;
+  }
+  if (file) {
+    if (!/\.html?$/i.test(file.name)) {
+      showMessage('الملف لازم يكون امتداده html. الملف اللي اخترته مش كده.', true);
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      showMessage('الملف أكبر من الحجم العملي حوالي 5 ميجا. صغر الصور أو الأصوات المدمجة فيه وجرب تاني.', true);
+      return;
+    }
+  }
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'جاري الحفظ...';
+  try {
+    if (!editingSlug) {
+      const existing = await getDoc(doc(db, 'exams', slug));
+      if (existing.exists()) {
+        showMessage('اسم اللينك ده مستخدم في امتحان موجود أصلا. اختار اسم تاني أو عدل الامتحان الموجود.', true);
+        return;
+      }
+    }
+
+    const current = editingSlug ? exams.find((e) => e.slug === editingSlug) : null;
+    const duplicateSource = duplicatingFromSlug ? exams.find((e) => e.slug === duplicatingFromSlug) : null;
+    let chunkCount = current ? current.chunkCount : 0;
+    let fileName = current ? current.fileName : '';
+    let fileSize = current ? current.fileSize : 0;
+
+    if (file) {
+      const text = await file.text();
+      if (!/<!doctype\s+html|<html[\s>]/i.test(text.slice(0, 4000))) {
+        showMessage('الملف ده مش صفحة HTML كاملة. اتأكد إنك اخترت ملف الامتحان الصح.', true);
+        return;
+      }
+      const chunks = chunkText(text);
+      saveBtn.textContent = 'جاري رفع الملف...';
+      await writeChunks(slug, chunks, chunkMeta(opensDate, closesDate, false));
+      // لو الملف الجديد أصغر من القديم، امسح الأجزاء الزيادة من القديم
+      if (current && current.chunkCount > chunks.length) {
+        await deleteChunks(slug, chunks.length);
+      }
+      chunkCount = chunks.length;
+      fileName = file.name;
+      fileSize = file.size;
+    }
+
+    if (!file && duplicateSource) {
+      // تكرار من غير ملف جديد: انسخ أجزاء الملف الأصلي مرة واحدة وقت الحفظ
+      saveBtn.textContent = 'جاري نسخ الملف...';
+      const sourceSnap = await getDocs(collection(db, 'examFiles', duplicateSource.slug, 'chunks'));
+      const sourceChunks = sourceSnap.docs
+        .map((d) => ({ id: d.id, data: d.data().data }))
+        .sort((a, b) => a.id.localeCompare(b.id))
+        .map((c) => c.data);
+      if (!sourceChunks.length || sourceChunks.some((c) => typeof c !== 'string')) {
+        showMessage('ملف الامتحان الأصلي مش كامل، فمش قادر أنسخه. ارفع ملف جديد للنسخة دي.', true);
+        return;
+      }
+      await writeChunks(slug, sourceChunks, chunkMeta(opensDate, closesDate, false));
+      chunkCount = sourceChunks.length;
+      fileName = duplicateSource.fileName;
+      fileSize = duplicateSource.fileSize;
+    }
+
+    const data = {
+      title,
+      subject,
+      stageLabel,
+      description,
+      opensAt: Timestamp.fromDate(opensDate),
+      closesAt: Timestamp.fromDate(closesDate),
+      durationMin,
+      published,
+      chunkCount,
+      fileName,
+      fileSize,
+      imageData: pendingImageData !== null ? pendingImageData : (current && isSafeExamImage(current.imageData) ? current.imageData : (duplicateSource && isSafeExamImage(duplicateSource.imageData) ? duplicateSource.imageData : '')),
+      updatedByUid: currentUser.uid,
+      updatedByName: currentAdmin.name,
+      updatedAt: serverTimestamp()
+    };
+    if (!editingSlug) { data.createdAt = serverTimestamp(); data.createdByUid = currentUser.uid; data.createdByName = currentAdmin.name; data.viewCount = 0; data.startCount = 0; }
+    await setDoc(doc(db, 'exams', slug), data, { merge: true });
+    // بعد حفظ بيانات الامتحان، ظبط صلاحية قراءة أجزاء الملف على نفس
+    // المواعيد وحالة النشر، سواء الملف اترفع دلوقتي أو كان موجود.
+    await updateChunksMeta(slug, chunkMeta(opensDate, closesDate, published));
+
+    await logActivity(editingSlug ? 'عدل امتحان' : (duplicateSource ? 'كرر امتحان' : 'نزل امتحان'), title, slug);
+    showMessage((editingSlug ? 'اتحفظ التعديل. ' : 'اتضاف الامتحان. ')
+      + 'لينك الامتحان: inneroom.space/' + slug
+      + (published ? '، وهو ظاهر دلوقتي في صفحة الامتحانات عند الطلاب.' : '، وهو مخفي دلوقتي ومش ظاهر للطلاب.'), false);
+    resetForm();
+  } catch (err) {
+    showMessage(friendlyError(err), true);
+  } finally {
+    saveBtn.disabled = false;
+    if (saveBtn.textContent === 'جاري الحفظ...' || saveBtn.textContent === 'جاري رفع الملف...') {
+      saveBtn.textContent = editingSlug ? 'حفظ التعديل' : (duplicatingFromSlug ? 'حفظ النسخة' : 'حفظ الامتحان');
+    }
+  }
+});
+
+document.getElementById('examsList').addEventListener('click', async (ev) => {
+  const btn = ev.target.closest('[data-action]');
+  if (!btn) return;
+  const slug = btn.dataset.slug;
+  const exam = exams.find((e) => e.slug === slug);
+  if (!exam) return;
+  const action = btn.dataset.action;
+
+  if (action === 'copy') {
+    const link = 'https://inneroom.space/' + slug;
+    try {
+      await navigator.clipboard.writeText(link);
+      showMessage('اتنسخ اللينك: ' + link, false);
+    } catch (e) {
+      showMessage('انسخ اللينك ده بنفسك: ' + link, false);
+    }
+    return;
+  }
+
+  if (action === 'edit') { fillFormForEdit(exam); return; }
+  if (action === 'duplicate') { fillFormForDuplicate(exam); return; }
+
+  if (action === 'toggle') {
+    btn.disabled = true;
+    try {
+      const meta = chunkMeta(new Date(exam.opensMs), new Date(exam.closesMs), !exam.published);
+      if (exam.published) {
+        // إخفاء: اقفل قراءة الملف الأول
+        await updateChunksMeta(slug, meta);
+        await updateDoc(doc(db, 'exams', slug), { published: false, updatedByUid: currentUser.uid, updatedByName: currentAdmin.name, updatedAt: serverTimestamp() });
+      } else {
+        await updateDoc(doc(db, 'exams', slug), { published: true, updatedByUid: currentUser.uid, updatedByName: currentAdmin.name, updatedAt: serverTimestamp() });
+        await updateChunksMeta(slug, meta);
+      }
+      await logActivity(exam.published ? 'خفى امتحان' : 'نشر امتحان', exam.title, slug);
+      showMessage(exam.published
+        ? 'اتخفى امتحان ' + exam.title + ' ومش ظاهر للطلاب دلوقتي.'
+        : 'اتنشر امتحان ' + exam.title + ' وبقى ظاهر في صفحة الامتحانات.', false);
+    } catch (err) {
+      showMessage(friendlyError(err), true);
+    } finally {
+      btn.disabled = false;
+    }
+    return;
+  }
+
+  if (action === 'close-now') {
+    const sure = window.confirm('متأكد إنك عايز تقفل امتحان ' + exam.title + ' دلوقتي؟ الطلاب اللي جوه الامتحان هيتقفل عليهم، ومحدش هيقدر يدخل بعد كده. تقدر تعيد فتحه بعدين بتعديل ميعاد الانتهاء.');
+    if (!sure) return;
+    btn.disabled = true;
+    try {
+      const nowDate = new Date();
+      await updateChunksMeta(slug, chunkMeta(new Date(exam.opensMs), nowDate, exam.published));
+      await updateDoc(doc(db, 'exams', slug), { closesAt: Timestamp.fromDate(nowDate), updatedByUid: currentUser.uid, updatedByName: currentAdmin.name, updatedAt: serverTimestamp() });
+      await logActivity('قفل امتحان', exam.title, slug);
+      showMessage('اتقفل امتحان ' + exam.title + ' دلوقتي. لو عايز تعيد فتحه، عدل ميعاد الانتهاء من زرار تعديل.', false);
+    } catch (err) {
+      showMessage(friendlyError(err), true);
+      btn.disabled = false;
+    }
+    return;
+  }
+
+  if (action === 'delete') {
+    const sure = window.confirm('متأكد إنك عايز تحذف امتحان ' + exam.title + ' نهائيا؟ اللينك بتاعه هيبطل يشتغل وملفه هيتمسح.');
+    if (!sure) return;
+    btn.disabled = true;
+    try {
+      await deleteChunks(slug, null);
+      await deleteDoc(doc(db, 'exams', slug));
+      if (editingSlug === slug) resetForm();
+      await logActivity('حذف امتحان', exam.title, slug);
+      showMessage('اتحذف امتحان ' + exam.title + ' وملفه نهائيا.', false);
+    } catch (err) {
+      showMessage(friendlyError(err), true);
+      btn.disabled = false;
+    }
+  }
+});
+
+
+// ---------- إشعارات الامتحانات اليدوية ----------
+let examNotifications = [];
+let editingNotificationId = null;
+let unsubscribeNotifications = null;
+
+function normalizeNotificationLink(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return '';
+  if (/^https?:\/\/[^\s]+$/i.test(value)) return value;
+  if (/^inneroom\.space\/[^\s]+$/i.test(value)) return 'https://' + value;
+  if (/^\/(?!\/)[^\s]*$/.test(value)) return value;
+  if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(value)) return '/' + value;
+  return null;
+}
+
+function populateNotificationExamOptions() {
+  const select = document.getElementById('nExamSelect');
+  if (!select) return;
+  const current = select.value;
+  select.innerHTML = '<option value="">من غير امتحان</option>' + exams.map((exam) =>
+    '<option value="/' + esc(exam.slug) + '">' + esc(exam.title) + ' (inneroom.space/' + esc(exam.slug) + ')</option>'
+  ).join('');
+  if (current && exams.some((e) => '/' + e.slug === current)) select.value = current;
+}
+
+function renderNotificationsList() {
+  const box = document.getElementById('notificationsListBox');
+  const list = document.getElementById('notificationsAdminList');
+  if (!box || !list) return;
+  if (!examNotifications.length) {
+    list.classList.add('hidden');
+    box.classList.remove('hidden');
+    box.innerHTML = '<p class="font-extrabold text-lg mb-1">لسه ما نزلتش إشعارات</p>'
+      + '<p class="font-semibold text-gray-500">اكتب أول إشعار من الفورم، وهيظهر هنا وفي جرس الإشعارات عند الطلاب على طول لو منشور.</p>';
+    return;
+  }
+  box.classList.add('hidden');
+  list.classList.remove('hidden');
+  const nowMs = Date.now();
+  list.innerHTML = examNotifications.map((item) => {
+    const scheduled = item.published && item.publishAtMs && item.publishAtMs > nowMs;
+    const status = !item.published
+      ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-50 text-red-600 border border-red-200">مخفي</span>'
+      : scheduled
+        ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">مجدول</span>'
+        : '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">منشور</span>';
+    const pinnedBadge = item.pinned
+      ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#FFF3D6] text-[#8A5A00] border border-amber-200"><i class="fas fa-thumbtack ml-1"></i>مثبت</span>'
+      : '';
+    const when = item.createdMs ? fmtDate(item.createdMs) : 'لسه بيتسجل';
+    return '<article class="card rounded-3xl p-6 fade-in">'
+      + '<div class="flex flex-wrap items-start justify-between gap-3 mb-2">'
+      +   '<h4 class="text-lg font-extrabold leading-snug">' + esc(item.title) + '</h4><div class="flex gap-2">' + pinnedBadge + status + '</div>'
+      + '</div>'
+      + '<p class="text-sm font-semibold text-gray-600 leading-relaxed mb-3">' + esc(item.body) + '</p>'
+      + '<dl class="text-sm font-semibold text-gray-600 space-y-1.5 mb-4">'
+      +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">نزل امتى</dt><dd class="text-left">' + esc(when) + '</dd></div>'
+      +   (item.publishAtMs ? '<div class="flex justify-between gap-3"><dt class="text-gray-400">يظهر للطلاب</dt><dd class="text-left">' + esc(fmtDate(item.publishAtMs)) + '</dd></div>' : '')
+      +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">نزله</dt><dd class="text-left">' + esc(item.createdByName || 'غير مسجل') + '</dd></div>'
+      +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">آخر تعديل</dt><dd class="text-left">' + esc(item.updatedByName || 'غير مسجل') + (item.updatedMs ? ' - ' + esc(fmtDate(item.updatedMs)) : '') + '</dd></div>'
+      +   (item.link ? '<div class="flex justify-between gap-3"><dt class="text-gray-400">اللينك</dt><dd class="text-left break-all" dir="ltr">' + esc(item.link) + '</dd></div>' : '')
+      + '</dl>'
+      + '<div class="flex flex-wrap gap-2">'
+      +   '<button type="button" data-naction="edit" data-id="' + esc(item.id) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">تعديل</button>'
+      +   '<button type="button" data-naction="toggle" data-id="' + esc(item.id) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">' + (item.published ? 'إخفاء' : 'نشر') + '</button>'
+      +   '<button type="button" data-naction="delete" data-id="' + esc(item.id) + '" class="px-4 py-2.5 rounded-xl border border-red-200 text-red-600 font-bold text-sm hover:bg-red-50 transition">حذف</button>'
+      + '</div>'
+      + '</article>';
+  }).join('');
+}
+
+function startNotificationsListening() {
+  if (unsubscribeNotifications) return;
+  unsubscribeNotifications = onSnapshot(query(collection(db, 'examNotifications'), orderBy('createdAt', 'desc'), limit(100)), (snap) => {
+    examNotifications = snap.docs.map((d) => {
+      const data = d.data();
+      return {
+        id: d.id,
+        title: data.title || 'إشعار من غير عنوان',
+        body: data.body || '',
+        link: data.link || '',
+        published: data.published === true,
+        pinned: data.pinned === true,
+        publishAtMs: toMs(data.publishAt),
+        createdMs: toMs(data.createdAt),
+        updatedMs: toMs(data.updatedAt),
+        createdByName: data.createdByName || '',
+        updatedByName: data.updatedByName || ''
+      };
+    }).sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || ((b.createdMs || 0) - (a.createdMs || 0)));
+    renderNotificationsList();
+  }, (err) => {
+    document.getElementById('notificationsListBox').innerHTML = '<p class="font-bold text-red-600">' + esc(friendlyError(err)) + '</p>';
+  });
+}
+
+function resetNotificationForm() {
+  editingNotificationId = null;
+  document.getElementById('notificationForm').reset();
+  document.getElementById('nPublished').checked = true;
+  document.getElementById('nPinned').checked = false;
+  document.getElementById('nPublishAt').value = '';
+  document.getElementById('notificationFormTitle').textContent = 'إضافة إشعار جديد';
+  document.getElementById('saveNotificationBtn').textContent = 'نشر الإشعار';
+  document.getElementById('cancelNotificationEditBtn').classList.add('hidden');
+  populateNotificationExamOptions();
+}
+
+function fillNotificationForm(item) {
+  editingNotificationId = item.id;
+  document.getElementById('nTitle').value = item.title;
+  document.getElementById('nBody').value = item.body;
+  document.getElementById('nLink').value = item.link;
+  const select = document.getElementById('nExamSelect');
+  populateNotificationExamOptions();
+  select.value = exams.some((e) => '/' + e.slug === item.link) ? item.link : '';
+  document.getElementById('nPublished').checked = item.published;
+  document.getElementById('nPinned').checked = item.pinned === true;
+  document.getElementById('nPublishAt').value = item.publishAtMs ? toLocalInputValue(item.publishAtMs) : '';
+  document.getElementById('notificationFormTitle').textContent = 'تعديل إشعار: ' + item.title;
+  document.getElementById('saveNotificationBtn').textContent = 'حفظ التعديل';
+  document.getElementById('cancelNotificationEditBtn').classList.remove('hidden');
+  document.getElementById('notificationForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.getElementById('nExamSelect').addEventListener('change', (ev) => {
+  document.getElementById('nLink').value = ev.target.value;
+});
+
+document.getElementById('nLink').addEventListener('input', (ev) => {
+  const select = document.getElementById('nExamSelect');
+  if (select.value && ev.target.value.trim() !== select.value) select.value = '';
+});
+
+document.getElementById('cancelNotificationEditBtn').addEventListener('click', resetNotificationForm);
+
+document.getElementById('notificationForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const btn = document.getElementById('saveNotificationBtn');
+  const title = document.getElementById('nTitle').value.trim();
+  const body = document.getElementById('nBody').value.trim();
+  const published = document.getElementById('nPublished').checked;
+  const pinned = document.getElementById('nPinned').checked;
+  const publishAtValue = document.getElementById('nPublishAt').value;
+  const publishAtDate = publishAtValue ? new Date(publishAtValue) : null;
+  const link = normalizeNotificationLink(document.getElementById('nLink').value);
+  if (!title || !body) { showMessage('اكتب عنوان الإشعار ونصه.', true); return; }
+  if (publishAtValue && Number.isNaN(publishAtDate.getTime())) { showMessage('ميعاد ظهور الإشعار مش مظبوط.', true); return; }
+  if (link === null) {
+    showMessage('اللينك مش مظبوط. اكتبه زي algorithm أو inneroom.space/algorithm أو لينك كامل بيبدأ بـ https://، أو سيبه فاضي.', true);
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'جاري الحفظ...';
+  try {
+    if (editingNotificationId) {
+      await updateDoc(doc(db, 'examNotifications', editingNotificationId), {
+        title, body, link, published, pinned,
+        publishAt: publishAtDate ? Timestamp.fromDate(publishAtDate) : null,
+        updatedByUid: currentUser.uid, updatedByName: currentAdmin.name, updatedAt: serverTimestamp()
+      });
+      await logActivity('عدل إشعار', title, editingNotificationId);
+      showMessage('اتحفظ تعديل الإشعار' + (published ? '، وهو ظاهر في جرس الإشعارات عند الطلاب.' : '، وهو مخفي ومش ظاهر للطلاب.'), false);
+    } else {
+      await addDoc(collection(db, 'examNotifications'), {
+        title, body, link, published, pinned,
+        publishAt: publishAtDate ? Timestamp.fromDate(publishAtDate) : null,
+        createdByUid: currentUser.uid, createdByName: currentAdmin.name,
+        updatedByUid: currentUser.uid, updatedByName: currentAdmin.name,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      await logActivity('نزل إشعار', title, '');
+      showMessage(published
+        ? 'اتنشر الإشعار، وبقى ظاهر في جرس الإشعارات عند الطلاب على طول.'
+        : 'اتحفظ الإشعار مخفي، ومش ظاهر للطلاب لحد ما تنشره.', false);
+    }
+    resetNotificationForm();
+  } catch (err) {
+    showMessage(friendlyError(err), true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = editingNotificationId ? 'حفظ التعديل' : 'نشر الإشعار';
+  }
+});
+
+document.getElementById('notificationsAdminList').addEventListener('click', async (ev) => {
+  const btn = ev.target.closest('[data-naction]');
+  if (!btn) return;
+  const item = examNotifications.find((n) => n.id === btn.dataset.id);
+  if (!item) return;
+  const action = btn.dataset.naction;
+  if (action === 'edit') { fillNotificationForm(item); return; }
+  if (action === 'toggle') {
+    btn.disabled = true;
+    try {
+      await updateDoc(doc(db, 'examNotifications', item.id), { published: !item.published, updatedByUid: currentUser.uid, updatedByName: currentAdmin.name, updatedAt: serverTimestamp() });
+      await logActivity(item.published ? 'خفى إشعار' : 'نشر إشعار', item.title, item.id);
+      showMessage(item.published
+        ? 'اتخفى الإشعار ومش ظاهر للطلاب دلوقتي.'
+        : 'اتنشر الإشعار وبقى ظاهر في جرس الإشعارات عند الطلاب.', false);
+    } catch (err) {
+      showMessage(friendlyError(err), true);
+      btn.disabled = false;
+    }
+    return;
+  }
+  if (action === 'delete') {
+    const sure = window.confirm('متأكد إنك عايز تحذف إشعار "' + item.title + '" نهائيا؟ هيتشال من جرس الإشعارات عند الطلاب.');
+    if (!sure) return;
+    btn.disabled = true;
+    try {
+      await deleteDoc(doc(db, 'examNotifications', item.id));
+      if (editingNotificationId === item.id) resetNotificationForm();
+      await logActivity('حذف إشعار', item.title, item.id);
+      showMessage('اتحذف الإشعار نهائيا.', false);
+    } catch (err) {
+      showMessage(friendlyError(err), true);
+      btn.disabled = false;
+    }
+  }
+});
+
+
+// ---------- الحسابات والصلاحيات وقفل الحماية ----------
+const BOOTSTRAP_OWNER_EMAIL = 'al-zain@admin.site';
+let currentUser = null;
+let currentAdmin = null;
+let gateMode = 'none';
+let unsubscribeActivity = null;
+
+const roleLabel = (role) => role === 'owner' ? 'مالك' : 'أدمن';
+const lockSessionKey = (uid) => 'inneroom-exam-lock-open-' + uid;
+const isSessionUnlocked = (uid) => sessionStorage.getItem(lockSessionKey(uid)) === '1';
+const markSessionUnlocked = (uid) => sessionStorage.setItem(lockSessionKey(uid), '1');
+
+function bytesToB64(bytes) {
+  let binary = '';
+  new Uint8Array(bytes).forEach((b) => { binary += String.fromCharCode(b); });
+  return btoa(binary);
+}
+function b64ToBytes(value) {
+  const binary = atob(String(value || ''));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+function bytesToB64Url(bytes) {
+  return bytesToB64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+function b64UrlToBytes(value) {
+  let text = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (text.length % 4) text += '=';
+  return b64ToBytes(text);
+}
+function randomBytes(length) {
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  return bytes;
+}
+function timingSafeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+async function hashPin(pin, saltBytes, iterations) {
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(String(pin)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' }, keyMaterial, 256);
+  return new Uint8Array(bits);
+}
+
+async function makePinLock(pin) {
+  const salt = randomBytes(16);
+  const iterations = 150000;
+  const hash = await hashPin(pin, salt, iterations);
+  return { salt: bytesToB64(salt), hash: bytesToB64(hash), iterations };
+}
+
+async function verifyPin(pin, pinLock) {
+  if (!pinLock || !pinLock.salt || !pinLock.hash) return false;
+  const hash = await hashPin(pin, b64ToBytes(pinLock.salt), Number(pinLock.iterations) || 150000);
+  return timingSafeEqual(hash, b64ToBytes(pinLock.hash));
+}
+
+function passkeySupported() {
+  return Boolean(window.PublicKeyCredential && navigator.credentials
+    && typeof navigator.credentials.create === 'function'
+    && typeof navigator.credentials.get === 'function');
+}
+
+async function registerPasskey() {
+  if (!passkeySupported()) throw new Error('الجهاز أو المتصفح ده مش داعم بصمة الجهاز هنا.');
+  const credential = await navigator.credentials.create({
+    publicKey: {
+      challenge: randomBytes(32),
+      rp: { name: 'inneroom.space' },
+      user: {
+        id: new TextEncoder().encode(currentUser.uid),
+        name: currentAdmin.email,
+        displayName: currentAdmin.name
+      },
+      pubKeyCredParams: [
+        { type: 'public-key', alg: -7 },
+        { type: 'public-key', alg: -257 }
+      ],
+      authenticatorSelection: {
+        authenticatorAttachment: 'platform',
+        residentKey: 'preferred',
+        userVerification: 'required'
+      },
+      timeout: 120000,
+      attestation: 'none'
+    }
+  });
+  if (!credential || !credential.response || typeof credential.response.getPublicKey !== 'function') {
+    throw new Error('المتصفح ما قدرش يطلع مفتاح البصمة العام، فمش هنقدر نتحقق منها بعد كده.');
+  }
+  const publicKey = credential.response.getPublicKey();
+  const alg = typeof credential.response.getPublicKeyAlgorithm === 'function'
+    ? credential.response.getPublicKeyAlgorithm() : -7;
+  if (!publicKey) throw new Error('المتصفح ما رجعش مفتاح البصمة العام.');
+  return {
+    credentialId: bytesToB64Url(credential.rawId),
+    publicKey: bytesToB64(publicKey),
+    alg,
+    createdAtMs: Date.now()
+  };
+}
+
+function derSignatureToRaw(der) {
+  const bytes = new Uint8Array(der);
+  if (bytes[0] !== 0x30) throw new Error('صيغة توقيع البصمة مش مفهومة.');
+  let offset = 2;
+  if (bytes[1] & 0x80) offset = 2 + (bytes[1] & 0x7f);
+  const readInt = () => {
+    if (bytes[offset] !== 0x02) throw new Error('صيغة توقيع البصمة مش مفهومة.');
+    const length = bytes[offset + 1];
+    let value = bytes.slice(offset + 2, offset + 2 + length);
+    offset += 2 + length;
+    while (value.length > 32 && value[0] === 0) value = value.slice(1);
+    if (value.length > 32) throw new Error('صيغة توقيع البصمة مش مفهومة.');
+    const padded = new Uint8Array(32);
+    padded.set(value, 32 - value.length);
+    return padded;
+  };
+  const r = readInt();
+  const s = readInt();
+  const raw = new Uint8Array(64);
+  raw.set(r, 0);
+  raw.set(s, 32);
+  return raw;
+}
+
+async function verifyPasskey(passkey) {
+  if (!passkeySupported()) throw new Error('الجهاز أو المتصفح ده مش داعم بصمة الجهاز هنا. افتح برقمك السري.');
+  if (!passkey || !passkey.credentialId || !passkey.publicKey) {
+    throw new Error('بيانات البصمة مش كاملة. افتح برقمك السري.');
+  }
+  const challenge = randomBytes(32);
+  const assertion = await navigator.credentials.get({
+    publicKey: {
+      challenge,
+      allowCredentials: [{ type: 'public-key', id: b64UrlToBytes(passkey.credentialId) }],
+      userVerification: 'required',
+      timeout: 120000
+    }
+  });
+  if (!assertion || !assertion.response) throw new Error('البصمة ما اتأكدتش.');
+  const clientData = JSON.parse(new TextDecoder().decode(assertion.response.clientDataJSON));
+  if (clientData.type !== 'webauthn.get'
+      || clientData.challenge !== bytesToB64Url(challenge)) {
+    throw new Error('رد البصمة مش مطابق لطلب الفتح.');
+  }
+  const clientHash = await crypto.subtle.digest('SHA-256', assertion.response.clientDataJSON);
+  const signed = new Uint8Array(assertion.response.authenticatorData.byteLength + clientHash.byteLength);
+  signed.set(new Uint8Array(assertion.response.authenticatorData), 0);
+  signed.set(new Uint8Array(clientHash), assertion.response.authenticatorData.byteLength);
+  const alg = Number(passkey.alg);
+  let key;
+  let signature = assertion.response.signature;
+  let algorithm;
+  if (alg === -7) {
+    key = await crypto.subtle.importKey('spki', b64ToBytes(passkey.publicKey),
+      { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    algorithm = { name: 'ECDSA', hash: 'SHA-256' };
+    signature = derSignatureToRaw(signature);
+  } else if (alg === -257) {
+    key = await crypto.subtle.importKey('spki', b64ToBytes(passkey.publicKey),
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    algorithm = { name: 'RSASSA-PKCS1-v1_5' };
+  } else {
+    throw new Error('خوارزمية البصمة دي مش مدعومة للتحقق هنا. افتح برقمك السري.');
+  }
+  const ok = await crypto.subtle.verify(algorithm, key, signature, signed);
+  if (!ok) throw new Error('توقيع البصمة ما اتأكدش.');
+  return true;
+}
+
+async function logActivity(action, details, target) {
+  if (!currentUser || !currentAdmin) return;
+  try {
+    await addDoc(collection(db, 'examActivity'), {
+      actorUid: currentUser.uid,
+      actorName: currentAdmin.name,
+      actorRole: currentAdmin.role,
+      action,
+      details: details || '',
+      target: target || '',
+      createdAt: serverTimestamp()
+    });
+  } catch (e) {
+    // سجل النشاط ما يوقفش العملية الأساسية لو فشل
+  }
+}
+
+function renderActivity(items) {
+  const box = document.getElementById('activityList');
+  if (!box) return;
+  if (!items.length) {
+    box.innerHTML = '<p class="font-bold text-gray-500 text-center py-4">لسه مفيش نشاط متسجل.</p>';
+    return;
+  }
+  box.innerHTML = items.slice(0, 60).map((item) =>
+    '<div class="flex flex-wrap items-start justify-between gap-2 border-b border-gray-100 py-3 last:border-0">'
+    + '<p class="font-bold text-sm leading-relaxed"><span class="text-[#1A3C34]">' + esc(item.actorName || 'حساب') + '</span> '
+    + esc(item.action || '') + (item.details ? ' - ' + esc(item.details) : '') + '</p>'
+    + '<p class="text-xs font-bold text-gray-400">' + esc(item.createdMs ? fmtDate(item.createdMs) : '') + '</p>'
+    + '</div>'
+  ).join('');
+}
+
+function startActivityListening() {
+  if (unsubscribeActivity || !document.getElementById('activityList')) return;
+  unsubscribeActivity = onSnapshot(query(collection(db, 'examActivity'), orderBy('createdAt', 'desc'), limit(60)), (snap) => {
+    const items = snap.docs.map((d) => {
+      const data = d.data();
+      return { ...data, createdMs: toMs(data.createdAt) };
+    }).sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0));
+    renderActivity(items);
+  }, () => {
+    const box = document.getElementById('activityList');
+    if (box) box.innerHTML = '<p class="font-bold text-red-600 text-center py-4">مش قادر أقرا سجل النشاط. اتأكد إن قواعد Firestore الجديدة اتنشرت.</p>';
+  });
+}
+
+function gateShell(title, bodyHtml) {
+  const section = document.getElementById('lockSection');
+  section.innerHTML = '<div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-shield-alt text-3xl"></i></div>'
+    + '<h1 class="text-2xl font-extrabold text-center mb-2">' + esc(title) + '</h1>'
+    + bodyHtml;
+  section.classList.remove('hidden');
+  document.getElementById('loginSection').classList.add('hidden');
+  document.getElementById('dashboardSection').classList.add('hidden');
+}
+
+function gateError(text) {
+  const box = document.getElementById('gateError');
+  if (!box) return;
+  box.textContent = text;
+  box.classList.remove('hidden');
+}
+
+function showBootstrap() {
+  gateMode = 'bootstrap';
+  gateShell('إعداد أول مالك',
+    '<p class="text-gray-500 font-semibold text-center leading-relaxed mb-6">دي أول مرة تدخل بحساب المالك الأساسي. اكتب اسمك اللي هيظهر في الداشبورد وفي سجل النشاط، وبعدها هتعمل قفل حماية لحسابك. دي المرة الوحيدة اللي احتجت فيها تعمل حساب من Firebase، وبعد كده كل الحسابات هتتعمل من داشبورد المالك.</p>'
+    + '<form id="bootstrapForm" class="space-y-4">'
+    + '<div><label class="block text-sm font-bold mb-2" for="bootstrapName">اسمك</label>'
+    + '<input id="bootstrapName" required class="input-field" placeholder="مثال: محمد خالد"></div>'
+    + '<button class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition">حفظ وكمل</button>'
+    + '<p id="gateError" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 py-3 rounded-2xl"></p></form>');
+  document.getElementById('bootstrapForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const name = document.getElementById('bootstrapName').value.trim();
+    if (name.length < 2) { gateError('اكتب اسمك كامل.'); return; }
+    try {
+      await setDoc(doc(db, 'examAdmins', currentUser.uid), {
+        name,
+        email: currentUser.email,
+        role: 'owner',
+        active: true,
+        createdByUid: currentUser.uid,
+        createdByName: name,
+        createdAt: serverTimestamp(),
+        lock: null
+      });
+      currentAdmin = { uid: currentUser.uid, name, email: currentUser.email, role: 'owner', active: true, lock: null };
+      await logActivity('فعل حساب المالك الأساسي', name, currentUser.email);
+      showLockSetup(false);
+    } catch (err) {
+      gateError(friendlyError(err));
+    }
+  });
+}
+
+function showLockSetup(isChange) {
+  gateMode = isChange ? 'change-lock' : 'setup-lock';
+  const canPasskey = passkeySupported();
+  gateShell(isChange ? 'تغيير قفل الحماية' : 'احمي حسابك',
+    '<p class="text-gray-500 font-semibold text-center leading-relaxed mb-2">أهلا ' + esc(currentAdmin.name) + '. قبل ما الداشبورد تفتح، اعمل قفل حماية لحسابك.</p>'
+    + '<p class="text-sm font-bold text-gray-500 text-center leading-relaxed mb-6">تقدر تعمل بصمة جهازك أو بصمة وشك لو متاحة، ومعاها رقم سري احتياطي من 4 لـ 6 أرقام انت بس اللي تعرفه. الرقم السري مهم لو البصمة ما اشتغلتش أو غيرت تليفونك. القفل ده بيحمي فتح الداشبورد على الجهاز، ومش بديل عن كلمة مرور الحساب.</p>'
+    + '<form id="lockSetupForm" class="space-y-4">'
+    + '<div><label class="block text-sm font-bold mb-2" for="newPin">الرقم السري الاحتياطي</label>'
+    + '<input id="newPin" required inputmode="numeric" autocomplete="new-password" type="password" maxlength="6" class="input-field text-center text-2xl tracking-[.4em]" dir="ltr" placeholder="••••"></div>'
+    + '<div><label class="block text-sm font-bold mb-2" for="newPinConfirm">اكتب الرقم السري تاني</label>'
+    + '<input id="newPinConfirm" required inputmode="numeric" autocomplete="new-password" type="password" maxlength="6" class="input-field text-center text-2xl tracking-[.4em]" dir="ltr" placeholder="••••"></div>'
+    + (canPasskey
+      ? '<button type="submit" data-lock-mode="passkey" class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition"><i class="fas fa-fingerprint ml-2"></i>تفعيل البصمة والرقم السري</button>'
+      : '<p class="text-sm font-bold text-amber-700 bg-amber-50 rounded-2xl p-3 text-center">بصمة الجهاز مش متاحة في المتصفح أو الجهاز ده، فهنفعل الرقم السري بس.</p>')
+    + '<button type="submit" data-lock-mode="pin" class="w-full border border-[#1A3C34]/25 font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#E6EFEC] transition">رقم سري بس</button>'
+    + (isChange ? '<button type="button" id="cancelLockChange" class="w-full font-bold text-gray-500 py-2">إلغاء</button>' : '')
+    + '<p id="gateError" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 py-3 rounded-2xl"></p></form>');
+  if (isChange) {
+    document.getElementById('cancelLockChange').addEventListener('click', () => enterDashboard());
+  }
+  document.getElementById('lockSetupForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const mode = ev.submitter && ev.submitter.dataset ? ev.submitter.dataset.lockMode : 'pin';
+    const pin = document.getElementById('newPin').value.trim();
+    const confirmPin = document.getElementById('newPinConfirm').value.trim();
+    if (!/^\d{4,6}$/.test(pin)) { gateError('الرقم السري لازم يكون من 4 لـ 6 أرقام بس.'); return; }
+    if (pin !== confirmPin) { gateError('الرقم السري مش زي بعضه في الخانتين.'); return; }
+    const buttons = document.querySelectorAll('#lockSetupForm button[type="submit"]');
+    buttons.forEach((b) => { b.disabled = true; });
+    try {
+      let passkey = null;
+      if (mode === 'passkey') {
+        try {
+          passkey = await registerPasskey();
+        } catch (err) {
+          gateError('البصمة ما اتفعلتش: ' + (err.message || 'حصلت مشكلة') + ' تقدر تدوس رقم سري بس وتكمل، أو تجرب البصمة تاني.');
+          buttons.forEach((b) => { b.disabled = false; });
+          return;
+        }
+      }
+      const lock = { pin: await makePinLock(pin), passkey, updatedAtMs: Date.now() };
+      await updateDoc(doc(db, 'examAdmins', currentUser.uid), { lock });
+      currentAdmin.lock = lock;
+      markSessionUnlocked(currentUser.uid);
+      await logActivity(isChange ? 'غير قفل حماية حسابه' : 'فعل قفل حماية حسابه', passkey ? 'بصمة ورقم سري' : 'رقم سري', currentAdmin.email);
+      enterDashboard();
+    } catch (err) {
+      gateError(friendlyError(err));
+      buttons.forEach((b) => { b.disabled = false; });
+    }
+  });
+}
+
+function pinFailState(uid) {
+  try { return JSON.parse(localStorage.getItem('inneroom-pin-fail-' + uid) || '{"count":0,"until":0}'); }
+  catch (e) { return { count: 0, until: 0 }; }
+}
+function recordPinFail(uid) {
+  const state = pinFailState(uid);
+  state.count += 1;
+  if (state.count >= 3) {
+    const seconds = Math.min(300, 5 * Math.pow(2, state.count - 3));
+    state.until = Date.now() + seconds * 1000;
+  }
+  localStorage.setItem('inneroom-pin-fail-' + uid, JSON.stringify(state));
+  return state;
+}
+function clearPinFail(uid) {
+  localStorage.removeItem('inneroom-pin-fail-' + uid);
+}
+
+function showUnlock(forChange) {
+  gateMode = forChange ? 'verify-for-change' : 'unlock';
+  const lock = currentAdmin.lock || {};
+  const hasPasskey = Boolean(lock.passkey && lock.passkey.credentialId);
+  gateShell(forChange ? 'أكد قفلك الحالي' : 'افتح قفل حسابك',
+    '<p class="text-gray-500 font-semibold text-center leading-relaxed mb-6">أهلا ' + esc(currentAdmin.name) + '. '
+    + (forChange ? 'أكد بصمتك أو رقمك السري الحالي قبل ما تغير القفل.' : 'أكد بصمتك أو رقمك السري عشان الداشبورد تفتح. القفل بيطلب في كل جلسة متصفح جديدة، والريفريش في نفس الجلسة مش هيطلبه تاني.')
+    + '</p>'
+    + '<div class="space-y-4">'
+    + (hasPasskey ? '<button type="button" id="passkeyUnlockBtn" class="w-full bg-[#1A3C34] text-white font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#142E28] transition"><i class="fas fa-fingerprint ml-2"></i>افتح بالبصمة</button>' : '')
+    + '<form id="pinUnlockForm" class="space-y-4">'
+    + '<div><label class="block text-sm font-bold mb-2" for="unlockPin">الرقم السري</label>'
+    + '<input id="unlockPin" required inputmode="numeric" autocomplete="current-password" type="password" maxlength="6" class="input-field text-center text-2xl tracking-[.4em]" dir="ltr" placeholder="••••"></div>'
+    + '<button class="w-full border border-[#1A3C34]/25 font-extrabold text-lg py-3.5 rounded-2xl hover:bg-[#E6EFEC] transition">افتح بالرقم السري</button></form>'
+    + (forChange ? '<button type="button" id="cancelVerifyChange" class="w-full font-bold text-gray-500 py-2">إلغاء</button>' : '')
+    + '<p id="gateError" class="hidden text-red-600 text-sm font-bold text-center bg-red-50 py-3 rounded-2xl"></p>'
+    + '<p class="text-xs font-bold text-gray-400 text-center leading-relaxed">لو غيرت تليفونك أو نسيت رقمك السري، المالك يقدر يصفر قفل حسابك من داشبورد المالك.</p>'
+    + '</div>');
+  const done = () => {
+    clearPinFail(currentUser.uid);
+    markSessionUnlocked(currentUser.uid);
+    if (forChange) showLockSetup(true);
+    else enterDashboard();
+  };
+  if (hasPasskey) {
+    document.getElementById('passkeyUnlockBtn').addEventListener('click', async (ev) => {
+      ev.currentTarget.disabled = true;
+      try {
+        await verifyPasskey(lock.passkey);
+        done();
+      } catch (err) {
+        gateError((err.message || 'البصمة ما اشتغلتش.') + ' جرب رقمك السري.');
+        ev.currentTarget.disabled = false;
+      }
+    });
+  }
+  if (forChange) {
+    document.getElementById('cancelVerifyChange').addEventListener('click', () => enterDashboard());
+  }
+  document.getElementById('pinUnlockForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const state = pinFailState(currentUser.uid);
+    if (state.until > Date.now()) {
+      gateError('محاولات غلط كتير. استنى ' + Math.ceil((state.until - Date.now()) / 1000) + ' ثانية وجرب تاني.');
+      return;
+    }
+    const pin = document.getElementById('unlockPin').value.trim();
+    const ok = await verifyPin(pin, lock.pin);
+    if (!ok) {
+      const next = recordPinFail(currentUser.uid);
+      gateError(next.until > Date.now()
+        ? 'الرقم السري غلط. استنى ' + Math.ceil((next.until - Date.now()) / 1000) + ' ثانية قبل المحاولة الجاية.'
+        : 'الرقم السري غلط. جرب تاني.');
+      return;
+    }
+    done();
+  });
+}
+
+function updateCurrentUserChip() {
+  const chip = document.getElementById('currentUserChip');
+  if (chip && currentAdmin) {
+    chip.innerHTML = '<i class="fas fa-user-check ml-1"></i>' + esc(currentAdmin.name)
+      + ' <span class="opacity-60">(' + esc(roleLabel(currentAdmin.role)) + ')</span>';
+    chip.classList.remove('hidden');
+  }
+  const ownerBtn = document.getElementById('ownerDashboardBtn');
+  if (ownerBtn) ownerBtn.classList.toggle('hidden', !(currentAdmin && currentAdmin.role === 'owner'));
+  const changeLockBtn = document.getElementById('changeLockBtn');
+  if (changeLockBtn) changeLockBtn.classList.toggle('hidden', !currentAdmin);
+}
+
+function enterDashboard() {
+  gateMode = 'open';
+  document.getElementById('lockSection').classList.add('hidden');
+  document.getElementById('loginSection').classList.add('hidden');
+  document.getElementById('dashboardSection').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  updateCurrentUserChip();
+  startAccountWatcher();
+  if (typeof window.__onStaffReady === 'function') window.__onStaffReady(currentAdmin);
+  startActivityListening();
+}
+
+function showLogin(message) {
+  gateMode = 'none';
+  document.getElementById('lockSection').classList.add('hidden');
+  document.getElementById('dashboardSection').classList.add('hidden');
+  document.getElementById('loginSection').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.add('hidden');
+  const chip = document.getElementById('currentUserChip');
+  if (chip) chip.classList.add('hidden');
+  const ownerBtn = document.getElementById('ownerDashboardBtn');
+  if (ownerBtn) ownerBtn.classList.add('hidden');
+  const changeLockBtn = document.getElementById('changeLockBtn');
+  if (changeLockBtn) changeLockBtn.classList.add('hidden');
+  if (message) {
+    const errBox = document.getElementById('loginError');
+    errBox.textContent = message;
+    errBox.classList.remove('hidden');
+  }
+  if (typeof window.__onStaffLogout === 'function') window.__onStaffLogout();
+  if (unsubscribeActivity) { unsubscribeActivity(); unsubscribeActivity = null; }
+  if (unsubscribeAccount) { unsubscribeAccount(); unsubscribeAccount = null; }
+}
+
+async function handleAuthUser(user) {
+  currentUser = user;
+  currentAdmin = null;
+  if (!user) { showLogin(''); return; }
+  document.getElementById('loginSection').classList.add('hidden');
+  try {
+    const snap = await getDoc(doc(db, 'examAdmins', user.uid));
+    if (!snap.exists()) {
+      if (user.email === BOOTSTRAP_OWNER_EMAIL) {
+        currentAdmin = { uid: user.uid, name: '', email: user.email, role: 'owner', active: true, lock: null };
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        showBootstrap();
+        return;
+      }
+      await signOut(auth);
+      showLogin('الحساب ده مش مفعل في داشبورد الامتحانات. المالك لازم يفعله الأول من داشبورد المالك.');
+      return;
+    }
+    const data = snap.data();
+    currentAdmin = {
+      uid: user.uid,
+      name: data.name || user.email,
+      email: data.email || user.email,
+      role: data.role === 'owner' ? 'owner' : 'admin',
+      active: data.active === true,
+      lock: data.lock || null
+    };
+    if (!currentAdmin.active) {
+      await signOut(auth);
+      showLogin('حسابك موقوف دلوقتي. كلم المالك عشان يفعله تاني من داشبورد المالك.');
+      return;
+    }
+    if (window.__PAGE_REQUIRES_OWNER && currentAdmin.role !== 'owner') {
+      await signOut(auth);
+      showLogin('داشبورد المالك للمالك بس. حسابك أدمن، فاستخدم داشبورد الامتحانات.');
+      return;
+    }
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    updateCurrentUserChip();
+    if (!currentAdmin.lock || !currentAdmin.lock.pin) {
+      showLockSetup(false);
+      return;
+    }
+    if (!isSessionUnlocked(user.uid)) {
+      showUnlock(false);
+      return;
+    }
+    enterDashboard();
+  } catch (err) {
+    showLogin(friendlyError(err));
+  }
+}
+
+
+let unsubscribeAccount = null;
+function startAccountWatcher() {
+  if (unsubscribeAccount || !currentUser) return;
+  unsubscribeAccount = onSnapshot(doc(db, 'examAdmins', currentUser.uid), async (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    if (data.active !== true) {
+      if (unsubscribeAccount) { unsubscribeAccount(); unsubscribeAccount = null; }
+      sessionStorage.removeItem(lockSessionKey(currentUser.uid));
+      await signOut(auth);
+      showLogin('حسابك اتوقف من المالك، فخرجت من الداشبورد. كلم المالك عشان يفعله تاني.');
+      return;
+    }
+    if (window.__PAGE_REQUIRES_OWNER && data.role !== 'owner') {
+      if (unsubscribeAccount) { unsubscribeAccount(); unsubscribeAccount = null; }
+      sessionStorage.removeItem(lockSessionKey(currentUser.uid));
+      await signOut(auth);
+      showLogin('دور حسابك اتغير وبقى أدمن، فداشبورد المالك قفلت. استخدم داشبورد الامتحانات.');
+      return;
+    }
+    if (currentAdmin) {
+      currentAdmin.name = data.name || currentAdmin.name;
+      currentAdmin.role = data.role === 'owner' ? 'owner' : 'admin';
+      if (gateMode === 'open') currentAdmin.lock = data.lock || null;
+      updateCurrentUserChip();
+    }
+  }, () => {});
+}
+
+function startAccountGate() {
+  onAuthStateChanged(auth, (user) => { handleAuthUser(user); });
+  const changeLockBtn = document.getElementById('changeLockBtn');
+  if (changeLockBtn) {
+    changeLockBtn.addEventListener('click', () => {
+      if (currentAdmin && currentAdmin.lock && currentAdmin.lock.pin) showUnlock(true);
+      else showLockSetup(true);
+    });
+  }
+}
+
+window.__PAGE_REQUIRES_OWNER = false;
+window.__onStaffReady = (admin) => {
+  document.getElementById('whoAmI').textContent = 'اللي داخل دلوقتي: ' + admin.name + ' (' + roleLabel(admin.role) + ')';
+  startListening();
+  startNotificationsListening();
+};
+window.__onStaffLogout = () => {
+  if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+  if (unsubscribeNotifications) { unsubscribeNotifications(); unsubscribeNotifications = null; }
+};
+startAccountGate();
+
+document.getElementById('loginForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const errBox = document.getElementById('loginError');
+  btn.disabled = true;
+  btn.textContent = 'جاري الدخول...';
+  errBox.classList.add('hidden');
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById('adminEmail').value.trim(),
+      document.getElementById('adminPassword').value
+    );
+  } catch (err) {
+    errBox.textContent = 'بيانات الدخول مش صحيحة. اتأكد من الإيميل وكلمة المرور وجرب تاني.';
+    errBox.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'دخول';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => { if (currentUser) sessionStorage.removeItem(lockSessionKey(currentUser.uid)); await signOut(auth); });
+
+// تحديث حالات القايمة لو ميعاد عدى والداشبورد مفتوحة
+setInterval(() => { if (exams.length) renderList(); }, 60000);
+</script>
+</body>
+</html>

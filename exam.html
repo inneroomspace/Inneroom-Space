@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F3F5F4">
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('inneroom-exams-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.setAttribute('aria-pressed', document.documentElement.classList.contains('dark') ? 'true' : 'false');
+  });
+  window.toggleTheme = function () {
+    var dark = document.documentElement.classList.toggle('dark');
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('inneroom-exams-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#1C1C1E' : '#F3F5F4');
+  };
+})();
+</script>
+<title>امتحان | inneroom.space</title>
+<meta name="description" content="وجهة دخول امتحان على منصة inneroom.space.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+  :root {
+    --bg-body: #F3F5F4;
+    --text-main: #111816;
+    --green-brand: #1A3C34;
+    --green-bg-rich: #142E28;
+    --green-light: #2C5F52;
+    --yellow-accent: #FFB800;
+  }
+  body { font-family: 'Cairo', sans-serif; background-color: var(--bg-body); color: var(--text-main); scroll-behavior: smooth; }
+  .glass-nav { background: rgba(255,255,255,.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(26,60,52,.1); }
+  .hero-light { background:#ffffff; border:1px solid #EAF0ED; border-radius:36px; overflow:hidden; position:relative; box-shadow:0 10px 40px rgba(26,60,52,.06); }
+  .hero-light::before { content:""; position:absolute; width:420px; height:420px; border-radius:9999px; background:#EAF6F0; top:-180px; left:-120px; pointer-events:none; }
+  .hero-img-wrap { position:relative; }
+  .hero-img-wrap::before { content:""; position:absolute; width:110px; height:110px; bottom:-28px; left:-28px; background-image:radial-gradient(#BFDCCB 2.2px, transparent 2.4px); background-size:16px 16px; border-radius:24px; pointer-events:none; }
+  .hero-img-clean { position:relative; border-radius:48px 20px 48px 20px; overflow:hidden; border:1px solid #E7EEEA; box-shadow:0 0 0 9px #ffffff, 0 0 0 10.5px #CFE3D8, 0 24px 48px rgba(26,60,52,.12); }
+  .hero-img-clean img { width:100%; display:block; object-fit:cover; aspect-ratio:16/10; object-position:center 35%; }
+  .card { background:#fff; border:1px solid rgba(26,60,52,.09); box-shadow:0 8px 28px rgba(26,60,52,.06); }
+  .filter-btn { border:1px solid rgba(26,60,52,.16); background:#fff; color:#1A3C34; white-space:nowrap; }
+  .filter-btn.active { background:#1A3C34; color:#fff; border-color:#1A3C34; }
+  .input-field { background-color:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px 16px; width:100%; outline:none; transition:border-color .15s, box-shadow .15s, background-color .15s; font-weight:600; }
+  .input-field:focus { border-color:#1A3C34; background-color:#fff; box-shadow:0 0 0 4px rgba(26,60,52,.1); }
+  .input-field:disabled { opacity:.55; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+  .fade-in { animation:fadeIn .6s ease-out both; }
+  #runner:fullscreen { background:#fff; }
+  #runner:fullscreen #examFrame { height:calc(100dvh - 56px); }
+
+  /* الوضع الليلي: رمادي محايد هادي، والأخضر لمسة صغيرة بس */
+  .theme-toggle { background:#fff; border:1px solid #E5E7EB; color:#1A3C34; }
+  .theme-toggle:hover { background:#F6F9F8; }
+  .theme-toggle .icon-sun { display:none; }
+  html.dark .theme-toggle .icon-sun { display:inline-block; }
+  html.dark .theme-toggle .icon-moon { display:none; }
+  html.dark { color-scheme:dark; --bg-body:#1C1C1E; --text-main:#F2F2F2; --green-bg-rich:#262626; }
+  html.dark body { background-color:#1C1C1E; color:#F2F2F2; }
+  html.dark .glass-nav { background:rgba(28,28,30,.92); border-bottom:1px solid #383838; }
+  html.dark .card, html.dark .hero-light { background:#262626; border-color:#383838; box-shadow:0 10px 36px rgba(0,0,0,.32); }
+  html.dark .hero-light::before { background:#2C2C2C; }
+  html.dark .hero-img-wrap::before { background-image:radial-gradient(#484848 2.2px, transparent 2.4px); }
+  html.dark .hero-img-clean { border-color:#383838; box-shadow:0 0 0 9px #262626, 0 0 0 10.5px #383838, 0 24px 48px rgba(0,0,0,.4); }
+  html.dark .filter-btn { background:#262626; color:#F2F2F2; border-color:#383838; }
+  html.dark .filter-btn.active { background:#2E7D5B; color:#fff; border-color:#2E7D5B; }
+  html.dark .input-field { background-color:#2C2C2C; border-color:#383838; color:#F2F2F2; }
+  html.dark .input-field:focus { border-color:#2E7D5B; background-color:#2C2C2C; box-shadow:0 0 0 4px rgba(46,125,91,.28); }
+  html.dark .input-field::placeholder { color:#8E8E93; }
+  html.dark select.input-field option { background:#2C2C2C; color:#F2F2F2; }
+  html.dark input[type="checkbox"], html.dark input[type="radio"] { accent-color:#2E7D5B; }
+  html.dark .theme-toggle { background:#262626; border-color:#383838; color:#F2F2F2; }
+  html.dark .theme-toggle:hover { background:#2C2C2C; }
+  html.dark .bg-white { background-color:#262626 !important; }
+  html.dark .bg-gray-50, html.dark .bg-gray-100, html.dark .bg-\[\#F6F9F8\], html.dark .bg-\[\#E6EFEC\] { background-color:#2C2C2C !important; }
+  html.dark .bg-red-50 { background-color:#3B2727 !important; }
+  html.dark .bg-amber-50, html.dark .bg-\[\#FFF3D6\] { background-color:#38301F !important; }
+  html.dark .bg-emerald-50 { background-color:#26362D !important; }
+  html.dark .bg-\[\#1A3C34\] { background-color:#2E7D5B !important; }
+  html.dark .glass-nav .w-10.h-10.bg-\[\#1A3C34\] { background-color:#1A3C34 !important; }
+  html.dark #notificationsModal .bg-\[\#1A3C34\] { background-color:#2C2C2C !important; border-bottom:1px solid #383838; }
+  html.dark .hover\:bg-\[\#142E28\]:hover { background-color:#359668 !important; }
+  html.dark .hover\:bg-\[\#E6EFEC\]:hover, html.dark .hover\:bg-\[\#F6F9F8\]:hover, html.dark .hover\:bg-gray-50:hover { background-color:#333333 !important; }
+  html.dark .hover\:bg-red-50:hover { background-color:#463030 !important; }
+  html.dark .hover\:bg-amber-50:hover { background-color:#403824 !important; }
+  html.dark .text-gray-400, html.dark .text-gray-500, html.dark .text-gray-600 { color:#A8A8A8 !important; }
+  html.dark .text-\[\#111816\] { color:#F2F2F2 !important; }
+  html.dark .text-\[\#1A3C34\] { color:#93C5A8 !important; }
+  html.dark .text-\[\#2E7D5B\], html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-\[\#4ADE80\] { color:#8FD0AE !important; }
+  html.dark .hover\:text-\[\#4ADE80\]:hover { color:#8FD0AE !important; }
+  html.dark .text-red-500, html.dark .text-red-600, html.dark .text-red-700 { color:#F08A80 !important; }
+  html.dark .text-amber-600, html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-\[\#8A5A00\] { color:#E8C476 !important; }
+  html.dark a[href="packages"].bg-\[\#FFB800\], html.dark .bg-\[\#FFB800\].text-\[\#111816\] { color:#111816 !important; }
+  html.dark .border-gray-50, html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-\[\#CFE3D8\],
+  html.dark .border-\[\#1A3C34\]\/10, html.dark .border-\[\#1A3C34\]\/20, html.dark .border-\[\#1A3C34\]\/25 { border-color:#383838 !important; }
+  html.dark .border-red-100, html.dark .border-red-200 { border-color:#5A3838 !important; }
+  html.dark .border-amber-100, html.dark .border-amber-200, html.dark .border-amber-300 { border-color:#5A4D2E !important; }
+  html.dark .border-emerald-100, html.dark .border-emerald-200 { border-color:#385244 !important; }
+  html.dark #siteFooter { border-top:1px solid #383838; }
+  html.dark #runner { background:#1C1C1E !important; }
+  html.dark #runner:fullscreen { background:#1C1C1E; }
+  html.dark #examFrame { background:#fff !important; }
+  html.dark ::selection { background:#2E7D5B; color:#fff; }
+  html.dark :focus-visible { outline-color:#2E7D5B; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<div id="notificationsModal" class="fixed inset-0 z-[1100] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity opacity-0">
+  <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform" id="notificationsContent">
+    <div class="bg-[#1A3C34] p-5 flex justify-between items-center text-white">
+      <h3 class="font-bold text-lg flex items-center gap-2">
+        <i class="fas fa-bullhorn text-yellow-400"></i> أحدث الإضافات والتنبيهات
+      </h3>
+      <button type="button" onclick="window.toggleNotifications()" class="text-white/70 hover:text-white transition w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="p-5 max-h-[60vh] overflow-y-auto" id="notificationsList">
+      <p class="text-center text-gray-400 text-xs font-bold py-4">جاري تحميل إشعارات الامتحانات...</p>
+    </div>
+    <div class="p-4 bg-gray-50 border-t border-gray-100 text-center">
+      <p class="text-xs text-gray-400 font-semibold">نعمل دائمًا على تحديث الملفات أولاً بأول.</p>
+    </div>
+  </div>
+</div>
+<script>
+window.toggleNotifications = function () {
+  var modal = document.getElementById('notificationsModal');
+  var content = document.getElementById('notificationsContent');
+  var badge = document.getElementById('notificationBadge');
+  if (!modal) return;
+  if (modal.classList.contains('hidden')) {
+    modal.classList.remove('hidden');
+    requestAnimationFrame(function () {
+      modal.classList.remove('opacity-0');
+      content.classList.remove('scale-95');
+    });
+    if (badge) badge.classList.add('hidden');
+  } else {
+    modal.classList.add('opacity-0');
+    content.classList.add('scale-95');
+    setTimeout(function () { modal.classList.add('hidden'); }, 200);
+  }
+};
+document.addEventListener('click', function (ev) {
+  var modal = document.getElementById('notificationsModal');
+  if (modal && ev.target === modal) window.toggleNotifications();
+});
+</script>
+<nav id="siteHeader" class="glass-nav fixed w-full z-50 top-0">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
+      <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+        <i class="fas fa-graduation-cap text-xl"></i>
+      </div>
+      <div class="hidden sm:block">
+        <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
+        <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/" class="flex items-center gap-2 bg-white border border-gray-200 text-[#1A3C34] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:bg-gray-50 transition" title="الرجوع للصفحة الرئيسية"><i class="fas fa-home"></i><span class="hidden sm:inline">الرئيسية</span></a><a href="packages" class="flex items-center gap-2 bg-[#FFB800] text-[#111816] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:brightness-95 transition" title="باقات المتابعة الدراسية"><i class="fas fa-user-graduate"></i><span class="hidden sm:inline">باقات المتابعة</span><span class="sm:hidden">الباقات</span></a><button type="button" id="themeToggle" onclick="window.toggleTheme()" aria-pressed="false" class="theme-toggle relative w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm" title="الوضع الليلي"><i class="fas fa-moon icon-moon text-lg"></i><i class="fas fa-sun icon-sun text-lg"></i></button><button type="button" onclick="window.toggleNotifications()" class="relative bg-white border border-gray-200 text-[#1A3C34] w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm hover:bg-gray-50 group" title="آخر التحديثات">
+        <i class="fas fa-bell text-lg group-hover:scale-110 transition-transform"></i>
+        <span id="notificationBadge" class="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full animate-pulse hidden"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="previewBanner" class="hidden fixed top-20 inset-x-0 z-[60] px-4 pointer-events-none">
+  <p class="max-w-3xl mx-auto text-center bg-[#FFB800] text-[#111816] font-extrabold rounded-2xl px-4 py-3 shadow-lg">دي معاينة من الداشبورد، مش صفحة الطالب. المعاينة مش بتستهلك مدة ولا بتزود الإحصائيات.</p>
+</div>
+<main id="entryMain" class="flex-grow pt-24 pb-6">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div id="entryBox" class="card rounded-3xl p-8 sm:p-10 text-center fade-in">
+      <p class="font-bold text-gray-500">جاري تحميل الامتحان...</p>
+    </div>
+  </div>
+</main>
+
+<section id="runner" class="hidden flex-col bg-white">
+  <div class="h-14 flex items-center justify-between gap-3 px-4 border-b border-[#1A3C34]/10 bg-white">
+    <div class="font-extrabold truncate" id="runnerTitle">الامتحان</div>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div id="remainingBox" class="px-4 py-1.5 rounded-full bg-[#E6EFEC] font-extrabold text-sm whitespace-nowrap">الوقت المتبقي: --:--</div>
+      <a href="/" class="px-4 py-1.5 rounded-full border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition whitespace-nowrap"><i class="fas fa-home"></i> الرئيسية</a>
+      <button type="button" id="fullscreenBtn" class="px-4 py-1.5 rounded-full border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition whitespace-nowrap">ملء الشاشة</button>
+    </div>
+  </div>
+  <iframe id="examFrame" title="الامتحان" class="w-full border-0 bg-white" style="height: calc(100dvh - 56px);" allow="autoplay; fullscreen"></iframe>
+</section>
+
+<footer id="siteFooter" style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+  <div class="container mx-auto px-6 text-center">
+    <div class="flex justify-center items-center gap-2 mb-4">
+      <i class="fas fa-book-reader text-white opacity-70"></i>
+      <span class="font-bold text-lg">inneroom Space</span>
+    </div>
+    <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
+    <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
+      <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300"><i class="fab fa-facebook-f text-lg"></i></a>
+      <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300"><i class="fab fa-twitter text-lg"></i></a>
+      <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300"><i class="fab fa-instagram text-lg"></i></a>
+      <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300"><i class="fab fa-whatsapp text-xl"></i></a>
+      <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300"><i class="fas fa-envelope text-lg"></i></a>
+    </div>
+    <div class="mb-8 flex justify-center items-center gap-6">
+      <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">سياسة الخصوصية</a>
+      <span class="text-white opacity-20 text-sm">|</span>
+      <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">من نحن</a>
+    </div>
+    <div class="mb-6">
+      <p class="text-sm font-bold tracking-wide">Developed by <a href="http://al-zain.site" target="_blank" rel="noopener noreferrer" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a></p>
+    </div>
+    <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, onSnapshot, collection, getDocs, query, where, limit, updateDoc, increment } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBQfano8CHM3munbNmwEd1NltX4_IF4H_w",
+  authDomain: "inneroom-space.firebaseapp.com",
+  projectId: "inneroom-space",
+  storageBucket: "inneroom-space.firebasestorage.app",
+  messagingSenderId: "964751205287",
+  appId: "1:964751205287:web:03df611082791c990a0c82"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
+const auth = getAuth(firebaseApp);
+
+const isSafeExamImage = (value) => typeof value === 'string' && value.length <= 170000 && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toMs = (t) => (t && typeof t.toMillis === 'function') ? t.toMillis() : (t ? new Date(t).getTime() : NaN);
+const fmtDate = (ms) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
+
+function slugFromLocation() {
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = (params.get('id') || '').trim().toLowerCase();
+  if (fromQuery) return fromQuery;
+  const parts = window.location.pathname.split('/').filter(Boolean);
+  const last = parts.length ? decodeURIComponent(parts[parts.length - 1]).toLowerCase() : '';
+  return last.replace(/\.html$/, '');
+}
+
+const slug = slugFromLocation();
+const previewMode = new URLSearchParams(window.location.search).get('preview') === '1';
+let isStaffViewer = false;
+let staffCheckDone = false;
+let viewCounted = false;
+const entryBox = document.getElementById('entryBox');
+let exam = null;
+let stateTimer = null;
+let runTimer = null;
+let deadlineMs = null;
+let running = false;
+
+function examStatus(now) {
+  if (!exam) return 'hidden';
+  if (previewMode && isStaffViewer) return 'open';
+  if (!exam.published) return 'hidden';
+  if (now < exam.opensMs) return 'upcoming';
+  if (now > exam.closesMs) return 'ended';
+  return 'open';
+}
+
+function storageKey() {
+  return 'inneroom-exam:' + slug + ':' + exam.opensMs;
+}
+
+function startedAtMs() {
+  try {
+    const v = Number(localStorage.getItem(storageKey()));
+    return Number.isFinite(v) && v > 0 ? v : null;
+  } catch (e) { return null; }
+}
+
+function durationDeadlineMs() {
+  if (previewMode) return null;
+  if (!exam || !(exam.durationMin > 0)) return null;
+  const started = startedAtMs();
+  return started ? started + exam.durationMin * 60000 : null;
+}
+
+function detailsHtml() {
+  const duration = exam.durationMin > 0 ? exam.durationMin + ' دقيقة من لحظة بدئك' : 'من غير مدة محددة لكل طالب';
+  return '<div class="relative hero-img-wrap max-w-xl mx-auto mb-8"><div class="hero-img-clean"><img src="' + esc(isSafeExamImage(exam.imageData) ? exam.imageData : '/pro.jpg') + '" alt="' + esc(exam.title) + '" loading="lazy"></div></div>'
+    + '<h1 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-2">' + esc(exam.title) + '</h1>'
+    + '<p class="font-bold text-[#2E7D5B] mb-4">' + esc(exam.subject) + (exam.stageLabel ? ' - ' + esc(exam.stageLabel) : '') + '</p>'
+    + (exam.description ? '<p class="text-gray-500 font-semibold leading-relaxed max-w-xl mx-auto mb-6">' + esc(exam.description) + '</p>' : '')
+    + '<dl class="text-sm font-semibold text-gray-600 space-y-2 bg-[#F6F9F8] rounded-2xl p-5 max-w-xl mx-auto text-right mb-6">'
+    +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">يفتح</dt><dd class="text-left">' + esc(fmtDate(exam.opensMs)) + '</dd></div>'
+    +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">ينتهي</dt><dd class="text-left">' + esc(fmtDate(exam.closesMs)) + '</dd></div>'
+    +   '<div class="flex justify-between gap-3"><dt class="text-gray-400">المدة</dt><dd class="text-left">' + esc(duration) + '</dd></div>'
+    + '</dl>';
+}
+
+function showNotFound() {
+  document.title = 'الصفحة مش موجودة | inneroom.space';
+  entryBox.innerHTML = '<div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-graduation-cap text-3xl"></i></div>'
+    + '<h1 class="text-2xl sm:text-3xl font-extrabold mb-3">الصفحة دي مش موجودة</h1>'
+    + '<p class="text-gray-500 font-semibold leading-relaxed max-w-lg mx-auto mb-6">ممكن اللينك مكتوب غلط، أو الامتحان ده لسه مش منشور. شوف الامتحانات الموجودة في صفحة الامتحانات.</p>'
+    + '<div class="flex flex-wrap justify-center gap-3">'
+    + '<a href="/exams" class="bg-[#1A3C34] text-white font-extrabold px-7 py-3.5 rounded-2xl hover:bg-[#142E28] transition">صفحة الامتحانات</a>'
+    + '<a href="/" class="border border-[#1A3C34]/20 font-extrabold px-7 py-3.5 rounded-2xl hover:bg-[#E6EFEC] transition">الرئيسية</a>'
+    + '</div>';
+}
+
+function formatCountdown(diffMs) {
+  const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const parts = [];
+  if (days) parts.push(days + ' يوم');
+  if (hours || days) parts.push(hours + ' ساعة');
+  parts.push(mins + ' دقيقة');
+  parts.push(secs + ' ثانية');
+  return parts.join(' و ');
+}
+
+function renderEntry() {
+  if (!exam) return;
+  const now = Date.now();
+  const status = examStatus(now);
+  document.title = exam.title + ' | inneroom.space';
+
+  if (status === 'hidden') { showNotFound(); return; }
+
+  if (status === 'upcoming') {
+    entryBox.innerHTML = detailsHtml()
+      + '<div class="bg-amber-50 border border-amber-100 text-amber-800 rounded-2xl p-5 max-w-xl mx-auto">'
+      + '<p class="font-extrabold text-lg mb-1">الامتحان لسه ما فتحش</p>'
+      + '<p class="font-semibold">هيفتح ' + esc(fmtDate(exam.opensMs)) + '</p>'
+      + '<p class="font-extrabold mt-3">فاضل على الفتح: <span id="countdown">' + esc(formatCountdown(exam.opensMs - now)) + '</span></p>'
+      + '</div>'
+      + '<p class="mt-6"><a href="/exams" class="font-bold text-[#2E7D5B] hover:underline">شوف كل الامتحانات</a></p>';
+    return;
+  }
+
+  if (status === 'ended') {
+    entryBox.innerHTML = detailsHtml()
+      + '<div class="bg-gray-50 border border-gray-100 text-gray-600 rounded-2xl p-5 max-w-xl mx-auto">'
+      + '<p class="font-extrabold text-lg mb-1">انتهت مدة الامتحان</p>'
+      + '<p class="font-semibold">الامتحان ده انتهى ' + esc(fmtDate(exam.closesMs)) + '، ومش متاح للدخول دلوقتي.</p>'
+      + '</div>'
+      + '<p class="mt-6"><a href="/exams" class="font-bold text-[#2E7D5B] hover:underline">شوف كل الامتحانات</a></p>';
+    return;
+  }
+
+  const durDeadline = durationDeadlineMs();
+  if (durDeadline && now >= durDeadline) {
+    entryBox.innerHTML = detailsHtml()
+      + '<div class="bg-gray-50 border border-gray-100 text-gray-600 rounded-2xl p-5 max-w-xl mx-auto">'
+      + '<p class="font-extrabold text-lg mb-1">وقتك في الامتحان خلص</p>'
+      + '<p class="font-semibold">مدة الامتحان المخصصة ليك انتهت، فمش هينفع تبدأ من الأول.</p>'
+      + '</div>'
+      + '<p class="mt-6"><a href="/exams" class="font-bold text-[#2E7D5B] hover:underline">شوف كل الامتحانات</a></p>';
+    return;
+  }
+
+  const started = previewMode ? null : startedAtMs();
+  entryBox.innerHTML = detailsHtml()
+    + '<div class="bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-2xl p-5 max-w-xl mx-auto mb-6">'
+    + '<p class="font-extrabold text-lg">' + (previewMode ? 'معاينة الامتحان' : 'الامتحان مفتوح الآن') + '</p>'
+    + (exam.durationMin > 0
+        ? '<p class="font-semibold mt-1">' + (started ? 'انت بدأت الامتحان قبل كده، والعداد مكمل من وقت ما بدأت.' : 'أول ما تدوس ابدأ، هيبدأ عد مدة الامتحان.') + '</p>'
+        : '<p class="font-semibold mt-1">تقدر تدخل الامتحان دلوقتي.</p>')
+    + '</div>'
+    + '<button type="button" id="startBtn" class="bg-[#1A3C34] text-white font-extrabold text-lg px-10 py-4 rounded-2xl hover:bg-[#142E28] transition shadow-md">' + (started ? 'كمل الامتحان' : 'ابدأ الامتحان') + '</button>'
+    + '<p id="startError" class="hidden mt-4 font-bold text-red-600 bg-red-50 rounded-2xl p-4 max-w-xl mx-auto"></p>';
+  document.getElementById('startBtn').addEventListener('click', startExam);
+}
+
+function formatRemaining(diffMs) {
+  const totalSec = Math.max(0, Math.ceil(diffMs / 1000));
+  const hours = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const mm = String(mins).padStart(2, '0');
+  const ss = String(secs).padStart(2, '0');
+  return hours > 0 ? hours + ':' + mm + ':' + ss : mm + ':' + ss;
+}
+
+function endRun(reason) {
+  running = false;
+  if (runTimer) { clearInterval(runTimer); runTimer = null; }
+  const frame = document.getElementById('examFrame');
+  frame.removeAttribute('srcdoc');
+  frame.srcdoc = '';
+  document.getElementById('runner').classList.add('hidden');
+  document.getElementById('runner').classList.remove('flex');
+  document.getElementById('siteHeader').classList.remove('hidden');
+  document.getElementById('entryMain').classList.remove('hidden');
+  document.getElementById('siteFooter').classList.remove('hidden');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  entryBox.innerHTML = detailsHtml()
+    + '<div class="bg-gray-50 border border-gray-100 text-gray-600 rounded-2xl p-5 max-w-xl mx-auto">'
+    + '<p class="font-extrabold text-lg mb-1">انتهت مدة الامتحان</p>'
+    + '<p class="font-semibold">' + esc(reason) + '</p>'
+    + '</div>'
+    + '<p class="mt-6"><a href="/exams" class="font-bold text-[#2E7D5B] hover:underline">شوف كل الامتحانات</a></p>';
+  window.scrollTo({ top: 0 });
+}
+
+function tickRun() {
+  const now = Date.now();
+  if (!Number.isFinite(deadlineMs)) {
+    document.getElementById('remainingBox').textContent = previewMode ? 'معاينة من غير مدة' : 'من غير مدة محددة';
+    return;
+  }
+  const remaining = deadlineMs - now;
+  const box = document.getElementById('remainingBox');
+  box.textContent = 'الوقت المتبقي: ' + formatRemaining(remaining);
+  if (remaining <= 5 * 60000) {
+    box.classList.remove('bg-[#E6EFEC]');
+    box.classList.add('bg-red-50', 'text-red-700');
+  }
+  if (remaining <= 0) {
+    endRun(now >= exam.closesMs
+      ? 'ميعاد انتهاء الامتحان وصل، فالامتحان اتقفل.'
+      : 'مدة الامتحان المخصصة ليك خلصت، فالامتحان اتقفل.');
+  }
+}
+
+async function startExam() {
+  const btn = document.getElementById('startBtn');
+  const errBox = document.getElementById('startError');
+  btn.disabled = true;
+  btn.textContent = 'جاري تجهيز الامتحان...';
+  errBox.classList.add('hidden');
+
+  // إعادة فحص الحالة قبل الجلب، عشان لو الميعاد عدى والصفحة مفتوحة
+  if (examStatus(Date.now()) !== 'open') { renderEntry(); return; }
+
+  let html = '';
+  try {
+    const snap = await getDocs(collection(db, 'examFiles', slug, 'chunks'));
+    const chunks = snap.docs
+      .map((d) => ({ id: d.id, data: d.data().data }))
+      .sort((a, b) => a.id.localeCompare(b.id));
+    if (!chunks.length || chunks.some((c) => typeof c.data !== 'string')) {
+      throw new Error('empty-exam-file');
+    }
+    if (exam.chunkCount && chunks.length !== exam.chunkCount) {
+      throw new Error('incomplete-exam-file');
+    }
+    html = chunks.map((c) => c.data).join('');
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'ابدأ الامتحان';
+    errBox.textContent = (err && err.code === 'permission-denied')
+      ? 'الامتحان مش متاح للدخول دلوقتي، ممكن يكون ميعاده لسه ما جاش أو مدته انتهت. حدث الصفحة وشوف حالته.'
+      : 'حصلت مشكلة واحنا بنجهز الامتحان. جرب تاني، ولو المشكلة فضلت بلغ إدارة المنصة.';
+    errBox.classList.remove('hidden');
+    return;
+  }
+
+  // لحظة البدء تتسجل مرة واحدة بس، فالريفريش أو الخروج والرجوع ميصفرش العداد
+  // المعاينة ما بتسجلش لحظة بدء ولا بتزود عداد البدء
+  if (!previewMode && !startedAtMs()) {
+    try { localStorage.setItem(storageKey(), String(Date.now())); } catch (e) { /* العداد هيعتمد على ميعاد القفل */ }
+  }
+  const durDeadline = durationDeadlineMs();
+  deadlineMs = previewMode
+    ? (exam.durationMin > 0 ? Date.now() + exam.durationMin * 60000 : Infinity)
+    : (durDeadline ? Math.min(exam.closesMs, durDeadline) : exam.closesMs);
+  if (Date.now() >= deadlineMs) { renderEntry(); return; }
+  countStatOnce('start');
+
+  document.getElementById('runnerTitle').textContent = exam.title;
+  document.getElementById('siteHeader').classList.add('hidden');
+  document.getElementById('entryMain').classList.add('hidden');
+  document.getElementById('siteFooter').classList.add('hidden');
+  const runner = document.getElementById('runner');
+  runner.classList.remove('hidden');
+  runner.classList.add('flex');
+  running = true;
+  document.getElementById('examFrame').srcdoc = html;
+  window.scrollTo({ top: 0 });
+  tickRun();
+  runTimer = setInterval(tickRun, 500);
+}
+
+document.getElementById('fullscreenBtn').addEventListener('click', () => {
+  const runner = document.getElementById('runner');
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  } else if (runner.requestFullscreen) {
+    runner.requestFullscreen().catch(() => {});
+  }
+});
+
+
+
+// إشعارات الجرس: إشعارات يدوية من الداشبورد مدموجة مع إشعارات الامتحانات التلقائية
+let manualNotifications = [];
+let lastAutoExams = [];
+
+function safeNotificationLink(link) {
+  const value = String(link || '').trim();
+  if (!value) return '';
+  if (/^https?:\/\/[^\s]+$/i.test(value)) return value;
+  if (/^\/(?!\/)[^\s]*$/.test(value)) return value;
+  if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(value)) return '/' + value;
+  return '';
+}
+
+function buildExamNotifications(list, now) {
+  const DAY = 24 * 60 * 60 * 1000;
+  const items = [];
+  list.forEach((exam) => {
+    if (!exam.published) return;
+    let type = '';
+    let text = '';
+    let timeMs = 0;
+    if (now >= exam.opensMs && now <= exam.closesMs && exam.closesMs - now <= DAY) {
+      type = 'closing';
+      text = 'قرب يقفل: امتحان ' + exam.title + ' هينتهي ' + fmtDate(exam.closesMs) + '.';
+      timeMs = exam.closesMs;
+    } else if (now >= exam.opensMs && now <= exam.closesMs) {
+      type = 'open';
+      text = 'مفتوح دلوقتي: امتحان ' + exam.title + ' متاح للدخول لحد ' + fmtDate(exam.closesMs) + '.';
+      timeMs = exam.opensMs;
+    } else if (now < exam.opensMs && exam.opensMs - now <= 7 * DAY) {
+      type = 'upcoming';
+      text = 'هيفتح قريب: امتحان ' + exam.title + ' هيفتح ' + fmtDate(exam.opensMs) + '.';
+      timeMs = exam.opensMs;
+    } else if (exam.createdMs && now - exam.createdMs <= 7 * DAY && now <= exam.closesMs) {
+      type = 'new';
+      text = 'امتحان جديد نزل: ' + exam.title + '، يفتح ' + fmtDate(exam.opensMs) + ' وينتهي ' + fmtDate(exam.closesMs) + '.';
+      timeMs = exam.createdMs;
+    }
+    if (type) items.push({ kind: 'auto', type, slug: exam.slug, title: exam.title, text, body: '', link: '/' + exam.slug, timeMs, opensMs: exam.opensMs, closesMs: exam.closesMs });
+  });
+  return items;
+}
+
+function buildManualNotifications(list, now) {
+  const nowMs = Number(now) || Date.now();
+  return (list || [])
+    .filter((item) => item && item.published && !(Number(item.publishAtMs) > nowMs))
+    .map((item) => ({
+      kind: 'manual',
+      type: 'manual',
+      pinned: item.pinned === true,
+      title: item.title || 'إشعار من إدارة المنصة',
+      text: item.title || 'إشعار من إدارة المنصة',
+      body: item.body || '',
+      link: safeNotificationLink(item.link),
+      timeMs: Number(item.publishAtMs) || Number(item.createdMs) || Number(item.updatedMs) || 0
+    }));
+}
+
+function mergeNotifications(autoItems, manualItems) {
+  const order = { closing: 0, open: 1, manual: 2, upcoming: 3, new: 4 };
+  return (autoItems || []).concat(manualItems || []).sort((a, b) =>
+    (Number(b.pinned === true) - Number(a.pinned === true))
+    || (b.timeMs || 0) - (a.timeMs || 0) || (order[a.type] - order[b.type]))
+    .slice(0, 30);
+}
+
+function renderNotifications() {
+  const box = document.getElementById('notificationsList');
+  const badge = document.getElementById('notificationBadge');
+  if (!box) return;
+  const items = mergeNotifications(
+    buildExamNotifications(lastAutoExams, Date.now()),
+    buildManualNotifications(manualNotifications, Date.now())
+  );
+  if (badge) badge.classList.toggle('hidden', !items.length);
+  if (!items.length) {
+    box.innerHTML = '<p class="text-center text-gray-400 text-xs font-bold py-4">مفيش إشعارات جديدة دلوقتي. أول ما ينزل إشعار أو امتحان هتلاقيه هنا.</p>';
+    return;
+  }
+  const icons = {
+    closing: 'fa-hourglass-end text-red-500 bg-red-50',
+    open: 'fa-door-open text-emerald-600 bg-emerald-50',
+    upcoming: 'fa-clock text-amber-600 bg-amber-50',
+    new: 'fa-bullhorn text-[#1A3C34] bg-[#E6EFEC]',
+    manual: 'fa-bullhorn text-amber-600 bg-amber-50',
+    pinned: 'fa-thumbtack text-[#8A5A00] bg-[#FFF3D6]'
+  };
+  box.innerHTML = items.map((item) => {
+    const icon = item.pinned ? icons.pinned : (icons[item.type] || icons.manual);
+    const dateLine = item.timeMs ? '<span class="block text-xs font-bold text-gray-400 mt-1">' + esc(fmtDate(item.timeMs)) + '</span>' : '';
+    const bodyLine = item.body ? '<span class="block text-sm font-semibold text-gray-500 leading-relaxed mt-0.5">' + esc(item.body) + '</span>' : '';
+    const inner = '<span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ' + icon + '"><i class="fas ' + icon.split(' ')[0] + '"></i></span>'
+      + '<span class="flex-1"><span class="block text-sm font-bold text-[#111816] leading-relaxed">' + esc(item.text) + '</span>'
+      + bodyLine + dateLine + '</span>';
+    const classes = 'flex items-start gap-3 p-3 rounded-2xl transition border-b border-gray-50';
+    if (item.link) {
+      const external = /^https?:\/\//i.test(item.link) && item.link.indexOf('inneroom.space') === -1;
+      return '<a href="' + esc(item.link) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '')
+        + ' class="' + classes + ' hover:bg-[#F6F9F8]">' + inner + '</a>';
+    }
+    return '<div class="' + classes + '">' + inner + '</div>';
+  }).join('');
+}
+
+function loadManualNotifications() {
+  const q = query(collection(db, 'examNotifications'), where('published', '==', true), limit(100));
+  onSnapshot(q, (snap) => {
+    manualNotifications = snap.docs.map((d) => {
+      const data = d.data();
+      return {
+        id: d.id,
+        title: data.title || '',
+        body: data.body || '',
+        link: data.link || '',
+        published: data.published === true,
+        pinned: data.pinned === true,
+        publishAtMs: toMs(data.publishAt),
+        createdMs: toMs(data.createdAt),
+        updatedMs: toMs(data.updatedAt)
+      };
+    });
+    renderNotifications();
+  }, () => {
+    manualNotifications = [];
+    renderNotifications();
+  });
+}
+
+function loadNotifications() {
+  const q = query(collection(db, 'exams'), where('published', '==', true), limit(50));
+  onSnapshot(q, (snap) => {
+    const list = snap.docs.map((d) => {
+      const data = d.data();
+      return {
+        slug: d.id,
+        title: data.title || 'امتحان من غير اسم',
+        opensMs: toMs(data.opensAt),
+        closesMs: toMs(data.closesAt),
+        createdMs: toMs(data.createdAt),
+        published: data.published === true
+      };
+    }).filter((e) => Number.isFinite(e.opensMs) && Number.isFinite(e.closesMs));
+    lastAutoExams = list;
+    renderNotifications();
+  }, () => { lastAutoExams = []; renderNotifications(); });
+}
+
+function loadExam() {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug === 'exam') {
+    showNotFound();
+    return;
+  }
+  // قراءة لحظية: أي تعديل في اسم الامتحان أو مواعيده من الداشبورد
+  // ينعكس هنا فورا، ولو الامتحان اتقفل والطالب جوه يتقفل عليه.
+  onSnapshot(doc(db, 'exams', slug), (snap) => {
+    if (!snap.exists()) {
+      if (running) { endRun('الامتحان اتقفل من إدارة المنصة.'); }
+      else { showNotFound(); }
+      return;
+    }
+    const data = snap.data();
+    exam = {
+      slug: snap.id,
+      title: data.title || 'امتحان من غير اسم',
+      subject: data.subject || '',
+      stageLabel: data.stageLabel || '',
+      description: data.description || '',
+      opensMs: toMs(data.opensAt),
+      closesMs: toMs(data.closesAt),
+      durationMin: Number(data.durationMin) || 0,
+      published: data.published === true,
+      imageData: isSafeExamImage(data.imageData) ? data.imageData : '',
+      chunkCount: Number(data.chunkCount) || 0
+    };
+    if (!Number.isFinite(exam.opensMs) || !Number.isFinite(exam.closesMs) || (!exam.published && !(previewMode && isStaffViewer))) {
+      if (running) { endRun('الامتحان اتقفل من إدارة المنصة.'); }
+      else { showNotFound(); }
+      return;
+    }
+    if (running) {
+      document.getElementById('runnerTitle').textContent = exam.title;
+      if (!previewMode) {
+        const durDeadline = durationDeadlineMs();
+        deadlineMs = durDeadline ? Math.min(exam.closesMs, durDeadline) : exam.closesMs;
+      }
+      tickRun();
+      return;
+    }
+    renderEntry();
+    countStatOnce('view');
+    if (!stateTimer) {
+      // عد تنازلي حي، وتحويل تلقائي للحالة لما ميعاد الفتح أو القفل ييجي
+      stateTimer = setInterval(() => {
+        if (running || !exam) return;
+        const now = Date.now();
+        const status = examStatus(now);
+        const cd = document.getElementById('countdown');
+        if (status === 'upcoming' && cd) {
+          cd.textContent = formatCountdown(exam.opensMs - now);
+        } else if (!document.getElementById('startBtn') || status !== 'open') {
+          renderEntry();
+        }
+      }, 1000);
+    }
+  }, (err) => {
+    // الامتحان المخفي أو اللي مش موجود بيرجع permission-denied من القواعد
+    if (err && err.code === 'permission-denied') {
+      if (running) { endRun('الامتحان اتقفل من إدارة المنصة.'); }
+      else { showNotFound(); }
+      return;
+    }
+    if (running) return;
+    entryBox.innerHTML = '<div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-graduation-cap text-3xl"></i></div>'
+      + '<h1 class="text-2xl font-extrabold mb-3">مش قادرين نوصل للامتحان دلوقتي</h1>'
+      + '<p class="text-gray-500 font-semibold mb-6">حصلت مشكلة في الاتصال. جرب تحدث الصفحة بعد شوية.</p>'
+      + '<a href="/exams" class="inline-block bg-[#1A3C34] text-white font-extrabold px-7 py-3.5 rounded-2xl hover:bg-[#142E28] transition">صفحة الامتحانات</a>';
+  });
+}
+
+function countStatOnce(kind) {
+  if (previewMode || isStaffViewer || !staffCheckDone || !exam || !exam.published) return;
+  if (kind === 'view' && viewCounted) return;
+  const key = 'inneroom-exam-' + kind + ':' + slug;
+  try {
+    if (sessionStorage.getItem(key) === '1') { if (kind === 'view') viewCounted = true; return; }
+    sessionStorage.setItem(key, '1');
+  } catch (e) { /* من غير تخزين جلسة، العداد ممكن يتكرر مع الريفريش */ }
+  if (kind === 'view') viewCounted = true;
+  const field = kind === 'view' ? 'viewCount' : 'startCount';
+  updateDoc(doc(db, 'exams', slug), { [field]: increment(1) }).catch(() => {});
+}
+
+function showPreviewDenied() {
+  document.title = 'المعاينة مش متاحة | inneroom.space';
+  entryBox.innerHTML = '<div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-shield-alt text-3xl"></i></div>'
+    + '<h1 class="text-2xl sm:text-3xl font-extrabold mb-3">المعاينة للحسابات المفعلة بس</h1>'
+    + '<p class="text-gray-500 font-semibold leading-relaxed max-w-lg mx-auto mb-6">سجل دخولك في داشبورد الامتحانات الأول بحساب أدمن أو مالك مفعل، وبعدين افتح المعاينة من الداشبورد تاني.</p>'
+    + '<a href="/admin-exams" class="inline-block bg-[#1A3C34] text-white font-extrabold px-7 py-3.5 rounded-2xl hover:bg-[#142E28] transition">داشبورد الامتحانات</a>';
+}
+
+let bootStarted = false;
+function boot() {
+  if (bootStarted) return;
+  bootStarted = true;
+  if (previewMode) {
+    document.getElementById('previewBanner').classList.remove('hidden');
+    if (!isStaffViewer) { showPreviewDenied(); return; }
+    // المعاينة من غير استعلامات جرس، توفيرا للقراءات
+    loadExam();
+    return;
+  }
+  loadNotifications();
+  loadManualNotifications();
+  loadExam();
+}
+
+// فحص الحساب مرة واحدة: الطالب اللي مش مسجل دخول ما بيستهلكش قراءة،
+// والأدمن أو المالك المسجل بيقرا مستند حسابه مرة واحدة بس عشان
+// المعاينة تتفتح له وعدادات الإحصائيات ما تتزودش من دخوله.
+onAuthStateChanged(auth, async (user) => {
+  if (staffCheckDone) return;
+  if (!user) {
+    staffCheckDone = true;
+    boot();
+    return;
+  }
+  try {
+    const snap = await getDoc(doc(db, 'examAdmins', user.uid));
+    const data = snap.exists() ? snap.data() : null;
+    isStaffViewer = Boolean(data && data.active === true && (data.role === 'owner' || data.role === 'admin'));
+  } catch (e) {
+    isStaffViewer = false;
+  }
+  staffCheckDone = true;
+  boot();
+  countStatOnce('view');
+});
+</script>
+</body>
+</html>
