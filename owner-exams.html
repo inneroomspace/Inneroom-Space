@@ -112,6 +112,24 @@
   html.dark #examFrame { background:#fff !important; }
   html.dark ::selection { background:#2E7D5B; color:#fff; }
   html.dark :focus-visible { outline-color:#2E7D5B; }
+
+  /* قايمة التليفون */
+  .nav-menu-btn { display:none; }
+  .nav-menu-icon, .theme-label { display:none; }
+  @media (max-width: 639px) {
+    .nav-menu-btn { display:flex; }
+    #navActions { position:absolute; top:calc(100% + 8px); right:16px; left:16px; flex-direction:column; align-items:stretch; gap:8px; background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:12px; box-shadow:0 24px 48px rgba(17,24,22,.16); opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity .22s ease, transform .22s ease, visibility .22s; z-index:60; }
+    #navActions.open { opacity:1; visibility:visible; transform:translateY(0); }
+    #navActions > * { width:100%; }
+    #navActions > a, #navActions > button, #navActions > span:not(.hidden) { display:flex; align-items:center; justify-content:flex-start; gap:10px; height:44px; padding:0 14px; font-size:14px; text-align:right; }
+    #navActions > span.hidden, #navActions > a.hidden, #navActions > button.hidden { display:none; }
+    #navActions .nav-menu-icon { display:inline-block; width:20px; text-align:center; }
+    #navActions .theme-label { display:inline; font-weight:700; font-size:14px; }
+    #navActions a[href="/"] span { display:inline !important; }
+    #navActions a[href="packages"] span:last-child { display:none !important; }
+    #navActions a[href="packages"] span:first-of-type { display:inline !important; }
+    html.dark #navActions { background:#262626; border-color:#383838; box-shadow:0 24px 48px rgba(0,0,0,.45); }
+  }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -127,12 +145,13 @@
         <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
       </div>
     </div>
-    <div class="flex items-center gap-3">
-      <a href="/" class="flex items-center gap-2 bg-white border border-gray-200 text-[#1A3C34] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:bg-gray-50 transition" title="الرجوع للصفحة الرئيسية"><i class="fas fa-home"></i><span class="hidden sm:inline">الرئيسية</span></a><a href="packages" class="flex items-center gap-2 bg-[#FFB800] text-[#111816] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:brightness-95 transition" title="باقات المتابعة الدراسية"><i class="fas fa-user-graduate"></i><span class="hidden sm:inline">باقات المتابعة</span><span class="sm:hidden">الباقات</span></a><button type="button" id="themeToggle" onclick="window.toggleTheme()" aria-pressed="false" class="theme-toggle relative w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm" title="الوضع الليلي"><i class="fas fa-moon icon-moon text-lg"></i><i class="fas fa-sun icon-sun text-lg"></i></button><a href="/exams" class="hidden sm:flex items-center px-3 h-10 rounded-xl border border-gray-200 bg-white font-bold text-xs sm:text-sm hover:bg-gray-50 transition">صفحة الامتحانات</a>
+    <button type="button" id="navMenuBtn" aria-expanded="false" aria-label="القايمة" class="nav-menu-btn theme-toggle relative w-10 h-10 rounded-xl items-center justify-center transition shadow-sm"><i class="fas fa-bars text-lg"></i></button>
+    <div id="navActions" class="flex items-center gap-3">
+      <a href="/" class="flex items-center gap-2 bg-white border border-gray-200 text-[#1A3C34] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:bg-gray-50 transition" title="الرجوع للصفحة الرئيسية"><i class="fas fa-home"></i><span class="hidden sm:inline">الرئيسية</span></a><a href="packages" class="flex items-center gap-2 bg-[#FFB800] text-[#111816] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:brightness-95 transition" title="باقات المتابعة الدراسية"><i class="fas fa-user-graduate"></i><span class="hidden sm:inline">باقات المتابعة</span><span class="sm:hidden">الباقات</span></a><button type="button" id="themeToggle" onclick="window.toggleTheme()" aria-pressed="false" class="theme-toggle relative w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm" title="الوضع الليلي"><i class="fas fa-moon icon-moon text-lg"></i><i class="fas fa-sun icon-sun text-lg"></i><span class="theme-label">الوضع الليلي</span></button><a href="/exams" class="sm:flex items-center px-3 h-10 rounded-xl border border-gray-200 bg-white font-bold text-xs sm:text-sm hover:bg-gray-50 transition"><i class="fas fa-file-alt nav-menu-icon"></i>صفحة الامتحانات</a>
       <span id="currentUserChip" style="line-height:2.5rem" class="hidden px-3 h-10 rounded-xl bg-[#E6EFEC] text-[#1A3C34] font-extrabold text-xs sm:text-sm items-center"></span>
-      <a href="/admin-exams" id="ownerDashboardBtn" style="line-height:2.5rem" class="hidden px-3 h-10 rounded-xl bg-[#1A3C34] text-white font-bold text-xs sm:text-sm items-center hover:bg-[#142E28] transition">داشبورد الامتحانات</a>
-      <button type="button" id="changeLockBtn" class="hidden px-3 h-10 rounded-xl border border-[#1A3C34]/20 bg-white font-bold text-xs sm:text-sm hover:bg-[#E6EFEC] transition">قفل الحماية</button>
-      <button type="button" id="logoutBtn" class="hidden px-3 h-10 rounded-xl border border-[#1A3C34]/20 bg-white font-bold text-xs sm:text-sm hover:bg-[#E6EFEC] transition">تسجيل الخروج</button>
+      <a href="/admin-exams" id="ownerDashboardBtn" style="line-height:2.5rem" class="hidden px-3 h-10 rounded-xl bg-[#1A3C34] text-white font-bold text-xs sm:text-sm items-center hover:bg-[#142E28] transition"><i class="fas fa-tachometer-alt nav-menu-icon"></i>داشبورد الامتحانات</a>
+      <button type="button" id="changeLockBtn" class="hidden px-3 h-10 rounded-xl border border-[#1A3C34]/20 bg-white font-bold text-xs sm:text-sm hover:bg-[#E6EFEC] transition"><i class="fas fa-lock nav-menu-icon"></i>قفل الحماية</button>
+      <button type="button" id="logoutBtn" class="hidden px-3 h-10 rounded-xl border border-[#1A3C34]/20 bg-white font-bold text-xs sm:text-sm hover:bg-[#E6EFEC] transition"><i class="fas fa-sign-out-alt nav-menu-icon"></i>تسجيل الخروج</button>
     </div>
   </div>
 </nav>
@@ -165,8 +184,8 @@
       <div class="mb-8">
         <h1 class="text-3xl font-extrabold mb-2">داشبورد المالك</h1>
         <p id="whoAmI" class="font-extrabold text-[#1A3C34] mb-2"></p>
-        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">فعل حسابات جديدة من هنا من غير ما تروح Firebase كل مرة. الأدمن له كل صلاحيات الامتحانات والإشعارات، والمالك له كل الصلاحيات وكمان يقدر يدخل الداشبورد دي ويدير الحسابات.</p>
-        <p class="text-sm font-bold text-amber-700 bg-amber-50 border border-amber-100 rounded-2xl p-4 mt-4 leading-relaxed">ملحوظة: إيقاف حساب بيمنعه من الداشبورد والصلاحيات على طول، لكن حذف مستخدم Firebase نفسه نهائيا بيحتاج Firebase Console. ولو صاحب حساب غير تليفونه أو نسي قفله، صفر قفله من هنا وهيعمل قفل جديد أول دخول.</p>
+        <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">فعل حسابات جديدة من هنا على طول. الأدمن له كل صلاحيات الامتحانات والإشعارات، والمالك له كل الصلاحيات وكمان يقدر يدخل الداشبورد دي ويدير الحسابات.</p>
+        <p class="text-sm font-bold text-amber-700 bg-amber-50 border border-amber-100 rounded-2xl p-4 mt-4 leading-relaxed">ملحوظة: إيقاف حساب بيمنعه من الداشبورد والصلاحيات على طول. ولو صاحب حساب غير تليفونه أو نسي قفله، صفر قفله من هنا وهيعمل قفل جديد أول دخول.</p>
       </div>
 
       <div id="messageBox" class="hidden rounded-2xl p-4 font-bold mb-6"></div>
@@ -212,7 +231,7 @@
         <p class="text-gray-500 font-semibold leading-relaxed max-w-3xl">نزل نسخة من بيانات الامتحانات والإشعارات والحسابات في ملف عندك، أو ارجع بنسخة قديمة. التصدير والاستيراد بيحصلوا وقت ما تدوس بس.</p>
       </div>
       <div class="card rounded-3xl p-6 sm:p-8 space-y-5">
-        <p class="text-sm font-bold text-amber-700 bg-amber-50 border border-amber-100 rounded-2xl p-4 leading-relaxed">ملحوظة مهمة: حسابات الدخول نفسها ما بتتنقلش بالنسخة الاحتياطية، ولا أقفال الحماية ولا أي أسرار بتتصدر. النسخة فيها بيانات الحسابات للمراجعة بس، وكل حساب لازم يتعمل من داشبورد المالك عشان يقدر يدخل.</p>
+        <p class="text-sm font-bold text-amber-700 bg-amber-50 border border-amber-100 rounded-2xl p-4 leading-relaxed">ملحوظة مهمة: حسابات الدخول نفسها ما بتتنقلش بالنسخة الاحتياطية، ولا أقفال الحماية. النسخة فيها بيانات الحسابات للمراجعة بس، وكل حساب لازم يتعمل من داشبورد المالك عشان يقدر يدخل.</p>
         <div class="grid gap-5 lg:grid-cols-2 items-start">
           <div class="space-y-4">
             <h3 class="text-lg font-extrabold">تصدير نسخة احتياطية</h3>
@@ -312,13 +331,10 @@ function showMessage(text, isError) {
 }
 
 function friendlyError(err) {
-  if (err && err.code === 'permission-denied') {
-    return 'قاعدة البيانات رفضت العملية. ده معناه غالبا إن قواعد Firestore الجديدة لسه ما اتنشرتش. انشر ملف قواعد مشروع الامتحانات في مشروع inneroom-space من Firebase Console، وبعدين جرب تاني.';
-  }
   if (err && err.code === 'auth/email-already-in-use') return 'الإيميل ده له حساب موجود أصلا. لو الحساب ده لصاحبه، ابعت له إعادة تعيين كلمة مرور من قايمة الحسابات أو فعله لو موقوف.';
   if (err && err.code === 'auth/weak-password') return 'كلمة المرور المؤقتة ضعيفة. خليها 6 حروف أو أرقام على الأقل.';
   if (err && err.code === 'auth/invalid-email') return 'الإيميل مش مظبوط. اتأكد منه وجرب تاني.';
-  return 'حصلت مشكلة: ' + ((err && err.message) ? err.message : 'خطأ مش معروف') + '. جرب تاني، ولو فضلت موجودة ابعت صورة للرسالة دي.';
+  return 'حصلت مشكلة. جرب تاني، ولو المشكلة فضلت موجودة كلم إدارة المنصة.';
 }
 
 let accounts = [];
@@ -554,10 +570,11 @@ document.getElementById('exportBackupBtn').addEventListener('click', async (ev) 
   btn.disabled = true;
   btn.textContent = 'جاري تجهيز النسخة...';
   try {
-    const [examsSnap, notificationsSnap, accountsSnap] = await Promise.all([
+    const [examsSnap, notificationsSnap, accountsSnap, scheduleSnap] = await Promise.all([
       getDocs(collection(db, 'exams')),
       getDocs(collection(db, 'examNotifications')),
-      getDocs(collection(db, 'examAdmins'))
+      getDocs(collection(db, 'examAdmins')),
+      getDocs(collection(db, 'examSchedule'))
     ]);
     const examItems = [];
     for (const d of examsSnap.docs) {
@@ -594,7 +611,7 @@ document.getElementById('exportBackupBtn').addEventListener('click', async (ev) 
     }
     const backup = {
       kind: 'inneroom-exams-backup',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       exportedBy: currentAdmin ? currentAdmin.name : '',
       includesExamFiles: includeFiles,
@@ -609,6 +626,20 @@ document.getElementById('exportBackupBtn').addEventListener('click', async (ev) 
           published: data.published === true,
           pinned: data.pinned === true,
           publishAt: Number.isFinite(toMs(data.publishAt)) ? new Date(toMs(data.publishAt)).toISOString() : null,
+          createdByName: data.createdByName || '',
+          createdAt: Number.isFinite(toMs(data.createdAt)) ? new Date(toMs(data.createdAt)).toISOString() : null
+        };
+      }),
+      schedule: scheduleSnap.docs.map((d) => {
+        const data = d.data();
+        return {
+          id: d.id,
+          subject: data.subject || '',
+          stageLabel: data.stageLabel || '',
+          examDate: data.examDate || '',
+          examTime: data.examTime || '',
+          note: data.note || '',
+          published: data.published === true,
           createdByName: data.createdByName || '',
           createdAt: Number.isFinite(toMs(data.createdAt)) ? new Date(toMs(data.createdAt)).toISOString() : null
         };
@@ -636,8 +667,8 @@ document.getElementById('exportBackupBtn').addEventListener('click', async (ev) 
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-    await logActivity('صدر نسخة احتياطية', examItems.length + ' امتحان و' + backup.notifications.length + ' إشعار' + (includeFiles ? ' مع ملفات الامتحانات' : ' من غير ملفات الامتحانات'), '');
-    backupStatus('نزلت النسخة الاحتياطية: ' + examItems.length + ' امتحان و' + backup.notifications.length + ' إشعار و' + backup.accounts.length + ' حساب للمراجعة. حسابات الدخول نفسها ما بتتنقلش بالنسخة دي.', false);
+    await logActivity('صدر نسخة احتياطية', examItems.length + ' امتحان و' + backup.notifications.length + ' إشعار و' + backup.schedule.length + ' ميعاد فاينل' + (includeFiles ? ' مع ملفات الامتحانات' : ' من غير ملفات الامتحانات'), '');
+    backupStatus('نزلت النسخة الاحتياطية: ' + examItems.length + ' امتحان و' + backup.notifications.length + ' إشعار و' + backup.schedule.length + ' ميعاد فاينل و' + backup.accounts.length + ' حساب للمراجعة. حسابات الدخول نفسها ما بتتنقلش بالنسخة دي.', false);
   } catch (err) {
     backupStatus(friendlyError(err), true);
   } finally {
@@ -652,7 +683,7 @@ document.getElementById('importBackupBtn').addEventListener('click', async (ev) 
   const mode = document.getElementById('backupImportMode').value === 'replace' ? 'replace' : 'skip';
   if (!file) { backupStatus('اختار ملف النسخة الاحتياطية الأول.', true); return; }
   const sure = window.confirm(mode === 'replace'
-    ? 'متأكد إنك عايز تستورد النسخة دي مع استبدال اسم اللينك الموجود؟ الامتحانات والإشعارات الموجودة بنفس اللينك أو نفس المعرف هتتستبدل ببيانات النسخة.'
+    ? 'متأكد إنك عايز تستورد النسخة دي مع استبدال اسم اللينك الموجود؟ الامتحانات والإشعارات ومواعيد الفاينل الموجودة بنفس اللينك أو نفس المعرف هتتستبدل ببيانات النسخة.'
     : 'متأكد إنك عايز تستورد النسخة دي مع تخطي اسم اللينك الموجود؟ اللي موجود دلوقتي مش هيتلمس.');
   if (!sure) return;
   btn.disabled = true;
@@ -664,16 +695,20 @@ document.getElementById('importBackupBtn').addEventListener('click', async (ev) 
       return;
     }
     // قراءة واحدة للموجود عشان نعرف نتخطى ايه ونستبدل ايه
-    const [existingExamsSnap, existingNotificationsSnap] = await Promise.all([
+    const [existingExamsSnap, existingNotificationsSnap, existingScheduleSnap] = await Promise.all([
       getDocs(collection(db, 'exams')),
-      getDocs(collection(db, 'examNotifications'))
+      getDocs(collection(db, 'examNotifications')),
+      getDocs(collection(db, 'examSchedule'))
     ]);
     const existingExams = new Map(existingExamsSnap.docs.map((d) => [d.id, d.data()]));
     const existingNotificationIds = new Set(existingNotificationsSnap.docs.map((d) => d.id));
+    const existingScheduleIds = new Set(existingScheduleSnap.docs.map((d) => d.id));
     let importedExams = 0;
     let skippedExams = 0;
     let importedNotifications = 0;
     let skippedNotifications = 0;
+    let importedSchedule = 0;
+    let skippedSchedule = 0;
 
     for (const item of backup.exams) {
       const slug = String(item && item.slug || '').trim().toLowerCase();
@@ -758,11 +793,51 @@ document.getElementById('importBackupBtn').addEventListener('click', async (ev) 
       importedNotifications += 1;
     }
 
+    for (const item of (Array.isArray(backup.schedule) ? backup.schedule : [])) {
+      const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(item && item.examDate || ''));
+      const timeValue = String(item && item.examTime || '');
+      const timeMatch = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(timeValue);
+      if (!item || !item.subject || !dateMatch || (timeValue && !timeMatch)) { skippedSchedule += 1; continue; }
+      const sortDate = new Date(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3]),
+        timeMatch ? Number(timeMatch[1]) : 0, timeMatch ? Number(timeMatch[2]) : 0);
+      if (!Number.isFinite(sortDate.getTime())) { skippedSchedule += 1; continue; }
+      const id = String(item.id || '').trim();
+      if (id && existingScheduleIds.has(id) && mode === 'skip') { skippedSchedule += 1; continue; }
+      const data = {
+        subject: String(item.subject),
+        stageLabel: String(item.stageLabel || ''),
+        examDate: String(item.examDate),
+        examTime: timeValue,
+        note: String(item.note || ''),
+        published: item.published === true,
+        sortAt: Timestamp.fromDate(sortDate),
+        createdByName: String(item.createdByName || currentAdmin.name),
+        updatedByUid: currentUser.uid,
+        updatedByName: currentAdmin.name,
+        updatedAt: serverTimestamp()
+      };
+      if (id && /^[A-Za-z0-9_-]+$/.test(id)) {
+        await setDoc(doc(db, 'examSchedule', id), {
+          ...data,
+          ...(existingScheduleIds.has(id) ? {} : { createdByUid: currentUser.uid, createdAt: serverTimestamp() })
+        }, { merge: true });
+      } else {
+        await addDoc(collection(db, 'examSchedule'), {
+          ...data,
+          createdByUid: currentUser.uid,
+          createdAt: serverTimestamp()
+        });
+      }
+      importedSchedule += 1;
+    }
+
     await logActivity('استورد نسخة احتياطية',
       'امتحانات رجعت ' + importedExams + ' واتخطت ' + skippedExams + '، إشعارات رجعت ' + importedNotifications + ' واتخطت ' + skippedNotifications
+      + '، مواعيد فاينل رجعت ' + importedSchedule + ' واتخطت ' + skippedSchedule
       + (mode === 'replace' ? ' مع الاستبدال' : ' مع التخطي'), '');
     backupStatus('خلص الاستيراد. امتحانات رجعت: ' + importedExams + '، واتخطت: ' + skippedExams
       + '. إشعارات رجعت: ' + importedNotifications + '، واتخطت: ' + skippedNotifications
+      + '. مواعيد فاينل رجعت: ' + importedSchedule + '، واتخطت: ' + skippedSchedule
       + '. حسابات الدخول ما اتنقلتش، دي بتتعمل من داشبورد المالك.', false);
   } catch (err) {
     backupStatus(err && err.name === 'SyntaxError'
@@ -1026,7 +1101,7 @@ async function deleteActivityItem(id) {
     renderActivity(activityItems);
     setActivityStatus('اتحذف سجل النشاط.', false);
   } catch (e) {
-    setActivityStatus('ما قدرتش أحذف السجل. اتأكد إن قواعد Firestore الجديدة اتنشرت في مشروع inneroom-space.', true);
+    setActivityStatus('ما قدرتش أحذف السجل. حصلت مشكلة. جرب تاني، ولو المشكلة فضلت موجودة كلم إدارة المنصة.', true);
   }
 }
 
@@ -1050,7 +1125,7 @@ async function clearActivityLog() {
     renderActivity(activityItems);
     setActivityStatus('اتحذف سجل النشاط كله (' + deleted + ' سجل).', false);
   } catch (e) {
-    setActivityStatus('ما قدرتش أحذف السجل كله. اتأكد إن قواعد Firestore الجديدة اتنشرت في مشروع inneroom-space.', true);
+    setActivityStatus('ما قدرتش أحذف السجل كله. حصلت مشكلة. جرب تاني، ولو المشكلة فضلت موجودة كلم إدارة المنصة.', true);
   } finally {
     if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-trash-alt"></i> حذف السجل كله'; }
   }
@@ -1066,7 +1141,7 @@ function startActivityListening() {
     renderActivity(items);
   }, () => {
     const box = document.getElementById('activityList');
-    if (box) box.innerHTML = '<p class="font-bold text-red-600 text-center py-4">مش قادر أقرا سجل النشاط. اتأكد إن قواعد Firestore الجديدة اتنشرت.</p>';
+    if (box) box.innerHTML = '<p class="font-bold text-red-600 text-center py-4">مش قادر أعرض سجل النشاط دلوقتي. حصلت مشكلة. جرب تاني، ولو المشكلة فضلت موجودة كلم إدارة المنصة.</p>';
   });
 }
 
@@ -1090,7 +1165,7 @@ function gateError(text) {
 function showBootstrap() {
   gateMode = 'bootstrap';
   gateShell('إعداد أول مالك',
-    '<p class="text-gray-500 font-semibold text-center leading-relaxed mb-6">دي أول مرة تدخل بحساب المالك الأساسي. اكتب اسمك اللي هيظهر في الداشبورد وفي سجل النشاط، وبعدها هتعمل قفل حماية لحسابك. دي المرة الوحيدة اللي احتجت فيها تعمل حساب من Firebase، وبعد كده كل الحسابات هتتعمل من داشبورد المالك.</p>'
+    '<p class="text-gray-500 font-semibold text-center leading-relaxed mb-6">دي أول مرة تدخل بحساب المالك الأساسي. اكتب اسمك اللي هيظهر في الداشبورد وفي سجل النشاط، وبعدها هتعمل قفل حماية لحسابك. وبعد كده كل الحسابات هتتعمل من داشبورد المالك.</p>'
     + '<form id="bootstrapForm" class="space-y-4">'
     + '<div><label class="block text-sm font-bold mb-2" for="bootstrapName">اسمك</label>'
     + '<input id="bootstrapName" required class="input-field" placeholder="مثال: محمد خالد"></div>'
@@ -1155,7 +1230,7 @@ function showLockSetup(isChange) {
         try {
           passkey = await registerPasskey();
         } catch (err) {
-          gateError('البصمة ما اتفعلتش: ' + (err.message || 'حصلت مشكلة') + ' تقدر تدوس رقم سري بس وتكمل، أو تجرب البصمة تاني.');
+          gateError('البصمة ما اتفعلتش. تقدر تدوس رقم سري بس وتكمل، أو تجرب البصمة تاني.');
           buttons.forEach((b) => { b.disabled = false; });
           return;
         }
@@ -1222,7 +1297,7 @@ function showUnlock(forChange) {
         await verifyPasskey(lock.passkey);
         done();
       } catch (err) {
-        gateError((err.message || 'البصمة ما اشتغلتش.') + ' جرب رقمك السري.');
+        gateError('البصمة ما اشتغلتش. جرب رقمك السري.');
         ev.currentTarget.disabled = false;
       }
     });
@@ -1427,6 +1502,27 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
   if (currentUser) sessionStorage.removeItem(lockSessionKey(currentUser.uid));
   await signOut(auth);
 });
+</script>
+
+<script>
+(function () {
+  var btn = document.getElementById('navMenuBtn');
+  var panel = document.getElementById('navActions');
+  if (!btn || !panel) return;
+  function closeMenu() { panel.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    var open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  panel.addEventListener('click', function (ev) {
+    if (ev.target.closest('a, button')) closeMenu();
+  });
+  document.addEventListener('click', function (ev) {
+    if (panel.classList.contains('open') && !panel.contains(ev.target)) closeMenu();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeMenu(); });
+})();
 </script>
 </body>
 </html>

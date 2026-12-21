@@ -469,7 +469,7 @@ async function startExam() {
     btn.textContent = 'ابدأ الامتحان';
     errBox.textContent = (err && err.code === 'permission-denied')
       ? 'الامتحان مش متاح للدخول دلوقتي، ممكن يكون ميعاده لسه ما جاش أو مدته انتهت. حدث الصفحة وشوف حالته.'
-      : 'حصلت مشكلة واحنا بنجهز الامتحان. جرب تاني، ولو المشكلة فضلت بلغ إدارة المنصة.';
+      : 'حصلت مشكلة. جرب تاني، ولو المشكلة فضلت موجودة كلم إدارة المنصة.';
     errBox.classList.remove('hidden');
     return;
   }
@@ -726,7 +726,7 @@ function loadExam() {
     if (running) return;
     entryBox.innerHTML = '<div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-graduation-cap text-3xl"></i></div>'
       + '<h1 class="text-2xl font-extrabold mb-3">مش قادرين نوصل للامتحان دلوقتي</h1>'
-      + '<p class="text-gray-500 font-semibold mb-6">حصلت مشكلة في الاتصال. جرب تحدث الصفحة بعد شوية.</p>'
+      + '<p class="text-gray-500 font-semibold mb-6">حصلت مشكلة. جرب تاني، ولو المشكلة فضلت موجودة كلم إدارة المنصة.</p>'
       + '<a href="/exams" class="inline-block bg-[#1A3C34] text-white font-extrabold px-7 py-3.5 rounded-2xl hover:bg-[#142E28] transition">صفحة الامتحانات</a>';
   });
 }

@@ -52,6 +52,10 @@
   .card { background:#fff; border:1px solid rgba(26,60,52,.09); box-shadow:0 8px 28px rgba(26,60,52,.06); }
   .filter-btn { border:1px solid rgba(26,60,52,.16); background:#fff; color:#1A3C34; white-space:nowrap; }
   .filter-btn.active { background:#1A3C34; color:#fff; border-color:#1A3C34; }
+  @media (max-width: 639px) {
+    #filters { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
+    #filters .filter-btn { min-width:0; padding:10px 2px; font-size:clamp(10.5px, 3.2vw, 12px); line-height:1.35; }
+  }
   .input-field { background-color:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px 16px; width:100%; outline:none; transition:border-color .15s, box-shadow .15s, background-color .15s; font-weight:600; }
   .input-field:focus { border-color:#1A3C34; background-color:#fff; box-shadow:0 0 0 4px rgba(26,60,52,.1); }
   .input-field:disabled { opacity:.55; }
@@ -195,11 +199,22 @@ document.addEventListener('click', function (ev) {
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-center gap-2 mb-8" id="filters">
-      <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full font-bold text-sm transition">الكل</button>
-      <button type="button" data-filter="open" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm transition">المفتوحة الآن</button>
-      <button type="button" data-filter="upcoming" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm transition">اللي جاية</button>
-      <button type="button" data-filter="ended" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm transition">اللي انتهت</button>
+    <section id="scheduleSection" class="hidden mb-10">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center shadow-md flex-shrink-0"><i class="fas fa-calendar-alt text-lg"></i></span>
+        <div>
+          <h3 class="text-2xl font-extrabold leading-tight">مواعيد امتحانات الفاينل</h3>
+          <p class="text-sm font-semibold text-gray-500">مواعيد الامتحانات الرسمية مرتبة من الأقرب.</p>
+        </div>
+      </div>
+      <div id="scheduleGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <div class="sm:flex sm:flex-wrap sm:justify-center sm:gap-2 mb-8" id="filters">
+      <button type="button" data-filter="all" class="filter-btn active sm:px-5 py-2.5 rounded-full font-bold sm:text-sm transition">الكل</button>
+      <button type="button" data-filter="open" class="filter-btn sm:px-5 py-2.5 rounded-full font-bold sm:text-sm transition">المفتوحة الآن</button>
+      <button type="button" data-filter="upcoming" class="filter-btn sm:px-5 py-2.5 rounded-full font-bold sm:text-sm transition">اللي جاية</button>
+      <button type="button" data-filter="ended" class="filter-btn sm:px-5 py-2.5 rounded-full font-bold sm:text-sm transition">اللي انتهت</button>
     </div>
 
     <div id="stateBox" class="card rounded-3xl p-10 text-center">
@@ -436,9 +451,134 @@ function loadManualNotifications() {
   });
 }
 
+// مواعيد امتحانات الفاينل المنشورة، استعلام واحد بحد معقول
+let scheduleItems = [];
+
+function scheduleDateParts(item) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(item.examDate || ''));
+  if (!match) return null;
+  return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
+}
+
+function scheduleDateTimeMs(item) {
+  const parts = scheduleDateParts(item);
+  if (!parts) return NaN;
+  const time = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(item.examTime || ''));
+  return new Date(parts.year, parts.month - 1, parts.day,
+    time ? Number(time[1]) : 0, time ? Number(time[2]) : 0).getTime();
+}
+
+function scheduleDaysLeft(item, now) {
+  const parts = scheduleDateParts(item);
+  if (!parts) return NaN;
+  const today = new Date(now);
+  const startToday = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+  const examDay = new Date(parts.year, parts.month - 1, parts.day).getTime();
+  return Math.round((examDay - startToday) / 86400000);
+}
+
+function schedulePassed(item, now) {
+  if (item.examTime) return scheduleDateTimeMs(item) < now;
+  return scheduleDaysLeft(item, now) < 0;
+}
+
+function scheduleRemainingLabel(item, now) {
+  if (schedulePassed(item, now)) return 'عدى';
+  const days = scheduleDaysLeft(item, now);
+  if (days === 0) return 'النهاردة';
+  if (days === 1) return 'بكرة';
+  if (days === 2) return 'فاضل يومين';
+  if (days <= 10) return 'فاضل ' + days + ' أيام';
+  return 'فاضل ' + days + ' يوم';
+}
+
+function sortScheduleItems(items, now) {
+  return (items || []).slice().sort((a, b) => {
+    const aPassed = schedulePassed(a, now);
+    const bPassed = schedulePassed(b, now);
+    if (aPassed !== bPassed) return aPassed ? 1 : -1;
+    return aPassed
+      ? scheduleDateTimeMs(b) - scheduleDateTimeMs(a)
+      : scheduleDateTimeMs(a) - scheduleDateTimeMs(b);
+  });
+}
+
+function scheduleCardHtml(item, now) {
+  const parts = scheduleDateParts(item);
+  const examDay = new Date(parts.year, parts.month - 1, parts.day);
+  const monthName = new Intl.DateTimeFormat('ar-EG', { month: 'long' }).format(examDay);
+  const fullDate = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(examDay);
+  const passed = schedulePassed(item, now);
+  const days = scheduleDaysLeft(item, now);
+  let timeLine = '';
+  if (item.examTime) {
+    const timeText = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit' })
+      .format(new Date(scheduleDateTimeMs(item)));
+    timeLine = '<p class="text-sm font-bold text-gray-600 mt-1"><i class="fas fa-clock ml-1 text-[#2E7D5B]"></i>الساعة ' + esc(timeText) + '</p>';
+  }
+  const badge = passed
+    ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gray-100 text-gray-500 border border-gray-200">عدى</span>'
+    : days === 0
+      ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">النهاردة</span>'
+      : '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">' + esc(scheduleRemainingLabel(item, now)) + '</span>';
+  return '<article class="card rounded-3xl p-5 flex gap-4 fade-in' + (passed ? ' opacity-60' : '') + '">'
+    + '<div class="w-16 flex-shrink-0 rounded-2xl bg-[#E6EFEC] text-center py-3 self-start">'
+    +   '<span class="block text-2xl font-extrabold leading-none text-[#1A3C34]">' + esc(parts.day) + '</span>'
+    +   '<span class="block text-xs font-extrabold text-[#2E7D5B] mt-1.5">' + esc(monthName) + '</span>'
+    + '</div>'
+    + '<div class="flex-1 min-w-0">'
+    +   '<div class="flex flex-wrap items-start justify-between gap-2">'
+    +     '<h4 class="text-lg font-extrabold leading-snug">' + esc(item.subject) + '</h4>' + badge
+    +   '</div>'
+    +   (item.stageLabel ? '<p class="text-sm font-bold text-[#2E7D5B] mt-0.5">' + esc(item.stageLabel) + '</p>' : '')
+    +   '<p class="text-sm font-semibold text-gray-600 mt-2"><i class="fas fa-calendar-day ml-1 text-[#2E7D5B]"></i>' + esc(fullDate) + '</p>'
+    +   timeLine
+    +   (item.note ? '<p class="text-sm font-semibold text-gray-500 leading-relaxed mt-2">' + esc(item.note) + '</p>' : '')
+    + '</div>'
+    + '</article>';
+}
+
+function renderSchedule() {
+  const section = document.getElementById('scheduleSection');
+  const gridBox = document.getElementById('scheduleGrid');
+  if (!section || !gridBox) return;
+  const now = Date.now();
+  const items = sortScheduleItems(scheduleItems.filter((item) => scheduleDateParts(item)), now);
+  if (!items.length) {
+    section.classList.add('hidden');
+    gridBox.innerHTML = '';
+    return;
+  }
+  section.classList.remove('hidden');
+  gridBox.innerHTML = items.map((item) => scheduleCardHtml(item, now)).join('');
+}
+
+function loadSchedule() {
+  const q = query(collection(db, 'examSchedule'), where('published', '==', true), limit(100));
+  onSnapshot(q, (snap) => {
+    scheduleItems = snap.docs.map((d) => {
+      const data = d.data();
+      return {
+        id: d.id,
+        subject: data.subject || '',
+        stageLabel: data.stageLabel || '',
+        examDate: data.examDate || '',
+        examTime: data.examTime || '',
+        note: data.note || '',
+        published: data.published === true
+      };
+    }).filter((item) => item.subject && scheduleDateParts(item));
+    renderSchedule();
+  }, () => {
+    scheduleItems = [];
+    renderSchedule();
+  });
+}
+
 function render() {
   lastAutoExams = exams;
   renderNotifications();
+  renderSchedule();
   if (loadError) {
     grid.classList.add('hidden');
     stateBox.classList.remove('hidden');
@@ -496,13 +636,12 @@ onSnapshot(q, (snap) => {
   render();
 }, (err) => {
   loaded = true;
-  loadError = (err && err.code === 'permission-denied')
-    ? 'قواعد قاعدة البيانات لسه مش منشورة لصفحة الامتحانات. بلغ إدارة المنصة وهتتظبط.'
-    : 'حصلت مشكلة في الاتصال. جرب تحدث الصفحة بعد شوية.';
+  loadError = 'حصلت مشكلة. جرب تاني، ولو المشكلة فضلت موجودة كلم إدارة المنصة.';
   render();
 });
 
 loadManualNotifications();
+loadSchedule();
 
 // تحديث الحالات لوحدها لو ميعاد فتح أو قفل عدى والصفحة مفتوحة
 setInterval(render, 30000);
