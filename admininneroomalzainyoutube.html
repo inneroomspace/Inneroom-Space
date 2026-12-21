@@ -200,14 +200,28 @@ let page = 'youtube', editingId = null, items = {}, unsub = null, unsubCodes = n
 
 // Auth
 onAuthStateChanged(auth, u => {
-  if (u && u.email !== ADMIN_EMAIL) { signOut(auth); return; }
-  $('authOverlay').classList.toggle('hidden', !!u);
-  $('appRoot').classList.toggle('hidden', !u);
-  if (u) load();
+  const isAdminUser = !!u && String(u.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+  if (u && !isAdminUser) {
+    $('appRoot').classList.add('hidden');
+    $('authOverlay').classList.remove('hidden');
+    $('loginError').textContent = 'الدخول ده للإدارة بس. حساب الطالب ما يقدرش يدخل هنا.';
+    $('loginError').classList.remove('hidden');
+    signOut(auth);
+    return;
+  }
+  $('authOverlay').classList.toggle('hidden', isAdminUser);
+  $('appRoot').classList.toggle('hidden', !isAdminUser);
+  if (isAdminUser) load();
 });
 $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  try { await signInWithEmailAndPassword(auth, $('email').value, $('password').value); $('loginError').classList.add('hidden'); }
+  const email = $('email').value.trim().toLowerCase();
+  if (email !== ADMIN_EMAIL) {
+    $('loginError').textContent = 'الدخول ده للإدارة بس. حساب الطالب ما يقدرش يدخل هنا.';
+    $('loginError').classList.remove('hidden');
+    return;
+  }
+  try { await signInWithEmailAndPassword(auth, email, $('password').value); $('loginError').classList.add('hidden'); }
   catch { $('loginError').textContent = 'البيانات غير صحيحة.'; $('loginError').classList.remove('hidden'); }
 });
 $('logoutBtn').onclick = () => signOut(auth);

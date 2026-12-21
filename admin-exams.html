@@ -2207,6 +2207,51 @@ window.__onStaffLogout = () => {
 };
 startAccountGate();
 
+
+// دخول واحد من داشبورد المنصة: لو الصفحة مفتوحة جوه الداشبورد، بنستقبل نفس
+// الإيميل وكلمة المرور من الصفحة الأم على نفس الدومين بس، ونسجل الدخول تلقائيا.
+// قفل الحماية بالبصمة والرقم السري بيشتغل بعدها زي ما هو.
+let autoLoginTried = false;
+const embeddedInDashboard = window.parent !== window && location.origin !== 'null';
+if (embeddedInDashboard) {
+  const emailInput = document.getElementById('adminEmail');
+  if (emailInput && !emailInput.value) emailInput.value = BOOTSTRAP_OWNER_EMAIL;
+  const hint = document.createElement('p');
+  hint.className = 'text-sm font-bold text-center bg-green-50 text-green-700 rounded-2xl px-4 py-3 mb-4';
+  hint.textContent = 'لو كلمة المرور واحدة في المنصة والامتحانات هتفتح لوحدها. ولو طلبها هنا اكتبها مرة واحدة بس.';
+  const form = document.getElementById('loginForm');
+  if (form) form.parentNode.insertBefore(hint, form);
+}
+window.addEventListener('message', async (ev) => {
+  if (ev.origin !== location.origin) return;
+  if (ev.source !== window.parent) return;
+  if (!ev.data || typeof ev.data.type !== 'string') return;
+  if (ev.data.type === 'inneroom-exams-logout') {
+    if (currentUser) {
+      sessionStorage.removeItem(lockSessionKey(currentUser.uid));
+      await signOut(auth);
+    }
+    return;
+  }
+  if (ev.data.type !== 'inneroom-exams-login') return;
+  if (currentUser || autoLoginTried) return;
+  const email = String(ev.data.email || '').trim();
+  const password = String(ev.data.password || '');
+  if (!email || !password) return;
+  autoLoginTried = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    window.parent.postMessage({ type: 'inneroom-exams-login-result', ok: true }, location.origin);
+  } catch (err) {
+    autoLoginTried = false;
+    showLogin('كلمة المرور مختلفة بين المنصة والامتحانات. خليها واحدة في المكانين، أو سجل دخولك هنا يدويا.');
+    window.parent.postMessage({ type: 'inneroom-exams-login-result', ok: false }, location.origin);
+  }
+});
+if (embeddedInDashboard) {
+  window.parent.postMessage({ type: 'inneroom-exams-ready' }, location.origin);
+}
+
 document.getElementById('loginForm').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const btn = document.getElementById('loginBtn');
