@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F3F5F4">
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('inneroom-exams-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.setAttribute('aria-pressed', document.documentElement.classList.contains('dark') ? 'true' : 'false');
+  });
+  window.toggleTheme = function () {
+    var dark = document.documentElement.classList.toggle('dark');
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('inneroom-exams-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    var btn = document.getElementById('themeToggle');
+    if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#1C1C1E' : '#F3F5F4');
+  };
+})();
+</script>
+<title>مواعيد امتحانات الفاينل | inneroom.space</title>
+<meta name="description" content="مواعيد امتحانات الفاينل على منصة inneroom.space مرتبة من الأقرب.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+  :root {
+    --bg-body: #F3F5F4;
+    --text-main: #111816;
+    --green-brand: #1A3C34;
+    --green-bg-rich: #142E28;
+    --green-light: #2C5F52;
+    --yellow-accent: #FFB800;
+  }
+  body { font-family: 'Cairo', sans-serif; background-color: var(--bg-body); color: var(--text-main); scroll-behavior: smooth; }
+  .glass-nav { background: rgba(255,255,255,.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(26,60,52,.1); }
+  .hero-light { background:#ffffff; border:1px solid #EAF0ED; border-radius:36px; overflow:hidden; position:relative; box-shadow:0 10px 40px rgba(26,60,52,.06); }
+  .hero-light::before { content:""; position:absolute; width:420px; height:420px; border-radius:9999px; background:#EAF6F0; top:-180px; left:-120px; pointer-events:none; }
+  .hero-img-wrap { position:relative; }
+  .hero-img-wrap::before { content:""; position:absolute; width:110px; height:110px; bottom:-28px; left:-28px; background-image:radial-gradient(#BFDCCB 2.2px, transparent 2.4px); background-size:16px 16px; border-radius:24px; pointer-events:none; }
+  .hero-img-clean { position:relative; border-radius:48px 20px 48px 20px; overflow:hidden; border:1px solid #E7EEEA; box-shadow:0 0 0 9px #ffffff, 0 0 0 10.5px #CFE3D8, 0 24px 48px rgba(26,60,52,.12); }
+  .hero-img-clean img { width:100%; display:block; object-fit:cover; aspect-ratio:16/10; object-position:center 35%; }
+  .card { background:#fff; border:1px solid rgba(26,60,52,.09); box-shadow:0 8px 28px rgba(26,60,52,.06); }
+  .filter-btn { border:1px solid rgba(26,60,52,.16); background:#fff; color:#1A3C34; white-space:nowrap; }
+  .filter-btn.active { background:#1A3C34; color:#fff; border-color:#1A3C34; }
+  @media (max-width: 639px) {
+    #filters { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
+    #filters .filter-btn { min-width:0; padding:10px 2px; font-size:clamp(10.5px, 3.2vw, 12px); line-height:1.35; }
+  }
+  .input-field { background-color:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px 16px; width:100%; outline:none; transition:border-color .15s, box-shadow .15s, background-color .15s; font-weight:600; }
+  .input-field:focus { border-color:#1A3C34; background-color:#fff; box-shadow:0 0 0 4px rgba(26,60,52,.1); }
+  .input-field:disabled { opacity:.55; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+  .fade-in { animation:fadeIn .6s ease-out both; }
+  #runner:fullscreen { background:#fff; }
+  #runner:fullscreen #examFrame { height:calc(100dvh - 56px); }
+
+  /* الوضع الليلي: رمادي محايد هادي، والأخضر لمسة صغيرة بس */
+  .theme-toggle { background:#fff; border:1px solid #E5E7EB; color:#1A3C34; }
+  .theme-toggle:hover { background:#F6F9F8; }
+  .theme-toggle .icon-sun { display:none; }
+  html.dark .theme-toggle .icon-sun { display:inline-block; }
+  html.dark .theme-toggle .icon-moon { display:none; }
+  html.dark { color-scheme:dark; --bg-body:#1C1C1E; --text-main:#F2F2F2; --green-bg-rich:#262626; }
+  html.dark body { background-color:#1C1C1E; color:#F2F2F2; }
+  html.dark .glass-nav { background:rgba(28,28,30,.92); border-bottom:1px solid #383838; }
+  html.dark .card, html.dark .hero-light { background:#262626; border-color:#383838; box-shadow:0 10px 36px rgba(0,0,0,.32); }
+  html.dark .hero-light::before { background:#2C2C2C; }
+  html.dark .hero-img-wrap::before { background-image:radial-gradient(#484848 2.2px, transparent 2.4px); }
+  html.dark .hero-img-clean { border-color:#383838; box-shadow:0 0 0 9px #262626, 0 0 0 10.5px #383838, 0 24px 48px rgba(0,0,0,.4); }
+  html.dark .filter-btn { background:#262626; color:#F2F2F2; border-color:#383838; }
+  html.dark .filter-btn.active { background:#2E7D5B; color:#fff; border-color:#2E7D5B; }
+  html.dark .input-field { background-color:#2C2C2C; border-color:#383838; color:#F2F2F2; }
+  html.dark .input-field:focus { border-color:#2E7D5B; background-color:#2C2C2C; box-shadow:0 0 0 4px rgba(46,125,91,.28); }
+  html.dark .input-field::placeholder { color:#8E8E93; }
+  html.dark select.input-field option { background:#2C2C2C; color:#F2F2F2; }
+  html.dark input[type="checkbox"], html.dark input[type="radio"] { accent-color:#2E7D5B; }
+  html.dark .theme-toggle { background:#262626; border-color:#383838; color:#F2F2F2; }
+  html.dark .theme-toggle:hover { background:#2C2C2C; }
+  html.dark .bg-white { background-color:#262626 !important; }
+  html.dark .bg-gray-50, html.dark .bg-gray-100, html.dark .bg-\[\#F6F9F8\], html.dark .bg-\[\#E6EFEC\] { background-color:#2C2C2C !important; }
+  html.dark .bg-red-50 { background-color:#3B2727 !important; }
+  html.dark .bg-amber-50, html.dark .bg-\[\#FFF3D6\] { background-color:#38301F !important; }
+  html.dark .bg-emerald-50 { background-color:#26362D !important; }
+  html.dark .bg-\[\#1A3C34\] { background-color:#2E7D5B !important; }
+  html.dark .glass-nav .w-10.h-10.bg-\[\#1A3C34\] { background-color:#1A3C34 !important; }
+  html.dark #notificationsModal .bg-\[\#1A3C34\] { background-color:#2C2C2C !important; border-bottom:1px solid #383838; }
+  html.dark .hover\:bg-\[\#142E28\]:hover { background-color:#359668 !important; }
+  html.dark .hover\:bg-\[\#E6EFEC\]:hover, html.dark .hover\:bg-\[\#F6F9F8\]:hover, html.dark .hover\:bg-gray-50:hover { background-color:#333333 !important; }
+  html.dark .hover\:bg-red-50:hover { background-color:#463030 !important; }
+  html.dark .hover\:bg-amber-50:hover { background-color:#403824 !important; }
+  html.dark .text-gray-400, html.dark .text-gray-500, html.dark .text-gray-600 { color:#A8A8A8 !important; }
+  html.dark .text-\[\#111816\] { color:#F2F2F2 !important; }
+  html.dark .text-\[\#1A3C34\] { color:#93C5A8 !important; }
+  html.dark .text-\[\#2E7D5B\], html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-\[\#4ADE80\] { color:#8FD0AE !important; }
+  html.dark .hover\:text-\[\#4ADE80\]:hover { color:#8FD0AE !important; }
+  html.dark .text-red-500, html.dark .text-red-600, html.dark .text-red-700 { color:#F08A80 !important; }
+  html.dark .text-amber-600, html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-\[\#8A5A00\] { color:#E8C476 !important; }
+  html.dark a[href="packages"].bg-\[\#FFB800\], html.dark .bg-\[\#FFB800\].text-\[\#111816\] { color:#111816 !important; }
+  html.dark .border-gray-50, html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-\[\#CFE3D8\],
+  html.dark .border-\[\#1A3C34\]\/10, html.dark .border-\[\#1A3C34\]\/20, html.dark .border-\[\#1A3C34\]\/25 { border-color:#383838 !important; }
+  html.dark .border-red-100, html.dark .border-red-200 { border-color:#5A3838 !important; }
+  html.dark .border-amber-100, html.dark .border-amber-200, html.dark .border-amber-300 { border-color:#5A4D2E !important; }
+  html.dark .border-emerald-100, html.dark .border-emerald-200 { border-color:#385244 !important; }
+  html.dark #siteFooter { border-top:1px solid #383838; }
+  html.dark #runner { background:#1C1C1E !important; }
+  html.dark #runner:fullscreen { background:#1C1C1E; }
+  html.dark #examFrame { background:#fff !important; }
+  html.dark ::selection { background:#2E7D5B; color:#fff; }
+  html.dark :focus-visible { outline-color:#2E7D5B; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<nav class="glass-nav fixed w-full z-50 top-0">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3 cursor-pointer group" onclick="location.href='/'">
+      <div class="w-10 h-10 bg-[#1A3C34] rounded-xl flex items-center justify-center text-white shadow-lg transition transform group-hover:scale-105">
+        <i class="fas fa-graduation-cap text-xl"></i>
+      </div>
+      <div class="hidden sm:block">
+        <h1 class="text-xl font-bold text-[#111816] leading-tight">inneroom Space</h1>
+        <p class="text-xs text-[#1A3C34] font-bold opacity-80">منصتك التعليمية</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/" class="flex items-center gap-2 bg-white border border-gray-200 text-[#1A3C34] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:bg-gray-50 transition" title="الرجوع للصفحة الرئيسية"><i class="fas fa-home"></i><span class="hidden sm:inline">الرئيسية</span></a><a href="packages" class="flex items-center gap-2 bg-[#FFB800] text-[#111816] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:brightness-95 transition" title="باقات المتابعة الدراسية"><i class="fas fa-user-graduate"></i><span class="hidden sm:inline">باقات المتابعة</span><span class="sm:hidden">الباقات</span></a><a href="exams.html" class="flex items-center gap-2 bg-white border border-gray-200 text-[#1A3C34] px-3 sm:px-4 h-10 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:bg-gray-50 transition" title="الرجوع لصفحة الامتحانات"><i class="fas fa-file-alt"></i><span class="hidden sm:inline">الامتحانات</span></a><button type="button" id="themeToggle" onclick="window.toggleTheme()" aria-pressed="false" class="theme-toggle relative w-10 h-10 rounded-xl flex items-center justify-center transition shadow-sm" title="الوضع الليلي"><i class="fas fa-moon icon-moon text-lg"></i><i class="fas fa-sun icon-sun text-lg"></i></button>    </div>
+  </div>
+</nav>
+
+<main class="flex-grow pt-24 pb-6">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="w-11 h-11 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center shadow-md flex-shrink-0"><i class="fas fa-calendar-alt text-lg"></i></span>
+      <div>
+        <h2 class="text-3xl font-extrabold leading-tight">مواعيد امتحانات الفاينل</h2>
+        <p class="text-sm font-semibold text-gray-500">كل مواعيد الامتحانات الرسمية مرتبة من الأقرب، واللي عدى باهت في الآخر.</p>
+      </div>
+    </div>
+    <div class="mb-8">
+      <a href="exams.html" class="inline-flex items-center gap-2 bg-white border border-gray-200 text-[#1A3C34] px-5 py-2.5 rounded-full font-extrabold text-sm shadow-sm hover:bg-gray-50 transition"><i class="fas fa-arrow-right"></i> رجوع لصفحة الامتحانات</a>
+    </div>
+    <div id="scheduleState" class="card rounded-3xl p-10 text-center">
+      <p class="font-bold text-gray-500">جاري تحميل المواعيد...</p>
+    </div>
+    <div id="scheduleGrid" class="hidden grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</main>
+
+<footer id="siteFooter" style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+  <div class="container mx-auto px-6 text-center">
+    <div class="flex justify-center items-center gap-2 mb-4">
+      <i class="fas fa-book-reader text-white opacity-70"></i>
+      <span class="font-bold text-lg">inneroom Space</span>
+    </div>
+    <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
+    <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
+      <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300"><i class="fab fa-facebook-f text-lg"></i></a>
+      <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300"><i class="fab fa-twitter text-lg"></i></a>
+      <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300"><i class="fab fa-instagram text-lg"></i></a>
+      <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300"><i class="fab fa-whatsapp text-xl"></i></a>
+      <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300"><i class="fas fa-envelope text-lg"></i></a>
+    </div>
+    <div class="mb-8 flex justify-center items-center gap-6">
+      <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">سياسة الخصوصية</a>
+      <span class="text-white opacity-20 text-sm">|</span>
+      <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">من نحن</a>
+    </div>
+    <div class="mb-6">
+      <p class="text-sm font-bold tracking-wide">Developed by <a href="http://al-zain.site" target="_blank" rel="noopener noreferrer" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a></p>
+    </div>
+    <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, query, where, onSnapshot, limit } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBQfano8CHM3munbNmwEd1NltX4_IF4H_w",
+  authDomain: "inneroom-space.firebaseapp.com",
+  projectId: "inneroom-space",
+  storageBucket: "inneroom-space.firebasestorage.app",
+  messagingSenderId: "964751205287",
+  appId: "1:964751205287:web:03df611082791c990a0c82"
+};
+
+const db = getFirestore(initializeApp(firebaseConfig));
+
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// مواعيد امتحانات الفاينل المنشورة، نفس استعلام صفحة الامتحانات بالظبط
+let scheduleItems = [];
+let scheduleLoaded = false;
+
+function scheduleDateParts(item) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(item.examDate || ''));
+  if (!match) return null;
+  return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
+}
+
+function scheduleDateTimeMs(item) {
+  const parts = scheduleDateParts(item);
+  if (!parts) return NaN;
+  const time = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(item.examTime || ''));
+  return new Date(parts.year, parts.month - 1, parts.day,
+    time ? Number(time[1]) : 0, time ? Number(time[2]) : 0).getTime();
+}
+
+function scheduleDaysLeft(item, now) {
+  const parts = scheduleDateParts(item);
+  if (!parts) return NaN;
+  const today = new Date(now);
+  const startToday = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+  const examDay = new Date(parts.year, parts.month - 1, parts.day).getTime();
+  return Math.round((examDay - startToday) / 86400000);
+}
+
+function schedulePassed(item, now) {
+  if (item.examTime) return scheduleDateTimeMs(item) < now;
+  return scheduleDaysLeft(item, now) < 0;
+}
+
+function scheduleRemainingLabel(item, now) {
+  if (schedulePassed(item, now)) return 'عدى';
+  const days = scheduleDaysLeft(item, now);
+  if (days === 0) return 'النهاردة';
+  if (days === 1) return 'بكرة';
+  if (days === 2) return 'فاضل يومين';
+  if (days <= 10) return 'فاضل ' + days + ' أيام';
+  return 'فاضل ' + days + ' يوم';
+}
+
+function sortScheduleItems(items, now) {
+  return (items || []).slice().sort((a, b) => {
+    const aPassed = schedulePassed(a, now);
+    const bPassed = schedulePassed(b, now);
+    if (aPassed !== bPassed) return aPassed ? 1 : -1;
+    return aPassed
+      ? scheduleDateTimeMs(b) - scheduleDateTimeMs(a)
+      : scheduleDateTimeMs(a) - scheduleDateTimeMs(b);
+  });
+}
+
+function scheduleCardHtml(item, now) {
+  const parts = scheduleDateParts(item);
+  const examDay = new Date(parts.year, parts.month - 1, parts.day);
+  const monthName = new Intl.DateTimeFormat('ar-EG', { month: 'long' }).format(examDay);
+  const fullDate = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(examDay);
+  const passed = schedulePassed(item, now);
+  const days = scheduleDaysLeft(item, now);
+  let timeLine = '';
+  if (item.examTime) {
+    const timeText = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit' })
+      .format(new Date(scheduleDateTimeMs(item)));
+    timeLine = '<p class="text-sm font-bold text-gray-600 mt-1"><i class="fas fa-clock ml-1 text-[#2E7D5B]"></i>الساعة ' + esc(timeText) + '</p>';
+  }
+  const badge = passed
+    ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gray-100 text-gray-500 border border-gray-200">عدى</span>'
+    : days === 0
+      ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">النهاردة</span>'
+      : '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">' + esc(scheduleRemainingLabel(item, now)) + '</span>';
+  return '<article class="card rounded-3xl p-5 flex gap-4 fade-in' + (passed ? ' opacity-60' : '') + '">'
+    + '<div class="w-16 flex-shrink-0 rounded-2xl bg-[#E6EFEC] text-center py-3 self-start">'
+    +   '<span class="block text-2xl font-extrabold leading-none text-[#1A3C34]">' + esc(parts.day) + '</span>'
+    +   '<span class="block text-xs font-extrabold text-[#2E7D5B] mt-1.5">' + esc(monthName) + '</span>'
+    + '</div>'
+    + '<div class="flex-1 min-w-0">'
+    +   '<div class="flex flex-wrap items-start justify-between gap-2">'
+    +     '<h4 class="text-lg font-extrabold leading-snug">' + esc(item.subject) + '</h4>' + badge
+    +   '</div>'
+    +   (item.stageLabel ? '<p class="text-sm font-bold text-[#2E7D5B] mt-0.5">' + esc(item.stageLabel) + '</p>' : '')
+    +   '<p class="text-sm font-semibold text-gray-600 mt-2"><i class="fas fa-calendar-day ml-1 text-[#2E7D5B]"></i>' + esc(fullDate) + '</p>'
+    +   timeLine
+    +   (item.note ? '<p class="text-sm font-semibold text-gray-500 leading-relaxed mt-2">' + esc(item.note) + '</p>' : '')
+    + '</div>'
+    + '</article>';
+}
+
+function renderSchedule() {
+  const stateBox = document.getElementById('scheduleState');
+  const gridBox = document.getElementById('scheduleGrid');
+  if (!stateBox || !gridBox) return;
+  const now = Date.now();
+  const items = sortScheduleItems(scheduleItems.filter((item) => scheduleDateParts(item)), now);
+  if (!items.length) {
+    gridBox.classList.add('hidden');
+    gridBox.innerHTML = '';
+    stateBox.classList.remove('hidden');
+    stateBox.innerHTML = scheduleLoaded
+      ? '<div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-calendar-alt text-3xl"></i></div>'
+        + '<p class="font-extrabold text-lg mb-1">لسه مفيش مواعيد منشورة</p>'
+        + '<p class="font-semibold text-gray-500">أول ما تنزل مواعيد امتحانات الفاينل هتلاقيها هنا مرتبة من الأقرب.</p>'
+      : '<p class="font-bold text-gray-500">جاري تحميل المواعيد...</p>';
+    return;
+  }
+  stateBox.classList.add('hidden');
+  gridBox.classList.remove('hidden');
+  gridBox.innerHTML = items.map((item) => scheduleCardHtml(item, now)).join('');
+}
+
+function loadSchedule() {
+  const q = query(collection(db, 'examSchedule'), where('published', '==', true), limit(100));
+  onSnapshot(q, (snap) => {
+    scheduleItems = snap.docs.map((d) => {
+      const data = d.data();
+      return {
+        id: d.id,
+        subject: data.subject || '',
+        stageLabel: data.stageLabel || '',
+        examDate: data.examDate || '',
+        examTime: data.examTime || '',
+        note: data.note || '',
+        published: data.published === true
+      };
+    }).filter((item) => item.subject && scheduleDateParts(item));
+    scheduleLoaded = true;
+    renderSchedule();
+  }, () => {
+    scheduleItems = [];
+    scheduleLoaded = true;
+    renderSchedule();
+  });
+}
+
+
+loadSchedule();
+
+// تحديث البادجات لوحدها لو يوم عدى والصفحة مفتوحة
+setInterval(renderSchedule, 30000);
+</script>
+</body>
+</html>

@@ -207,7 +207,10 @@ document.addEventListener('click', function (ev) {
           <p class="text-sm font-semibold text-gray-500">مواعيد الامتحانات الرسمية مرتبة من الأقرب.</p>
         </div>
       </div>
-      <div id="scheduleGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="scheduleGrid" class="grid gap-4 sm:grid-cols-2"></div>
+      <div id="scheduleMoreWrap" class="hidden text-center mt-5">
+        <a href="exam-schedule.html" class="inline-flex items-center gap-2 bg-[#1A3C34] text-white px-6 py-3 rounded-2xl font-extrabold text-sm shadow-md hover:bg-[#142E28] transition">عرض المزيد <i class="fas fa-arrow-left"></i></a>
+      </div>
     </section>
 
     <div class="sm:flex sm:flex-wrap sm:justify-center sm:gap-2 mb-8" id="filters">
@@ -541,16 +544,20 @@ function scheduleCardHtml(item, now) {
 function renderSchedule() {
   const section = document.getElementById('scheduleSection');
   const gridBox = document.getElementById('scheduleGrid');
+  const moreWrap = document.getElementById('scheduleMoreWrap');
   if (!section || !gridBox) return;
   const now = Date.now();
   const items = sortScheduleItems(scheduleItems.filter((item) => scheduleDateParts(item)), now);
   if (!items.length) {
     section.classList.add('hidden');
     gridBox.innerHTML = '';
+    if (moreWrap) moreWrap.classList.add('hidden');
     return;
   }
   section.classList.remove('hidden');
-  gridBox.innerHTML = items.map((item) => scheduleCardHtml(item, now)).join('');
+  // أقرب ميعادين بس هنا عشان الصفحة ما تبقاش زحمة، والباقي في صفحة المواعيد
+  gridBox.innerHTML = items.slice(0, 2).map((item) => scheduleCardHtml(item, now)).join('');
+  if (moreWrap) moreWrap.classList.toggle('hidden', items.length <= 2);
 }
 
 function loadSchedule() {
