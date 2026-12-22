@@ -387,8 +387,9 @@ function renderAccounts() {
       +   '<button type="button" data-action="toggle" data-uid="' + esc(account.uid) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition" ' + ((isSelf && account.active) || (isLastOwner && account.active) ? 'disabled style="opacity:.45"' : '') + '>' + (account.active ? 'إيقاف الحساب' : 'تفعيل الحساب') + '</button>'
       +   '<button type="button" data-action="reset-password" data-uid="' + esc(account.uid) + '" class="px-4 py-2.5 rounded-xl border border-[#1A3C34]/20 font-bold text-sm hover:bg-[#E6EFEC] transition">إرسال إعادة تعيين كلمة المرور</button>'
       +   '<button type="button" data-action="reset-lock" data-uid="' + esc(account.uid) + '" class="px-4 py-2.5 rounded-xl border border-amber-300 text-amber-700 font-bold text-sm hover:bg-amber-50 transition">تصفير قفل الحماية</button>'
+      +   '<button type="button" data-action="delete-account" data-uid="' + esc(account.uid) + '" class="px-4 py-2.5 rounded-xl border border-red-300 text-red-700 font-bold text-sm hover:bg-red-50 transition" ' + (isSelf || isLastOwner ? 'disabled style="opacity:.45"' : '') + '><i class="fas fa-trash-alt ml-1"></i>حذف الحساب</button>'
       + '</div>'
-      + (isSelf && account.active ? '<p class="text-xs font-bold text-gray-400 mt-3">مش تقدر توقف حسابك بنفسك.</p>' : '')
+      + (isSelf ? '<p class="text-xs font-bold text-gray-400 mt-3">مش تقدر توقف أو تحذف حسابك بنفسك.</p>' : '')
       + (isLastOwner ? '<p class="text-xs font-bold text-gray-400 mt-3">ده آخر مالك مفعل، فمش هيتوقف ولا دوره هينزل.</p>' : '')
       + '</article>';
   }).join('');
@@ -490,6 +491,15 @@ document.getElementById('accountsList').addEventListener('click', async (ev) => 
       await sendPasswordResetEmail(auth, account.email);
       await logActivity('بعت إعادة تعيين كلمة مرور', account.name, account.email);
       showMessage('اتبعت إيميل إعادة تعيين كلمة المرور لـ ' + account.name + ' على ' + account.email + '.', false);
+    } else if (action === 'delete-account') {
+      if (isSelf) { showMessage('مش تقدر تحذف حسابك بنفسك.', true); return; }
+      if (isLastOwner) { showMessage('ده آخر مالك مفعل، فمش هيتحذف.', true); return; }
+      const sure = window.confirm('متأكد إنك عايز تحذف حساب ' + account.name + ' نهائيا من الداشبورد؟\nهيتشال من القايمة قدامك ومش هيقدر يدخل الداشبورد تاني.\nملحوظة: حذف حساب الدخول نفسه نهائيا بيتم من لوحة التحكم، والحذف هنا بيلغي صلاحيته ويشيله من قدامك.');
+      if (!sure) return;
+      await deleteDoc(doc(db, 'examAdmins', account.uid));
+      sessionStorage.removeItem(lockSessionKey(account.uid));
+      await logActivity('حذف حساب', account.name, account.email);
+      showMessage('اتحذف حساب ' + account.name + ' من الداشبورد ومش هيقدر يدخل تاني.', false);
     } else if (action === 'reset-lock') {
       const sure = window.confirm('متأكد إنك عايز تصفر قفل حماية حساب ' + account.name + '؟ أول دخول جاي هيعمل قفل جديد ببصمته أو برقم سري جديد.');
       if (!sure) return;

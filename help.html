@@ -708,14 +708,14 @@
         // تهيئة الصفحة ومكتبة Flatpickr
         document.addEventListener('DOMContentLoaded', () => {
             // تفعيل منتقي التاريخ (أيام بالإنجليزي وبدون تداخل)
-            flatpickr("#taskDate", {
+            if (typeof flatpickr === 'function') flatpickr("#taskDate", {
                 dateFormat: "Y-m-d",
                 defaultDate: "today", 
                 disableMobile: "true" 
             });
 
             // تفعيل منتقي الوقت (ساعات ودقائق واضحة)
-            flatpickr("#taskTime", {
+            if (typeof flatpickr === 'function') flatpickr("#taskTime", {
                 enableTime: true,
                 noCalendar: true,
                 dateFormat: "H:i", 
