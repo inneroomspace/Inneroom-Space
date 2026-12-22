@@ -113,6 +113,27 @@
   html.dark ::selection { background:#2E7D5B; color:#fff; }
   html.dark :focus-visible { outline-color:#2E7D5B; }
 
+  /* شاشة انتظار: باب الأوضة بيفتح على اللوجو، على خلفية الصفحة من غير أي فريم */
+  #entryBox:has(.door-loader) { background:transparent !important; border:0 !important; box-shadow:none !important; }
+  .door-loader { min-height:256px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+  .door-scene { position:relative; width:132px; height:176px; perspective:640px; }
+  .door-logo { position:absolute; top:52px; left:50%; width:56px; height:56px; margin-left:-28px; border-radius:16px; background:#1A3C34; color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; opacity:0; transform:scale(.55) translateY(14px); animation:doorLogo .5s cubic-bezier(.2,1.5,.4,1) .30s forwards; }
+  .door-frame { position:absolute; inset:0; border:7px solid #1A3C34; border-bottom:0; border-radius:66px 66px 0 0; pointer-events:none; }
+  .door-panel { position:absolute; top:7px; bottom:0; left:7px; right:7px; border-radius:58px 58px 0 0; background:linear-gradient(160deg,#2C5F52,#1A3C34 72%); transform-origin:100% 50%; transform:rotateY(0deg); animation:doorOpen .62s cubic-bezier(.55,.06,.35,1) .16s forwards; box-shadow:inset 0 0 0 2px rgba(255,255,255,.08); }
+  .door-panel::before { content:""; position:absolute; top:26px; left:16px; right:16px; height:52px; border:2px solid rgba(255,255,255,.20); border-radius:40px 40px 12px 12px; }
+  .door-panel::after { content:""; position:absolute; top:94px; left:16px; right:16px; bottom:16px; border:2px solid rgba(255,255,255,.20); border-radius:12px; }
+  .door-knob { position:absolute; top:88px; left:14px; width:13px; height:13px; border-radius:9999px; background:#FFB800; box-shadow:0 2px 8px rgba(255,184,0,.55); }
+  .door-floor { width:168px; height:10px; border-radius:9999px; background:rgba(26,60,52,.14); filter:blur(2px); }
+  .door-dots { display:flex; gap:7px; direction:ltr; }
+  .door-dots span { width:8px; height:8px; border-radius:9999px; background:#2E7D5B; opacity:.25; animation:doorDot .66s ease-in-out infinite; }
+  .door-dots span:nth-child(2) { background:#FFB800; animation-delay:.14s; }
+  .door-dots span:nth-child(3) { animation-delay:.28s; }
+  @keyframes doorOpen { to { transform:rotateY(74deg); } }
+  @keyframes doorLogo { to { opacity:1; transform:scale(1) translateY(0); } }
+  @keyframes doorDot { 0%,100% { opacity:.25; transform:translateY(0); } 50% { opacity:1; transform:translateY(-5px); } }
+  html.dark .door-frame { border-color:#2E7D5B; }
+  html.dark .door-floor { background:rgba(0,0,0,.5); }
+
   /* روبوت صفحة مش موجودة */
   .robot-wrap { position:relative; width:230px; max-width:72vw; margin:0 auto 6px; }
   .robot-404 { position:absolute; inset:auto 0 -6px 0; text-align:center; font-size:92px; line-height:1; font-weight:800; letter-spacing:6px; color:rgba(26,60,52,.08); direction:ltr; user-select:none; }
@@ -130,7 +151,10 @@
   html.dark .robot-404 { color:rgba(242,242,242,.07); }
   html.dark .robot-shadow { background:rgba(0,0,0,.5); }
   @media (prefers-reduced-motion: reduce) {
-    .robot-svg, .robot-shadow, .robot-eye, .robot-arm-wave, .robot-antenna-ball, .robot-bubble { animation:none; }
+    .robot-svg, .robot-shadow, .robot-eye, .robot-arm-wave, .robot-antenna-ball, .robot-bubble,
+    .door-panel, .door-logo, .door-dots span { animation:none; }
+    .door-panel { transform:rotateY(74deg); }
+    .door-logo { opacity:1; transform:none; }
   }
 </style>
 </head>
@@ -204,10 +228,15 @@ document.addEventListener('click', function (ev) {
 <main id="entryMain" class="flex-grow pt-24 pb-6">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
     <div id="entryBox" class="card rounded-3xl p-8 sm:p-10 text-center fade-in">
-    <div class="flex flex-col items-center justify-center h-64">
-            <div class="w-12 h-12 border-4 border-[#E6EFEC] border-t-[#1A3C34] rounded-full animate-spin mb-4"></div>
-            <p class="text-[#1A3C34] font-bold animate-pulse">جاري تحميل المنصة</p>
-        </div>
+    <div class="door-loader" role="status" aria-label="Inneroom Space">
+      <div class="door-scene" aria-hidden="true">
+        <div class="door-logo"><i class="fas fa-graduation-cap"></i></div>
+        <div class="door-panel"><span class="door-knob"></span></div>
+        <div class="door-frame"></div>
+      </div>
+      <div class="door-floor" aria-hidden="true"></div>
+      <div class="door-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
     </div>
   </div>
 </main>
