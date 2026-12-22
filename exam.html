@@ -29,9 +29,17 @@
 </script>
 <title>inneroom.space</title>
 <meta name="description" content="وجهة دخول امتحان على منصة inneroom.space.">
+<link rel="preconnect" href="https://cdn.tailwindcss.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 <style>
   :root {
     --bg-body: #F3F5F4;
@@ -56,7 +64,7 @@
   .input-field:focus { border-color:#1A3C34; background-color:#fff; box-shadow:0 0 0 4px rgba(26,60,52,.1); }
   .input-field:disabled { opacity:.55; }
   @keyframes fadeIn { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
-  .fade-in { animation:fadeIn .6s ease-out both; }
+  .fade-in { animation:fadeIn .25s ease-out both; }
   #runner:fullscreen { background:#fff; }
   #runner:fullscreen #examFrame { height:calc(100dvh - 56px); }
 
@@ -125,15 +133,15 @@
   .book-lines.left { left:22px; }
   .book-lines.right { right:22px; }
   .book-bookmark { z-index:2; position:absolute; top:17px; right:42px; width:20px; height:52px; background:#FFB800; clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%); }
-  .book-flip { position:absolute; top:17px; bottom:17px; left:50%; width:calc(50% - 18px); border-radius:3px 8px 8px 3px; background:linear-gradient(90deg,#E7EDEA,#FFFFFF 72%); border-left:1px solid #D8E5DF; transform-origin:left center; transform:rotateY(0deg); backface-visibility:hidden; opacity:0; animation:bookPageFlip 1.05s ease-in-out infinite backwards; }
-  .book-flip:nth-of-type(2) { animation-delay:.16s; }
-  .book-flip:nth-of-type(3) { animation-delay:.32s; }
+  .book-flip { position:absolute; top:17px; bottom:17px; left:50%; width:calc(50% - 18px); border-radius:3px 8px 8px 3px; background:linear-gradient(90deg,#E7EDEA,#FFFFFF 72%); border-left:1px solid #D8E5DF; transform-origin:left center; transform:rotateY(0deg); backface-visibility:hidden; opacity:0; animation:bookPageFlip .55s ease-in-out infinite backwards; }
+  .book-flip:nth-of-type(2) { animation-delay:.08s; }
+  .book-flip:nth-of-type(3) { animation-delay:.16s; }
   @keyframes bookPageFlip { 0%,10% { transform:perspective(520px) rotateY(0deg); opacity:0; } 20% { opacity:1; } 72%,100% { transform:perspective(520px) rotateY(-178deg); opacity:0; } }
   .dots-play { display:flex; align-items:flex-end; gap:18px; direction:ltr; height:34px; }
-  .dots-play span { width:15px; height:15px; border-radius:9999px; display:block; animation:dotPlay .72s cubic-bezier(.34,1.56,.64,1) infinite; }
+  .dots-play span { width:15px; height:15px; border-radius:9999px; display:block; animation:dotPlay .45s cubic-bezier(.34,1.56,.64,1) infinite; }
   .dots-play span:nth-child(1) { background:#1A3C34; }
-  .dots-play span:nth-child(2) { background:#FFB800; animation-delay:.12s; }
-  .dots-play span:nth-child(3) { background:#2E7D5B; animation-delay:.24s; }
+  .dots-play span:nth-child(2) { background:#FFB800; animation-delay:.07s; }
+  .dots-play span:nth-child(3) { background:#2E7D5B; animation-delay:.14s; }
   @keyframes dotPlay { 0%,100% { transform:translateY(0) scale(1.12,.86); } 35% { transform:translateY(-17px) scale(.94,1.06); } 62% { transform:translateY(0) scale(1.14,.84); } 78% { transform:translateY(-5px) scale(1,1); } }
   html.dark .book-pages { background:#F2F2F2; }
   html.dark .dots-play span:nth-child(1) { background:#2E7D5B; }
@@ -843,10 +851,15 @@ function boot() {
     loadExam();
     return;
   }
-  loadNotifications();
-  loadManualNotifications();
   loadExam();
+  const later = () => { loadNotifications(); loadManualNotifications(); };
+  if ('requestIdleCallback' in window) requestIdleCallback(later, { timeout: 1500 });
+  else setTimeout(later, 300);
 }
+
+// الامتحان يتحمل على طول من غير ما يستنى فحص الحساب، والفحص ماشي
+// في الخلفية للمعاينة والعدادات بس. المعاينة بس هي اللي تستنى الفحص.
+if (!previewMode) boot();
 
 // فحص الحساب مرة واحدة: الطالب اللي مش مسجل دخول ما بيستهلكش قراءة،
 // والأدمن أو المالك المسجل بيقرا مستند حسابه مرة واحدة بس عشان
