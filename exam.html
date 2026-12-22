@@ -107,12 +107,31 @@
   html.dark .border-red-100, html.dark .border-red-200 { border-color:#5A3838 !important; }
   html.dark .border-amber-100, html.dark .border-amber-200, html.dark .border-amber-300 { border-color:#5A4D2E !important; }
   html.dark .border-emerald-100, html.dark .border-emerald-200 { border-color:#385244 !important; }
-  html.dark #siteFooter { border-top:1px solid #383838; }
   html.dark #runner { background:#1C1C1E !important; }
   html.dark #runner:fullscreen { background:#1C1C1E; }
   html.dark #examFrame { background:#fff !important; }
   html.dark ::selection { background:#2E7D5B; color:#fff; }
   html.dark :focus-visible { outline-color:#2E7D5B; }
+
+  /* روبوت صفحة مش موجودة */
+  .robot-wrap { position:relative; width:230px; max-width:72vw; margin:0 auto 6px; }
+  .robot-404 { position:absolute; inset:auto 0 -6px 0; text-align:center; font-size:92px; line-height:1; font-weight:800; letter-spacing:6px; color:rgba(26,60,52,.08); direction:ltr; user-select:none; }
+  .robot-svg { position:relative; width:100%; height:auto; display:block; overflow:visible; animation:robotFloat 3.2s ease-in-out infinite; }
+  @keyframes robotFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-9px); } }
+  .robot-shadow { width:46%; height:14px; margin:2px auto 0; border-radius:9999px; background:rgba(26,60,52,.16); filter:blur(3px); animation:robotShadow 3.2s ease-in-out infinite; }
+  @keyframes robotShadow { 0%,100% { transform:scaleX(1); opacity:.75; } 50% { transform:scaleX(.82); opacity:.45; } }
+  .robot-eye { transform-origin:center; transform-box:fill-box; animation:robotBlink 4.4s infinite; }
+  @keyframes robotBlink { 0%,92%,100% { transform:scaleY(1); } 95% { transform:scaleY(.12); } }
+  .robot-arm-wave { transform-origin:88% 12%; transform-box:fill-box; animation:robotWave 2.2s ease-in-out infinite; }
+  @keyframes robotWave { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(-16deg); } }
+  .robot-antenna-ball { animation:robotGlow 1.8s ease-in-out infinite; }
+  @keyframes robotGlow { 0%,100% { opacity:1; } 50% { opacity:.45; } }
+  .robot-bubble { position:absolute; top:2px; inset-inline-end:-6px; width:46px; height:46px; border-radius:16px 16px 16px 4px; background:#FFB800; color:#111816; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; box-shadow:0 10px 24px rgba(255,184,0,.35); animation:robotFloat 2.6s ease-in-out infinite; }
+  html.dark .robot-404 { color:rgba(242,242,242,.07); }
+  html.dark .robot-shadow { background:rgba(0,0,0,.5); }
+  @media (prefers-reduced-motion: reduce) {
+    .robot-svg, .robot-shadow, .robot-eye, .robot-arm-wave, .robot-antenna-ball, .robot-bubble { animation:none; }
+  }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -131,7 +150,7 @@
       <p class="text-center text-gray-400 text-xs font-bold py-4">جاري تحميل إشعارات الامتحانات...</p>
     </div>
     <div class="p-4 bg-gray-50 border-t border-gray-100 text-center">
-      <p class="text-xs text-gray-400 font-semibold">نعمل دائمًا على تحديث الملفات أولاً بأول.</p>
+      <p class="text-xs text-gray-400 font-semibold">نعمل دايما على تحديث الملفات اولا باول.</p>
     </div>
   </div>
 </div>
@@ -202,31 +221,59 @@ document.addEventListener('click', function (ev) {
   <iframe id="examFrame" title="الامتحان" class="w-full border-0 bg-white" style="height: calc(100dvh - 56px);" allow="autoplay; fullscreen"></iframe>
 </section>
 
-<footer id="siteFooter" style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
-  <div class="container mx-auto px-6 text-center">
-    <div class="flex justify-center items-center gap-2 mb-4">
-      <i class="fas fa-book-reader text-white opacity-70"></i>
-      <span class="font-bold text-lg">inneroom Space</span>
-    </div>
-    <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
-    <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
-      <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300"><i class="fab fa-facebook-f text-lg"></i></a>
-      <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300"><i class="fab fa-twitter text-lg"></i></a>
-      <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300"><i class="fab fa-instagram text-lg"></i></a>
-      <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300"><i class="fab fa-whatsapp text-xl"></i></a>
-      <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300"><i class="fas fa-envelope text-lg"></i></a>
-    </div>
-    <div class="mb-8 flex justify-center items-center gap-6">
-      <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">سياسة الخصوصية</a>
-      <span class="text-white opacity-20 text-sm">|</span>
-      <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">من نحن</a>
-    </div>
-    <div class="mb-6">
-      <p class="text-sm font-bold tracking-wide">Developed by <a href="http://al-zain.site" target="_blank" rel="noopener noreferrer" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a></p>
-    </div>
-    <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
-  </div>
-</footer>
+    <footer style="background-color: var(--green-bg-rich); color: #fff;" class="py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i class="fas fa-book-reader text-white opacity-70"></i>
+                <span class="font-bold text-lg">inneroom Space</span>
+            </div>
+            <p class="text-sm opacity-60 mb-6 max-w-lg mx-auto leading-relaxed">بوابتك الرقمية للحصول على أفضل المذكرات والامتحانات الموثقة لطلاب المرحلة الإعدادية والثانوية والكليات.</p>
+            
+            <!-- روابط التواصل الاجتماعي -->
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-6">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61578655365458" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30 transition-all duration-300">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <!-- Twitter (Classic) -->
+                <a href="https://x.com/Inneroom_Space" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#1DA1F2] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1DA1F2]/30 transition-all duration-300">
+                    <i class="fab fa-twitter text-lg"></i>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/inneroom.space?igsh=eHhjYnVncDJvcDh3" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#DD2A7B]/30 transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/201283462502" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:inneroomspace@gmail.com" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#EA4335] hover:border-transparent hover:-translate-y-1 hover:shadow-lg hover:shadow-[#EA4335]/30 transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <!-- روابط إضافية (سياسة الخصوصية ومن نحن) -->
+            <div class="mb-8 flex justify-center items-center gap-6">
+                <a href="privacy" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    سياسة الخصوصية
+                </a>
+                <span class="text-white opacity-20 text-sm">|</span>
+                <a href="about" class="inline-block text-sm font-semibold opacity-70 hover:opacity-100 hover:text-[#4ADE80] transition-all underline decoration-transparent hover:decoration-[#4ADE80] underline-offset-4">
+                    من نحن
+                </a>
+            </div>
+
+            <!-- حقوق المطور -->
+            <div class="mb-6">
+                <p class="text-sm font-bold tracking-wide">
+                    Developed by <a href="http://al-zain.site" target="_blank" class="text-[#4ADE80] hover:underline decoration-white underline-offset-4 transition-all">Al-Zain</a>
+                </p>
+            </div>
+            
+            <div class="text-[10px] opacity-30 font-semibold tracking-widest uppercase">&copy; 2026 جميع الحقوق محفوظة لـ Mohamed Khald</div>
+        </div>
+    </footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -256,8 +303,9 @@ function slugFromLocation() {
   const fromQuery = (params.get('id') || '').trim().toLowerCase();
   if (fromQuery) return fromQuery;
   const parts = window.location.pathname.split('/').filter(Boolean);
-  const last = parts.length ? decodeURIComponent(parts[parts.length - 1]).toLowerCase() : '';
-  return last.replace(/\.html$/, '');
+  // لينك الامتحان كلمة واحدة بس، وأي لينك طويل غلط يطلع صفحة مش موجودة
+  if (parts.length !== 1) return '';
+  return decodeURIComponent(parts[0]).toLowerCase().replace(/\.html$/, '');
 }
 
 const slug = slugFromLocation();
@@ -314,13 +362,11 @@ function detailsHtml() {
 
 function showNotFound() {
   document.title = 'الصفحة مش موجودة | inneroom.space';
-  entryBox.innerHTML = '<div class="w-16 h-16 bg-[#1A3C34] rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-4"><i class="fas fa-graduation-cap text-3xl"></i></div>'
+  // صفحة مش موجودة للمنصة كلها: نخفي جرس الإشعارات بس، والفوتر زي بقية المنصة
+  document.querySelectorAll('#siteHeader button[onclick*="toggleNotifications"]').forEach((b) => { b.style.display = 'none'; });
+  entryBox.innerHTML = '<div class="robot-wrap" aria-hidden="true">       <div class="robot-404">404</div>       <div class="robot-bubble">؟</div>       <svg class="robot-svg" viewBox="0 0 240 220" role="img" aria-label="روبوت المنصة">         <line x1="120" y1="34" x2="120" y2="16" stroke="#1A3C34" stroke-width="6" stroke-linecap="round"/>         <circle class="robot-antenna-ball" cx="120" cy="12" r="9" fill="#FFB800"/>         <g class="robot-arm-wave">           <path d="M186 118 q34 -8 38 -42" fill="none" stroke="#1A3C34" stroke-width="15" stroke-linecap="round"/>           <circle cx="226" cy="70" r="13" fill="#2E7D5B"/>         </g>         <path d="M54 118 q-30 4 -34 34" fill="none" stroke="#1A3C34" stroke-width="15" stroke-linecap="round"/>         <circle cx="20" cy="156" r="12" fill="#2E7D5B"/>         <rect x="42" y="34" width="156" height="118" rx="42" fill="#1A3C34"/>         <rect x="58" y="50" width="124" height="86" rx="30" fill="#F3F5F4"/>         <g transform="rotate(-8 120 34)">           <path d="M120 8 L176 28 L120 48 L64 28 Z" fill="#142E28"/>           <path d="M92 38 v18 q28 14 56 0 v-18 l-28 10 Z" fill="#2C5F52"/>           <line x1="176" y1="28" x2="176" y2="52" stroke="#FFB800" stroke-width="5" stroke-linecap="round"/>           <circle cx="176" cy="57" r="6" fill="#FFB800"/>         </g>         <circle class="robot-eye" cx="94" cy="88" r="10" fill="#111816"/>         <circle class="robot-eye" cx="146" cy="88" r="10" fill="#111816"/>         <circle cx="97" cy="84" r="3.5" fill="#fff"/>         <circle cx="149" cy="84" r="3.5" fill="#fff"/>         <circle cx="76" cy="108" r="8" fill="#FFB800" opacity=".55"/>         <circle cx="164" cy="108" r="8" fill="#FFB800" opacity=".55"/>         <path d="M104 112 q16 12 32 0" fill="none" stroke="#111816" stroke-width="6" stroke-linecap="round"/>         <rect x="82" y="152" width="76" height="42" rx="18" fill="#2E7D5B"/>         <circle cx="120" cy="173" r="11" fill="#FFB800"/>         <path d="M113 173 l5 5 l9 -10" fill="none" stroke="#111816" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>         <rect x="92" y="194" width="18" height="14" rx="6" fill="#1A3C34"/>         <rect x="130" y="194" width="18" height="14" rx="6" fill="#1A3C34"/>       </svg>       <div class="robot-shadow"></div>     </div>'
     + '<h1 class="text-2xl sm:text-3xl font-extrabold mb-3">الصفحة دي مش موجودة</h1>'
-    + '<p class="text-gray-500 font-semibold leading-relaxed max-w-lg mx-auto mb-6">ممكن اللينك مكتوب غلط، أو الامتحان ده لسه مش منشور. شوف الامتحانات الموجودة في صفحة الامتحانات.</p>'
-    + '<div class="flex flex-wrap justify-center gap-3">'
-    + '<a href="/exams" class="bg-[#1A3C34] text-white font-extrabold px-7 py-3.5 rounded-2xl hover:bg-[#142E28] transition">صفحة الامتحانات</a>'
-    + '<a href="/" class="border border-[#1A3C34]/20 font-extrabold px-7 py-3.5 rounded-2xl hover:bg-[#E6EFEC] transition">الرئيسية</a>'
-    + '</div>';
+    + '<p class="text-gray-500 font-semibold leading-relaxed max-w-lg mx-auto">الروبوت دور عليها وملقهاش. ممكن اللينك مكتوب غلط أو الصفحة اتنقلت.</p>';
 }
 
 function formatCountdown(diffMs) {
@@ -410,7 +456,7 @@ function endRun(reason) {
   document.getElementById('runner').classList.remove('flex');
   document.getElementById('siteHeader').classList.remove('hidden');
   document.getElementById('entryMain').classList.remove('hidden');
-  document.getElementById('siteFooter').classList.remove('hidden');
+  document.querySelector('footer').classList.remove('hidden');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   entryBox.innerHTML = detailsHtml()
     + '<div class="bg-gray-50 border border-gray-100 text-gray-600 rounded-2xl p-5 max-w-xl mx-auto">'
@@ -489,7 +535,7 @@ async function startExam() {
   document.getElementById('runnerTitle').textContent = exam.title;
   document.getElementById('siteHeader').classList.add('hidden');
   document.getElementById('entryMain').classList.add('hidden');
-  document.getElementById('siteFooter').classList.add('hidden');
+  document.querySelector('footer').classList.add('hidden');
   const runner = document.getElementById('runner');
   runner.classList.remove('hidden');
   runner.classList.add('flex');
@@ -660,7 +706,7 @@ function loadNotifications() {
 }
 
 function loadExam() {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug === 'exam') {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug === 'exam' || slug === '404') {
     showNotFound();
     return;
   }
