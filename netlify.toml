@@ -12,11 +12,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; media-src 'self' data: https:; frame-src 'self'"
 
-# نظام الامتحانات: أي لينك مش ملف موجود فعلا في الموقع (زي inneroom.space/algorithm)
-# بيروح لصفحة exam.html وهي اللي بتعرض الامتحان صاحب الاسم ده.
-# مفيش force، فالملفات والصفحات الموجودة فعلا بتفضل تشتغل زي ما هي بالظبط.
-# ملحوظة مهمة: ده معناه إن أي لينك مكتوب غلط مش هيعرض صفحة 404 بتاعة Netlify،
-# هيعرض صفحة "الصفحة دي مش موجودة" بهوية المنصة من exam.html نفسها.
+# أي لينك مش موجود كملف بيروح لصفحة دخول الامتحان كإعادة كتابة
+# بتحافظ على اللينك زي ما هو، فاللينك النضيف inneroom.space/algorithm
+# يفضل نضيف وما يتحولش. الصفحات والملفات الموجودة فعلا بتفتح زي ما هي
+# لأن التوجيه مش إجباري. وصفحة الدخول بتبدأ بالروبوت على طول من غير
+# أي نص تحميل، فاللينك الغلط أو الامتحان المخفي يطلع الروبوت فورا،
+# والامتحان المنشور الصح تتبدل وجهته لوجهة الدخول واللينك ثابت.
 [[redirects]]
   from = "/*"
   to = "/exam.html"
